@@ -1,0 +1,173 @@
+ID	出どころ	場所	ずらした条件	固定時の分類	固定時の根拠または問い	モデルとの照合	モデルの根拠	照合後の判定	確かめ方	重さ(文書だけ)	重さ(今の実装)	適合ベクタ(題名からの対応)	メモ
+F-01	自由	Methods set	一時的な障害の最中に set	根拠あり	黙って落ちうる。投げない(Methods、Transport lifecycle vocabulary)	モデルにあるが検査しない	TransientFailure での呼び出しと上りの欠落はある。set が投げないことを縛る性質はない	文書どおり	既存テスト			34	
+F-02	自由	Methods set	値が undefined	根拠あり	INVALID_JSON_VALUE を同期で投げ、何も送らない(Call-site JsonValue validation)	モデルの外		文書どおり	実行			40	
+F-03	自由	Methods setWithAck	setter が非同期の後処理を持つ	根拠あり	代入が走った時点で ack。後処理は待たない	モデルの外		文書どおり	読んだ			9	
+F-04	自由	setWithAck end-to-end	代入が同期で投げる	根拠あり	同じ id の throw	モデルが検査する(証人だけ)	証人 callIsRejectedByThrow。不変条件は答えを縛らない	文書どおり	読んだ				
+F-05	自由	invoke end-to-end	宣言済みだが Core にメソッドがない	根拠あり	REMOTE_THROW	モデルの外		文書どおり	読んだ				
+F-06	自由	Applier A3	戻り値が thenable で、then の読み取りや呼び出しが投げる	黙っている	thenable は採用するとあるが、then の取得が投げた場合の扱いがない。throw にするのか、ハンドラーの外へ出るのか	モデルの外		実装だけ	実行				then の取得が投げても throw を返す
+F-07	自由	invoke end-to-end	戻り値が JsonValue でない	根拠あり	INVALID_RETURN_VALUE の throw。変換しない	モデルの外		文書どおり	読んだ			42	
+F-08	自由	Error envelope	投げられた値が Error でない	根拠あり	NonErrorThrow に正規化	モデルの外		文書どおり	読んだ				
+F-09	自由	Error envelope	error.name の getter が投げる	根拠あり	読み取りごと保護し、既定値にする	モデルの外		文書どおり	実行				
+F-10	自由	Error envelope A	アプリの error.code が WC_BINDABLE_ で始まる	根拠あり	REMOTE_THROW に置き換える	モデルの外		文書どおり	読んだ				
+F-11	自由	Error envelope B	throw の code が consumer 専用のコード(TIMEOUT など)	根拠あり	REMOTE_THROW として出す	モデルの外		文書どおり	実行				
+F-12	自由	AckOptions	timeoutMs が負、NaN、数でない	根拠あり	既に拒否された Promise、INVALID_ACK_OPTIONS	モデルの外		文書どおり	読んだ			30	
+F-13	自由	AckOptions	timeoutMs が有限だが巨大(タイマーの上限 2^31-1 ms を超える)	根拠あり	有限で非負なら有効で、時間は呼び出しから数える。上限は書かれていないので、その時間だけ待つはず	モデルの外		食い違い	実行	低	中	50(起点だけ)	timeoutMs が 2,147,483,648 以上だと 1〜2 ミリ秒で WC_BINDABLE_TIMEOUT(setTimeout の上限)。syncTimeoutMs は上限で丸めているのに、呼び出しごとの timeoutMs は丸めていない。本文に上限の記述なし
+F-14	自由	Message types c→s	syncTimeoutMs が有限だが巨大(タイマーの上限を超える)	根拠あり	正の有限数なら有効。上限はない	モデルの外		実装だけ	実行				2,147,483,647 ms(約 24.8 日)に丸める。本文に上限の記述なし
+F-15	自由	AckOptions	options が null やオブジェクトでない	黙っている	options は省略可とあるだけ。null や文字列を渡したときの扱いがない	モデルの外		実装だけ	実行				null、文字列、数は省略と同じ扱い
+F-16	自由	AckOptions	signal が AbortSignal でない(aborted を持つ普通のオブジェクト)	黙っている	型が違う signal の扱いがない	モデルの外		未決	実行	低	低		addEventListener のない signal はコードのない TypeError で拒否。aborted: true のオブジェクトは ABORTED。INVALID_ACK_OPTIONS に当たるかが本文にない
+F-17	自由	AckOptions	abort と timeout が同じ時点で起きる	黙っている	どちらのコードで拒否するかがない(先に起きたほう、としか読めない)	モデルにあるが検査しない	aborts と callTimesOut が同じ状態で両方起こりうる。どちらになるかは縛らない(1 回だけ、は縛る)	未決	読んだ	低	低		先に走ったハンドラーのコードになる
+F-18	自由	AckOptions	timeout や abort の後に遅れて return が届く	根拠あり	落として warn。再決着しない	モデルが検査する	settledAtMostOnce。規則を外した keepsSettledEntry で破れる。証人 replyComesTooLate	文書どおり	読んだ			18	
+F-19	自由	AckOptions	未知のフィールドがある	根拠あり	無視する	モデルの外		文書どおり	既存テスト			59	
+F-20	自由	Order of call-site checks	複数の検査に同時に落ちる	根拠あり	表の順で最初のもの	モデルの外		文書どおり	読んだ			46	
+F-21	自由	Order of producer-side checks	保留中の id を持つメッセージが、ほかにも不正	根拠あり	手順 4 が先。返事をしない	モデルの外		文書どおり	読んだ			21	
+F-22	自由	Message types c→s	保留中の id と同じ id の cmd	根拠あり	実行しない、返事しない。ログして落とす(既定)か、shell を Disposed にする(MAY)	モデルの外		文書どおり	読んだ			21	
+F-23	自由	Design invariants 3	id 付きの set に value がない	根拠あり	PROTOCOL_ERROR の throw	モデルにあるが検査しない	不正な CallFrame に throw を返す遷移はある。答えを縛る性質はない	文書どおり	読んだ			41	
+F-24	自由	Design invariants 3	未知の type	根拠あり	落として warn。閉じない。throw も送らない	モデルの外		文書どおり	読んだ				
+F-25	自由	Order of producer-side checks	不正なメッセージが大量に続く	根拠あり	文書化した率を超えたら閉じてよい(MAY)	モデルの外		文書どおり	読んだ				参照実装は閉じない(MAY)
+F-26	自由	Message types c→s	同じ transport で 2 回目の sync 要求	根拠あり	答える、落とす、閉じる、のどれでもよい(実装定義)	モデルの外		文書どおり	読んだ				参照実装はもう一度答える(作成中なら 1 通でまとめる)
+F-27	自由	Producer-side shell lifecycle	スナップショットを作っている間に変更イベント	根拠あり	update をためて、sync 応答の後に順に送る	モデルが検査する	convergesAtRest。sendsUpdatesDuringSnapshot で破れる	文書どおり	読んだ			49	
+F-28	自由	Producer-side shell lifecycle	sync 応答の send が投げる	根拠あり	ためた update も送らない。Active に戻る	モデルの外		文書どおり	読んだ				
+F-29	自由	Producer-side shell lifecycle	return の send が投げる	根拠あり	状態は変えない。id は保留から外す	モデルの外		文書どおり	読んだ				
+F-30	自由	Producer-side shell lifecycle	Disposed の後に set や cmd が届く	根拠あり	無視。Core に触れず、何も送らない	モデルの外		文書どおり	読んだ			49	
+F-31	自由	Producer-side shell lifecycle	shell が dispose されたときに実行中のコマンド	根拠あり	最後まで走る。返事は送らない	モデルにあるが検査しない	shellGone で running を空にする。走り切ること、返事を送らないことは縛らない	文書どおり	読んだ			49	
+F-32	自由	Message types c→s	保留が上限(1,024)を超える呼び出し	根拠あり	始めずに、すぐ throw で断る	モデルの外		文書どおり	実行				
+F-33	自由	Update-time getter failure	update を作るときに getter が投げる	根拠あり	warn して落とす。次の成功で回復	モデルの外		文書どおり	読んだ				
+F-34	自由	Design invariants 3	update の値が JsonValue でない	根拠あり	warn して落とす。null などに置き換えない	モデルの外		文書どおり	読んだ			43	
+F-35	自由	Wire framing 3	sync 応答が 1 MiB を超える	根拠あり	収まるよう値を外して getterFailures に入れてよい(MAY)。超えれば consumer 側で読まれずに落ち、syncTimeoutMs で終わる	モデルの外		文書どおり	実行				参照実装は値を外さない(MAY)。1.2 MB の値があると、接続のたびに WC_BINDABLE_SYNC_TIMEOUT になる。実装定義の表に記載あり
+F-36	自由	Wire framing 3、Transport adapter 8	update のフレームが上限を超える(巨大な値)	根拠あり	受け側の transport が warn して落とす。規則で落とすものは「失われた」に当たらない。consumer の値は次の変更か再同期まで古いまま	モデルにあるが検査しない	不正な UpdateFrame を落とす遷移はある。convergesAtRest は「不正なフレームがない実行」に限っているので、落ちた後の食い違いは検査の外	未決	実行	中	中	60(落とす所まで)、53(禁じている状態)	固定時は根拠あり。照合で根拠が半分と分かった。本文は「受け側が落とす」「規則で落とすものは失われたに当たらない」までを決め、返事は期限、sync は syncTimeoutMs と getterFailures という出口を書くが、update の出口を書かない(実装定義の表も update を挙げない)。送る側は SHOULD だけ。実行: Core の値を 1.2 MB にすると、consumer 側の transport が warn を 1 行出して落とし、proxy は Active のまま古い値を返し続ける。producer 側にログなし
+F-37	自由	Consumer malformed	sync 応答が不正	根拠あり	キューを PROTOCOL_ERROR で拒否、TerminalFailure、transport を dispose	モデルが検査する	openCallsAreCovered、nothingBeforeBaseline。証人 callIsRejectedByRefusedSync	文書どおり	読んだ			23	
+F-38	自由	Consumer malformed	2 通目の sync 応答	根拠あり	落として warn。再処理しない	モデルの外		文書どおり	読んだ			47	
+F-39	自由	Remote proxy lifecycle	sync 応答の前に update	根拠あり	黙って落とす	モデルが検査する	absentBeforeFirstSync、cacheSurvivesFailure。appliesEarlyUpdate で破れる	文書どおり	読んだ			47	
+F-40	自由	Undeclared-name update	宣言にない name の update	根拠あり	落として warn	モデルの外		文書どおり	読んだ				
+F-41	自由	Return envelope	setWithAck の return に value がある	根拠あり	無視して undefined で解決	モデルの外		文書どおり	読んだ				
+F-42	自由	Consumer malformed	throw の error.message が文字列でない	根拠あり	局所の PROTOCOL_ERROR で拒否	モデルが検査する(証人だけ)	証人 callIsRejectedByMalformedReply。どのフィールドが不正かは外	文書どおり	読んだ			24	
+F-43	自由	Declaration fingerprint	protocol が違う	根拠あり	必ず TerminalFailure	モデルの外		文書どおり	実行			35	
+F-44	自由	Declaration fingerprint	名前の集合は同じだが順序が違う	根拠あり	要素ごとに比べるので違いになり、warn(strict なら終了)	モデルの外		文書どおり	実行			37	
+F-45	自由	Cache validity	再接続後の sync に、前はあった名前がない	根拠あり	キャッシュから消す。イベントは出さない	モデルが検査する	convergesAtRest。keepsUnreportedProperty で破れる。証人 resyncRemovesProperty	文書どおり	読んだ			29	
+F-46	自由	Cache validity	再同期が終わったことを利用者が知りたい	黙っている	「この版は合図を定めない」と明記。実装ごとの手段か、予約した input への setWithAck で代用	モデルの外		未決	読んだ	低	低		本文が「定めない」と明記。実装にも合図なし
+F-47	自由	Cache validity(UI の指針)	呼び出しをしない(観測だけの)consumer が、transport の終了を知りたい	黙っている	「状態を読む手段は定めない」と明記。呼び出しの失敗から推測するしかない。観測だけなら値は古いまま、何も通知されない	モデルの外		未決	読んだ	低	低		本文が「定めない」と明記。実装にも状態を読む手段なし。参照 transport ではアプリがソケットを持つので、ソケットの close を自分で見られる
+F-48	自由	Remote proxy lifecycle	dispose と close が前後して起きる	根拠あり	先に起きたほうで決まる。各エントリは 1 回だけ決着	モデルが検査する	settledAtMostOnce、openCallsAreCovered(disposes と transportCloses のどの順でも)	文書どおり	読んだ			48	
+F-49	自由	Lifecycle methods	Active のときに reconnect	根拠あり	同期で投げる	モデルの外		文書どおり	読んだ				
+F-50	自由	Lifecycle methods	reconnect に、閉じた古い transport を渡す	黙っている	「新しい transport」とあるだけ。同じ(終わった)ものを渡した場合がない	モデルの外		未決	実行	低	低		受け付けて、同じ transport に 2 通目の sync を送る。send が投げなければ syncTimeoutMs まで待つ
+F-51	自由	Remote proxy lifecycle	構築時に sync 要求の send が投げる	根拠あり	構築が terminal-failure のエラーを投げる	モデルにあるが検査しない	Constructed での close として注記にある。構築が投げること(API)は縛らない	文書どおり	読んだ				
+F-52	自由	Remote proxy lifecycle	Active で send が投げる	根拠あり	TerminalFailure。直列化が原因と分かれば、その呼び出しだけ拒否してもよい(MAY)	モデルが検査する	close としてモデルにある。openCallsAreCovered。send が投げること自体と、その呼び出しだけ拒否する MAY は外	文書どおり	読んだ				
+F-53	自由	Pre-sync	キューの再生中に send が投げる	根拠あり	送ったものと残りをまとめて呼び出し順に拒否。以後送らない	モデルの外		文書どおり	読んだ			51	
+F-54	自由	Pre-sync	キューが上限に達している	根拠あり	PRE_SYNC_QUEUE_FULL。既存のものは追い出さない	モデルの外		文書どおり	読んだ			55	
+F-55	自由	Methods	未応答の呼び出しが上限(1,024)に達している	根拠あり	呼び出し側で失敗(SHOULD、実装定義のコード)	モデルの外		文書どおり	読んだ				
+F-56	自由	Remote proxy lifecycle	sync 応答の処理中に、bind のコールバックから dispose	根拠あり	残りの処理を止める	モデルが検査する	SyncProcessing からの disposes。openCallsAreCovered、nothingBeforeBaseline	文書どおり	読んだ				
+F-57	自由	has trap	sync 応答の前に name in proxy	根拠あり	false	モデルが検査する	absentBeforeFirstSync	文書どおり	実行			5	
+F-58	自由	has trap、Cache validity	sync 応答の前に proxy.<name> を読む	黙っている	in は false と決まっているが、読んだ値は書かれていない	モデルの外		実装だけ	実行				undefined を返す
+F-59	自由	has trap(Scope)	proxy.<name> に代入する	黙っている	読み取りと in は書かれているが、代入(set トラップ)が input の set になるのか、無視か、投げるかがない	モデルの外		実装だけ	実行				input への代入は set になる。property への代入と未宣言の名前は投げる
+F-60	自由	Reserved names	宣言に予約名	根拠あり	構築時に RESERVED_NAME で投げる	モデルの外		文書どおり	既存テスト			15、20	
+F-61	自由	Trust boundary	inputs と commands に同じ名前	根拠あり	SHOULD NOT。構築時に断ってもよい(実装定義)	モデルの外		文書どおり	実行				shell は受け付ける(断ってよい、は MAY)
+F-62	自由	Design invariants 3、Pre-sync	検証を通った値が、キューにいる間に呼び出し側で書き換えられる	黙っている	検証は呼び出し時と決まっているが、キューに入れた値を写し取るかどうかがない。再生時に不正な値が transport に渡りうる	モデルの外		実装だけ	実行				検証と同時に写しを作る。キューにいる間の書き換えは届かない
+F-63	自由	Producer-side shell lifecycle	ためた update の値が、送る前に Core 側で書き換えられる	黙っている	同上(producer 側)。ためるのが値の参照か、直列化した結果かがない	モデルの外		実装だけ	読んだ				ためる時点で写しを作る
+F-64	自由	Applier profile(Declining)	producer 側の期限で断った後に、コマンドが完了	根拠あり	2 通目は送らない。id は完了まで保留	モデルの外		見ていない	見ていない				参照実装に producer 側の期限がない
+F-65	自由	Peer-supplied text	相手が改行や巨大な文字列を name に入れる	根拠あり	ログでは無害化して切り詰め、警告の数も制限	モデルの外		文書どおり	既存テスト				
+F-66	自由	Wire framing 5	同じメンバー名が 2 回ある封筒	根拠あり	検出したら不正。検出しないパーサーも可(実装定義)	モデルの外		文書どおり	読んだ				
+F-67	自由	WebSocket binding	バイナリのメッセージ	根拠あり	受けてもよい。受けないなら warn して落とす	モデルの外		文書どおり	読んだ				
+F-68	自由	WebSocket binding、Transport adapter 11	ソケットが開く前に send されたものがたまる	黙っている	順に送るとあるが、開く前のたまりの上限がない(送信バッファの上限は「開いた接続」について)	モデルの外		実装だけ	読んだ				maxPreOpenQueue(既定 1,024 件)で send が投げる
+F-69	自由	Transport adapter	transport に dispose がなく、consumer が dispose した	黙っている	dispose は任意。持たない transport では producer 側に終了が伝わらず、shell が購読と送信を続ける。その場合の後始末がない	モデルの外		実装だけ	実行				transport の dispose はソケットを閉じない(README に「The socket is yours」)。consumer が dispose しても shell は生き続け、update を送り続ける。アプリがソケットを閉じると shell が終わる
+F-70	自由	Transport adapter 11	相手が読まず、送信バッファが上限を超える	根拠あり	落として続けない。close を報告する	モデルの外		文書どおり	読んだ				
+F-71	自由	Transport adapter 9	send の中で同期に onMessage や close が来る	根拠あり	返事が依存する状態変更を send の前に済ませる	モデルの外		文書どおり	読んだ				
+F-72	自由	Message types c→s	syncTimeoutMs に 0 や Infinity	根拠あり	構築時に拒否(期限なしにはできない)	モデルが検査する	withoutSyncTimeout で everyCallSettles が破れる(期限を外せない理由)	文書どおり	実行			44	
+F-73	自由	Pre-sync	maxPreSyncQueue に 0、負、小数	黙っている	設定できるとあるが、値の範囲がない(構築時の範囲外は実装定義の形のエラー、とだけある)	モデルの外		実装だけ	実行				正の整数だけ。Infinity は不可(maxPendingInvocations は Infinity を受け付ける)
+F-74	自由	Design invariants 3	深さの上限を 64 未満に設定	根拠あり	不可(深さ 64 以下を深さで拒否してはならない)	モデルの外		食い違い	実行	低	低		本文は「64 より下げてはならない」。実装は maxDepth に 1 以上の整数を受け付け、32 にすると深さ 40 の update を落とす。README の API の表は 64 未満が仕様に反すると書くが、同じ README の「Starting-point values」の表は 32 を勧める
+F-75	自由	The requires hint	binding applier が、requires の条件が満たされるまで呼び出しを保留	黙っている	「この版では未決」と明記(待つ長さ、切断時、上限)	モデルの外		未決	見ていない	低			本文が「この版では未決」と明記。applier の実装は見ていない
+F-76	自由	Declaration fingerprint	構築後に宣言オブジェクトが書き換えられる	黙っている	指紋は構築時に計算とあるが、名前の検査が構築時の写しを使うのか、今の宣言を見るのかがない	モデルの外		未決	読んだ	低	低		consumer は構築時の写しを使う。shell は宣言を参照のまま持ち、指紋とスナップショットは同期のたびに今の宣言から作る(購読と input の検査は構築時のまま)
+F-77	自由	Wire baseline	sync 応答の capabilities.setAck が false	根拠あり	不正な sync として拒否	モデルが検査する	legacyProducerAppliesNothing、nothingBeforeBaseline。証人 legacyProducerIsRefused	文書どおり	既存テスト			10	
+F-78	自由	Applier A2	binding の最初の評価が undefined	根拠あり	適用しない	モデルの外		見ていない	見ていない				binding applier は範囲の外
+W-01	待ち	consumer: sync 応答待ち	(c) 何も来ない	根拠あり	syncTimeoutMs(30 秒)で SYNC_TIMEOUT、TerminalFailure	モデルが検査する	everyCallSettles。withoutSyncTimeout で破れる	文書どおり	読んだ			44	
+W-02	待ち	consumer: sync 応答待ち	(b) 不正な応答	根拠あり	受け取った時点で拒否(期限を待たない)	モデルが検査する	refusesSync。openCallsAreCovered(すぐに、という時間は外)	文書どおり	読んだ			23	
+W-03	待ち	consumer: sync 応答待ち	(b) 読めないフレーム(JSON でない、上限超え)	根拠あり	transport が落とす。期限で終わる	モデルの外		文書どおり	実行				
+W-04	待ち	consumer: sync 応答待ち	(b) transport が閉じる	根拠あり	TERMINAL_FAILURE で呼び出し順に拒否	モデルが検査する	transportCloses。openCallsAreCovered。証人 callIsRejectedByTerminalFailure(拒否の順は外)	文書どおり	読んだ				
+W-05	待ち	consumer: sync 応答待ち	(b) return や throw が先に届く	根拠あり	未知の id として落とす	モデルの外		文書どおり	読んだ				
+W-06	待ち	consumer: sync 応答待ち	繰り返し: 期限切れの後の再接続が続く	根拠あり	proxy は自動で再試行しない。再接続は利用側の判断(間隔を広げる、と指針)	モデルの外		文書どおり	読んだ				
+W-07	待ち	consumer: 返事待ち(送信済み)	(c) 何も来ない	根拠あり	timeoutMs(既定 30 秒)で TIMEOUT	モデルが検査する	everyCallSettles。証人 callTimesOutWhileSent	文書どおり	読んだ			18	
+W-08	待ち	consumer: 返事待ち(送信済み)	(c) timeoutMs: 0 で何も来ない	根拠あり	transport が閉じるか dispose まで決着しない(期限を切った呼び出し側が受け入れる、と明記)	モデルが検査する	everyCallSettles の唯一の例外 openWithoutDeadline として明示	文書どおり	読んだ				
+W-09	待ち	consumer: 返事待ち(送信済み)	(b) 返事のフレームが上限超えで落ちる	根拠あり	期限に任せる	モデルの外		文書どおり	読んだ				
+W-10	待ち	consumer: 返事待ち(送信済み)	(b) id は合うが不正な return	根拠あり	そのエントリを PROTOCOL_ERROR で拒否	モデルが検査する(証人だけ)	証人 callIsRejectedByMalformedReply。不変条件は答えを縛らない	文書どおり	読んだ				
+W-11	待ち	consumer: 返事待ち(送信済み)	(b) 解決後に同じ id の 2 通目	根拠あり	未知の id として落とす	モデルの外		文書どおり	読んだ				
+W-12	待ち	consumer: 返事待ち(送信済み)	(b) setWithAck の ack と、その代入が起こした update の順序	黙っている	ack は代入の後、とだけある。update が ack より先に届く保証がない(スナップショット作成中は return はすぐ送り、update はためる、ともある)。await の直後に proxy の値が新しいとは限らない	モデルの外		未決	実行	低	低		Core が setter の中で同期にイベントを出すと update が先、後から出すと return が先
+W-13	待ち	consumer: 返事待ち(送信済み)	(b) 送った後で abort	根拠あり	局所で拒否。wire の取り消しはない。producer は続ける	モデルが検査する	settledAtMostOnce。証人 callIsAborted、replyComesTooLate	文書どおり	読んだ				
+W-14	待ち	consumer: キューで sync 待ち	(c) キューにいる間に期限	根拠あり	呼び出しから数える。送らずに TIMEOUT	モデルが検査する	tablesMatchPhases(期限で抜けたものは送られない)。時間の起点は外(時計がない)	文書どおり	読んだ			50	
+W-15	待ち	consumer: キューで sync 待ち	(b) 応答が拒否される	根拠あり	何も送らず PROTOCOL_ERROR	モデルが検査する	openCallsAreCovered、nothingBeforeBaseline	文書どおり	読んだ			10	
+W-16	待ち	consumer: キューで sync 待ち	(b) fire-and-forget の set がキューにいる間に終了	根拠あり	送らない(通知もない。set の性質)	モデルが検査する	openCallsAreCovered。証人 queuedSetIsLost	文書どおり	読んだ			17	
+W-17	待ち	producer: コマンドの thenable の決着待ち	(c) 決着しない	根拠あり	producer 側の期限は任意(実装が文書化)。参照実装にはない。id は保留のまま	モデルにあるが検査しない	commandSettles は起きなくてよい。producer 側の期限や保留の表は縛らない(consumer 側は W-07、W-08)	文書どおり	読んだ				
+W-18	待ち	producer: コマンドの thenable の決着待ち	出口: 決着しない呼び出しが保留の上限を埋める	根拠あり	上限を超えた呼び出しは断る(MUST)。埋まった枠を空ける手段は、期限(任意)か transport の終了	モデルの外		文書どおり	実行				保留の上限まで決着しないコマンドがたまると、以後の cmd はすべて断られる。空くのは transport が終わるとき(producer 側の期限は任意で、参照実装にはない)
+W-19	待ち	producer: コマンドの thenable の決着待ち	(b) 待つ間に shell が dispose	根拠あり	返事は送らない。consumer 側は close か期限で決着	モデルが検査する	証人 commandOutlivesItsShell。openCallsAreCovered(consumer 側の決着)	文書どおり	読んだ				
+W-20	待ち	producer: コマンドの thenable の決着待ち	(b) 待つ間に同じ id のメッセージ	根拠あり	重複として扱う	モデルの外		文書どおり	読んだ				
+W-21	待ち	producer: スナップショット作成(非同期の読み取り)	(c) 読み取りが終わらない	黙っている	非同期に読む実装は長くこの状態にいる、とあるが、終わらない場合の出口は producer 側にない(consumer の syncTimeoutMs と close に頼る)。ためた update の上限も SHOULD のログだけ	モデルにあるが検査しない	shellFinishesSnapshot は起きなくてよい。consumer 側は sync の期限で終わるが、producer 側の出口とバッファは縛らない	未決	読んだ	低	低		参照実装は同期に読むので起きない。非同期に読む実装では、consumer の期限が切れても、transport が close を伝えない限り shell は残る(F-69)
+W-22	待ち	producer: スナップショット作成	(b) 作成中に 2 回目の sync 要求	根拠あり	作成中の応答でまとめて答えてよい。入れ子で始めない	モデルの外		文書どおり	読んだ				
+W-23	待ち	consumer: transport が障害を隠している間(TransientFailure)	(c) 回復もせず、close も報告しない	黙っている	隠してよい条件(invariant 8)はあるが、隠してよい長さの上限がない。set は黙って落ち続け、proxy は状態を観測できない	モデルにあるが検査しない	outageEnds は起きなくてよい。隠してよい長さは縛らない(時計がない)	未決	読んだ	低	低		参照 transport は障害を隠さない
+W-24	待ち	consumer: transport が障害を隠している間(TransientFailure)	(b) 隠している間に s→c のメッセージを運べなくなる	根拠あり	隠してはならない。close を報告する	モデルが検査する	convergesAtRest。losesFramesTowardConsumer で破れる	文書どおり	既存テスト			53	
+W-25	待ち	transport: ソケットが開くのを待つ	(c) 開かない	根拠あり	sync の期限は要求を transport に渡した時から数えるので、syncTimeoutMs で終わる	モデルが検査する	sync 要求が答えられない実行は everyCallSettles に含まれる(時間の起点は外)	文書どおり	読んだ				
+W-26	待ち	producer: 認証が済むまでメッセージを保留	(c) 認証が終わらない	根拠あり	保留は件数、バイト、時間で制限する(SHOULD)	モデルの外		見ていない	見ていない				参照実装に認証待ちの保留がない
+W-27	待ち	consumer: SyncProcessing の間 update を保留(非同期に処理する実装)	(c) 処理が長引く	黙っている	保留して後で適用、とあるが、保留の上限がない	モデルにあるが検査しない	SyncProcessing の間フレームはチャネルで待つ。待つ数の上限は縛らない	未決	読んだ	低	低		参照実装は同期に処理するので、保留は同期の間だけ
+W-28	待ち	consumer: dispose の後	(b) 解放した transport がまだ届ける	根拠あり	落とす。警告の数は制限	モデルの外		文書どおり	読んだ				
+W-29	待ち	consumer: timeout した id の遅い返事(id を再利用しない期間)	(c) 返事が来ない	根拠あり	その transport が生きている間は使えないまま(UUID かラップしないカウンターで満たす)	モデルの外		文書どおり	読んだ				
+W-30	待ち	applier: 未アップグレードの要素への適用を延期	(c) アップグレードされない	黙っている	延期してよいとあるが、定義されないままの要素への入力は適用されず、通知もない	モデルの外		未決	見ていない	低			applier の実装は見ていない
+V-01	値	consumer のキャッシュ	sync 処理 × update(処理中に到着)	根拠あり	保留して、スナップショットの後、再生の前に適用	モデルが検査する	convergesAtRest、bindAgreesWithCache(再生の直前か直後かは見分けない、とモデルに注記)	文書どおり	読んだ				
+V-02	値	consumer のキャッシュ	再同期 × 古い transport からの update	根拠あり	使っていない transport のメッセージは落とす	モデルの外		文書どおり	読んだ				
+V-03	値	consumer のキャッシュ	初期同期の配信 × リスナーが別のプロパティを読む	根拠あり	実装定義(依存してはならない)	モデルの外		文書どおり	読んだ				
+V-04	値	consumer のキャッシュ	dispose × update	根拠あり	dispose 後は落とす。イベントも出さない	モデルの外		文書どおり	読んだ			27	
+V-05	値	consumer のキャッシュ	getterFailures × 既存の値	根拠あり	値を保つ。イベントなし	モデルが検査する(証人だけ)	証人 getterFailureKeepsCache。convergesAtRest は読み取り失敗のある実行を除外	文書どおり	読んだ			31	
+V-06	値	consumer のキャッシュ	「producer にない」とされた名前 × 後の update	根拠あり	通常どおり適用	モデルが検査する	convergesAtRest(INITIAL_CORE に Absent、その後の変更)	文書どおり	読んだ				
+V-07	値	consumer のキャッシュ	キャッシュの値(オブジェクト)× bind のコールバックが受け取った値を書き換える	黙っている	キャッシュとリスナーに同じオブジェクトを渡すのか、別の写しかがない	モデルの外		未決	実行	低	低		キャッシュ、bind のコールバック、transport が渡した値が同じオブジェクト。コールバックが書き換えると proxy の値が変わる
+V-08	値	id → pending 表	timeout × return(同時)	根拠あり	先に決着したほう。遅いほうは落とす	モデルが検査する	settledAtMostOnce	文書どおり	読んだ			18	
+V-09	値	id → pending 表	id の再利用 × timeout した呼び出しの遅い返事	根拠あり	返事を受けていない id は同じ transport で再利用しない	モデルの外		文書どおり	読んだ				
+V-10	値	id → pending 表	reconnect × 古い transport の返事(新しい呼び出しと同じ id)	根拠あり	古い transport のメッセージは落とす	モデルの外		文書どおり	読んだ				
+V-11	値	id → pending 表	終了の排出 × 個別の abort	根拠あり	各エントリは 1 回だけ決着(状態機械)	モデルが検査する	settledAtMostOnce、tablesMatchPhases	文書どおり	読んだ				
+V-12	値	pre-sync キュー	再生 × 再生中の新しい呼び出し	根拠あり	待っているものの後に送る	モデルが検査する	callerOrder(SyncProcessing の間の呼び出し)。send の中からの再入は外	文書どおり	読んだ			51	
+V-13	値	pre-sync キュー	上限 × timeout や abort で抜けたエントリ	根拠あり	上限は「待っている数」。抜けたものは数えない	モデルの外		文書どおり	読んだ			55	
+V-14	値	pre-sync キュー	上限 × fire-and-forget の set	根拠あり	set も数える	モデルの外		文書どおり	読んだ			55	
+V-15	値	consumer の状態	close × syncTimeout	根拠あり	期限は terminal な失敗で取り消す	モデルにあるが検査しない	syncTimesOut は PreSync でしか起きない。古いタイマーが残る場合は表せない	文書どおり	読んだ				
+V-16	値	consumer の状態	reconnect × 古い transport が後から報告する close	黙っている	古い transport の「メッセージ」は落とすとあるが、古い transport の close の報告(send の失敗で終了した後、reconnect の後に届く)を無視するとは書かれていない	モデルの外		実装だけ	実行				世代番号で無視する
+V-17	値	consumer の状態	dispose × reconnect	根拠あり	投げる	モデルの外		文書どおり	読んだ				
+V-18	値	capabilities	reconnect × 前の producer の capability	根拠あり	応答ごとに取り直す	モデルが検査する	legacyProducerAppliesNothing(再接続のたびに baseline を選び直す)	文書どおり	読んだ				
+V-19	値	指紋の警告の抑止	reconnect × 抑止の状態	根拠あり	再接続で戻す(SHOULD)	モデルの外		文書どおり	読んだ				
+V-20	値	producer の保留 id 表	重複の検査 × 元の呼び出しの決着	根拠あり	決着後は新しい呼び出しとして扱う	モデルの外		文書どおり	読んだ				
+V-21	値	producer の保留 id 表	上限 × 期限で断ったがまだ走っている呼び出し	根拠あり	保留に含む(手順 4 の定義)	モデルの外		見ていない	見ていない				参照実装に producer 側の期限がない
+V-22	値	producer の保留 id 表	id 付きの set × setter の実行中に同じ id が再入	黙っている	id が表に入るのは「コマンドが始まるとき」とあり、set の id がいつ入るかがない	モデルの外		未決	読んだ	低	低		set の id は保留の表に入らない(同期で終わるため)
+V-23	値	Core の入力	ある shell の set × 別の shell の set(同じ Core)	黙っている	1 つの Core に複数の shell を置けるが、書き込みが重なったときの扱いはない(後勝ちと読める。アプリの責任か)	モデルの外		未決	読んだ	低	低		後から書いたほうが残る
+V-24	値	Core のメソッド	set × cmd(同じ名前が inputs と commands)	根拠あり	値で上書きされうる。宣言で避ける(SHOULD NOT)	モデルの外		文書どおり	読んだ				
+V-25	値	shell の状態	getter の中から dispose × スナップショット	根拠あり	捨てる。何も送らない	モデルにあるが検査しない	スナップショット作成中の close(shellGone)はある。答えを縛る性質はない	文書どおり	読んだ				
+V-26	値	update のバッファ	スナップショット × 作成中の set が起こした変更	根拠あり	update はためる。return はすぐ送る	モデルの外		文書どおり	読んだ				
+V-27	値	update のバッファ	バッファ × getter が update を出し続ける	根拠あり	上限は表では決めない。閾値でログ(SHOULD)	モデルの外		文書どおり	読んだ				
+V-28	値	transport	dispose × その中からの close の報告	根拠あり	二重に dispose しない	モデルの外		文書どおり	読んだ				
+S-01	構造	id	空文字	根拠あり	ログして落とす(返事しない)	モデルの外		文書どおり	実行			22	
+S-02	構造	id	257 code unit	根拠あり	不正。落とす	モデルの外		文書どおり	実行			54	
+S-03	構造	id	孤立サロゲート	根拠あり	不正	モデルの外		文書どおり	実行				
+S-04	構造	id	文字列でない(数値、null)	根拠あり	不正。落とす(set も適用しない)	モデルの外		文書どおり	実行				
+S-05	構造	id(return の)	consumer が受けた return の id が未知、または文字列でない	根拠あり	落として warn	モデルの外		文書どおり	読んだ				
+S-06	構造	name	継承名(toString)	根拠あり	厳密な所属検査で未宣言	モデルの外		文書どおり	実行				
+S-07	構造	name	wire で __proto__	根拠あり	RESERVED_NAME の throw	モデルの外		文書どおり	実行			20	
+S-08	構造	name	大文字小文字や Unicode 正規化が違う	根拠あり	厳密一致。予約の接頭辞だけ ASCII の大小を無視	モデルの外		文書どおり	実行				
+S-09	構造	name	巨大な name(数十万文字)を、返す throw の message に含める	黙っている	ログは切り詰めるとあるが、相手に返す throw の本文に入れる相手由来の文字列の上限がない	モデルの外		実装だけ	実行				throw の本文に入れる name は引用して切り詰める(30 万文字の name で本文 130 文字)
+S-10	構造	name(宣言)	宣言の中で同じ名前が 2 回	根拠あり	SPEC.md が禁止。指紋は重複を除く	モデルの外		文書どおり	実行				proxy は重複した名前の宣言を受け付ける(指紋は重複を除く、と本文にある)
+S-11	構造	requires(参照)	宣言にない名前を指す	根拠あり	宣言は有効。読む側は「不明」として扱う	モデルの外		文書どおり	既存テスト			45	
+S-12	構造	requires(参照)	コマンド名を指す	根拠あり	properties にも inputs にもない名前と同じ扱い	モデルの外		文書どおり	既存テスト			45	
+S-13	構造	args(配列)	配列でない、または欠けている	根拠あり	PROTOCOL_ERROR	モデルの外		文書どおり	実行				
+S-14	構造	配列	疎な穴	根拠あり	拒否	モデルの外		文書どおり	実行			7	
+S-15	構造	配列	添字以外の own プロパティ	根拠あり	拒否(opt-out 不可)	モデルの外		文書どおり	実行			7	
+S-16	構造	配列、オブジェクト	別 realm の配列やプレーンオブジェクト(iframe や vm から来た値)	黙っている	「その realm の Array.prototype」「Object.prototype」とあるが、どの realm かがない。別 realm の値は拒否になるのか	モデルの外		実装だけ	実行				別 realm の配列とオブジェクトは INVALID_JSON_VALUE で拒否
+S-17	構造	args	メソッドの引数より多い、少ない	根拠あり	そのまま渡す	モデルの外		文書どおり	実行				
+S-18	構造	undefinedProperties	同じ名前が 2 回、または values にもある	根拠あり	不正な sync	モデルの外		文書どおり	実行				
+S-19	構造	指紋の配列	未ソート、重複	根拠あり	違いとして扱う	モデルの外		文書どおり	実行				
+S-20	構造	getterFailures	宣言にない名前	根拠あり	無視して warn	モデルの外		文書どおり	実行				
+S-21	構造	values のキー	予約名	根拠あり	不正な sync	モデルの外		文書どおり	実行				
+S-22	構造	オブジェクト	payload のキーが __proto__	根拠あり	忠実に運ぶ。null プロトタイプなどで受ける	モデルの外		文書どおり	実行				
+S-23	構造	オブジェクト	アクセサ、非列挙、symbol キー	根拠あり	拒否(symbol だけ opt-out 可)	モデルの外		文書どおり	既存テスト			7	
+S-24	構造	オブジェクト	Proxy でトラップが投げる	根拠あり	検証は投げずに失敗	モデルの外		文書どおり	既存テスト				
+S-25	構造	参照	循環	根拠あり	拒否	モデルの外		文書どおり	既存テスト			7	
+S-26	構造	参照	同じオブジェクトを 2 か所から参照(循環ではない)	根拠あり	循環ではない。通す	モデルの外		文書どおり	実行				
+S-27	構造	深さ	256 と 257	根拠あり	256 は通る。257 は失敗	モデルの外		文書どおり	実行				
+S-28	構造	数	-0、1e400、2^53 超	根拠あり	-0 は 0、非有限は検証失敗、大きな整数は文字列が望ましい	モデルの外		文書どおり	実行				
+S-29	構造	文字列	孤立サロゲート(値、キー)	根拠あり	拒否	モデルの外		文書どおり	実行				
+S-30	構造	封筒	配列、null、文字列	根拠あり	封筒でない。落として warn	モデルの外		文書どおり	読んだ				
+S-31	構造	type	文字列でない、欠けている	根拠あり	未知の type と同じ	モデルの外		文書どおり	読んだ				
+S-32	構造	フレーム	ちょうど 1 MiB、BOM 付き	根拠あり	ちょうどは通す。BOM は拒否	モデルの外		文書どおり	既存テスト			60	
+S-33	構造	指紋	protocol の大小違い、version が小数	根拠あり	文字列として等しくなければ終了。version は値で比べ、違えば warn	モデルの外		文書どおり	実行				
+S-34	構造	error	cause が JsonValue でない	根拠あり	cause を落として拒否	モデルの外		文書どおり	読んだ				
+S-35	構造	省略可のフィールド	null が入っている	根拠あり	null は欠落ではない。不正(例外は code と stack)	モデルの外		文書どおり	実行				
+S-36	構造	value キー	own だが undefined(手組みの封筒)	根拠あり	update と return では undefined として読む。set では不正	モデルの外		文書どおり	読んだ			25、41	

@@ -1,0 +1,260 @@
+{
+ "ids names args": {
+  "S-01 empty": {
+   "replies": [],
+   "coreWrites": 0,
+   "log": 1
+  },
+  "S-02 256 units": {
+   "replies": [
+    {
+     "type": "return",
+     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "coreWrites": 1,
+   "log": 0
+  },
+  "S-02 257 units": {
+   "replies": [],
+   "coreWrites": 0,
+   "log": 1
+  },
+  "S-03 lone surrogate": {
+   "replies": [],
+   "coreWrites": 0,
+   "log": 1
+  },
+  "S-04 number": {
+   "replies": [],
+   "coreWrites": 0,
+   "log": 1
+  },
+  "S-04 null": {
+   "replies": [],
+   "coreWrites": 0,
+   "log": 1
+  },
+  "names and args": [
+   {
+    "type": "throw",
+    "id": "n1",
+    "code": "WC_BINDABLE_UNDECLARED_COMMAND",
+    "name": "RemoteShellProxyError"
+   },
+   {
+    "type": "throw",
+    "id": "n2",
+    "code": "WC_BINDABLE_RESERVED_NAME",
+    "name": "RemoteShellProxyError"
+   },
+   {
+    "type": "throw",
+    "id": "n3",
+    "code": "WC_BINDABLE_UNDECLARED_COMMAND",
+    "name": "RemoteShellProxyError"
+   },
+   {
+    "type": "throw",
+    "id": "n4",
+    "code": "WC_BINDABLE_RESERVED_NAME",
+    "name": "RemoteShellProxyError"
+   },
+   {
+    "type": "throw",
+    "id": "n5",
+    "code": "WC_BINDABLE_PROTOCOL_ERROR",
+    "name": "RemoteShellProxyError"
+   },
+   {
+    "type": "throw",
+    "id": "n6",
+    "code": "WC_BINDABLE_PROTOCOL_ERROR",
+    "name": "RemoteShellProxyError"
+   },
+   {
+    "type": "return",
+    "id": "n7",
+    "value": {
+     "n": 5,
+     "args": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "type": "throw",
+    "id": "n8",
+    "name": "Error"
+   }
+  ]
+ },
+ "call-site values": {
+  "S-14 sparse": {
+   "name": "Error",
+   "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+   "message": "RemoteCoreProxy: set(\"inp\") value is not a JsonValue: value is a sparse array (holes are not JsonValue)"
+  },
+  "S-15 extra own prop": {
+   "name": "Error",
+   "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+   "message": "RemoteCoreProxy: set(\"inp\") value is not a JsonValue: value has a non-index property \"foo\""
+  },
+  "S-22 __proto__ key": "sent {\"type\":\"set\",\"name\":\"inp\",\"value\":{\"__proto__\":{\"polluted\":true},\"a\":1}}",
+  "S-26 shared (not a cycle)": "sent {\"type\":\"set\",\"name\":\"inp\",\"value\":{\"a\":{\"k\":1},\"b\":{\"k\":1}}}",
+  "S-27 depth 256": "sent {\"type\":\"set\",\"name\":\"inp\",\"value\":",
+  "S-27 depth 257": {
+   "name": "Error",
+   "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+   "message": "RemoteCoreProxy: set(\"inp\") value was rejected by a resource limit: value[0][0][0][0][0][0]…(244 levels)…[0][0][0][0][0][0] exceeds maxDepth"
+  },
+  "S-28 -0": "sent {\"type\":\"set\",\"name\":\"inp\",\"value\":0}",
+  "S-28 1e400": {
+   "name": "Error",
+   "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+   "message": "RemoteCoreProxy: set(\"inp\") value is not a JsonValue: value is Infinity (non-finite numbers are not JsonValue)"
+  },
+  "S-28 2^53+1": "sent {\"type\":\"set\",\"name\":\"inp\",\"value\":9007199254740992}",
+  "S-29 lone surrogate value": {
+   "name": "Error",
+   "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+   "message": "RemoteCoreProxy: set(\"inp\") value is not a JsonValue: value is a string with an unpaired surrogate"
+  },
+  "S-29 lone surrogate key": {
+   "name": "Error",
+   "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+   "message": "RemoteCoreProxy: set(\"inp\") value is not a JsonValue: value[\"k\ud800\"] is a key with an unpaired surrogate"
+  }
+ },
+ "sync shapes": {
+  "S-18 undefinedProperties duplicate": {
+   "state": "WC_BINDABLE_PROTOCOL_ERROR",
+   "sentCmd": false,
+   "log": [
+    "error: RemoteCoreProxy: malformed sync response (the name \"other\" appears more than once in `values`, `undefinedPrope"
+   ]
+  },
+  "S-18 name in values and undefinedProperties": {
+   "state": "WC_BINDABLE_PROTOCOL_ERROR",
+   "sentCmd": false,
+   "log": [
+    "error: RemoteCoreProxy: malformed sync response (the name \"other\" appears more than once in `values`, `undefinedPrope"
+   ]
+  },
+  "S-20 getterFailures undeclared": {
+   "state": "accepted (call sent)",
+   "sentCmd": true,
+   "log": [
+    "warn: RemoteCoreProxy: the producer could not read or transmit property \"nope\" during sync; keeping the last known v"
+   ]
+  },
+  "S-21 values has reserved key": {
+   "state": "WC_BINDABLE_PROTOCOL_ERROR",
+   "sentCmd": false,
+   "log": [
+    "error: RemoteCoreProxy: malformed sync response (`values` holds the reserved name \"__proto__\"); closing the channel"
+   ]
+  },
+  "S-19/F-44 fingerprint unsorted": {
+   "state": "accepted (call sent)",
+   "sentCmd": true,
+   "log": [
+    "warn: RemoteCoreProxy: declaration fingerprint mismatch between client and server: properties: the same names, but t"
+   ]
+  },
+  "S-19 fingerprint duplicate": {
+   "state": "accepted (call sent)",
+   "sentCmd": true,
+   "log": [
+    "warn: RemoteCoreProxy: declaration fingerprint mismatch between client and server: commands: the same names, but the"
+   ]
+  },
+  "S-33 protocol case": {
+   "state": "WC_BINDABLE_PROTOCOL_ERROR",
+   "sentCmd": false,
+   "log": []
+  },
+  "S-33 version 1.5": {
+   "state": "accepted (call sent)",
+   "sentCmd": true,
+   "log": [
+    "warn: RemoteCoreProxy: declaration fingerprint mismatch between client and server: version: 1 here, 1.5 on the serve"
+   ]
+  },
+  "S-35 undefinedProperties null": {
+   "state": "WC_BINDABLE_PROTOCOL_ERROR",
+   "sentCmd": false,
+   "log": [
+    "error: RemoteCoreProxy: malformed sync response (`undefinedProperties` is not an array of strings); closing the chann"
+   ]
+  },
+  "S-35 getterFailures null": {
+   "state": "WC_BINDABLE_PROTOCOL_ERROR",
+   "sentCmd": false,
+   "log": [
+    "error: RemoteCoreProxy: malformed sync response (`getterFailures` is not an array of strings); closing the channel"
+   ]
+  }
+ },
+ "throw shapes": {
+  "S-35 code null": {
+   "name": "E",
+   "message": "m",
+   "hasCause": true,
+   "stack": "string"
+  },
+  "S-35 stack null": {
+   "name": "E",
+   "message": "m",
+   "hasCause": true,
+   "stack": "string"
+  },
+  "S-34 cause not JsonValue (undefined inside)": {
+   "name": "E",
+   "message": "m",
+   "hasCause": true,
+   "stack": "string"
+  },
+  "F-11 code WC_BINDABLE_TIMEOUT from the producer": {
+   "name": "E",
+   "code": "WC_BINDABLE_REMOTE_THROW",
+   "message": "m",
+   "hasCause": true,
+   "stack": "string"
+  },
+  "F-10-like code WC_BINDABLE_MADE_UP": {
+   "name": "E",
+   "code": "WC_BINDABLE_MADE_UP",
+   "message": "m",
+   "hasCause": true,
+   "stack": "string"
+  }
+ },
+ "declarations and depth": {
+  "F-61 same name in inputs and commands (shell)": "accepted",
+  "S-10 duplicate property names (proxy)": "accepted",
+  "F-74 maxDepth=63": {
+   "construction": "accepted",
+   "depth40UpdateApplied": true,
+   "log": []
+  },
+  "F-74 maxDepth=32": {
+   "construction": "accepted",
+   "depth40UpdateApplied": false,
+   "log": [
+    "warn: RemoteCoreProxy: dropped update for \"value\": `value` is not a JsonValue (value[0][0][0][0][0][0]…(20 levels)…["
+   ]
+  },
+  "F-74 maxDepth=1": {
+   "construction": "accepted",
+   "depth40UpdateApplied": false,
+   "log": [
+    "warn: RemoteCoreProxy: dropped update for \"value\": `value` is not a JsonValue (value[0] exceeds maxDepth=1 (resource"
+   ]
+  }
+ }
+}

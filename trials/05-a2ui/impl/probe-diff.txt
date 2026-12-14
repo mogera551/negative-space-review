@@ -1,0 +1,22 @@
+DIFF F-21 default | id が user-card
+   A: ['ok', "A2uiValidationError: Component id 'user-card' must be a valid UAX #31 identifier"] ['VALIDATION_FAILED'] 
+   B: ['ok', 'ok']  
+DIFF F-21 default | id が 1st_item
+   A: ['ok', "A2uiValidationError: Component id '1st_item' must be a valid UAX #31 identifier"] ['VALIDATION_FAILED'] 
+   B: ['ok', 'ok']  
+DIFF F-14 default | updateDataModel に value がない
+   A: ['ok', 'ok', 'ok']  {'/': {}}
+   B: ['ok', 'ok', 'A2uiValidationError: Invalid A2uiProtocolVersion.V1_0 message: updateDataModel.value: Field required'] ['VALIDATION_FAILED'] {'/': {'a': 1}}
+DIFF F-14 relaxed | updateDataModel に value がない
+   A: ['ok', 'ok', 'ok']  {'/': {}}
+   B: ['ok', 'ok', 'A2uiValidationError: Invalid A2uiProtocolVersion.V1_0 message: updateDataModel.value: Field required'] ['VALIDATION_FAILED'] {'/': {'a': 1}}
+DIFF F-14 strict | updateDataModel に value がない
+   A: ['ok', 'ok', 'ok']  {'/': {}}
+   B: ['ok', 'ok', 'A2uiValidationError: Invalid A2uiProtocolVersion.V1_0 message: updateDataModel.value: Field required'] ['VALIDATION_FAILED'] {'/': {'a': 1}}
+DIFF F-11 default | theme を持つ createSurface
+   A: ['ok']  
+   B: ["A2uiValidationError: Invalid A2uiProtocolVersion.V1_0 message: createSurface.theme: Additional properties are not allowed: unrecognized key(s) in object: 'theme' (extra in"] ['VALIDATION_FAILED'] 
+DIFF F-11 relaxed | theme を持つ createSurface
+   A: ['ok']  
+   B: ["A2uiValidationError: Invalid A2uiProtocolVersion.V1_0 message: createSurface.theme: Additional properties are not allowed: unrecognized key(s) in object: 'theme' (extra in"] ['VALIDATION_FAILED'] 
+compared 150 diffs 7

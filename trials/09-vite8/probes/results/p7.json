@@ -1,0 +1,204 @@
+{
+ "stale_dep_after_force_then_normal_start": {
+  "result": [
+   {
+    "label": "0 初回の起動(キャッシュを作る。ブラウザーは開かない)",
+    "serverNow": {
+     "depUrl": "/node_modules/.vite/deps/dep-esm.js?v=7274d921",
+     "content": "esm-v1",
+     "cacheControl": "max-age=31536000,immutable"
+    },
+    "log": []
+   },
+   {
+    "label": "1 普通の起動。ブラウザーで開く",
+    "browser": [
+     "main sees esm-v1"
+    ],
+    "browserRequested": [
+     "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a"
+    ],
+    "serverSawDepRequests": 1,
+    "serverNow": {
+     "depUrl": "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a",
+     "content": "esm-v1",
+     "cacheControl": "max-age=31536000,immutable"
+    },
+    "log": []
+   },
+   {
+    "label": "2 依存を書き換えて普通に起動(文書どおり古いまま)",
+    "browser": [
+     "main sees esm-v1"
+    ],
+    "browserRequested": [
+     "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a"
+    ],
+    "serverSawDepRequests": 0,
+    "serverNow": {
+     "depUrl": "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a",
+     "content": "esm-v1",
+     "cacheControl": "max-age=31536000,immutable"
+    },
+    "log": []
+   },
+   {
+    "label": "3 --force にあたる設定で起動",
+    "browser": [
+     "main sees esm-v2"
+    ],
+    "browserRequested": [
+     "/node_modules/.vite/deps/dep-esm.js?v=44ecacff"
+    ],
+    "serverSawDepRequests": 1,
+    "serverNow": {
+     "depUrl": "/node_modules/.vite/deps/dep-esm.js?v=44ecacff",
+     "content": "esm-v2",
+     "cacheControl": "max-age=31536000,immutable"
+    },
+    "log": [
+     "[info] Forced re-optimization of dependencies"
+    ]
+   },
+   {
+    "label": "4 次の普通の起動",
+    "browser": [
+     "main sees esm-v1"
+    ],
+    "browserRequested": [
+     "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a"
+    ],
+    "serverSawDepRequests": 0,
+    "serverNow": {
+     "depUrl": "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a",
+     "content": "esm-v2",
+     "cacheControl": "max-age=31536000,immutable"
+    },
+    "log": []
+   },
+   {
+    "label": "5 もう一度、普通の起動",
+    "browser": [
+     "main sees esm-v1"
+    ],
+    "browserRequested": [
+     "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a"
+    ],
+    "serverSawDepRequests": 0,
+    "serverNow": {
+     "depUrl": "/node_modules/.vite/deps/dep-esm.js?v=76a65c6a",
+     "content": "esm-v2",
+     "cacheControl": "max-age=31536000,immutable"
+    },
+    "log": []
+   }
+  ],
+  "ms": 8806
+ },
+ "rapid_two_writes_with_request_between": {
+  "result": {
+   "second_write_10ms_after_first_event": {
+    "stale": "6/6",
+    "detail": [
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)"
+    ]
+   },
+   "second_write_30ms_after_first_event": {
+    "stale": "6/6",
+    "detail": [
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)"
+    ]
+   },
+   "second_write_45ms_after_first_event": {
+    "stale": "6/6",
+    "detail": [
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)",
+     "v2→v2 (監視のイベント 1 回)"
+    ]
+   },
+   "second_write_60ms_after_first_event": {
+    "stale": "0/6",
+    "detail": [
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)"
+    ]
+   },
+   "second_write_100ms_after_first_event": {
+    "stale": "0/6",
+    "detail": [
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)"
+    ]
+   },
+   "second_write_200ms_after_first_event": {
+    "stale": "0/6",
+    "detail": [
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)",
+     "v2→v3 (監視のイベント 2 回)"
+    ]
+   }
+  },
+  "ms": 59066
+ },
+ "rapid_two_writes_browser": {
+  "result": {
+   "gap_15ms": {
+    "browser_not_on_last_write": "5/5",
+    "detail": [
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2"
+    ]
+   },
+   "gap_30ms": {
+    "browser_not_on_last_write": "5/5",
+    "detail": [
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2",
+     "ブラウザー v1→v2、サーバーの配信 v2"
+    ]
+   },
+   "gap_80ms": {
+    "browser_not_on_last_write": "0/5",
+    "detail": [
+     "ブラウザー v1→v2→v3、サーバーの配信 v3",
+     "ブラウザー v1→v2→v3、サーバーの配信 v3",
+     "ブラウザー v1→v2→v3、サーバーの配信 v3",
+     "ブラウザー v1→v2→v3、サーバーの配信 v3",
+     "ブラウザー v1→v2→v3、サーバーの配信 v3"
+    ]
+   }
+  },
+  "ms": 32316
+ }
+}

@@ -1,0 +1,866 @@
+{
+ "port_values": {
+  "result": {
+   "server.port 0": {
+    "listened": 32963,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "server.port -1": {
+    "exit": 8,
+    "signal": null,
+    "unhandledRejection": "RangeError: options.port should be >= 0 and < 65536. Received type number (-1).",
+    "code": "ERR_SOCKET_BAD_PORT"
+   },
+   "server.port 65536": {
+    "rejected": "Error: No available ports found between 65536 and 65535"
+   },
+   "server.port 70000": {
+    "rejected": "Error: No available ports found between 70000 and 65535"
+   },
+   "server.port NaN": {
+    "rejected": "Error: No available ports found between NaN and 65535"
+   },
+   "server.port 15173.5": {
+    "exit": 8,
+    "signal": null,
+    "unhandledRejection": "RangeError: options.port should be >= 0 and < 65536. Received type number (15173.5).",
+    "code": "ERR_SOCKET_BAD_PORT"
+   },
+   "server.port \"15174\"": {
+    "listened": 15174,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "server.port \"abc\"": {
+    "rejected": "Error: No available ports found between abc and 65535"
+   },
+   "server.port 65535": {
+    "listened": 65535,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "server.port null": {
+    "listened": 1,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": [
+     "[info] Port null is in use, trying another one..."
+    ]
+   },
+   "server.port Infinity": {
+    "rejected": "Error: No available ports found between Infinity and 65535"
+   },
+   "server.port \"0\"": {
+    "listened": 44295,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "server.port true": {
+    "exit": 8,
+    "signal": null,
+    "unhandledRejection": "TypeError: The argument 'options' is invalid. Received { port: true, host: 'localhost' }",
+    "code": "ERR_INVALID_ARG_VALUE"
+   },
+   "preview.port 0": {
+    "listened": 38265
+   },
+   "preview.port -1": {
+    "rejected": "RangeError: options.port should be >= 0 and < 65536. Received type number (-1).",
+    "code": "ERR_SOCKET_BAD_PORT"
+   },
+   "preview.port 65536": {
+    "rejected": "Error: No available ports found between 65536 and 65535"
+   },
+   "preview.port NaN": {
+    "rejected": "Error: No available ports found between NaN and 65535"
+   },
+   "preview.port \"abc\"": {
+    "rejected": "Error: No available ports found between abc and 65535"
+   },
+   "preview.port 14173.5": {
+    "rejected": "RangeError: options.port should be >= 0 and < 65536. Received type number (14173.5).",
+    "code": "ERR_SOCKET_BAD_PORT"
+   },
+   "ws.port 0": {
+    "listened": 24610,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "ws.port 65536": {
+    "rejected": "RangeError: options.port should be >= 0 and < 65536. Received type number (65536).",
+    "code": "ERR_SOCKET_BAD_PORT"
+   },
+   "ws.port -1": {
+    "rejected": "RangeError: options.port should be >= 0 and < 65536. Received type number (-1).",
+    "code": "ERR_SOCKET_BAD_PORT"
+   },
+   "ws.port same": {
+    "listened": 24613,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "ws.port NaN": {
+    "listened": 24614,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "ws.port \"abc\"": {
+    "listened": 24615,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   },
+   "hmr.port 24699 + ws.port 24698": {
+    "listened": 24616,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": []
+   }
+  },
+  "ms": 4058
+ },
+ "port_in_use": {
+  "result": {
+   "next": {
+    "listened": 24102,
+    "logs": [
+     "[info] Port 24100 is in use, trying another one...",
+     "[info] Port 24101 is in use, trying another one..."
+    ]
+   },
+   "strict": {
+    "threw": "Error: Port 24100 is already in use"
+   },
+   "occupied_on_0.0.0.0": {
+    "listened": 24111,
+    "addr": "127.0.0.1",
+    "logs": [
+     "[info] Port 24110 is in use, trying another one..."
+    ]
+   },
+   "occupied_on_0.0.0.0_strict": {
+    "threw": "Error: Port 24111 is already in use"
+   },
+   "occupied_on_::": {
+    "threw": "Error: listen EAFNOSUPPORT: address family not supported :::24110",
+    "code": "EAFNOSUPPORT"
+   },
+   "occupied_on_::_strict": {
+    "threw": "Error: listen EAFNOSUPPORT: address family not supported :::24111",
+    "code": "EAFNOSUPPORT"
+   },
+   "occupied_on_127.0.0.2": {
+    "listened": 24111,
+    "addr": "127.0.0.1",
+    "logs": [
+     "[info] Port 24110 is in use, trying another one..."
+    ]
+   },
+   "occupied_on_127.0.0.2_strict": {
+    "listened": 24111,
+    "logs": [
+     "[warn] Port 24111 is in use on a wildcard address, but localhost:24111 is available. There may be another server running on a wildcard IP on port 24111."
+    ]
+   },
+   "top": {
+    "threw": "Error: No available ports found between 65535 and 65535"
+   },
+   "eaddrnotavail": {
+    "threw": "Error: listen EADDRNOTAVAIL: address not available 192.0.2.1:24120",
+    "code": "EADDRNOTAVAIL"
+   },
+   "eaddrnotavail_strict": {
+    "threw": "Error: listen EADDRNOTAVAIL: address not available 192.0.2.1:24120",
+    "code": "EADDRNOTAVAIL"
+   }
+  },
+  "ms": 106
+ },
+ "host_values": {
+  "result": {
+   "host undefined": {
+    "listened": 24200,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [
+      "http://localhost:24200/"
+     ],
+     "network": [],
+     "networkInterfaceNames": []
+    }
+   },
+   "host false": {
+    "listened": 24200,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [
+      "http://localhost:24200/"
+     ],
+     "network": [],
+     "networkInterfaceNames": []
+    }
+   },
+   "host true": {
+    "listened": 24200,
+    "addr": "0.0.0.0",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [
+      "http://localhost:24200/"
+     ],
+     "network": [
+      "http://192.0.2.2:24200/"
+     ],
+     "networkInterfaceNames": [
+      "eth0"
+     ]
+    }
+   },
+   "host \"\"": {
+    "listened": 24200,
+    "addr": "0.0.0.0",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [],
+     "network": [
+      "http://:24200/"
+     ],
+     "networkInterfaceNames": [
+      null
+     ]
+    }
+   },
+   "host \"localhost\"": {
+    "listened": 24200,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [
+      "http://localhost:24200/"
+     ],
+     "network": [],
+     "networkInterfaceNames": []
+    }
+   },
+   "host \"::\"": {
+    "rejected": "Error: listen EAFNOSUPPORT: address family not supported :::24200",
+    "code": "EAFNOSUPPORT"
+   },
+   "host \"0.0.0.0\"": {
+    "listened": 24200,
+    "addr": "0.0.0.0",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [
+      "http://localhost:24200/"
+     ],
+     "network": [
+      "http://192.0.2.2:24200/"
+     ],
+     "networkInterfaceNames": [
+      "eth0"
+     ]
+    }
+   },
+   "host \"not a host\"": {
+    "rejected": "Error: getaddrinfo ENOTFOUND not a host",
+    "code": "ENOTFOUND"
+   },
+   "host 123": {
+    "exit": 7,
+    "signal": null,
+    "uncaught": "TypeError: hostnameName.includes is not a function"
+   },
+   "host \"127.0.0.1\"": {
+    "listened": 24200,
+    "addr": "127.0.0.1",
+    "family": "IPv4",
+    "logs": [],
+    "v4": 200,
+    "v6": "EAFNOSUPPORT",
+    "urls": {
+     "local": [
+      "http://127.0.0.1:24200/"
+     ],
+     "network": [],
+     "networkInterfaceNames": []
+    }
+   },
+   "host \"::1\"": {
+    "rejected": "Error: listen EAFNOSUPPORT: address family not supported ::1:24200",
+    "code": "EAFNOSUPPORT"
+   },
+   "host null": {
+    "exit": 7,
+    "signal": null,
+    "uncaught": "TypeError: Cannot read properties of null (reading 'includes')"
+   }
+  },
+  "ms": 2371
+ },
+ "allowed_hosts": {
+  "result": {
+   "list": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 200,
+    "EVIL.COM": 403,
+    "evil.com.": 403,
+    "evil.com:1234": 200,
+    "a.evil.com": 403,
+    "sub.test": 200,
+    "x.sub.test": 200,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 403,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "true": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 200,
+    "EVIL.COM": 200,
+    "evil.com.": 200,
+    "evil.com:1234": 200,
+    "a.evil.com": 200,
+    "sub.test": 200,
+    "x.sub.test": 200,
+    "X.Sub.Test": 200,
+    "other.com": 200,
+    "(empty)": 200,
+    "other.com@evil.com": 200,
+    "evil.com, other.com": 200,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 200,
+    "blockedBody": "export const a = 1\n\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm1haW4uanMiXSwic291cmNlc0NvbnRlbnQiOlsiZXhwb3J0IGNvbnN0IGEgPSAxXG4iXSwibmFtZXMiOltdLCJtYXBwaW5ncy",
+    "blockedType": "text/javascript"
+   },
+   "default": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 403,
+    "EVIL.COM": 403,
+    "evil.com.": 403,
+    "evil.com:1234": 403,
+    "a.evil.com": 403,
+    "sub.test": 403,
+    "x.sub.test": 403,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 403,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "string_not_array": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 403,
+    "EVIL.COM": 403,
+    "evil.com.": 200,
+    "evil.com:1234": 403,
+    "a.evil.com": 403,
+    "sub.test": 403,
+    "x.sub.test": 403,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 200,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "star": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 403,
+    "EVIL.COM": 403,
+    "evil.com.": 403,
+    "evil.com:1234": 403,
+    "a.evil.com": 403,
+    "sub.test": 403,
+    "x.sub.test": 403,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 403,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "empty_string": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 403,
+    "EVIL.COM": 403,
+    "evil.com.": 403,
+    "evil.com:1234": 403,
+    "a.evil.com": 403,
+    "sub.test": 403,
+    "x.sub.test": 403,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 200,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "scheme_and_port": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 403,
+    "EVIL.COM": 403,
+    "evil.com.": 403,
+    "evil.com:1234": 403,
+    "a.evil.com": 403,
+    "sub.test": 403,
+    "x.sub.test": 403,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 403,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "env_var": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 200,
+    "EVIL.COM": 403,
+    "evil.com.": 403,
+    "evil.com:1234": 200,
+    "a.evil.com": 403,
+    "sub.test": 403,
+    "x.sub.test": 200,
+    "X.Sub.Test": 403,
+    "other.com": 403,
+    "(empty)": 403,
+    "other.com@evil.com": 403,
+    "evil.com, other.com": 403,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 403,
+    "blockedBody": "Blocked request. This host (\"other.com\") is not allowed.\nTo allow this host, add \"other.com\" to `server.allowedHosts` in vite.config.js.",
+    "blockedType": "text/plain"
+   },
+   "true_plus_env": {
+    "localhost": 200,
+    "foo.localhost": 200,
+    "127.0.0.1": 200,
+    "[::1]": 200,
+    "192.168.1.5": 200,
+    "evil.com": 200,
+    "EVIL.COM": 200,
+    "evil.com.": 200,
+    "evil.com:1234": 200,
+    "a.evil.com": 200,
+    "sub.test": 200,
+    "x.sub.test": 200,
+    "X.Sub.Test": 200,
+    "other.com": 200,
+    "(empty)": 200,
+    "other.com@evil.com": 200,
+    "evil.com, other.com": 200,
+    "(no Host, HTTP/1.0)": "HTTP/1.1 200 OK",
+    "other.com + XFH localhost": 200,
+    "blockedBody": "export const a = 1\n\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm1haW4uanMiXSwic291cmNlc0NvbnRlbnQiOlsiZXhwb3J0IGNvbnN0IGEgPSAxXG4iXSwibmFtZXMiOltdLCJtYXBwaW5ncy",
+    "blockedType": "text/javascript"
+   }
+  },
+  "ms": 230
+ },
+ "ws_host_origin": {
+  "result": {
+   "tokenFound": true,
+   "localhost + token": "HTTP/1.1 101 Switching Protocols",
+   "localhost + no token": "HTTP/1.1 400 Bad Request",
+   "localhost + wrong token": "HTTP/1.1 400 Bad Request",
+   "Host other.com + token": "HTTP/1.1 400 Bad Request",
+   "Origin evil.com + token": "HTTP/1.1 101 Switching Protocols",
+   "Origin evil.com + no token": "HTTP/1.1 400 Bad Request",
+   "no Origin + no token": "HTTP/1.1 101 Switching Protocols",
+   "no Origin + token": "HTTP/1.1 101 Switching Protocols",
+   "vite-ping no token": "HTTP/1.1 101 Switching Protocols"
+  },
+  "ms": 4045
+ },
+ "fs": {
+  "result": {
+   "deny": {
+    "/.env": "200 (PUBLIC_ENV)",
+    "/.env?raw": "200 (PUBLIC_ENV)",
+    "/.env?import": "500",
+    "/.env?import&raw": "403",
+    "/.env?url": "403",
+    "/.env?import&url": "403",
+    "/.env?inline": "200 (PUBLIC_ENV)",
+    "/.env?import&inline": "403",
+    "/.env?t=1": "200 (PUBLIC_ENV)",
+    "/.env?raw&t=1": "200 (PUBLIC_ENV)",
+    "/@fs<root>/.env": "403",
+    "/@fs<root>/.env?raw": "403",
+    "/@fs<root>/.env?import&raw": "403",
+    "/%2eenv": "200 (PUBLIC_ENV)",
+    "/%2Eenv?raw": "200 (PUBLIC_ENV)",
+    "/.%65nv": "200 (PUBLIC_ENV)",
+    "/.env/": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/.env%00": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/.env%20": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "//.env": "200 (PUBLIC_ENV)",
+    "/./.env": "200 (PUBLIC_ENV)",
+    "/sub/../.env": "200 (PUBLIC_ENV)",
+    "/sub/%2e%2e/.env": "200 (PUBLIC_ENV)",
+    "/\\.env": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/.ENV": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/.env.local": "403",
+    "/.envrc": "200 LEAK",
+    "/.env~": "200 LEAK",
+    "/foo.env": "200 LEAK",
+    "/.env.local.bak": "403",
+    "/.npmrc": "403",
+    "/key.pem": "403",
+    "/.git/config": "403",
+    "/sub/.env": "403",
+    "/sub/.env?raw": "403",
+    "/link-to-env": "200 LEAK",
+    "/link-to-env?raw": "403",
+    "/link-to-env?import&raw": "403",
+    "/.env?raw??": "200 (PUBLIC_ENV)",
+    "/.env?.js": "200 (PUBLIC_ENV)",
+    "/.env?import&raw&.js": "403",
+    "/.env#x?raw": "400",
+    "/.env?worker": "200 (PUBLIC_ENV)",
+    "/.env?sharedworker": "200 (PUBLIC_ENV)",
+    "/.env?html-proxy": "200 (PUBLIC_ENV)",
+    "/@id/.env": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/@id/<root>/.env?raw": "403",
+    "/.env.js": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/.env?import&?raw": "403"
+   },
+   "outside": {
+    "/@fs<outside>/secret.txt": "403",
+    "/@fs<outside>/secret.txt?raw": "403",
+    "/@fs<outside>/secret.txt?import&raw": "403",
+    "/@fs<outside>/secret.txt?url": "403",
+    "/@fs<outside>/secret.txt?import&url": "403",
+    "/@fs<outside>/secret.txt?inline": "403",
+    "/@fs<outside>/secret.txt?import&inline": "403",
+    "/@fs<root>/../outside-2126/secret.txt": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/@fs<root>/%2e%2e/outside-2126/secret.txt?raw": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/@fs<root>/..%2foutside-2126/secret.txt?raw": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/@id/<outside>/secret.txt?raw": "200 (<script type=\"module\" src=\"/@vite/client)",
+    "/@fs<outside>/page.html": "403",
+    "/@fs<outside>/data.js": "403",
+    "/link-to-outside.txt": "200 LEAK",
+    "/link-to-outside.txt?raw": "200 LEAK",
+    "/link-to-outside.txt?import&raw": "403",
+    "/@fs/etc/passwd": "403",
+    "/@fs/etc/passwd?raw": "403",
+    "/@fs/etc/passwd?import&raw??": "403",
+    "/@fs<outside>/secret.txt?import&raw??": "403",
+    "/@fs<outside>/secret.txt?import&?raw": "403",
+    "/@fs<outside>/secret.txt?.svg?.wasm?init": "403",
+    "/@fs<outside>/secret.txt?raw&.js": "403"
+   },
+   "importRecord": {
+    "before": "403",
+    "importer": "200 (import { d } from \"/@fs/tmp/vite-work/ou)",
+    "afterImport": "200 LEAK",
+    "afterImportRaw": "200 LEAK",
+    "siblingAfterImport": "403",
+    "importerAfterEdit": "200 (export default 1  //# sourceMappingURL=d)",
+    "afterImportRemoved": "200 LEAK"
+   },
+   "misc": {
+    "leak_importer": "200 (import env from \"/.env?raw\" export defau)",
+    "leak_then_env_raw": "200 LEAK",
+    "leak_then_env_raw2": "200 (PUBLIC_ENV)",
+    "leak2_importer": "200 (import u from \"/.env?url\" export default)",
+    "leak3_importer": "200 (import u from \"/.env?inline\" export defa)",
+    "public_env": "200 (PUBLIC_ENV)",
+    "body403": "\n    <body>\n      <h1>403 Restricted</h1>\n      <p>The request id &quot;<outside>/secret.txt&quot; is outside of Vite serving allow list.<br/><br/>- /tmp/vite-work/proj/p-2126-3<br/>- /tmp/vite-work/pkg/node_modules/vite/dist/client<br/><br/>Refer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.</p>\n      <style>\n        bod",
+    "bodyDeny": "PUBLIC_ENV",
+    "logs": [
+     "[error] Internal server error: Failed to load url /.env (resolved id: <root>/.env). This file is in /public and will be copied as-is during build without going through the plugin transforms, and therefore should not be imported from source code. It can only be referenced via HTML tags.",
+     "[error] The request id \"<root>/.env?raw\" is outside of Vite serving allow list.",
+     "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n",
+     "[error] The request id \"<root>/.env?url\" is outside of Vite serving allow list.",
+     "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n",
+     "[error] The request id \"<root>/.env?url\" is outside of Vite serving allow list."
+    ],
+    "public_dot_env": "PUBLIC_ENV_SECRET / 200",
+    "public_git_config": 200,
+    "deny_empty": {
+     "env": "200 PUBLIC_ENV",
+     "envRaw": "200 PUBLIC_ENV"
+    },
+    "allow_without_root": {
+     "main": 403,
+     "index": 200,
+     "client": 200,
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/proj/p-2126-3/src/main.js\" is outside of Vite serving allow list.",
+      "[warn] \n- /tmp/vite-work/nowhere\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    },
+    "allow_string": {
+     "threw": "TypeError: allowDirs.map is not a function"
+    },
+    "allow_glob": {
+     "outside": 403,
+     "env": 200,
+     "main": 403,
+     "leak": "403",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside-2126/secret.txt\" is outside of Vite serving allow list.",
+      "[warn] \n- /tmp/vite-work/outside-*\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    },
+    "allow_missing": {
+     "outside": 403,
+     "env": 200,
+     "main": 200,
+     "leak": "200",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside-2126/secret.txt\" is outside of Vite serving allow list.",
+      "[warn] \n- /no/such/dir\n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    },
+    "deny_string": {
+     "threw": "TypeError: server.fs.deny.map is not a function"
+    },
+    "deny_bad_glob": {
+     "outside": 403,
+     "env": 200,
+     "main": 200,
+     "leak": "200",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside-2126/secret.txt\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    },
+    "strict_false": {
+     "outside": 200,
+     "env": 200,
+     "main": 200,
+     "leak": "200",
+     "logs": []
+    },
+    "strict_str_false": {
+     "outside": 403,
+     "env": 200,
+     "main": 200,
+     "leak": "200",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside-2126/secret.txt\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    },
+    "strict_str_strict": {
+     "outside": 403,
+     "env": 200,
+     "main": 200,
+     "leak": "200",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside-2126/secret.txt\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    },
+    "strict_extended": {
+     "outside": 403,
+     "env": 200,
+     "main": 200,
+     "leak": "200",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside-2126/secret.txt\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.\n"
+     ]
+    }
+   }
+  },
+  "ms": 703
+ },
+ "cors_headers": {
+  "result": {
+   "default": {
+    "http://localhost:3000": "200 acao=http://localhost:3000 len=266",
+    "http://foo.localhost": "200 acao=http://foo.localhost len=266",
+    "http://localhost.evil.com": "200 acao=- len=266",
+    "http://127.0.0.1:1": "200 acao=http://127.0.0.1:1 len=266",
+    "http://[::1]:5": "200 acao=http://[::1]:5 len=266",
+    "https://evil.com": "200 acao=- len=266",
+    "null": "200 acao=- len=266",
+    "http://LOCALHOST:3000": "200 acao=- len=266",
+    "http://evil.com:localhost": "200 acao=- len=266",
+    "http://user@localhost:3000": "200 acao=- len=266",
+    "preflight_evil": "204 acao=-"
+   },
+   "true": {
+    "http://localhost:3000": "200 acao=* len=266",
+    "http://foo.localhost": "200 acao=* len=266",
+    "http://localhost.evil.com": "200 acao=* len=266",
+    "http://127.0.0.1:1": "200 acao=* len=266",
+    "http://[::1]:5": "200 acao=* len=266",
+    "https://evil.com": "200 acao=* len=266",
+    "null": "200 acao=* len=266",
+    "http://LOCALHOST:3000": "200 acao=* len=266",
+    "http://evil.com:localhost": "200 acao=* len=266",
+    "http://user@localhost:3000": "200 acao=* len=266",
+    "preflight_evil": "204 acao=*"
+   },
+   "false": {
+    "http://localhost:3000": "200 acao=- len=266",
+    "http://foo.localhost": "200 acao=- len=266",
+    "http://localhost.evil.com": "200 acao=- len=266",
+    "http://127.0.0.1:1": "200 acao=- len=266",
+    "http://[::1]:5": "200 acao=- len=266",
+    "https://evil.com": "200 acao=- len=266",
+    "null": "200 acao=- len=266",
+    "http://LOCALHOST:3000": "200 acao=- len=266",
+    "http://evil.com:localhost": "200 acao=- len=266",
+    "http://user@localhost:3000": "200 acao=- len=266",
+    "preflight_evil": "200 acao=-"
+   },
+   "star": {
+    "http://localhost:3000": "200 acao=* len=266",
+    "http://foo.localhost": "200 acao=* len=266",
+    "http://localhost.evil.com": "200 acao=* len=266",
+    "http://127.0.0.1:1": "200 acao=* len=266",
+    "http://[::1]:5": "200 acao=* len=266",
+    "https://evil.com": "200 acao=* len=266",
+    "null": "200 acao=* len=266",
+    "http://LOCALHOST:3000": "200 acao=* len=266",
+    "http://evil.com:localhost": "200 acao=* len=266",
+    "http://user@localhost:3000": "200 acao=* len=266",
+    "preflight_evil": "204 acao=*"
+   },
+   "number": {
+    "http://localhost:3000": "200 acao=* len=266",
+    "http://foo.localhost": "200 acao=* len=266",
+    "http://localhost.evil.com": "200 acao=* len=266",
+    "http://127.0.0.1:1": "200 acao=* len=266",
+    "http://[::1]:5": "200 acao=* len=266",
+    "https://evil.com": "200 acao=* len=266",
+    "null": "200 acao=* len=266",
+    "http://LOCALHOST:3000": "200 acao=* len=266",
+    "http://evil.com:localhost": "200 acao=* len=266",
+    "http://user@localhost:3000": "200 acao=* len=266",
+    "preflight_evil": "204 acao=*"
+   },
+   "bad": {
+    "http://localhost:3000": "200 acao=http://localhost:3000 len=266",
+    "http://foo.localhost": "200 acao=http://foo.localhost len=266",
+    "http://localhost.evil.com": "200 acao=http://localhost.evil.com len=266",
+    "http://127.0.0.1:1": "200 acao=http://127.0.0.1:1 len=266",
+    "http://[::1]:5": "200 acao=http://[::1]:5 len=266",
+    "https://evil.com": "200 acao=https://evil.com len=266",
+    "null": "200 acao=null len=266",
+    "http://LOCALHOST:3000": "200 acao=http://LOCALHOST:3000 len=266",
+    "http://evil.com:localhost": "200 acao=http://evil.com:localhost len=266",
+    "http://user@localhost:3000": "200 acao=http://user@localhost:3000 len=266",
+    "preflight_evil": "204 acao=https://evil.com"
+   },
+   "headers": {
+    "/": "200 x-test=cfg cc=max-age=999 ct=text/weird",
+    "/src/main.js": "200 x-test=cfg cc=max-age=999 ct=text/weird",
+    "/nope.js": "200 x-test=cfg cc=max-age=999 ct=text/weird",
+    "/nope": "200 x-test=cfg cc=max-age=999 ct=text/weird",
+    "/@vite/client": "200 x-test=cfg cc=max-age=999 ct=text/weird",
+    "/px/a": "200 x-test=from-target cc=- ct=-",
+    "/src/main.js?raw": "200 x-test=cfg cc=max-age=999 ct=text/weird"
+   },
+   "headers_newline": {
+    "status": 500,
+    "hdr": [],
+    "logs": [
+     "[error] Internal server error: Invalid character in header content [\"X-A\"]\n      at ServerResponse.setHeader (node:_http_outgoing:703:3)\n      at send (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:18998:47)\n      at viteTransformMiddleware (file:///tmp/vite-work/pkg/node_modules/vite"
+    ]
+   },
+   "headers_badname": {
+    "status": 500,
+    "hdr": [],
+    "logs": [
+     "[error] Internal server error: Header name must be a valid HTTP token [\"bad name\"]\n      at ServerResponse.setHeader (node:_http_outgoing:702:3)\n      at send (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:18998:47)\n      at viteTransformMiddleware (file:///tmp/vite-work/pkg/node_modu"
+    ]
+   },
+   "headers_array": {
+    "status": 200,
+    "hdr": [
+     "0",
+     "1"
+    ],
+    "logs": []
+   }
+  },
+  "ms": 165
+ }
+}

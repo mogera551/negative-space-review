@@ -1,0 +1,1221 @@
+{
+ "hmr_accept_self": {
+  "result": {
+   "initial": [
+    "[vite] connecting...",
+    "a v1 run, data {}",
+    "main run 1",
+    "(ページの読み込み 1 回目)",
+    "event vite:ws:connect",
+    "[vite] connected.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "edit_ok": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v1",
+     "a v2 run, data {\"disposed\":1}",
+     "accept-cb of v1: count 2",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "syntax_error": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v2",
+     "[vite] SyntaxError: Unexpected token '='",
+     "[vite] Failed to reload /a.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "accept-cb of v2: undefined",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "fixed": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v2",
+     "a v4 run, data {\"disposed\":3}",
+     "accept-cb of v2: count 4",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "runtime_error": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v4",
+     "a v5 run, data {\"disposed\":4}",
+     "[vite] Error: boom at top level at http://localhost:16000/a.js?t=1797239181042:7:7",
+     "[vite] Failed to reload /a.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "accept-cb of v4: undefined",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "fixed2": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v5",
+     "a v6 run, data {\"disposed\":5}",
+     "accept-cb of v5: count 6",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "import_missing": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v6",
+     "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "[vite] Failed to reload /a.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "accept-cb of v6: undefined",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate",
+     "event vite:error"
+    ],
+    "server": [
+     "[info] hmr update /a.js",
+     "[error] Internal server error: Failed to resolve import \"./nope.js\" from \"proj/hmr-5714-0/a.js\". Does the file exist? Plugin: vite:import-analysis File: /tmp/vite-work/pr"
+    ],
+    "reloads": 0
+   },
+   "fixed3": {
+    "browser": [
+     "event vite:beforeFullReload",
+     "[vite] connecting...",
+     "a v8 run, data {}",
+     "main run 8",
+     "(ページの読み込み 2 回目)",
+     "event vite:ws:connect",
+     "[vite] connected."
+    ],
+    "server": [
+     "[info] page reload a.js"
+    ],
+    "reloads": 1
+   },
+   "deleted": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v8",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "[vite] Failed to reload /a.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "accept-cb of v8: undefined",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "recreated": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v8",
+     "a v9 run, data {\"disposed\":2}",
+     "accept-cb of v8: count 9",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "renamed": {
+    "browser": [
+     "event vite:beforeUpdate",
+     "dispose of v9",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "[vite] Failed to reload /a.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "accept-cb of v9: undefined",
+     "[vite] hot updated: /a.js",
+     "event vite:afterUpdate"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   }
+  },
+  "ms": 10200
+ },
+ "hmr_accept_deps": {
+  "result": {
+   "edit_foo": {
+    "browser": [
+     "single-cb foo 2",
+     "array-cb length 2 [[\"foo\"],\"undefined\"]",
+     "[vite] hot updated: /foo.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "edit_bar": {
+    "browser": [
+     "array-cb length 2 [\"undefined\",[\"bar\"]]",
+     "[vite] hot updated: /bar.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "both": {
+    "browser": [
+     "single-cb foo 3",
+     "array-cb length 2 [[\"foo\"],\"undefined\"]",
+     "[vite] hot updated: /foo.js via /main.js",
+     "array-cb length 2 [\"undefined\",[\"bar\"]]",
+     "[vite] hot updated: /bar.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js",
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "foo_syntax_error": {
+    "browser": [
+     "[vite] SyntaxError: Unexpected token ';'",
+     "[vite] Failed to reload /foo.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "single-cb undefined",
+     "array-cb length 2 [\"undefined\",\"undefined\"]",
+     "[vite] hot updated: /foo.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "foo_fixed": {
+    "browser": [
+     "single-cb foo 5",
+     "array-cb length 2 [[\"foo\"],\"undefined\"]",
+     "[vite] hot updated: /foo.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "foo_runtime_error": {
+    "browser": [
+     "[vite] Error: boom in foo at http://localhost:16001/foo.js?t=1797239192561:2:7",
+     "[vite] Failed to reload /foo.js. This could be due to syntax errors or importing non-existent modules. (see errors above)",
+     "single-cb undefined",
+     "array-cb length 2 [\"undefined\",\"undefined\"]",
+     "[vite] hot updated: /foo.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "foo_fixed2": {
+    "browser": [
+     "single-cb foo 7",
+     "array-cb length 2 [[\"foo\"],\"undefined\"]",
+     "[vite] hot updated: /foo.js via /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   }
+  },
+  "ms": 6306
+ },
+ "hmr_prune_data": {
+  "result": {
+   "initial": [
+    "[vite] connecting...",
+    "c run, data {\"n\":1}",
+    "main run 1",
+    "(ページの読み込み 1 回目)",
+    "[vite] connected.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "edit_c": {
+    "browser": [
+     "c dispose, data {\"n\":1}",
+     "c run, data {\"n\":2,\"fromDispose\":true}",
+     "[vite] hot updated: /c.js"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "remove_import": {
+    "browser": [
+     "main run 2",
+     "main accepted",
+     "[vite] hot updated: /main.js",
+     "event vite:beforePrune",
+     "c dispose, data {\"n\":2,\"fromDispose\":true}",
+     "c prune, data {\"n\":2,\"fromDispose\":true}"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "add_import_back": {
+    "browser": [
+     "c run, data {\"n\":1}",
+     "main run 3",
+     "main accepted",
+     "[vite] hot updated: /main.js"
+    ],
+    "server": [
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "reassign_data": {
+    "browser": [
+     "c dispose, data {\"n\":1}",
+     "reassign threw Cannot set property data of #<HMRContext> which has only a getter",
+     "[vite] hot updated: /c.js"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "after_reassign": {
+    "browser": [
+     "c dispose, data {\"n\":1,\"fromDispose\":true}",
+     "next instance data {\"n\":1,\"fromDispose\":true}",
+     "[vite] hot updated: /c.js"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "dispose_async_slow": {
+    "browser": [
+     "c dispose, data {\"n\":1,\"fromDispose\":true}",
+     "c5 run",
+     "[vite] hot updated: /c.js"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "edit_while_dispose_slow": {
+    "browser": [
+     "slow dispose start",
+     "slow dispose end",
+     "c6 run",
+     "[vite] hot updated: /c.js"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "edit_after_dispose_throws": {
+    "browser": [
+     "PAGEERROR dispose threw"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "edit_after_dispose_never_resolves": {
+    "browser": [
+     "PAGEERROR dispose threw"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   },
+   "edit_once_more": {
+    "browser": [
+     "PAGEERROR dispose threw"
+    ],
+    "server": [
+     "[info] hmr update /c.js"
+    ],
+    "reloads": 0
+   }
+  },
+  "ms": 11713
+ },
+ "hmr_invalidate": {
+  "result": {
+   "importer_not_accepting": {
+    "browser": [
+     "a v2 run",
+     "a accept-cb, invalidating",
+     "event vite:invalidate {\"path\":\"/a.js\",\"message\":\"cannot handle v1\",\"firstInvalidatedBy\":\"/a.js\"}",
+     "[vite] invalidate /a.js: cannot handle v1",
+     "[vite] hot updated: /a.js",
+     "[vite] connecting...",
+     "a v2 run",
+     "main run",
+     "(ページの読み込み 2 回目)",
+     "[vite] connected."
+    ],
+    "server": [
+     "[info] hmr update /a.js",
+     "[info] hmr invalidate /a.js cannot handle v1",
+     "[info] page reload a.js"
+    ],
+    "reloads": 1
+   },
+   "importer_accepting": {
+    "browser": [
+     "a v2 run",
+     "a accept-cb, invalidating",
+     "[vite] invalidate /a.js: cannot handle v1",
+     "[vite] hot updated: /a.js",
+     "main run",
+     "main accept-cb",
+     "[vite] hot updated: /main.js"
+    ],
+    "server": [
+     "[info] hmr update /a.js",
+     "[info] hmr invalidate /a.js cannot handle v1",
+     "[info] hmr update /main.js"
+    ],
+    "reloads": 0
+   },
+   "invalidate_at_load_without_accept": {
+    "loadsIn3s": 1,
+    "log": [
+     "[vite] connecting...",
+     "a run",
+     "[vite] invalidate /a.js: at load",
+     "main run",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "server": []
+   },
+   "invalidate_at_load_with_accept": {
+    "loadsIn3s": 1,
+    "log": [
+     "[vite] connecting...",
+     "a run",
+     "[vite] invalidate /a.js: at load",
+     "main run",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "server": []
+   },
+   "cycle_both_invalidate": {
+    "browserCount": 17,
+    "first": [
+     "b v1 run",
+     "a v2 run",
+     "a cb, invalidating",
+     "[vite] invalidate /a.js",
+     "[vite] hot updated: /a.js",
+     "main run",
+     "main accept-cb",
+     "[vite] hot updated: /main.js",
+     "b cb, invalidating",
+     "[vite] invalidate /b.js"
+    ],
+    "server": [
+     "[info] hmr update /a.js",
+     "[info] hmr invalidate /a.js",
+     "[info] hmr update /main.js, /b.js",
+     "[info] hmr invalidate /b.js",
+     "[info] page reload b.js (circular import invalidate)"
+    ],
+    "reloads": 1
+   },
+   "self_and_parent_invalidate": {
+    "browserCount": 13,
+    "first": [
+     "a v2 run",
+     "a accept-cb, invalidating",
+     "[vite] invalidate /a.js: cannot handle v1",
+     "[vite] hot updated: /a.js",
+     "main run",
+     "main cb, invalidating",
+     "[vite] invalidate /main.js",
+     "[vite] hot updated: /main.js",
+     "[vite] connecting...",
+     "a v2 run"
+    ],
+    "server": [
+     "[info] hmr update /a.js",
+     "[info] hmr invalidate /a.js cannot handle v1",
+     "[info] hmr update /main.js",
+     "[info] hmr invalidate /main.js",
+     "[info] page reload main.js"
+    ],
+    "reloads": 1
+   },
+   "decline": {
+    "browser": [
+     "a v2",
+     "[vite] hot updated: /a.js"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   }
+  },
+  "ms": 18084
+ },
+ "hmr_send": {
+  "result": {
+   "initial": [
+    "[vite] connecting...",
+    "send returned undefined",
+    "(ページの読み込み 1 回目)",
+    "event vite:ws:connect",
+    "[vite] connected.",
+    "pong {\"echo\":{\"n\":\"at-top-level\"}}",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "received_initial": [
+    "{\"n\":\"at-top-level\"}"
+   ],
+   "values": {
+    "fn": {
+     "call": "returned undefined",
+     "serverGot": [
+      "undefined"
+     ]
+    },
+    "circular": {
+     "call": "returned undefined",
+     "serverGot": []
+    },
+    "bigint": {
+     "call": "returned undefined",
+     "serverGot": []
+    },
+    "undefined": {
+     "call": "returned undefined",
+     "serverGot": [
+      "undefined"
+     ]
+    },
+    "nan": {
+     "call": "returned undefined",
+     "serverGot": [
+      "null"
+     ]
+    },
+    "date": {
+     "call": "returned undefined",
+     "serverGot": [
+      "\"1970-01-01T00:00:00.000Z\""
+     ]
+    },
+    "map": {
+     "call": "returned undefined",
+     "serverGot": [
+      "{}"
+     ]
+    },
+    "big_1mb": {
+     "call": "returned undefined",
+     "serverGot": [
+      "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ]
+    },
+    "big_30mb": {
+     "call": "returned undefined",
+     "serverGot": [
+      "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ]
+    }
+   },
+   "after_values": {
+    "log": [
+     "pong {}",
+     "[vite] TypeError: Converting circular structure to JSON --> starting at object with constructor 'Object' --- property 'self' closes the circle at JSON.stringify (<anonymo",
+     "[vite] TypeError: Do not know how to serialize a BigInt at JSON.stringify (<anonymous>) at Object.send (http://localhost:16000/@vite/client:260:17) at Object.send (http:/",
+     "pong {}",
+     "pong {\"echo\":null}",
+     "pong {\"echo\":24}",
+     "pong {\"echo\":{}}",
+     "pong {\"echo\":1000000}",
+     "pong {\"echo\":30000000}"
+    ],
+    "sockets": [
+     {
+      "closed": false,
+      "sent": 8
+     }
+    ]
+   },
+   "event_names": {
+    "123": "returned",
+    "''": "returned",
+    "'vite:custom'": "returned",
+    "undefined": "returned"
+   },
+   "while_down": [
+    "returned undefined",
+    "returned undefined"
+   ],
+   "after_restart": {
+    "serverGot": [
+     "{\"n\":\"at-top-level\"}"
+    ],
+    "log": [
+     "event vite:ws:disconnect",
+     "[vite] server connection lost. Polling for restart...",
+     "[vite] SendBeforeConnectError: send was called before connect at Object.send (http://localhost:16000/@vite/client:197:16) at HMRClient.send (http://localhost:16000/@vite/",
+     "[vite] SendBeforeConnectError: send was called before connect at Object.send (http://localhost:16000/@vite/client:197:16) at HMRClient.send (http://localhost:16000/@vite/",
+     "[vite] connecting...",
+     "send returned undefined",
+     "(ページの読み込み 2 回目)",
+     "event vite:ws:connect",
+     "[vite] connected.",
+     "pong {\"echo\":{\"n\":\"at-top-level\"}}"
+    ],
+    "loads": 2
+   }
+  },
+  "ms": 11435
+ },
+ "hmr_disconnect": {
+  "result": {
+   "server_returns_after_edit": {
+    "while_down": {
+     "log": [
+      "event vite:ws:disconnect",
+      "[vite] server connection lost. Polling for restart..."
+     ],
+     "sockets": 1
+    },
+    "after_return": {
+     "log": [
+      "[vite] connecting...",
+      "main v2",
+      "(ページの読み込み 2 回目)",
+      "event vite:ws:connect",
+      "[vite] connected."
+     ],
+     "reloads": 1,
+     "title": "v2",
+     "sockets": 2
+    }
+   },
+   "server_never_returns": {
+    "log": [
+     "event vite:ws:disconnect",
+     "[vite] server connection lost. Polling for restart..."
+    ],
+    "logCount": 2,
+    "socketsOpenedIn6s": 0
+   },
+   "other_server_on_same_port": {
+    "reloads": 0,
+    "title": "v1",
+    "httpHits": 0,
+    "upgradeAttempts": 5
+   },
+   "other_vite_on_same_port": {
+    "reloads": 1,
+    "title": "OTHER VITE PROJECT"
+   }
+  },
+  "ms": 24595
+ },
+ "hmr_off": {
+  "result": {
+   "default": {
+    "initial": [
+     "[vite] connecting...",
+     "main v1 import.meta.hot is object",
+     "send returned",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "afterEdit": {
+     "browser": [
+      "main v2 import.meta.hot is object",
+      "send returned",
+      "accept-cb",
+      "[vite] hot updated: /main.js"
+     ],
+     "server": [
+      "[info] hmr update /main.js"
+     ],
+     "reloads": 0
+    },
+    "sockets": [
+     "ws://localhost:16000/?token=… closed=false"
+    ],
+    "clientHasWs": {
+     "len": 224077,
+     "mentionsWebSocket": true
+    }
+   },
+   "hmr_false": {
+    "initial": [
+     "[vite] connecting...",
+     "main v1 import.meta.hot is object",
+     "send returned",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "afterEdit": {
+     "browser": [],
+     "server": [],
+     "reloads": 0
+    },
+    "sockets": [
+     "ws://localhost:16001/?token=… closed=false"
+    ],
+    "clientHasWs": {
+     "len": 224077,
+     "mentionsWebSocket": true
+    }
+   },
+   "ws_false": {
+    "initial": [
+     "[vite] connecting...",
+     "main v1 import.meta.hot is object",
+     "send returned",
+     "(ページの読み込み 1 回目)",
+     "WebSocket connection to 'ws://localhost:16002/?token=RY7jhe-tB98R' failed: Error during WebSocket handshake: Unexpected response code: 200",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "WebSocket connection to 'ws://localhost:16002/?token=RY7jhe-tB98R' failed: Error during WebSocket handshake: Unexpected response code: 200",
+     "[vite] failed to connect to websocket. your current setup: (browser) localhost:16002/ <--[HTTP]--> localhost:16002/ (server) (browser) localhost:16002/ <--[WebSocket (fai",
+     "[vite] TypeError: Cannot read properties of undefined (reading 'send') at Object.send (http://localhost:16002/@vite/client:260:7) at Object.send (http://localhost:16002/@"
+    ],
+    "afterEdit": {
+     "browser": [],
+     "server": [
+      "[info] hmr update /main.js"
+     ],
+     "reloads": 0
+    },
+    "sockets": [
+     "ws://localhost:16002/?token=… closed=true",
+     "ws://localhost:16002/?token=… closed=true"
+    ],
+    "clientHasWs": {
+     "len": 224093,
+     "mentionsWebSocket": true
+    }
+   },
+   "hmr_false_ws_false": {
+    "initial": [
+     "[vite] connecting...",
+     "main v1 import.meta.hot is object",
+     "send returned",
+     "(ページの読み込み 1 回目)",
+     "WebSocket connection to 'ws://localhost:16003/?token=-ziO86XzQPBP' failed: Error during WebSocket handshake: Unexpected response code: 200",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "WebSocket connection to 'ws://localhost:16003/?token=-ziO86XzQPBP' failed: Error during WebSocket handshake: Unexpected response code: 200",
+     "[vite] failed to connect to websocket. your current setup: (browser) localhost:16003/ <--[HTTP]--> localhost:16003/ (server) (browser) localhost:16003/ <--[WebSocket (fai",
+     "[vite] TypeError: Cannot read properties of undefined (reading 'send') at Object.send (http://localhost:16003/@vite/client:260:7) at Object.send (http://localhost:16003/@"
+    ],
+    "afterEdit": {
+     "browser": [],
+     "server": [],
+     "reloads": 0
+    },
+    "sockets": [
+     "ws://localhost:16003/?token=… closed=true",
+     "ws://localhost:16003/?token=… closed=true"
+    ],
+    "clientHasWs": {
+     "len": 224085,
+     "mentionsWebSocket": true
+    }
+   }
+  },
+  "ms": 9039
+ },
+ "hmr_rapid": {
+  "result": {
+   "five_edits_in_50ms": {
+    "browser": [
+     "dispose of v1",
+     "a v3 run, data {\"disposed\":1}",
+     "accept-cb of v1: count 3",
+     "[vite] hot updated: /a.js"
+    ],
+    "server": [
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "second_edit_while_first_is_loading": {
+    "browser": [
+     "dispose of v1",
+     "a v2 run, data {\"disposed\":1}",
+     "accept-cb of v1: count 2",
+     "[vite] hot updated: /a.js",
+     "dispose of v2",
+     "a v3 run, data {\"disposed\":2}",
+     "accept-cb of v2: count 3",
+     "[vite] hot updated: /a.js"
+    ],
+    "server": [
+     "[info] hmr update /a.js",
+     "[info] hmr update /a.js"
+    ],
+    "reloads": 0
+   },
+   "fetch_never_finishes": {
+    "a_edit_hanging": [
+     "dispose of v1"
+    ],
+    "then_b_edit": [],
+    "then_a_edit_again": [],
+    "reloads": 0,
+    "close_with_pending_transform": "取得が終わらない変換が残っていると server.close() は 3 秒では終わらない (3003 ms)"
+   }
+  },
+  "ms": 16329
+ },
+ "hmr_accept_forms": {
+  "result": {
+   "control": {
+    "edited": "f.js",
+    "result": "その場で更新、または何も起きない",
+    "browser": [
+     "f control v2",
+     "[vite] hot updated: /f.js"
+    ],
+    "server": [
+     "[info] hmr update /f.js"
+    ],
+    "startupWarnings": []
+   },
+   "alias": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "f alias v2",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js"
+    ],
+    "startupWarnings": []
+   },
+   "optional_chain": {
+    "edited": "f.js",
+    "result": "その場で更新、または何も起きない",
+    "browser": [
+     "f optional_chain v2",
+     "[vite] hot updated: /f.js"
+    ],
+    "server": [
+     "[info] hmr update /f.js"
+    ],
+    "startupWarnings": []
+   },
+   "space_before_dot": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "f space_before_dot v2",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js"
+    ],
+    "startupWarnings": []
+   },
+   "space_before_paren": {
+    "edited": "f.js",
+    "result": "その場で更新、または何も起きない",
+    "browser": [
+     "f space_before_paren v2",
+     "[vite] hot updated: /f.js"
+    ],
+    "server": [
+     "[info] hmr update /f.js"
+    ],
+    "startupWarnings": []
+   },
+   "newline_chain": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "f newline_chain v2",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js"
+    ],
+    "startupWarnings": []
+   },
+   "in_comment_only": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "f in_comment_only v2",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js"
+    ],
+    "startupWarnings": []
+   },
+   "in_string_only": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "f in_string_only v2",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js"
+    ],
+    "startupWarnings": []
+   },
+   "destructured": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "f destructured v2",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js"
+    ],
+    "startupWarnings": []
+   },
+   "dynamic_dep": {
+    "edited": "g.js",
+    "result": "その場で更新、または何も起きない",
+    "browser": [
+     "g v2",
+     "f dynamic_dep v1",
+     "[vite] hot updated: /f.js"
+    ],
+    "server": [
+     "[info] hmr update /f.js"
+    ],
+    "startupWarnings": []
+   },
+   "template_dep": {
+    "edited": "g.js",
+    "result": "その場で更新、または何も起きない",
+    "browser": [
+     "g v2",
+     "dep cb",
+     "[vite] hot updated: /g.js via /f.js"
+    ],
+    "server": [
+     "[info] hmr update /f.js"
+    ],
+    "startupWarnings": []
+   },
+   "missing_dep": {
+    "edited": "f.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload f.js",
+     "[error] Pre-transform error: Failed to resolve \"./nope.js\" from /tmp/vite-work/proj/hmr-7331-11/f.js. Plugin: vite:import-analysis File: /tmp/vite-work/proj/hmr-7331-11/f"
+    ],
+    "startupWarnings": [
+     "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "[error] Pre-transform error: Failed to resolve \"./nope.js\" from /tmp/vite-work/proj/hmr-7331-11/f.js. Plugin: vite:import-analysis File: /tmp/vite-work/proj/hmr-7331-11/f"
+    ]
+   },
+   "indirect_dep": {
+    "edited": "i.js",
+    "result": "全体の再読み込み 1 回",
+    "browser": [
+     "i v2",
+     "f indirect_dep v1",
+     "main run",
+     "(ページの読み込み 2 回目)"
+    ],
+    "server": [
+     "[info] page reload i.js"
+    ],
+    "startupWarnings": []
+   },
+   "not_imported_dep": {
+    "edited": "g.js",
+    "result": "その場で更新、または何も起きない",
+    "browser": [],
+    "server": [],
+    "startupWarnings": []
+   }
+  },
+  "ms": 24191
+ },
+ "forward_console": {
+  "result": {
+   "default_here": {
+    "resolved": "{\"enabled\":true,\"unhandledErrors\":true,\"logLevels\":[\"error\",\"warn\"]}",
+    "initial_server": [
+     "[warn] [console.warn] W1 warn",
+     "[error] [console.error] E1 error"
+    ]
+   },
+   "true": {
+    "resolved": "{\"enabled\":true,\"unhandledErrors\":true,\"logLevels\":[\"error\",\"warn\"]}",
+    "initial_server": [
+     "[warn] [console.warn] W1 warn",
+     "[error] [console.error] E1 error"
+    ],
+    "throw": [
+     "[error] [Unhandled error] Error: uncaught boom > main.js:3:50 1 | console.log('L1 log'); console.info('I1 info'); console.warn('W1 warn'); console.error('E1 error'); console.debug('D1... 2 | window.go = (what) => { 3 | if (what === 'throw') setTimeout(() => { "
+    ],
+    "reject": [
+     "[error] [Unhandled rejection] Error: unhandled rejection boom > window.go main.js:4:41 2 | window.go = (what) => { 3 | if (what === 'throw') setTimeout(() => { throw new Error('uncaught boom') }) 4 | if (what === 'reject') Promise.reject(new Error('unhandled r"
+    ],
+    "circular": [
+     "[error] [console.error] circular { name: \"circ\", self: [Circular] }"
+    ],
+    "secret": [
+     "[error] [console.error] token=abc123 { password: \"hunter2\" }"
+    ],
+    "loop_3000": {
+     "serverLines": 3000,
+     "ms": 1697
+    },
+    "huge_3mb": {
+     "serverLines": 1,
+     "firstLen": 308,
+     "socketsClosed": [
+      false
+     ]
+    },
+    "error_while_down_then_restart": []
+   },
+   "false": {
+    "resolved": "{\"enabled\":false,\"unhandledErrors\":false,\"logLevels\":[]}",
+    "initial_server": []
+   },
+   "errors_only": {
+    "resolved": "{\"enabled\":true,\"unhandledErrors\":true,\"logLevels\":[]}",
+    "initial_server": []
+   },
+   "log_level": {
+    "resolved": "{\"enabled\":true,\"unhandledErrors\":true,\"logLevels\":[\"log\"]}",
+    "initial_server": [
+     "[info] [console.log] L1 log"
+    ]
+   }
+  },
+  "ms": 12209
+ },
+ "ws_timeout_ping": {
+  "result": {
+   "default": {
+    "framesSentIn2500ms": [
+     0
+    ],
+    "sockets": 1
+   },
+   "t_1000": {
+    "framesSentIn2500ms": [
+     3
+    ],
+    "sockets": 1
+   },
+   "t_neg": {
+    "framesSentIn2500ms": [
+     625
+    ],
+    "sockets": 1
+   },
+   "t_2p31": {
+    "framesSentIn2500ms": [
+     625
+    ],
+    "sockets": 1
+   },
+   "t_str": {
+    "framesSentIn2500ms": [
+     625
+    ],
+    "sockets": 1
+   },
+   "t_inf": {
+    "framesSentIn2500ms": [
+     0
+    ],
+    "sockets": 1
+   },
+   "t_nan": {
+    "framesSentIn2500ms": [
+     0
+    ],
+    "sockets": 1
+   }
+  },
+  "ms": 22455
+ },
+ "ws_client_target": {
+  "result": {
+   "clientPort_wrong": {
+    "log": [
+     "[vite] connecting...",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "WebSocket connection to 'ws://localhost:16999/?token=F2HXda_b2FUX' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+     "[vite] failed to connect to websocket (Error: WebSocket closed without opened.). ",
+     "PAGEERROR WebSocket closed without opened.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "sockets": [
+     "ws://localhost:16999/?token=… closed=true"
+    ],
+    "hmrWorks": false,
+    "reloads": 0
+   },
+   "clientPort_neg": {
+    "log": [
+     "[vite] connecting...",
+     "[vite] failed to connect to websocket (SyntaxError: Failed to construct 'WebSocket': The URL 'ws://localhost:-1/?token=4D3zW5Zo6Xtj' is invalid.). ",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "PAGEERROR Failed to construct 'WebSocket': The URL 'ws://localhost:-1/?token=4D3zW5Zo6Xtj' is invalid.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "sockets": [],
+    "hmrWorks": false,
+    "reloads": 0
+   },
+   "clientPort_str": {
+    "log": [
+     "[vite] connecting...",
+     "[vite] failed to connect to websocket (SyntaxError: Failed to construct 'WebSocket': The URL 'ws://localhost:abc/?token=2lx564h2Saja' is invalid.). ",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "PAGEERROR Failed to construct 'WebSocket': The URL 'ws://localhost:abc/?token=2lx564h2Saja' is invalid.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "sockets": [],
+    "hmrWorks": false,
+    "reloads": 0
+   },
+   "protocol_http": {
+    "log": [
+     "[vite] connecting...",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "main v2",
+     "[vite] hot updated: /main.js"
+    ],
+    "sockets": [
+     "ws://localhost:17269/?token=… closed=false"
+    ],
+    "hmrWorks": true,
+    "reloads": 0
+   },
+   "protocol_colon": {
+    "log": [
+     "[vite] connecting...",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "sockets": [],
+    "hmrWorks": false,
+    "reloads": 0
+   },
+   "host_wrong": {
+    "log": [
+     "[vite] connecting...",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "WebSocket connection to 'ws://no-such-host.invalid:17271/?token=aT2uNQK6NGAB' failed: Error during WebSocket handshake: Unexpected response code: 403",
+     "WebSocket connection to 'ws://no-such-host.invalid:17271/?token=aT2uNQK6NGAB' failed: Error during WebSocket handshake: Unexpected response code: 403",
+     "[vite] failed to connect to websocket. your current setup: (browser) localhost:17271/ <--[HTTP]--> localhost:17271/ (server) (browser) no-such-host.invalid:17271/ <--[Web"
+    ],
+    "sockets": [
+     "ws://no-such-host.invalid:17271/?token=… closed=true",
+     "ws://no-such-host.invalid:17271/?token=… closed=true"
+    ],
+    "hmrWorks": false,
+    "reloads": 0
+   },
+   "path_custom": {
+    "log": [
+     "[vite] connecting...",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "main v2",
+     "[vite] hot updated: /main.js"
+    ],
+    "sockets": [
+     "ws://localhost:17272/custom-hmr?token=… closed=false"
+    ],
+    "hmrWorks": true,
+    "reloads": 0
+   },
+   "path_noslash": {
+    "log": [
+     "[vite] connecting...",
+     "main v1",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "main v2",
+     "[vite] hot updated: /main.js"
+    ],
+    "sockets": [
+     "ws://localhost:17273/hmr?token=… closed=false"
+    ],
+    "hmrWorks": true,
+    "reloads": 0
+   }
+  },
+  "ms": 25687
+ }
+}

@@ -1,0 +1,736 @@
+{
+ "fs2": {
+  "result": {
+   "deny": {
+    "/.env": "403",
+    "/.env?raw": "403",
+    "/.env?import": "403",
+    "/.env?import&raw": "403",
+    "/.env?url": "403",
+    "/.env?import&url": "403",
+    "/.env?inline": "403",
+    "/.env?import&inline": "403",
+    "/.env?t=1": "403",
+    "/%2eenv": "403",
+    "/%2Eenv?raw": "403",
+    "/.%65nv": "403",
+    "/.env%20": "200 (<script type=\"module\" src=\"/@v)",
+    "//.env": "200 (<script type=\"module\" src=\"/@v)",
+    "/./.env": "403",
+    "/sub/../.env": "403",
+    "/sub/%2e%2e/.env": "403",
+    "/sub/..%2f.env": "200 (<script type=\"module\" src=\"/@v)",
+    "/sub/..%2f.env?raw": "200 (<script type=\"module\" src=\"/@v)",
+    "/sub/%2e%2e%2f.env?import&raw": "200 (<script type=\"module\" src=\"/@v)",
+    "/.env?raw??": "403",
+    "/.env?.js": "403",
+    "/.env?import&raw&.js": "403",
+    "/.env?worker": "200 (export default function Worker)",
+    "/.env?html-proxy": "403",
+    "/@fs<root>/.env": "403",
+    "/@fs<root>/.env?import&raw": "403",
+    "/@fs<root>/sub/../.env?import&raw": "403",
+    "/@fs<root>/sub/%2e%2e/.env?import&raw": "403",
+    "/link-to-env": "200 LEAK",
+    "/link-to-env?raw": "403",
+    "/link-to-env?import&raw": "403",
+    "/link-to-env?url": "403",
+    "/.env?import&raw&t=1": "403",
+    "/.env?import=&raw=": "403",
+    "/.env?raw&import": "403",
+    "/.env?RAW": "403",
+    "/.env?import&RAW": "403",
+    "/.env?import&raw=1": "403",
+    "/.env?import&raw#x": "400",
+    "/.env\\?raw": "200 (<script type=\"module\" src=\"/@v)",
+    "/.env?import&inline&raw": "403",
+    "/.env?import&url&inline": "403",
+    "/.env?import&no-inline": "403",
+    "/.env?import&init": "403"
+   },
+   "traversal": {
+    "/@fs<root>/../../outside2-3222/secret.txt": "403",
+    "/@fs<root>/../../outside2-3222/secret.txt?raw": "403",
+    "/@fs<root>/../../outside2-3222/secret.txt?import&raw": "403",
+    "/@fs<root>/%2e%2e/%2e%2e/outside2-3222/secret.txt?import&raw": "403",
+    "/@fs<root>/..%2f..%2foutside2-3222%2fsecret.txt?import&raw": "500",
+    "/../../outside2-3222/secret.txt?import&raw": "403",
+    "/sub/../../../outside2-3222/secret.txt?import&raw": "403",
+    "/@id/<outside>/secret.txt?import&raw": "403",
+    "/@id/__x00__<outside>/secret.txt?import&raw": "200 (<script type=\"module\" src=\"/@v)",
+    "/@fs/<outside>/secret.txt?import&raw": "403",
+    "/@fs//<outside>/secret.txt?import&raw": "403",
+    "/@fs<outside>/secret.txt?import&raw&t=1": "403",
+    "/@fs<outside>/secret.txt?import&inline=1.wasm?init": "403",
+    "/@fs<outside>/secret.txt?import&raw?": "403",
+    "/@fs<outside>/secret.txt?raw?import": "403",
+    "/@fs<outside>/secret.txt?import&url": "403",
+    "/@fs<outside>/secret.txt?v=1&import&raw": "403",
+    "/@fs<outside>/secret.txt/?import&raw": "403",
+    "/@fs<outside>/./secret.txt?import&raw": "403",
+    "/@fs<outside>/secret.txt%3fimport&raw": "200 (<script type=\"module\" src=\"/@v)",
+    "/@fs<outside>/secret.txt?import&raw&meta.glob": "403",
+    "/@fs<outside>/x/../secret.txt?import&raw": "403"
+   },
+   "importDeny": {
+    "before_raw": "403",
+    "leak_importer": "200 (import env from \"/.env?raw\" ex)",
+    "leak2_importer": "200 (import u from \"/.env?url\" expo)",
+    "leak3_importer": "200 (import u from \"/.env?inline\" e)",
+    "leak4_importer": "200 (import u from \"/.env\" export d)",
+    "after_raw": "200 LEAK",
+    "after_raw_plain": "200 LEAK",
+    "after_url": "200 (export default \"/.env\" //# sou)",
+    "after_url_target": "200 LEAK",
+    "after_inline": "200 LEAK",
+    "after_plain_import": "200 LEAK",
+    "logs": [
+     "[error] The request id \"<root>/.env\" is outside of Vite serving allow list.",
+     "[error] The request id \"<root>/.env?raw\" is outside of Vite serving allow list.",
+     "[error] The request id \"<root>/.env\" is outside of Vite serving allow list.",
+     "[error] The request id \"<root>/.env?raw\" is outside of Vite serving allow list."
+    ]
+   },
+   "cfg": {
+    "deny_empty": {
+     "env": "200 LEAK",
+     "envRaw": "200 LEAK",
+     "outside": "403",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside2-3222/secret.txt?raw\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configuration"
+     ]
+    },
+    "deny_bad_glob": {
+     "env": "200 LEAK",
+     "envRaw": "200 LEAK",
+     "outside": "403",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside2-3222/secret.txt?raw\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configuration"
+     ]
+    },
+    "deny_custom_keeps_default": {
+     "env": "200 LEAK",
+     "envRaw": "200 LEAK",
+     "outside": "403",
+     "logs": [
+      "[error] The request id \"/tmp/vite-work/outside2-3222/secret.txt?raw\" is outside of Vite serving allow list.",
+      "[warn] \n- <root>\n- /tmp/vite-work/pkg/node_modules/vite/dist/client\n\nRefer to docs https://vite.dev/config/server-options.html#server-fs-allow for configuration"
+     ]
+    },
+    "strict_false": {
+     "env": "200 LEAK",
+     "envRaw": "200 LEAK",
+     "outside": "200 LEAK",
+     "logs": []
+    },
+    "allow_without_root": {
+     "main": "403",
+     "index": "200 (<script type=\"module\" src=\"/@v)",
+     "indexHtml": "200 (<script type=\"module\" src=\"/@v)",
+     "other": "403",
+     "env": "403"
+    }
+   }
+  },
+  "ms": 404
+ },
+ "hosts2": {
+  "result": {
+   "cfg MyHost.Test/.Upper.Test, Host myhost.test": 403,
+   "cfg MyHost.Test/.Upper.Test, Host MyHost.Test": 200,
+   "cfg MyHost.Test/.Upper.Test, Host MYHOST.TEST": 403,
+   "cfg MyHost.Test/.Upper.Test, Host a.upper.test": 403,
+   "cfg MyHost.Test/.Upper.Test, Host a.Upper.Test": 200,
+   "cors \"http://localhost:3000\"": {
+    "https://my-site.test": "*",
+    "https://evil.com": "*",
+    "http://localhost:3000": "*"
+   },
+   "cors \"https://my-site.test\"": {
+    "https://my-site.test": "*",
+    "https://evil.com": "*",
+    "http://localhost:3000": "*"
+   },
+   "cors [\"https://my-site.test\"]": {
+    "https://my-site.test": "*",
+    "https://evil.com": "*",
+    "http://localhost:3000": "*"
+   },
+   "cors {\"origin\":\"https://my-site.test\"}": {
+    "https://my-site.test": "https://my-site.test",
+    "https://evil.com": "https://my-site.test",
+    "http://localhost:3000": "https://my-site.test"
+   },
+   "cors {\"origin\":[\"https://my-site.test\"]}": {
+    "https://my-site.test": "https://my-site.test",
+    "https://evil.com": "-",
+    "http://localhost:3000": "-"
+   },
+   "cors null": {
+    "https://my-site.test": "*",
+    "https://evil.com": "*",
+    "http://localhost:3000": "*"
+   },
+   "cors 0": {
+    "https://my-site.test": "*",
+    "https://evil.com": "*",
+    "http://localhost:3000": "*"
+   },
+   "cors \"\"": {
+    "https://my-site.test": "*",
+    "https://evil.com": "*",
+    "http://localhost:3000": "*"
+   },
+   "openssl": "ok",
+   "https": {
+    "Host localhost": 200,
+    "Host evil.com": 200,
+    "Host other.com": 200
+   },
+   "https {}": {
+    "tls": "EPROTO",
+    "plain": "ECONNRESET",
+    "logs": []
+   },
+   "https true": {
+    "tls": "EPROTO",
+    "plain": "ECONNRESET",
+    "logs": []
+   },
+   "https {\"key\":\"nope.pem\",\"cert\":\"nope.pem\"}": {
+    "threw": "Error: error:0480006C:PEM routines::no start line",
+    "code": "ERR_OSSL_PEM_NO_START_LINE"
+   }
+  },
+  "ms": 409
+ },
+ "proxy": {
+  "result": {
+   "/foo": "200 T GET /foo host=127.0.0.1:25590 origin=- 6ms",
+   "/foo/x?q=1": "200 T GET /foo/x?q=1 host=127.0.0.1:25590 origin=- 3ms",
+   "/foobar": "200 T GET /foobar host=127.0.0.1:25590 origin=- 1ms",
+   "/FOO": "200 <script type=\"module\" src=\"/@vite/client\"></script>\n<h1>hi</h1><script type=\"module\" src=\" 7ms",
+   "/a/x": "200 T GET /first/x host=localhost:25500 origin=- 2ms",
+   "/a/b/x": "200 T GET /first/b/x host=localhost:25500 origin=- 2ms",
+   "/re/abc": "200 T GET /abc host=127.0.0.1:25590 origin=- 1ms",
+   "/x/re/abc": "200 <script type=\"module\" src=\"/@vite/client\"></script>\n<h1>hi</h1><script type=\"module\" src=\" 2ms",
+   "/dead/x": "502  2ms",
+   "/cut/x": "timeout  4002ms",
+   "/slow/x": "200 slow /slow/x 603ms",
+   "/rwnull": "200 T GET / host=localhost:25500 origin=- 2ms",
+   "/rwthrow": {
+    "result": "timeout  4001ms",
+    "uncaught": [
+     "(rejection) Error: rewrite boom"
+    ]
+   },
+   "/rwnum": {
+    "result": "timeout  4004ms",
+    "uncaught": [
+     "(rejection) TypeError: url?.startsWith is not a function"
+    ]
+   },
+   "/empty/x": "200 <script type=\"module\" src=\"/@vite/client\"></script>\n<h1>hi</h1><script type=\"module\" src=\" 6ms",
+   "/noscheme/x": "502  2ms",
+   "/notarget/x": "502  1ms",
+   "/@vite/client": "200 T GET /@vite/client host=127.0.0.1:25590 origin=- 1ms",
+   "/src/main.js?x=1": "200 T GET /src/main.js?x=1 host=127.0.0.1:25590 origin=- 2ms",
+   "/src/main.js": "200 export const a = 1\n\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJz 1ms",
+   "/foo%2fx": "200 T GET /foo%2fx host=127.0.0.1:25590 origin=- 1ms",
+   "/./foo/x": "200 <script type=\"module\" src=\"/@vite/client\"></script>\n<h1>hi</h1><script type=\"module\" src=\" 4ms",
+   "/hang (4 s)": "timeout  4001ms",
+   "POST /dead": "502  3ms",
+   "client_abort_seen_by_target": true,
+   "ws /dead": "(still open, no response) 2502ms",
+   "ws /foo (http target, no ws:true)": "(still open, no response) 2503ms",
+   "ws /hang": "(still open, no response) 2503ms",
+   "logs": [
+    "[error] http proxy error: /dead/x",
+    "[error] http proxy error: /noscheme/x",
+    "[error] http proxy error: /notarget/x",
+    "[error] http proxy error: /dead/x"
+   ],
+   "alive_after": 200,
+   "cfg bad_regex": {
+    "threw": "SyntaxError: Invalid regular expression: /^(/: Unterminated group"
+   },
+   "cfg empty_key": {
+    "/": "200 T2 /",
+    "/api/x": "200 T2 /api/x",
+    "/src/main.js": "200 T2 /src/main.js",
+    "/@vite/client": "200 T2 /@vite/client",
+    "/index.html": "200 T2 /index.html",
+    "logs": []
+   },
+   "cfg no_slash_key": {
+    "/": "200 <script type=\"module\" sr",
+    "/api/x": "200 <script type=\"module\" sr",
+    "/src/main.js": "200 export const a = 1  //# ",
+    "/@vite/client": "200 import \"/@fs/tmp/vite-wo",
+    "/index.html": "200 <script type=\"module\" sr",
+    "logs": []
+   },
+   "cfg root_key": {
+    "/": "200 T2 /",
+    "/api/x": "200 T2 /api/x",
+    "/src/main.js": "200 T2 /src/main.js",
+    "/@vite/client": "200 T2 /@vite/client",
+    "/index.html": "200 T2 /index.html",
+    "logs": []
+   },
+   "cfg catch_all_regex": {
+    "/": "200 T2 /",
+    "/api/x": "200 T2 /api/x",
+    "/src/main.js": "200 T2 /src/main.js",
+    "/@vite/client": "200 T2 /@vite/client",
+    "/index.html": "200 T2 /index.html",
+    "logs": []
+   },
+   "cfg string_value": {
+    "/": "200 <script type=\"module\" sr",
+    "/api/x": "200 <script type=\"module\" sr",
+    "/src/main.js": "200 export const a = 1  //# ",
+    "/@vite/client": "200 import \"/@fs/tmp/vite-wo",
+    "/index.html": "200 <script type=\"module\" sr",
+    "logs": []
+   },
+   "cfg array_value": {
+    "/": "200 <script type=\"module\" sr",
+    "/api/x": "200 <script type=\"module\" sr",
+    "/src/main.js": "200 export const a = 1  //# ",
+    "/@vite/client": "200 import \"/@fs/tmp/vite-wo",
+    "/index.html": "200 <script type=\"module\" sr",
+    "logs": []
+   }
+  },
+  "ms": 24910
+ },
+ "proxy_times": {
+  "result": {
+   "proxyTimeout 200": {
+    "hang": "502 205ms",
+    "ok": "502 203ms",
+    "logs": [
+     "[error] http proxy error: /hang/x | Error: socket hang up"
+    ]
+   },
+   "proxyTimeout 0": {
+    "hang": "timeout 2501ms",
+    "ok": "200 303ms",
+    "logs": []
+   },
+   "proxyTimeout -1": {
+    "result": {
+     "hang": "timeout 2504ms",
+     "ok": "timeout 2503ms",
+     "logs": []
+    },
+    "uncaught": [
+     "(rejection) RangeError: The value of \"msecs\" is out of range. It must be a non-negative finite number. Received -1",
+     "(rejection) RangeError: The value of \"msecs\" is out of range. It must be a non-negative finite number. Received -1"
+    ]
+   },
+   "proxyTimeout 2^31": {
+    "hang": "timeout 2501ms",
+    "ok": "200 305ms",
+    "logs": []
+   },
+   "proxyTimeout Infinity": {
+    "result": {
+     "hang": "timeout 2503ms",
+     "ok": "timeout 2502ms",
+     "logs": []
+    },
+    "uncaught": [
+     "(rejection) RangeError: The value of \"msecs\" is out of range. It must be a non-negative finite number. Received Infinity",
+     "(rejection) RangeError: The value of \"msecs\" is out of range. It must be a non-negative finite number. Received Infinity"
+    ]
+   },
+   "proxyTimeout NaN": {
+    "hang": "timeout 2505ms",
+    "ok": "200 305ms",
+    "logs": []
+   },
+   "timeout 200": {
+    "hang": "ECONNRESET 203ms",
+    "ok": "ECONNRESET 202ms",
+    "logs": []
+   },
+   "timeout -1": {
+    "result": {
+     "hang": "timeout 2503ms",
+     "ok": "timeout 2505ms",
+     "logs": []
+    },
+    "uncaught": [
+     "(rejection) RangeError: The value of \"msecs\" is out of range. It must be a non-negative finite number. Received -1",
+     "(rejection) RangeError: The value of \"msecs\" is out of range. It must be a non-negative finite number. Received -1"
+    ]
+   },
+   "timeout 2^31": {
+    "hang": "timeout 2502ms",
+    "ok": "200 305ms",
+    "logs": []
+   },
+   "timeout \"200\"": {
+    "result": {
+     "hang": "timeout 2502ms",
+     "ok": "timeout 2502ms",
+     "logs": []
+    },
+    "uncaught": [
+     "(rejection) TypeError: The \"msecs\" argument must be of type number. Received type string ('200')",
+     "(rejection) TypeError: The \"msecs\" argument must be of type number. Received type string ('200')"
+    ]
+   }
+  },
+  "ms": 32161
+ },
+ "preview": {
+  "result": {
+   "port_when_only_server_port_set": 4173,
+   "addr": "127.0.0.1",
+   "/": "200 <h1>dist</h1> x-test=server-cfg acao=*",
+   "/.env": "200 LEAK x-test=server-cfg acao=*",
+   "/.git/config": "200 LEAK x-test=server-cfg acao=*",
+   "/.hidden": "200 LEAK x-test=server-cfg acao=*",
+   "/assets/a.js": "200 export default 1 x-test=server-cfg acao=*",
+   "/nope": "200 <h1>dist</h1> x-test=server-cfg acao=*",
+   "/api/x": "200 T /api/x x-test=- acao=*",
+   "/../index.html": "404  x-test=- acao=*",
+   "/%2e%2e/src/main.js": "200 <h1>dist</h1> x-test=server-cfg acao=*",
+   "/..%2fsrc/main.js": "200 <h1>dist</h1> x-test=server-cfg acao=*",
+   "Host evil.com": 200,
+   "Host other.com": 403,
+   "cors_evil": "*",
+   "preview.proxy {} then /api": "200 <h1>dist</h1>",
+   "preview env var host": 200,
+   "no_dist": 404,
+   "empty_dist": 404,
+   "preview_mode": {
+    "mode": "production",
+    "isProduction": false,
+    "NODE_ENV": "development"
+   },
+   "logs": []
+  },
+  "ms": 46
+ },
+ "resolved": {
+  "result": {
+   "sync_hmr_only": {
+    "hmr": {
+     "port": 1111,
+     "timeout": 5
+    },
+    "ws": {
+     "port": 1111,
+     "timeout": 5
+    }
+   },
+   "sync_ws_only": {
+    "hmr": {
+     "port": 2222
+    },
+    "ws": {
+     "port": 2222
+    }
+   },
+   "sync_both": {
+    "hmr": {
+     "port": 2222,
+     "host": "h1",
+     "path": "/p"
+    },
+    "ws": {
+     "port": 2222,
+     "path": "/p",
+     "host": "h1"
+    }
+   },
+   "hmr_false_ws_obj": {
+    "hmr": false,
+    "ws": {
+     "port": 2222
+    }
+   },
+   "ws_false_hmr_obj": {
+    "hmr": {
+     "port": 1111
+    },
+    "ws": false
+   },
+   "hmr \"x\"": {
+    "hmr": {
+     "0": "x"
+    },
+    "ws": {}
+   },
+   "ws \"x\"": {
+    "hmr": {},
+    "ws": {
+     "0": "x"
+    }
+   },
+   "hmr 5": {
+    "hmr": {},
+    "ws": {}
+   },
+   "ws 5": {
+    "hmr": {},
+    "ws": {}
+   },
+   "hmr true": {
+    "hmr": {},
+    "ws": {}
+   },
+   "ws true": {
+    "hmr": {},
+    "ws": {}
+   },
+   "agent_env_keys_present": [
+    "CLAUDE_CODE_*",
+    "AI_AGENT",
+    "CLAUDE_PID",
+    "CLAUDE_AUTO_BACKGROUND_TASKS",
+    "CLAUDE_AFTER_LAST_COMPACT",
+    "CLAUDE_EFFORT",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
+    "CLAUDECODE",
+    "CLAUDE_ENABLE_STREAM_WATCHDOG",
+    "CLAUDE_ADDITIONAL_DIRECTORIES"
+   ],
+   "forwardConsole_default_here": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": [
+     "error",
+     "warn"
+    ]
+   },
+   "forwardConsole_default_without_agent_env": {
+    "enabled": false,
+    "unhandledErrors": false,
+    "logLevels": []
+   },
+   "forwardConsole_AI_AGENT_only": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": [
+     "error",
+     "warn"
+    ]
+   },
+   "forwardConsole true": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": [
+     "error",
+     "warn"
+    ]
+   },
+   "forwardConsole false": {
+    "enabled": false,
+    "unhandledErrors": false,
+    "logLevels": []
+   },
+   "forwardConsole { logLevels: [] }": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": []
+   },
+   "forwardConsole { logLevels: [\"trace\"] }": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": [
+     "trace"
+    ]
+   },
+   "forwardConsole { logLevels: \"error\" }": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": "error"
+   },
+   "forwardConsole { unhandledErrors: false }": {
+    "enabled": false,
+    "unhandledErrors": false,
+    "logLevels": []
+   },
+   "forwardConsole \"yes\"": {
+    "enabled": true,
+    "unhandledErrors": true,
+    "logLevels": []
+   },
+   "forwardConsole_with_ws_false": {
+    "fc": {
+     "enabled": true,
+     "unhandledErrors": true,
+     "logLevels": [
+      "error",
+      "warn"
+     ]
+    },
+    "ws": false
+   },
+   "watch null": null,
+   "watch true": true,
+   "watch false": false,
+   "watch []": [],
+   "watch { ignored: [\"**/x/**\"] }": {
+    "ignored": [
+     "**/x/**"
+    ]
+   },
+   "watch { bogus: 1 }": {
+    "bogus": 1
+   },
+   "watch { usePolling: true, interval: -5 }": {
+    "usePolling": true,
+    "interval": -5
+   },
+   "middlewareMode true": true,
+   "middlewareMode \"ssr\"": "ssr",
+   "middlewareMode \"html\"": "html",
+   "middlewareMode {}": {},
+   "middlewareMode { server: 1 }": {
+    "server": 1
+   },
+   "open \"/x\"": "/x",
+   "open \"http://example.com/y\"": "http://example.com/y",
+   "open \"x\"": "x",
+   "open 5": 5,
+   "open true": true,
+   "origin \"http://127.0.0.1:8080\"": "http://127.0.0.1:8080",
+   "origin \"127.0.0.1:8080\"": "127.0.0.1:8080",
+   "origin \"http://127.0.0.1:8080/\"": "http://127.0.0.1:8080",
+   "origin \"http://127.0.0.1:8080/base\"": "http://127.0.0.1:8080/base",
+   "warmup.clientFiles \"./src/main.js\"": {
+    "clientFiles": "./src/main.js",
+    "ssrFiles": []
+   },
+   "warmup.clientFiles [\"/abs/x.js\"]": {
+    "clientFiles": [
+     "/abs/x.js"
+    ],
+    "ssrFiles": []
+   },
+   "warmup.clientFiles [\"{bad\"]": {
+    "clientFiles": [
+     "{bad"
+    ],
+    "ssrFiles": []
+   },
+   "fs.strict \"extended\"": "extended",
+   "fs.strict \"strict\"": "strict",
+   "fs.strict \"false\"": "false",
+   "fs.strict 0": 0,
+   "deny_default": [
+    ".env",
+    ".env.*",
+    "*.{crt,pem,key,p12,pfx,cer,der}",
+    ".npmrc",
+    ".yarnrc.yml",
+    "**/.git/**"
+   ],
+   "preview_defaults": {
+    "port": 4173,
+    "strictPort": true,
+    "host": "0.0.0.0",
+    "allowedHosts": [
+     "a.test",
+     "0.0.0.0",
+     "0.0.0.0",
+     "0.0.0.0",
+     "0.0.0.0"
+    ],
+    "open": "/s",
+    "proxy": {
+     "/x": "http://y"
+    },
+    "cors": true,
+    "headers": {
+     "A": "1"
+    }
+   }
+  },
+  "ms": 104
+ },
+ "open_warmup_mw": {
+  "result": {
+   "open true": {
+    "opened": "http://localhost:25700/\nhttp://localhost:25700/",
+    "logs": []
+   },
+   "open \"/docs/index.html\"": {
+    "opened": "http://localhost:25700/docs/index.html\nhttp://localhost:25700/docs/index.html",
+    "logs": []
+   },
+   "open \"docs\"": {
+    "opened": "http://localhost:25700/docs\nhttp://localhost:25700/docs",
+    "logs": []
+   },
+   "open \"http://example.com/y\"": {
+    "opened": "http://example.com/y\nhttp://example.com/y",
+    "logs": []
+   },
+   "open \"//evil.com/z\"": {
+    "opened": "http://evil.com/z\nhttp://evil.com/z",
+    "logs": []
+   },
+   "open 5": {
+    "opened": "http://localhost:25700/\nhttp://localhost:25700/",
+    "logs": []
+   },
+   "open \"\"": {
+    "opened": "http://localhost:25700/",
+    "logs": []
+   },
+   "open_missing_browser": {
+    "serverStillServes": 200,
+    "logs": [
+     "[error] Error: spawn /no/such/browser ENOENT\n    at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n    at onErrorNT (node:internal/child_proce",
+     "[error] Error: spawn /no/such/browser ENOENT\n    at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n    at onErrorNT (node:internal/child_proce"
+    ]
+   },
+   "warmup_missing": {
+    "status": 200,
+    "logs": [
+     "[error] Pre-transform error: Failed to load url /src/nope.js (resolved id: /src/nope.js). Does the file exist?"
+    ]
+   },
+   "warmup_syntax_error": {
+    "status": 200,
+    "logs": [
+     "[error] Pre-transform error: Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension"
+    ]
+   },
+   "warmup_slow_plugin": {
+    "listenedAtMs": 8,
+    "warmupTransformDoneAtMs": 1513
+   },
+   "warmup_outside_root": {
+    "logs": [
+     "[info] Re-optimizing dependencies because vite config has changed"
+    ]
+   },
+   "mw_listen": {
+    "httpServer": null,
+    "listen": {
+     "threw": "Error: Cannot call server.listen in middleware mode."
+    },
+    "wsPortGuess": "24678 open",
+    "logs": []
+   },
+   "mw_two_servers_ws_port": {
+    "secondCreated": true,
+    "logsA": [],
+    "logsB": [
+     "[error] WebSocket server error: Port 24678 is already in use"
+    ]
+   }
+  },
+  "ms": 10092
+ }
+}

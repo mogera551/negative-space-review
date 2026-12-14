@@ -1,0 +1,68 @@
+P1 after frame 1	{"interim":"こん","transcript":"","confidence":0,"segments":[],"speakers":0,"error":null,"recognizing":true}
+P1 after frame 2	{"interim":"","transcript":"","confidence":0,"segments":["\"\"@0"],"speakers":1,"error":null,"recognizing":true}
+P1 after frame 3	{"interim":"","transcript":"こんにちは","confidence":0.95,"segments":["\"\"@0","\"こんにちは\"@0.95"],"speakers":2,"error":null,"recognizing":true}
+P1 after frame 4	{"interim":"","transcript":"こんにちは","confidence":0,"segments":["\"\"@0","\"こんにちは\"@0.95","\"\"@0"],"speakers":3,"error":null,"recognizing":true}
+P1 error events	[null,null]
+P2 s command (1)	"s LSB16K -a-general noInputTimeout=1 recognitionTimeout=1 profileId=\"p\" segmenterProperties=\"useDiarizer=1\" profileWords=\"a b\" keepFillerToken=1 resultUpdatedInterval=\"100 maxDecodingTime=1\" segmenterProperties=\"x=1 \"y\"\" authorization=TEST-APPKEY"
+P2 s command (2)	"s lsb16k -a-general\ns second profileWords=\"[object Object]\" resultUpdatedInterval=-5.5 segmenterProperties=x authorization=TEST-APPKEY"
+P2 errors	[null,null,null]
+P3a 1.5s after the audio channel closed	{"recognizing":true,"connected":true,"error":null,"upstreamOpen":true,"controlState":1,"sessionCount":1}
+P3b 1.5s after the control channel closed	{"audioReadyState":1,"upstreamOpen":false,"sendThrew":"no","serverAudioSockStates":[3,1],"sessionCount":1}
+P4 old audio socket after restart	{"tokensDiffer":true,"oldSocketState":1,"session2Frames":1,"session1Frames":1}
+P4 two sockets with one token	{"accepted":[true,true,true],"session2Frames":5}
+P4 reaped token	{"accepted":[true,true,true,false],"staleState":3}
+P5a audio channel refused by the server	{"recognizing":true,"error":null,"errors":[null,null],"produced":74,"upstreamFrames":0,"upstreamOpen":true,"audioWsState":3,"dataPlaneLive":true}
+P5b audio socket state when the mic was armed	{"stateAtArm":0}
+P5b frames that reached AmiVoice of 10	{"upstreamFrames":5,"errors":[null,null]}
+P6 1.5s after the control channel dropped	{"recognizing":true,"connected":true,"error":null,"errors":[null,null],"dataPlaneLive":true,"audioWsState":1,"upstreamOpen":false,"micStillProducing":true}
+P6 start() again without re-inserting	{"second":"resolved after 20ms","error":null,"recognizing":true,"upstreamConns":1}
+P6 stop() after the drop	{"stopped":"resolved after 20ms","error":"Error/WC_BINDABLE_TERMINAL_FAILURE:Transport closed","recognizing":true,"dataPlaneLive":false}
+P6 start() after stop()	{"third":"resolved after 20ms","error":"Error/WC_BINDABLE_TERMINAL_FAILURE:Transport closed","recognizing":true,"upstreamConns":1,"errors":[null,null,"Error/WC_BINDABLE_TERMINAL_FAILURE:Transport closed","Error/WC_BINDABLE_TERMINAL_FAILURE:Transport closed"]}
+P6 start() after re-inserting the element	{"fourth":"resolved after 40ms","error":null,"recognizing":true,"upstreamConns":2}
+P7a reset during recognizeFile	{"loadingAfterReset":true,"afterStart":{"startResult":null,"recognizing":false,"error":null,"loading":true},"fileResult":[],"tookMs":586,"segments":[],"error":null,"loadingAtEnd":false,"pollsOfJob":12,"errorEvents":[null,null,null]}
+P7b realtime session stopped during recognizeFile	{"fileResult":[],"segments":["こんにちは"],"transcript":"こんにちは","error":null,"errorEvents":[null,null,null],"loading":false}
+P7b2 job completed during a live session	{"fileResult":["file-job3"],"interimAfter":"","transcript":"file-job3","recognizing":true,"loading":false}
+P7b2 after stop	{"transcript":"file-job3こんにちは","segments":["file-job3","こんにちは"]}
+P7c two concurrent jobs	{"mid":{"loadingAfterFast":false,"startAccepted":true,"startResult":null},"r2":["file-job5"],"r1":["file-job4"],"segments":["file-job5","file-job4"],"transcript":"file-job5file-job4","loading":false}
+P7d the d parameter of file mode	{"d":"-a-general profileId=p1 keepFillerToken=1 loggingOptOut=False loggingOptOut=True"}
+P8 after abort()	{"interim":"こん","recognizing":false,"transcript":""}
+P8 after an upstream drop	{"interim":"こん","recognizing":false,"error":"AmiVoiceError/upstream:AmiVoice connection lost mid-session"}
+P8 right after the next start()	{"interim":"こん","recognizing":true,"error":null,"token":"string"}
+P8 after the graceful stop()	{"interim":"","transcript":"こんにちは"}
+P9 control-channel bytes received by the browser	{"finals":300,"bytesOfOneSegment":1131,"cumulativeBytesAt":{"1":1469,"10":72014,"100":6515543,"200":25934093,"300":58262643},"lastThreeMessageSizes":[341267,34475,11448],"transcriptChars":11400}
+P10 tail frames vs stop (12 runs)	[{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]},{"sent":23,"reached":23,"afterE":6,"errors":[null,null]}]
+P11 no-data timeout (e timeout occurred, then close)	{"errorEvents":[null,null,"fatal:timeout occurred","upstream:AmiVoice connection lost mid-session"],"finalError":"AmiVoiceError/upstream:AmiVoice connection lost mid-session","recognizing":false}
+P12 p error answered to every frame (50 failing frames)	{"errorEventCount":50,"sample":"fatal:can't feed audio data to recognizer server","recognizing":true,"upstreamOpen":true,"logRecords":50}
+P14 Shell-raised error (unsupported codec), then reset()	{"afterStart":null,"afterReset":null,"upstreamConns":0,"errors":["AmiVoiceError/unsupported-format:codec \"MULAW\" is not encodable by the browser data plane; v1 supports LSB16K",null,null]}
+P14 then a successful start()	{"error":null,"recognizing":true}
+P15 start() while a session is live (Shell)	{"second":"resolved after 21ms","error":null,"errors":[],"upstreamConns":1}
+P15 stop() with no session, twice	{"error":null,"errors":[]}
+P14 mic permission denied, then reset()	{"afterStart":"NotAllowedError/undefined:Permission denied","afterReset":null,"recognizing":false,"upstreamOpen":[false,false]}
+P17 1s into a mint that never answers	{"loading":true,"recognizing":false,"error":null,"issueRequests":1}
+P17 stop(), then start() again	{"stopState":"resolved after 20ms","second":"pending after 2004ms","loading":true,"recognizing":false,"error":null,"errors":[null],"issueRequests":1,"armed":0}
+P17 when the first start() settled	{"firstState":"resolved after 26686ms","sinceStartMs":30311,"loading":false,"error":"SyntaxError/undefined:TypeError: Invalid URL","errors":[null,"TimeoutError/WC_BINDABLE_TIMEOUT:RemoteCoreProxy: invoke(\"start\") timed out after 30000ms",null,"SyntaxError/undefined:TypeError: Invalid URL"],"issueRequests":1}
+P17 start() after that	{"third":"resolved after 20ms","loading":false,"error":"SyntaxError/undefined:TypeError: Invalid URL","issueRequests":1,"errors":[null,"TimeoutError/WC_BINDABLE_TIMEOUT:RemoteCoreProxy: invoke(\"start\") timed out after 30000ms",null,"SyntaxError/undefined:TypeError: Invalid URL",null,"SyntaxError/undefined:TypeError: Invalid URL"]}
+P17 the server-side Core	{"loading":true,"recognizing":false}
+P18 1s after the control channel dropped (direct)	{"recognizing":true,"interim":"こん","error":null,"errors":[null],"upstreamOpen":true,"upstreamFrames":1,"sCommand":"s LSB16K -a-general authorization=<…>"}
+P18 stop(), then start() again	{"again":"resolved after 20ms","recognizing":false,"error":"Error/WC_BINDABLE_TERMINAL_FAILURE:Transport closed","transcript":"こんにちは"}
+Q1 a text frame sent on the audio channel	{"upstreamFrames":1,"sizes":[20]}
+Q1 then a 3-byte and an empty binary frame	{"upstreamFrames":3,"sizes":[20,4,1]}
+Q2a unsupported codec, start() before the initial sync	{"rightAfterStart":"AmiVoiceError/unsupported-format:codec \"MULAW\" is not encodable by the browser data plane; v1 supports LSB16K","after400ms":null,"errors":["AmiVoiceError/unsupported-format:codec \"MULAW\" is not encodable by the browser data plane; v1 supports LSB16K",null],"upstreamConns":0}
+Q2b unsupported codec, start() after the initial sync	{"rightAfterStart":"AmiVoiceError/unsupported-format:codec \"MULAW\" is not encodable by the browser data plane; v1 supports LSB16K","after400ms":"AmiVoiceError/unsupported-format:codec \"MULAW\" is not encodable by the browser data plane; v1 supports LSB16K","errors":[null,"AmiVoiceError/unsupported-format:codec \"MULAW\" is not encodable by the browser data plane; v1 supports LSB16K"],"upstreamConns":0}
+Q3 noLog=true set right before start()	{"logConns":0,"noLogConns":1}
+Q3 noLog='false' (string)	{"logConns":0,"noLogConns":2}
+Q3 engine attribute set / removed / property null	{"set":"s LSB16K -a-medical authorization=<…>","attributeRemoved":"s LSB16K -a-medical authorization=<…>","propertyNull":"s LSB16K -a-general authorization=<…>","level":0}
+Q4 2s in	{"state":"pending","error":null,"recognizing":false,"dataPlaneLive":true}
+Q4 when start() settled	{"state":"resolved","afterMs":30399,"error":"Error/WC_BINDABLE_SYNC_TIMEOUT:RemoteCoreProxy: the producer did not answer the sync request within syncTimeoutMs=30000ms","errors":["Error/WC_BINDABLE_SYNC_TIMEOUT:RemoteCoreProxy: the producer did not answer the sync request within syncTimeoutMs=30000ms"],"dataPlaneLive":false}
+Q4 start() again	{"state2":"resolved","afterMs":402,"error":"Error/WC_BINDABLE_TERMINAL_FAILURE:RemoteCoreProxy: transport in terminal state","errors":["Error/WC_BINDABLE_SYNC_TIMEOUT:RemoteCoreProxy: the producer did not answer the sync request within syncTimeoutMs=30000ms","Error/WC_BINDABLE_TERMINAL_FAILURE:RemoteCoreProxy: transport in terminal state"]}
+E1 actual sample rate of the stream labelled LSB16K	[{"captureRate":48000,"framesPerSecond":375,"bytesPerFrame":86,"samplesPerSecondSent":16125,"declared":16000,"driftPercent":0.78},{"captureRate":44100,"framesPerSecond":345,"bytesPerFrame":92,"samplesPerSecondSent":15848,"declared":16000,"driftPercent":-0.95},{"captureRate":32000,"framesPerSecond":250,"bytesPerFrame":128,"samplesPerSecondSent":16000,"declared":16000,"driftPercent":0},{"captureRate":22050,"framesPerSecond":172,"bytesPerFrame":186,"samplesPerSecondSent":16021,"declared":16000,"driftPercent":0.13},{"captureRate":16000,"framesPerSecond":125,"bytesPerFrame":256,"samplesPerSecondSent":16000,"declared":16000,"driftPercent":0},{"captureRate":96000,"framesPerSecond":750,"bytesPerFrame":42,"samplesPerSecondSent":15750,"declared":16000,"driftPercent":-1.56}]
+E2 100 worklet frames at an 8 kHz AudioContext	{"framesDelivered":0,"levelCalls":100,"errorCalls":100,"sample":"[@csbc-dev/ami-voice] cannot upsample 8000Hz to 16000Hz; capture at >= 16000Hz","tracksStopped":0}
+start node=v22.23.5 undici=6.29.1
+pending after 60s
+pending after 120s
+pending after 180s
+pending after 240s
+pending after 300s
+rejected after 300824ms: TypeError: fetch failed; cause=HeadersTimeoutError: Headers Timeout Error code=UND_ERR_HEADERS_TIMEOUT
+S-14 inserted=true	{"before":{"started":"ok","recognizing":true,"error":null,"dataPlaneLive":true},"afterDrop":{"recognizing":false,"error":"AmiVoiceError/upstream:AmiVoice connection lost mid-session","dataPlaneLive":false,"micStillProducing":true,"audioWsState":null}}
+S-14 inserted=false	{"before":{"started":"ok","recognizing":true,"error":null,"dataPlaneLive":true},"afterDrop":{"recognizing":false,"error":"AmiVoiceError/upstream:AmiVoice connection lost mid-session","dataPlaneLive":true,"micStillProducing":true,"audioWsState":1}}

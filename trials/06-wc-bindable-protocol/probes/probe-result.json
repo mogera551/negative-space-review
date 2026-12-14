@@ -1,0 +1,263 @@
+{
+  "F-13": [
+    {
+      "timeoutMs": 2147483647,
+      "r": "still pending after 300ms"
+    },
+    {
+      "timeoutMs": 2147483648,
+      "r": {
+        "rejectedAfterMs": 2,
+        "name": "TimeoutError",
+        "code": "WC_BINDABLE_TIMEOUT",
+        "message": "RemoteCoreProxy: invoke(\"run\") timed out after 2147483648ms"
+      }
+    },
+    {
+      "timeoutMs": 3000000000,
+      "r": {
+        "rejectedAfterMs": 1,
+        "name": "TimeoutError",
+        "code": "WC_BINDABLE_TIMEOUT",
+        "message": "RemoteCoreProxy: invoke(\"run\") timed out after 3000000000ms"
+      }
+    },
+    {
+      "timeoutMs": 1000000000000,
+      "r": {
+        "rejectedAfterMs": 2,
+        "name": "TimeoutError",
+        "code": "WC_BINDABLE_TIMEOUT",
+        "message": "RemoteCoreProxy: invoke(\"run\") timed out after 1000000000000ms"
+      }
+    }
+  ],
+  "F-14": "still pending after 300ms",
+  "F-15": [
+    [
+      "options=null",
+      "pending (accepted)"
+    ],
+    [
+      "options='x'",
+      "pending (accepted)"
+    ],
+    [
+      "options=42",
+      "pending (accepted)"
+    ]
+  ],
+  "F-16": [
+    [
+      "signal={aborted:false}",
+      {
+        "rejected": {
+          "name": "TypeError",
+          "message": "signal.addEventListener is not a function"
+        }
+      }
+    ],
+    [
+      "signal={aborted:true}",
+      {
+        "rejected": {
+          "name": "AbortError",
+          "code": "WC_BINDABLE_ABORTED",
+          "message": "RemoteCoreProxy: invoke(\"run\") was aborted"
+        }
+      }
+    ],
+    [
+      "signal='x'",
+      {
+        "rejected": {
+          "name": "TypeError",
+          "message": "signal.addEventListener is not a function"
+        }
+      }
+    ]
+  ],
+  "F-16 pendingAfter": 3,
+  "F-58 F-59": {
+    "inBeforeSync": false,
+    "assignInputBeforeSync": "no throw; sent=[\"sync\"]",
+    "sentAfterSync": [
+      "{\"type\":\"sync\"}",
+      "{\"type\":\"set\",\"name\":\"inp\",\"value\":5}"
+    ],
+    "assignProperty": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: declared property \"value\" is read-only; only wcBindable.inputs are assignable"
+    },
+    "assignUnknown": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: cannot assign to undeclared property \"unknownName\""
+    },
+    "assignInputUndefined": {
+      "name": "Error",
+      "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+      "message": "RemoteCoreProxy: set(\"inp\") value is undefined, which cannot be sent; assign null to reset the input"
+    }
+  },
+  "F-62": [
+    "{\"type\":\"set\",\"name\":\"inp\",\"value\":{\"a\":1},\"id\":\"ad9b8361-7caf-4ef6-811e-8ab356456171\"}"
+  ],
+  "V-07": {
+    "cacheIsSameObjectAsDelivered": true,
+    "cacheIsSameObjectAsTransportGave": true,
+    "cacheAfterListenerMutation": "{\"nested\":{\"n\":1},\"mutatedByListener\":true}"
+  },
+  "W-12": {
+    "sync-event": {
+      "wire": [
+        "c>s set",
+        "s>c update",
+        "s>c return"
+      ],
+      "proxyValueWhenAckResolved": "from-inp:1",
+      "proxyValueLater": "from-inp:1"
+    },
+    "async-event": {
+      "wire": [
+        "c>s set",
+        "s>c return",
+        "s>c update"
+      ],
+      "proxyValueWhenAckResolved": "from-inp:1",
+      "proxyValueLater": "from-inp:1"
+    }
+  },
+  "V-16": {
+    "setThrew": {
+      "name": "Error",
+      "code": "WC_BINDABLE_TERMINAL_FAILURE",
+      "message": "RemoteCoreProxy: transport send failed: socket gone"
+    },
+    "afterStaleClose": "still pending (stale close ignored)",
+    "valueAfter": "v1"
+  },
+  "F-50": {
+    "reconnectWithClosedTransport": "accepted",
+    "sentOnOld": [
+      "sync",
+      "cmd",
+      "sync"
+    ],
+    "callAfter": "pending (queued behind a sync that the dead transport will never answer; ends by syncTimeoutMs)"
+  },
+  "F-73 F-72": {
+    "maxPreSyncQueue=0": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: maxPreSyncQueue must be a positive integer or omitted"
+    },
+    "maxPreSyncQueue=-1": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: maxPreSyncQueue must be a positive integer or omitted"
+    },
+    "maxPreSyncQueue=1.5": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: maxPreSyncQueue must be a positive integer or omitted"
+    },
+    "maxPreSyncQueue=Infinity": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: maxPreSyncQueue must be a positive integer or omitted"
+    },
+    "maxPendingInvocations=Infinity": "accepted",
+    "syncTimeoutMs=0": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: syncTimeoutMs must be a positive finite number or omitted"
+    },
+    "syncTimeoutMs=Infinity": {
+      "name": "Error",
+      "message": "RemoteCoreProxy: syncTimeoutMs must be a positive finite number or omitted"
+    }
+  },
+  "S-16": {
+    "toJsonValueArray": {
+      "ok": false,
+      "reason": "value is an object whose prototype is not this realm's Object.prototype / Array.prototype",
+      "resourceLimit": false
+    },
+    "toJsonValueObject": {
+      "ok": false,
+      "reason": "value is an object whose prototype is not this realm's Object.prototype / Array.prototype, expected a plain object or array",
+      "resourceLimit": false
+    },
+    "setCrossRealmArray": {
+      "name": "Error",
+      "code": "WC_BINDABLE_INVALID_JSON_VALUE",
+      "message": "RemoteCoreProxy: set(\"inp\") value is not a JsonValue: value is an object whose prototype is not this realm's Object.prototype / Array.prototype"
+    }
+  },
+  "producer": {
+    "S-09 throw message length for a 300,000-char name": 130,
+    "S-09 frame bytes": 250,
+    "F-06 thenable whose then getter throws": [
+      {
+        "type": "throw",
+        "error": {
+          "name": "Error",
+          "message": "then getter threw"
+        }
+      }
+    ],
+    "W-18 after 3 never-settling commands (maxPendingCalls=3)": [
+      {
+        "type": "throw",
+        "id": "s3",
+        "code": "WCB_REMOTE_SHELL_PENDING_LIMIT"
+      },
+      {
+        "type": "throw",
+        "id": "ok",
+        "code": "WCB_REMOTE_SHELL_PENDING_LIMIT"
+      }
+    ]
+  },
+  "ws": {
+    "afterHandshake": {
+      "proxyValue": "v0",
+      "seen": [
+        "v0"
+      ]
+    },
+    "F-36": {
+      "coreValueLength": 1200000,
+      "proxyValueAfterOversizedUpdate": "v0",
+      "proxyEqualsCore": false,
+      "proxyState": "invoke resolved (proxy is Active): 1",
+      "clientLogs": [
+        "warn: WebSocketClientTransport: dropping inbound frame of 1200043 bytes; exceeds maxFrameBytes=1048576 (configurable via constructor options). Per SPEC-exte"
+      ],
+      "serverLogs": [],
+      "seen": [
+        "v0"
+      ]
+    },
+    "F-35 second consumer while the value is 1.2 MB": {
+      "call": {
+        "afterMs": 601,
+        "name": "Error",
+        "code": "WC_BINDABLE_SYNC_TIMEOUT",
+        "message": "RemoteCoreProxy: the producer did not answer the sync request within syncTimeoutMs=600ms"
+      },
+      "inProxy": false,
+      "logs": [
+        "warn: WebSocketClientTransport: dropping inbound frame of 1200255 bytes; exceeds maxFrameBytes=1048576 (configurable via constructor options). Per SPEC-exte"
+      ]
+    },
+    "F-36 next small update": {
+      "proxyValue": "small"
+    },
+    "F-69": {
+      "clientSocketReadyStateAfterDispose": 1,
+      "serverSocketReadyState": 1,
+      "shellDisposed": false,
+      "updatesSentByShellAfterConsumerDispose": 2,
+      "framesArrivingAtClientSocketAfterDispose": 2
+    },
+    "F-69 after the app closes the socket": {
+      "shellDisposed": true
+    }
+  }
+}

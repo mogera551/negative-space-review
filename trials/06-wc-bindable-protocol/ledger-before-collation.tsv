@@ -1,0 +1,173 @@
+ID	出どころ	場所	ずらした条件	固定時の分類	固定時の根拠または問い
+F-01	自由	Methods set	一時的な障害の最中に set	根拠あり	黙って落ちうる。投げない(Methods、Transport lifecycle vocabulary)
+F-02	自由	Methods set	値が undefined	根拠あり	INVALID_JSON_VALUE を同期で投げ、何も送らない(Call-site JsonValue validation)
+F-03	自由	Methods setWithAck	setter が非同期の後処理を持つ	根拠あり	代入が走った時点で ack。後処理は待たない
+F-04	自由	setWithAck end-to-end	代入が同期で投げる	根拠あり	同じ id の throw
+F-05	自由	invoke end-to-end	宣言済みだが Core にメソッドがない	根拠あり	REMOTE_THROW
+F-06	自由	Applier A3	戻り値が thenable で、then の読み取りや呼び出しが投げる	黙っている	thenable は採用するとあるが、then の取得が投げた場合の扱いがない。throw にするのか、ハンドラーの外へ出るのか
+F-07	自由	invoke end-to-end	戻り値が JsonValue でない	根拠あり	INVALID_RETURN_VALUE の throw。変換しない
+F-08	自由	Error envelope	投げられた値が Error でない	根拠あり	NonErrorThrow に正規化
+F-09	自由	Error envelope	error.name の getter が投げる	根拠あり	読み取りごと保護し、既定値にする
+F-10	自由	Error envelope A	アプリの error.code が WC_BINDABLE_ で始まる	根拠あり	REMOTE_THROW に置き換える
+F-11	自由	Error envelope B	throw の code が consumer 専用のコード(TIMEOUT など)	根拠あり	REMOTE_THROW として出す
+F-12	自由	AckOptions	timeoutMs が負、NaN、数でない	根拠あり	既に拒否された Promise、INVALID_ACK_OPTIONS
+F-13	自由	AckOptions	timeoutMs が有限だが巨大(タイマーの上限 2^31-1 ms を超える)	根拠あり	有限で非負なら有効で、時間は呼び出しから数える。上限は書かれていないので、その時間だけ待つはず
+F-14	自由	Message types c→s	syncTimeoutMs が有限だが巨大(タイマーの上限を超える)	根拠あり	正の有限数なら有効。上限はない
+F-15	自由	AckOptions	options が null やオブジェクトでない	黙っている	options は省略可とあるだけ。null や文字列を渡したときの扱いがない
+F-16	自由	AckOptions	signal が AbortSignal でない(aborted を持つ普通のオブジェクト)	黙っている	型が違う signal の扱いがない
+F-17	自由	AckOptions	abort と timeout が同じ時点で起きる	黙っている	どちらのコードで拒否するかがない(先に起きたほう、としか読めない)
+F-18	自由	AckOptions	timeout や abort の後に遅れて return が届く	根拠あり	落として warn。再決着しない
+F-19	自由	AckOptions	未知のフィールドがある	根拠あり	無視する
+F-20	自由	Order of call-site checks	複数の検査に同時に落ちる	根拠あり	表の順で最初のもの
+F-21	自由	Order of producer-side checks	保留中の id を持つメッセージが、ほかにも不正	根拠あり	手順 4 が先。返事をしない
+F-22	自由	Message types c→s	保留中の id と同じ id の cmd	根拠あり	実行しない、返事しない。ログして落とす(既定)か、shell を Disposed にする(MAY)
+F-23	自由	Design invariants 3	id 付きの set に value がない	根拠あり	PROTOCOL_ERROR の throw
+F-24	自由	Design invariants 3	未知の type	根拠あり	落として warn。閉じない。throw も送らない
+F-25	自由	Order of producer-side checks	不正なメッセージが大量に続く	根拠あり	文書化した率を超えたら閉じてよい(MAY)
+F-26	自由	Message types c→s	同じ transport で 2 回目の sync 要求	根拠あり	答える、落とす、閉じる、のどれでもよい(実装定義)
+F-27	自由	Producer-side shell lifecycle	スナップショットを作っている間に変更イベント	根拠あり	update をためて、sync 応答の後に順に送る
+F-28	自由	Producer-side shell lifecycle	sync 応答の send が投げる	根拠あり	ためた update も送らない。Active に戻る
+F-29	自由	Producer-side shell lifecycle	return の send が投げる	根拠あり	状態は変えない。id は保留から外す
+F-30	自由	Producer-side shell lifecycle	Disposed の後に set や cmd が届く	根拠あり	無視。Core に触れず、何も送らない
+F-31	自由	Producer-side shell lifecycle	shell が dispose されたときに実行中のコマンド	根拠あり	最後まで走る。返事は送らない
+F-32	自由	Message types c→s	保留が上限(1,024)を超える呼び出し	根拠あり	始めずに、すぐ throw で断る
+F-33	自由	Update-time getter failure	update を作るときに getter が投げる	根拠あり	warn して落とす。次の成功で回復
+F-34	自由	Design invariants 3	update の値が JsonValue でない	根拠あり	warn して落とす。null などに置き換えない
+F-35	自由	Wire framing 3	sync 応答が 1 MiB を超える	根拠あり	収まるよう値を外して getterFailures に入れてよい(MAY)。超えれば consumer 側で読まれずに落ち、syncTimeoutMs で終わる
+F-36	自由	Wire framing 3、Transport adapter 8	update のフレームが上限を超える(巨大な値)	根拠あり	受け側の transport が warn して落とす。規則で落とすものは「失われた」に当たらない。consumer の値は次の変更か再同期まで古いまま
+F-37	自由	Consumer malformed	sync 応答が不正	根拠あり	キューを PROTOCOL_ERROR で拒否、TerminalFailure、transport を dispose
+F-38	自由	Consumer malformed	2 通目の sync 応答	根拠あり	落として warn。再処理しない
+F-39	自由	Remote proxy lifecycle	sync 応答の前に update	根拠あり	黙って落とす
+F-40	自由	Undeclared-name update	宣言にない name の update	根拠あり	落として warn
+F-41	自由	Return envelope	setWithAck の return に value がある	根拠あり	無視して undefined で解決
+F-42	自由	Consumer malformed	throw の error.message が文字列でない	根拠あり	局所の PROTOCOL_ERROR で拒否
+F-43	自由	Declaration fingerprint	protocol が違う	根拠あり	必ず TerminalFailure
+F-44	自由	Declaration fingerprint	名前の集合は同じだが順序が違う	根拠あり	要素ごとに比べるので違いになり、warn(strict なら終了)
+F-45	自由	Cache validity	再接続後の sync に、前はあった名前がない	根拠あり	キャッシュから消す。イベントは出さない
+F-46	自由	Cache validity	再同期が終わったことを利用者が知りたい	黙っている	「この版は合図を定めない」と明記。実装ごとの手段か、予約した input への setWithAck で代用
+F-47	自由	Cache validity(UI の指針)	呼び出しをしない(観測だけの)consumer が、transport の終了を知りたい	黙っている	「状態を読む手段は定めない」と明記。呼び出しの失敗から推測するしかない。観測だけなら値は古いまま、何も通知されない
+F-48	自由	Remote proxy lifecycle	dispose と close が前後して起きる	根拠あり	先に起きたほうで決まる。各エントリは 1 回だけ決着
+F-49	自由	Lifecycle methods	Active のときに reconnect	根拠あり	同期で投げる
+F-50	自由	Lifecycle methods	reconnect に、閉じた古い transport を渡す	黙っている	「新しい transport」とあるだけ。同じ(終わった)ものを渡した場合がない
+F-51	自由	Remote proxy lifecycle	構築時に sync 要求の send が投げる	根拠あり	構築が terminal-failure のエラーを投げる
+F-52	自由	Remote proxy lifecycle	Active で send が投げる	根拠あり	TerminalFailure。直列化が原因と分かれば、その呼び出しだけ拒否してもよい(MAY)
+F-53	自由	Pre-sync	キューの再生中に send が投げる	根拠あり	送ったものと残りをまとめて呼び出し順に拒否。以後送らない
+F-54	自由	Pre-sync	キューが上限に達している	根拠あり	PRE_SYNC_QUEUE_FULL。既存のものは追い出さない
+F-55	自由	Methods	未応答の呼び出しが上限(1,024)に達している	根拠あり	呼び出し側で失敗(SHOULD、実装定義のコード)
+F-56	自由	Remote proxy lifecycle	sync 応答の処理中に、bind のコールバックから dispose	根拠あり	残りの処理を止める
+F-57	自由	has trap	sync 応答の前に name in proxy	根拠あり	false
+F-58	自由	has trap、Cache validity	sync 応答の前に proxy.<name> を読む	黙っている	in は false と決まっているが、読んだ値は書かれていない
+F-59	自由	has trap(Scope)	proxy.<name> に代入する	黙っている	読み取りと in は書かれているが、代入(set トラップ)が input の set になるのか、無視か、投げるかがない
+F-60	自由	Reserved names	宣言に予約名	根拠あり	構築時に RESERVED_NAME で投げる
+F-61	自由	Trust boundary	inputs と commands に同じ名前	根拠あり	SHOULD NOT。構築時に断ってもよい(実装定義)
+F-62	自由	Design invariants 3、Pre-sync	検証を通った値が、キューにいる間に呼び出し側で書き換えられる	黙っている	検証は呼び出し時と決まっているが、キューに入れた値を写し取るかどうかがない。再生時に不正な値が transport に渡りうる
+F-63	自由	Producer-side shell lifecycle	ためた update の値が、送る前に Core 側で書き換えられる	黙っている	同上(producer 側)。ためるのが値の参照か、直列化した結果かがない
+F-64	自由	Applier profile(Declining)	producer 側の期限で断った後に、コマンドが完了	根拠あり	2 通目は送らない。id は完了まで保留
+F-65	自由	Peer-supplied text	相手が改行や巨大な文字列を name に入れる	根拠あり	ログでは無害化して切り詰め、警告の数も制限
+F-66	自由	Wire framing 5	同じメンバー名が 2 回ある封筒	根拠あり	検出したら不正。検出しないパーサーも可(実装定義)
+F-67	自由	WebSocket binding	バイナリのメッセージ	根拠あり	受けてもよい。受けないなら warn して落とす
+F-68	自由	WebSocket binding、Transport adapter 11	ソケットが開く前に send されたものがたまる	黙っている	順に送るとあるが、開く前のたまりの上限がない(送信バッファの上限は「開いた接続」について)
+F-69	自由	Transport adapter	transport に dispose がなく、consumer が dispose した	黙っている	dispose は任意。持たない transport では producer 側に終了が伝わらず、shell が購読と送信を続ける。その場合の後始末がない
+F-70	自由	Transport adapter 11	相手が読まず、送信バッファが上限を超える	根拠あり	落として続けない。close を報告する
+F-71	自由	Transport adapter 9	send の中で同期に onMessage や close が来る	根拠あり	返事が依存する状態変更を send の前に済ませる
+F-72	自由	Message types c→s	syncTimeoutMs に 0 や Infinity	根拠あり	構築時に拒否(期限なしにはできない)
+F-73	自由	Pre-sync	maxPreSyncQueue に 0、負、小数	黙っている	設定できるとあるが、値の範囲がない(構築時の範囲外は実装定義の形のエラー、とだけある)
+F-74	自由	Design invariants 3	深さの上限を 64 未満に設定	根拠あり	不可(深さ 64 以下を深さで拒否してはならない)
+F-75	自由	The requires hint	binding applier が、requires の条件が満たされるまで呼び出しを保留	黙っている	「この版では未決」と明記(待つ長さ、切断時、上限)
+F-76	自由	Declaration fingerprint	構築後に宣言オブジェクトが書き換えられる	黙っている	指紋は構築時に計算とあるが、名前の検査が構築時の写しを使うのか、今の宣言を見るのかがない
+F-77	自由	Wire baseline	sync 応答の capabilities.setAck が false	根拠あり	不正な sync として拒否
+F-78	自由	Applier A2	binding の最初の評価が undefined	根拠あり	適用しない
+W-01	待ち	consumer: sync 応答待ち	(c) 何も来ない	根拠あり	syncTimeoutMs(30 秒)で SYNC_TIMEOUT、TerminalFailure
+W-02	待ち	consumer: sync 応答待ち	(b) 不正な応答	根拠あり	受け取った時点で拒否(期限を待たない)
+W-03	待ち	consumer: sync 応答待ち	(b) 読めないフレーム(JSON でない、上限超え)	根拠あり	transport が落とす。期限で終わる
+W-04	待ち	consumer: sync 応答待ち	(b) transport が閉じる	根拠あり	TERMINAL_FAILURE で呼び出し順に拒否
+W-05	待ち	consumer: sync 応答待ち	(b) return や throw が先に届く	根拠あり	未知の id として落とす
+W-06	待ち	consumer: sync 応答待ち	繰り返し: 期限切れの後の再接続が続く	根拠あり	proxy は自動で再試行しない。再接続は利用側の判断(間隔を広げる、と指針)
+W-07	待ち	consumer: 返事待ち(送信済み)	(c) 何も来ない	根拠あり	timeoutMs(既定 30 秒)で TIMEOUT
+W-08	待ち	consumer: 返事待ち(送信済み)	(c) timeoutMs: 0 で何も来ない	根拠あり	transport が閉じるか dispose まで決着しない(期限を切った呼び出し側が受け入れる、と明記)
+W-09	待ち	consumer: 返事待ち(送信済み)	(b) 返事のフレームが上限超えで落ちる	根拠あり	期限に任せる
+W-10	待ち	consumer: 返事待ち(送信済み)	(b) id は合うが不正な return	根拠あり	そのエントリを PROTOCOL_ERROR で拒否
+W-11	待ち	consumer: 返事待ち(送信済み)	(b) 解決後に同じ id の 2 通目	根拠あり	未知の id として落とす
+W-12	待ち	consumer: 返事待ち(送信済み)	(b) setWithAck の ack と、その代入が起こした update の順序	黙っている	ack は代入の後、とだけある。update が ack より先に届く保証がない(スナップショット作成中は return はすぐ送り、update はためる、ともある)。await の直後に proxy の値が新しいとは限らない
+W-13	待ち	consumer: 返事待ち(送信済み)	(b) 送った後で abort	根拠あり	局所で拒否。wire の取り消しはない。producer は続ける
+W-14	待ち	consumer: キューで sync 待ち	(c) キューにいる間に期限	根拠あり	呼び出しから数える。送らずに TIMEOUT
+W-15	待ち	consumer: キューで sync 待ち	(b) 応答が拒否される	根拠あり	何も送らず PROTOCOL_ERROR
+W-16	待ち	consumer: キューで sync 待ち	(b) fire-and-forget の set がキューにいる間に終了	根拠あり	送らない(通知もない。set の性質)
+W-17	待ち	producer: コマンドの thenable の決着待ち	(c) 決着しない	根拠あり	producer 側の期限は任意(実装が文書化)。参照実装にはない。id は保留のまま
+W-18	待ち	producer: コマンドの thenable の決着待ち	出口: 決着しない呼び出しが保留の上限を埋める	根拠あり	上限を超えた呼び出しは断る(MUST)。埋まった枠を空ける手段は、期限(任意)か transport の終了
+W-19	待ち	producer: コマンドの thenable の決着待ち	(b) 待つ間に shell が dispose	根拠あり	返事は送らない。consumer 側は close か期限で決着
+W-20	待ち	producer: コマンドの thenable の決着待ち	(b) 待つ間に同じ id のメッセージ	根拠あり	重複として扱う
+W-21	待ち	producer: スナップショット作成(非同期の読み取り)	(c) 読み取りが終わらない	黙っている	非同期に読む実装は長くこの状態にいる、とあるが、終わらない場合の出口は producer 側にない(consumer の syncTimeoutMs と close に頼る)。ためた update の上限も SHOULD のログだけ
+W-22	待ち	producer: スナップショット作成	(b) 作成中に 2 回目の sync 要求	根拠あり	作成中の応答でまとめて答えてよい。入れ子で始めない
+W-23	待ち	consumer: transport が障害を隠している間(TransientFailure)	(c) 回復もせず、close も報告しない	黙っている	隠してよい条件(invariant 8)はあるが、隠してよい長さの上限がない。set は黙って落ち続け、proxy は状態を観測できない
+W-24	待ち	consumer: transport が障害を隠している間(TransientFailure)	(b) 隠している間に s→c のメッセージを運べなくなる	根拠あり	隠してはならない。close を報告する
+W-25	待ち	transport: ソケットが開くのを待つ	(c) 開かない	根拠あり	sync の期限は要求を transport に渡した時から数えるので、syncTimeoutMs で終わる
+W-26	待ち	producer: 認証が済むまでメッセージを保留	(c) 認証が終わらない	根拠あり	保留は件数、バイト、時間で制限する(SHOULD)
+W-27	待ち	consumer: SyncProcessing の間 update を保留(非同期に処理する実装)	(c) 処理が長引く	黙っている	保留して後で適用、とあるが、保留の上限がない
+W-28	待ち	consumer: dispose の後	(b) 解放した transport がまだ届ける	根拠あり	落とす。警告の数は制限
+W-29	待ち	consumer: timeout した id の遅い返事(id を再利用しない期間)	(c) 返事が来ない	根拠あり	その transport が生きている間は使えないまま(UUID かラップしないカウンターで満たす)
+W-30	待ち	applier: 未アップグレードの要素への適用を延期	(c) アップグレードされない	黙っている	延期してよいとあるが、定義されないままの要素への入力は適用されず、通知もない
+V-01	値	consumer のキャッシュ	sync 処理 × update(処理中に到着)	根拠あり	保留して、スナップショットの後、再生の前に適用
+V-02	値	consumer のキャッシュ	再同期 × 古い transport からの update	根拠あり	使っていない transport のメッセージは落とす
+V-03	値	consumer のキャッシュ	初期同期の配信 × リスナーが別のプロパティを読む	根拠あり	実装定義(依存してはならない)
+V-04	値	consumer のキャッシュ	dispose × update	根拠あり	dispose 後は落とす。イベントも出さない
+V-05	値	consumer のキャッシュ	getterFailures × 既存の値	根拠あり	値を保つ。イベントなし
+V-06	値	consumer のキャッシュ	「producer にない」とされた名前 × 後の update	根拠あり	通常どおり適用
+V-07	値	consumer のキャッシュ	キャッシュの値(オブジェクト)× bind のコールバックが受け取った値を書き換える	黙っている	キャッシュとリスナーに同じオブジェクトを渡すのか、別の写しかがない
+V-08	値	id → pending 表	timeout × return(同時)	根拠あり	先に決着したほう。遅いほうは落とす
+V-09	値	id → pending 表	id の再利用 × timeout した呼び出しの遅い返事	根拠あり	返事を受けていない id は同じ transport で再利用しない
+V-10	値	id → pending 表	reconnect × 古い transport の返事(新しい呼び出しと同じ id)	根拠あり	古い transport のメッセージは落とす
+V-11	値	id → pending 表	終了の排出 × 個別の abort	根拠あり	各エントリは 1 回だけ決着(状態機械)
+V-12	値	pre-sync キュー	再生 × 再生中の新しい呼び出し	根拠あり	待っているものの後に送る
+V-13	値	pre-sync キュー	上限 × timeout や abort で抜けたエントリ	根拠あり	上限は「待っている数」。抜けたものは数えない
+V-14	値	pre-sync キュー	上限 × fire-and-forget の set	根拠あり	set も数える
+V-15	値	consumer の状態	close × syncTimeout	根拠あり	期限は terminal な失敗で取り消す
+V-16	値	consumer の状態	reconnect × 古い transport が後から報告する close	黙っている	古い transport の「メッセージ」は落とすとあるが、古い transport の close の報告(send の失敗で終了した後、reconnect の後に届く)を無視するとは書かれていない
+V-17	値	consumer の状態	dispose × reconnect	根拠あり	投げる
+V-18	値	capabilities	reconnect × 前の producer の capability	根拠あり	応答ごとに取り直す
+V-19	値	指紋の警告の抑止	reconnect × 抑止の状態	根拠あり	再接続で戻す(SHOULD)
+V-20	値	producer の保留 id 表	重複の検査 × 元の呼び出しの決着	根拠あり	決着後は新しい呼び出しとして扱う
+V-21	値	producer の保留 id 表	上限 × 期限で断ったがまだ走っている呼び出し	根拠あり	保留に含む(手順 4 の定義)
+V-22	値	producer の保留 id 表	id 付きの set × setter の実行中に同じ id が再入	黙っている	id が表に入るのは「コマンドが始まるとき」とあり、set の id がいつ入るかがない
+V-23	値	Core の入力	ある shell の set × 別の shell の set(同じ Core)	黙っている	1 つの Core に複数の shell を置けるが、書き込みが重なったときの扱いはない(後勝ちと読める。アプリの責任か)
+V-24	値	Core のメソッド	set × cmd(同じ名前が inputs と commands)	根拠あり	値で上書きされうる。宣言で避ける(SHOULD NOT)
+V-25	値	shell の状態	getter の中から dispose × スナップショット	根拠あり	捨てる。何も送らない
+V-26	値	update のバッファ	スナップショット × 作成中の set が起こした変更	根拠あり	update はためる。return はすぐ送る
+V-27	値	update のバッファ	バッファ × getter が update を出し続ける	根拠あり	上限は表では決めない。閾値でログ(SHOULD)
+V-28	値	transport	dispose × その中からの close の報告	根拠あり	二重に dispose しない
+S-01	構造	id	空文字	根拠あり	ログして落とす(返事しない)
+S-02	構造	id	257 code unit	根拠あり	不正。落とす
+S-03	構造	id	孤立サロゲート	根拠あり	不正
+S-04	構造	id	文字列でない(数値、null)	根拠あり	不正。落とす(set も適用しない)
+S-05	構造	id(return の)	consumer が受けた return の id が未知、または文字列でない	根拠あり	落として warn
+S-06	構造	name	継承名(toString)	根拠あり	厳密な所属検査で未宣言
+S-07	構造	name	wire で __proto__	根拠あり	RESERVED_NAME の throw
+S-08	構造	name	大文字小文字や Unicode 正規化が違う	根拠あり	厳密一致。予約の接頭辞だけ ASCII の大小を無視
+S-09	構造	name	巨大な name(数十万文字)を、返す throw の message に含める	黙っている	ログは切り詰めるとあるが、相手に返す throw の本文に入れる相手由来の文字列の上限がない
+S-10	構造	name(宣言)	宣言の中で同じ名前が 2 回	根拠あり	SPEC.md が禁止。指紋は重複を除く
+S-11	構造	requires(参照)	宣言にない名前を指す	根拠あり	宣言は有効。読む側は「不明」として扱う
+S-12	構造	requires(参照)	コマンド名を指す	根拠あり	properties にも inputs にもない名前と同じ扱い
+S-13	構造	args(配列)	配列でない、または欠けている	根拠あり	PROTOCOL_ERROR
+S-14	構造	配列	疎な穴	根拠あり	拒否
+S-15	構造	配列	添字以外の own プロパティ	根拠あり	拒否(opt-out 不可)
+S-16	構造	配列、オブジェクト	別 realm の配列やプレーンオブジェクト(iframe や vm から来た値)	黙っている	「その realm の Array.prototype」「Object.prototype」とあるが、どの realm かがない。別 realm の値は拒否になるのか
+S-17	構造	args	メソッドの引数より多い、少ない	根拠あり	そのまま渡す
+S-18	構造	undefinedProperties	同じ名前が 2 回、または values にもある	根拠あり	不正な sync
+S-19	構造	指紋の配列	未ソート、重複	根拠あり	違いとして扱う
+S-20	構造	getterFailures	宣言にない名前	根拠あり	無視して warn
+S-21	構造	values のキー	予約名	根拠あり	不正な sync
+S-22	構造	オブジェクト	payload のキーが __proto__	根拠あり	忠実に運ぶ。null プロトタイプなどで受ける
+S-23	構造	オブジェクト	アクセサ、非列挙、symbol キー	根拠あり	拒否(symbol だけ opt-out 可)
+S-24	構造	オブジェクト	Proxy でトラップが投げる	根拠あり	検証は投げずに失敗
+S-25	構造	参照	循環	根拠あり	拒否
+S-26	構造	参照	同じオブジェクトを 2 か所から参照(循環ではない)	根拠あり	循環ではない。通す
+S-27	構造	深さ	256 と 257	根拠あり	256 は通る。257 は失敗
+S-28	構造	数	-0、1e400、2^53 超	根拠あり	-0 は 0、非有限は検証失敗、大きな整数は文字列が望ましい
+S-29	構造	文字列	孤立サロゲート(値、キー)	根拠あり	拒否
+S-30	構造	封筒	配列、null、文字列	根拠あり	封筒でない。落として warn
+S-31	構造	type	文字列でない、欠けている	根拠あり	未知の type と同じ
+S-32	構造	フレーム	ちょうど 1 MiB、BOM 付き	根拠あり	ちょうどは通す。BOM は拒否
+S-33	構造	指紋	protocol の大小違い、version が小数	根拠あり	文字列として等しくなければ終了。version は値で比べ、違えば warn
+S-34	構造	error	cause が JsonValue でない	根拠あり	cause を落として拒否
+S-35	構造	省略可のフィールド	null が入っている	根拠あり	null は欠落ではない。不正(例外は code と stack)
+S-36	構造	value キー	own だが undefined(手組みの封筒)	根拠あり	update と return では undefined として読む。set では不正

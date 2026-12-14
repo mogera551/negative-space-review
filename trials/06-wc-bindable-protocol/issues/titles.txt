@@ -1,0 +1,3 @@
+1	remote: an `update` dropped as an oversized frame leaves the consumer Active with a stale value, and nothing ends it
+2	remote: a per-call `timeoutMs` above 2^31 − 1 ms rejects with `WC_BINDABLE_TIMEOUT` after about 1 ms
+3	remote: the README suggests `maxDepth` 32, below the 64 levels the spec requires a receiver to accept

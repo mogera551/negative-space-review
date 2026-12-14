@@ -1,0 +1,324 @@
+{
+ "prod": {
+  "B04": {
+   "afterClear": {
+    "a": null,
+    "ta": "null",
+    "b": null,
+    "tb": "null"
+   },
+   "afterType": {
+    "a": 12,
+    "ta": "number",
+    "b": null,
+    "tb": "null"
+   }
+  },
+  "B14": {
+   "state": {
+    "n": null,
+    "u": "b",
+    "m": null
+   },
+   "sn_null": {
+    "selectedIndex": -1,
+    "value": ""
+   },
+   "su_undefined": {
+    "selectedIndex": 1,
+    "value": "b"
+   },
+   "sm_selectedAttr_null": {
+    "selectedIndex": -1,
+    "value": ""
+   },
+   "formData": [
+    [
+     "su",
+     "b"
+    ]
+   ],
+   "errors": []
+  },
+  "reset": {
+   "initial": {
+    "state": {
+     "r": 5,
+     "group": [
+      "B"
+     ],
+     "radio": "B",
+     "text": "start"
+    },
+    "dom": {
+     "range": "5",
+     "ca": false,
+     "cb": true,
+     "ra": false,
+     "rb": true,
+     "text": "start"
+    },
+    "formData": [
+     "range=5",
+     "cg=B",
+     "rg=B",
+     "text=start"
+    ]
+   },
+   "afterReset": {
+    "state": {
+     "r": 20,
+     "group": [],
+     "radio": null,
+     "text": "base"
+    },
+    "dom": {
+     "range": "10",
+     "ca": true,
+     "cb": false,
+     "ra": true,
+     "rb": false,
+     "text": "base"
+    },
+    "formData": [
+     "range=10",
+     "cg=A",
+     "rg=A",
+     "text=base"
+    ]
+   },
+   "afterReset2": {
+    "state": {
+     "r": 20,
+     "group": [],
+     "radio": null,
+     "text": "base"
+    },
+    "dom": {
+     "range": "10",
+     "ca": true,
+     "cb": false,
+     "ra": true,
+     "rb": false,
+     "text": "base"
+    },
+    "formData": [
+     "range=10",
+     "cg=A",
+     "rg=A",
+     "text=base"
+    ]
+   }
+  },
+  "M07_control": {
+   "badState": "none",
+   "good": [
+    12,
+    12,
+    "ok"
+   ],
+   "spring": [
+    5,
+    5,
+    "ok"
+   ],
+   "errors": []
+  },
+  "M07_afterThrow": {
+   "badState": "pending",
+   "good": [
+    0,
+    12,
+    "pending"
+   ],
+   "spring": [
+    0,
+    5,
+    "pending"
+   ],
+   "errors": [
+    "pageerror: ease"
+   ]
+  },
+  "M04": {
+   "right": [
+    30,
+    30
+   ],
+   "later": [
+    10,
+    30
+   ],
+   "muchLater": [
+    10,
+    30
+   ]
+  },
+  "M06": {
+   "current": "NaN",
+   "target": 10,
+   "st": "pending"
+  }
+ },
+ "dev": {
+  "B04": {
+   "afterClear": {
+    "a": null,
+    "ta": "null",
+    "b": null,
+    "tb": "null"
+   },
+   "afterType": {
+    "a": 12,
+    "ta": "number",
+    "b": null,
+    "tb": "null"
+   }
+  },
+  "B14": {
+   "state": {
+    "n": null,
+    "u": "b",
+    "m": null
+   },
+   "sn_null": {
+    "selectedIndex": -1,
+    "value": ""
+   },
+   "su_undefined": {
+    "selectedIndex": 1,
+    "value": "b"
+   },
+   "sm_selectedAttr_null": {
+    "selectedIndex": -1,
+    "value": ""
+   },
+   "formData": [
+    [
+     "su",
+     "b"
+    ]
+   ],
+   "errors": []
+  },
+  "reset": {
+   "initial": {
+    "state": {
+     "r": 5,
+     "group": [
+      "B"
+     ],
+     "radio": "B",
+     "text": "start"
+    },
+    "dom": {
+     "range": "5",
+     "ca": false,
+     "cb": true,
+     "ra": false,
+     "rb": true,
+     "text": "start"
+    },
+    "formData": [
+     "range=5",
+     "cg=B",
+     "rg=B",
+     "text=start"
+    ]
+   },
+   "afterReset": {
+    "state": {
+     "r": 20,
+     "group": [],
+     "radio": null,
+     "text": "base"
+    },
+    "dom": {
+     "range": "10",
+     "ca": true,
+     "cb": false,
+     "ra": true,
+     "rb": false,
+     "text": "base"
+    },
+    "formData": [
+     "range=10",
+     "cg=A",
+     "rg=A",
+     "text=base"
+    ]
+   },
+   "afterReset2": {
+    "state": {
+     "r": 20,
+     "group": [],
+     "radio": null,
+     "text": "base"
+    },
+    "dom": {
+     "range": "10",
+     "ca": true,
+     "cb": false,
+     "ra": true,
+     "rb": false,
+     "text": "base"
+    },
+    "formData": [
+     "range=10",
+     "cg=A",
+     "rg=A",
+     "text=base"
+    ]
+   }
+  },
+  "M07_control": {
+   "badState": "none",
+   "good": [
+    12,
+    12,
+    "ok"
+   ],
+   "spring": [
+    5,
+    5,
+    "ok"
+   ],
+   "errors": []
+  },
+  "M07_afterThrow": {
+   "badState": "pending",
+   "good": [
+    0,
+    12,
+    "pending"
+   ],
+   "spring": [
+    0,
+    5,
+    "pending"
+   ],
+   "errors": [
+    "pageerror: ease"
+   ]
+  },
+  "M04": {
+   "right": [
+    30,
+    30
+   ],
+   "later": [
+    10,
+    30
+   ],
+   "muchLater": [
+    10,
+    30
+   ]
+  },
+  "M06": {
+   "current": "NaN",
+   "target": 10,
+   "st": "pending"
+  }
+ }
+}

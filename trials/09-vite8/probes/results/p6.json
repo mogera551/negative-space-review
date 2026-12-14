@@ -1,0 +1,772 @@
+{
+ "dep_baseline": {
+  "result": {
+   "dev": {
+    "main": 200,
+    "mainMs": 35,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=44132d5f",
+     "/node_modules/.vite/deps/dep-cjs.js?v=b35873a0"
+    ],
+    "deps": {
+     "/node_modules/.vite/deps/dep-esm.js?v=44132d5f": "200 max-age=31536000,immutable 52 ms | // proj/dep-8273-0/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app",
+     "/node_modules/.vite/deps/dep-cjs.js?v=b35873a0": "200 max-age=31536000,immutable 1 ms | // \\0rolldown/runtime.js var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, m"
+    },
+    "without_v": "200 max-age=31536000,immutable",
+    "wrong_v": "504  ",
+    "cacheDir": [
+     "_metadata.json",
+     "dep-cjs.js",
+     "dep-cjs.js.map",
+     "dep-esm.js",
+     "dep-esm.js.map",
+     "package.json"
+    ],
+    "logs": []
+   },
+   "build_creates_cache": "build では deps のキャッシュはできない"
+  },
+  "ms": 173
+ },
+ "dep_first_run_failure": {
+  "result": {
+   "result": {
+    "first": {
+     "main": 200,
+     "mainMs": 7,
+     "imports": [
+      "/node_modules/.vite/deps/dep-esm.js?v=11183595",
+      "/node_modules/.vite/deps/dep-bad.js?v=05a80f07"
+     ],
+     "deps": {
+      "/node_modules/.vite/deps/dep-esm.js?v=11183595": "timeout  6002 ms | ",
+      "/node_modules/.vite/deps/dep-bad.js?v=05a80f07": "timeout  6004 ms | "
+     }
+    },
+    "second": {
+     "main": 200,
+     "mainMs": 3,
+     "imports": [
+      "/node_modules/.vite/deps/dep-esm.js?v=11183595",
+      "/node_modules/.vite/deps/dep-bad.js?v=05a80f07"
+     ],
+     "deps": {
+      "/node_modules/.vite/deps/dep-esm.js?v=11183595": "timeout  6001 ms | ",
+      "/node_modules/.vite/deps/dep-bad.js?v=05a80f07": "timeout  6002 ms | "
+     }
+    },
+    "logs": []
+   },
+   "uncaught": [
+    "(rejection) Error: Error during dependency optimization:"
+   ]
+  },
+  "ms": 25333
+ },
+ "dep_in_progress": {
+  "result": {
+   "slow_3s": {
+    "totalMs": 3029,
+    "main": 200,
+    "mainMs": 15,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=2ca7f73d",
+     "/node_modules/.vite/deps/dep-cjs.js?v=85988686"
+    ],
+    "deps": {
+     "/node_modules/.vite/deps/dep-esm.js?v=2ca7f73d": "200 max-age=31536000,immutable 3011 ms | // proj/dep-8273-3/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app",
+     "/node_modules/.vite/deps/dep-cjs.js?v=85988686": "200 max-age=31536000,immutable 1 ms | // \\0rolldown/runtime.js var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, m"
+    },
+    "logs": [
+     "[info] [optimizer] bundling dependencies..."
+    ]
+   },
+   "never_finishes": {
+    "main": 200,
+    "mainMs": 14,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=fcafdb0e",
+     "/node_modules/.vite/deps/dep-cjs.js?v=96688282"
+    ],
+    "dep": "timeout 9004 ms",
+    "logs": [
+     "[info] [optimizer] bundling dependencies..."
+    ]
+   }
+  },
+  "ms": 12078
+ },
+ "dep_new_after_start": {
+  "result": {
+   "raw": {
+    "before": {
+     "main": 200,
+     "mainMs": 7,
+     "imports": [
+      "/node_modules/.vite/deps/dep-esm.js?v=c506a14d"
+     ],
+     "deps": {
+      "/node_modules/.vite/deps/dep-esm.js?v=c506a14d": "200 max-age=31536000,immutable 51 ms | // proj/dep-8273-5/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app"
+     }
+    },
+    "during": {
+     "main": 200,
+     "mainMs": 4,
+     "imports": [
+      "/node_modules/.vite/deps/dep-esm.js?v=c506a14d",
+      "/node_modules/.vite/deps/dep-late.js?v=a871b299"
+     ],
+     "deps": {
+      "/node_modules/.vite/deps/dep-esm.js?v=c506a14d": "200 max-age=31536000,immutable 0 ms | // proj/dep-8273-5/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app",
+      "/node_modules/.vite/deps/dep-late.js?v=a871b299": "200 max-age=31536000,immutable 108 ms | // proj/dep-8273-5/node_modules/dep-late/index.js var z = \"late-v1\"; export { z }; //# sourceMappingURL=data:a"
+     }
+    },
+    "after": {
+     "main": 200,
+     "mainMs": 1,
+     "imports": [
+      "/node_modules/.vite/deps/dep-esm.js?v=c506a14d",
+      "/node_modules/.vite/deps/dep-late.js?v=a871b299"
+     ],
+     "deps": {
+      "/node_modules/.vite/deps/dep-esm.js?v=c506a14d": "200 max-age=31536000,immutable 1 ms | // proj/dep-8273-5/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app",
+      "/node_modules/.vite/deps/dep-late.js?v=a871b299": "200 max-age=31536000,immutable 0 ms | // proj/dep-8273-5/node_modules/dep-late/index.js var z = \"late-v1\"; export { z }; //# sourceMappingURL=data:a"
+     }
+    },
+    "old_url_after": "/node_modules/.vite/deps/dep-esm.js?v=c506a14d → 200 max-age=31536000,immutable // proj/dep-8273-5/node_modules/dep-esm/index.js\nvar x = \"esm-v1\";\nexport { x };",
+    "logs": [
+     "[info] page reload main.js",
+     "[info] dependency optimized: dep-late"
+    ]
+   },
+   "browser_cold_start": {
+    "loads": 1,
+    "log": [
+     "[vite] connecting...",
+     "main esm-v1",
+     "(ページの読み込み 1 回目)",
+     "[vite] connected.",
+     "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "lazy run cjs-v1",
+     "lazy loaded late-v1"
+    ],
+    "depRequests": [
+     "/node_modules/.vite/deps/dep-esm.js?v=0b462904",
+     "/node_modules/.vite/deps/dep-late.js?v=cc7fa5ad",
+     "/node_modules/.vite/deps/dep-cjs.js?v=626e20ea"
+    ],
+    "server": [
+     "[info] dependencies optimized: dep-cjs, dep-late"
+    ]
+   },
+   "browser_chain_of_4": {
+    "loads": 1,
+    "log": [
+     "(ページの読み込み 1 回目)",
+     "c1 run 1",
+     "c2 run 2",
+     "c3 run 3",
+     "c4 run 4"
+    ],
+    "server": [
+     "[info] dependencies optimized: chain-1, chain-2, chain-3, chain-4"
+    ]
+   }
+  },
+  "ms": 13453
+ },
+ "dep_shared_chunk": {
+  "result": {
+   "hold_true": {
+    "loads": 2,
+    "log": [
+     "main: a sees d2716a",
+     "(ページの読み込み 1 回目)",
+     "lazy: a sees d2716a / b sees cvcgt8",
+     "main: a sees akvbqw",
+     "(ページの読み込み 2 回目)",
+     "lazy: a sees akvbqw / b sees akvbqw"
+    ],
+    "depRequests": [
+     "/node_modules/.vite/deps/dep-a.js?v=e97e893e",
+     "/node_modules/.vite/deps/dep-b.js?v=2f0bb39d",
+     "/node_modules/.vite/deps/dep-shared-DPJrsGa6.js?v=06c24d7d",
+     "/node_modules/.vite/deps/dep-a.js?v=06c24d7d",
+     "/node_modules/.vite/deps/dep-shared-DPJrsGa6.js?v=06c24d7d",
+     "/node_modules/.vite/deps/dep-b.js?v=06c24d7d"
+    ],
+    "server": [
+     "[info] dependency optimized: dep-b",
+     "[info] optimized dependencies changed. reloading"
+    ]
+   },
+   "hold_false": {
+    "loads": 2,
+    "log": [
+     "main: a sees avzhgv",
+     "(ページの読み込み 1 回目)",
+     "lazy: a sees avzhgv / b sees tetlxn",
+     "main: a sees 74ar0r",
+     "(ページの読み込み 2 回目)",
+     "lazy: a sees 74ar0r / b sees 74ar0r"
+    ],
+    "depRequests": [
+     "/node_modules/.vite/deps/dep-a.js?v=bd19cf75",
+     "/node_modules/.vite/deps/dep-b.js?v=53bd7a8e",
+     "/node_modules/.vite/deps/dep-shared-Bx88hdKF.js?v=a8a496f6",
+     "/node_modules/.vite/deps/dep-a.js?v=a8a496f6",
+     "/node_modules/.vite/deps/dep-shared-Bx88hdKF.js?v=a8a496f6",
+     "/node_modules/.vite/deps/dep-b.js?v=a8a496f6"
+    ],
+    "server": [
+     "[info] dependency optimized: dep-b",
+     "[info] optimized dependencies changed. reloading"
+    ]
+   },
+   "old_query_after_rebundle": {
+    "before": [
+     "/@vite/client",
+     "/node_modules/.vite/deps/dep-a.js?v=c2356451"
+    ],
+    "after": [
+     "/@vite/client",
+     "/node_modules/.vite/deps/dep-a.js?v=00a7ab54"
+    ],
+    "lazyImports": [
+     "/node_modules/.vite/deps/dep-b.js?v=00a7ab54",
+     "/node_modules/.vite/deps/dep-a.js?v=00a7ab54"
+    ],
+    "old_url": "/node_modules/.vite/deps/dep-a.js?v=c2356451 → 504  ",
+    "server": [
+     "[info] dependency optimized: dep-b",
+     "[info] optimized dependencies changed. reloading"
+    ]
+   }
+  },
+  "ms": 11610
+ },
+ "dep_failure_cli": {
+  "result": {
+   "aliveAfterStart": false,
+   "main": "(終了済み)",
+   "goodDep": "(なし)",
+   "aliveAfterRequests": false,
+   "exitCode": 1,
+   "output": "VITE v8.4.2 ready in 125 ms ➜ Local: http://localhost:19163/ ➜ Network: use --host to expose file:///tmp/vite-work/pkg/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110 const wrapper = new Error(summary); ^ Error: Error during dependency optimization: Build failed with 1 error: [PARSE_ERROR] Unexpected token ╭─[ node_modules/dep-bad/index.js:1:14 ] │ 1 │ export const = ; │ ┬ │ ╰── ───╯ at aggregateBindingErrorsIntoJsError (file:///tmp/vite-work/pkg/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110:18) at unwrapBindingResult (file:///tmp/vite-work/pkg/node_modules/rolldown/dist/sh"
+  },
+  "ms": 2306
+ },
+ "dep_options": {
+  "result": {
+   "include_and_exclude_same": {
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=2286ab85",
+     "/node_modules/.vite/deps/dep-cjs.js?v=0c88b65b"
+    ],
+    "deps": {
+     "/node_modules/.vite/deps/dep-esm.js?v=2286ab85": "200 max-age=31536000,immutable 2 ms | // proj/dep-8469-4/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app",
+     "/node_modules/.vite/deps/dep-cjs.js?v=0c88b65b": "200 max-age=31536000,immutable 1 ms | // \\0rolldown/runtime.js var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, m"
+    },
+    "logs": []
+   },
+   "exclude_cjs": {
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=0f1fe0c3",
+     "/node_modules/dep-cjs/index.js?v=84c5f4d7"
+    ],
+    "deps": {
+     "/node_modules/.vite/deps/dep-esm.js?v=0f1fe0c3": "200 max-age=31536000,immutable 1 ms | // proj/dep-8469-5/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:app",
+     "/node_modules/dep-cjs/index.js?v=84c5f4d7": "200 max-age=31536000,immutable 1 ms | module.exports = { y: \"cjs-v1\" } //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2V"
+    },
+    "logs": [],
+    "browser": [
+     "PAGEERROR The requested module '/node_modules/dep-cjs/index.js?v=84c5f4d7' does not provide an export named 'default'",
+     "(ページの読み込み 1 回目)"
+    ]
+   },
+   "noDiscovery_no_include": {
+    "imports": [
+     "/node_modules/dep-esm/index.js",
+     "/node_modules/dep-cjs/index.js"
+    ],
+    "deps": {
+     "/node_modules/dep-esm/index.js": "200 no-cache 2 ms | export const x = \"esm-v1\" //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm",
+     "/node_modules/dep-cjs/index.js": "200 no-cache 0 ms | module.exports = { y: \"cjs-v1\" } //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2V"
+    },
+    "logs": [],
+    "browser": [
+     "PAGEERROR The requested module '/node_modules/dep-cjs/index.js' does not provide an export named 'default'",
+     "(ページの読み込み 1 回目)"
+    ]
+   },
+   "noDiscovery_include_cjs": {
+    "imports": [
+     "/node_modules/dep-esm/index.js?v=75806c49",
+     "/node_modules/.vite/deps/dep-cjs.js?v=75806c49"
+    ],
+    "deps": {
+     "/node_modules/dep-esm/index.js?v=75806c49": "200 max-age=31536000,immutable 2 ms | export const x = \"esm-v1\" //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm",
+     "/node_modules/.vite/deps/dep-cjs.js?v=75806c49": "200 max-age=31536000,immutable 0 ms | // \\0rolldown/runtime.js var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, m"
+    },
+    "logs": []
+   },
+   "disabled_true": {
+    "imports": [
+     "/node_modules/dep-esm/index.js",
+     "/node_modules/dep-cjs/index.js"
+    ],
+    "deps": {
+     "/node_modules/dep-esm/index.js": "200 no-cache 2 ms | export const x = \"esm-v1\" //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm",
+     "/node_modules/dep-cjs/index.js": "200 no-cache 0 ms | module.exports = { y: \"cjs-v1\" } //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2V"
+    },
+    "logs": [
+     "[warn] (!) Experimental optimizeDeps.disabled and deps pre-bundling during build were removed in Vite 5.1. To disable the deps optimizer, set optimizeDeps.noDiscovery to true and optimizeDeps.include "
+    ],
+    "browser": [
+     "PAGEERROR The requested module '/node_modules/dep-cjs/index.js' does not provide an export named 'default'",
+     "(ページの読み込み 1 回目)"
+    ]
+   },
+   "disabled_dev": {
+    "imports": [
+     "/node_modules/dep-esm/index.js",
+     "/node_modules/dep-cjs/index.js"
+    ],
+    "deps": {
+     "/node_modules/dep-esm/index.js": "200 no-cache 1 ms | export const x = \"esm-v1\" //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm",
+     "/node_modules/dep-cjs/index.js": "200 no-cache 0 ms | module.exports = { y: \"cjs-v1\" } //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2V"
+    },
+    "logs": [
+     "[warn] (!) Experimental optimizeDeps.disabled and deps pre-bundling during build were removed in Vite 5.1. To disable the deps optimizer, set optimizeDeps.noDiscovery to true and optimizeDeps.include "
+    ]
+   },
+   "disabled_false": {
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=9586fdef",
+     "/node_modules/.vite/deps/dep-cjs.js?v=14c3ebb6"
+    ],
+    "deps": {
+     "/node_modules/.vite/deps/dep-esm.js?v=9586fdef": "200 max-age=31536000,immutable 1 ms | // proj/dep-8469-10/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:ap",
+     "/node_modules/.vite/deps/dep-cjs.js?v=14c3ebb6": "200 max-age=31536000,immutable 0 ms | // \\0rolldown/runtime.js var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, m"
+    },
+    "logs": [
+     "[warn] (!) Experimental optimizeDeps.disabled and deps pre-bundling during build were removed in Vite 5.1. Setting it to false now has no effect. Please remove optimizeDeps.disabled from your config. "
+    ]
+   },
+   "force_true": {
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=b0eab0d6",
+     "/node_modules/.vite/deps/dep-cjs.js?v=905ec842"
+    ],
+    "deps": {
+     "/node_modules/.vite/deps/dep-esm.js?v=b0eab0d6": "200 max-age=31536000,immutable 1 ms | // proj/dep-8469-11/node_modules/dep-esm/index.js var x = \"esm-v1\"; export { x }; //# sourceMappingURL=data:ap",
+     "/node_modules/.vite/deps/dep-cjs.js?v=905ec842": "200 max-age=31536000,immutable 0 ms | // \\0rolldown/runtime.js var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, m"
+    },
+    "logs": [
+     "[info] Forced re-optimization of dependencies"
+    ]
+   }
+  },
+  "ms": 8023
+ },
+ "dep_bad_values": {
+  "result": {
+   "include_unresolvable": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 1 ms | //",
+     "200 max-age=31536000,immutable 1 ms | //"
+    ],
+    "logs": [
+     "[warn] Failed to resolve dependency: nope-pkg, present in client 'optimizeDeps.include'"
+    ]
+   },
+   "include_trailing_gt": {
+    "threw": "Error: The specifiers must be a non-empty string. Received \"\"",
+    "code": "PLUGIN_ERROR"
+   },
+   "include_leading_gt": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 2 ms | ex",
+     "200 max-age=31536000,immutable 0 ms | //"
+    ],
+    "logs": []
+   },
+   "include_nested_missing": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 1 ms | //",
+     "200 max-age=31536000,immutable 1 ms | //"
+    ],
+    "logs": [
+     "[warn] Failed to resolve dependency: dep-esm > nope, present in client 'optimizeDeps.include'"
+    ]
+   },
+   "include_empty_string": {
+    "threw": "Error: The specifiers must be a non-empty string. Received \"\"",
+    "code": "PLUGIN_ERROR"
+   },
+   "include_string": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 1 ms | //",
+     "200 max-age=31536000,immutable 1 ms | //"
+    ],
+    "logs": [
+     "[warn] Failed to resolve dependency: d, present in client 'optimizeDeps.include'",
+     "[warn] Failed to resolve dependency: e, present in client 'optimizeDeps.include'",
+     "[warn] Failed to resolve dependency: p, present in client 'optimizeDeps.include'",
+     "[warn] Failed to resolve dependency: -, present in client 'optimizeDeps.include'",
+     "[warn] Failed to resolve dependency: e, present in client 'optimizeDeps.include'",
+     "[warn] Failed to resolve dependency: s, present in client 'optimizeDeps.include'"
+    ]
+   },
+   "exclude_string": {
+    "main": 500,
+    "imports": [],
+    "depStatus": [],
+    "logs": [
+     "[error] Internal server error: moduleList?.some is not a function Plugin: vite:import-analysis File: /tmp/vite-work/proj/dep-8469-18/main.js at moduleListContains (file:///tmp/vite-work/pkg/node_modul"
+    ]
+   },
+   "entries_no_match": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 110 ms | ",
+     "200 max-age=31536000,immutable 0 ms | //"
+    ],
+    "logs": []
+   },
+   "entries_absolute": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 108 ms | ",
+     "200 max-age=31536000,immutable 0 ms | //"
+    ],
+    "logs": []
+   },
+   "entries_bang": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 108 ms | ",
+     "200 max-age=31536000,immutable 0 ms | //"
+    ],
+    "logs": []
+   },
+   "entries_empty": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 2 ms | //",
+     "200 max-age=31536000,immutable 0 ms | //"
+    ],
+    "logs": []
+   },
+   "entries_number": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "depStatus": [
+     "200 max-age=31536000,immutable 109 ms | ",
+     "200 max-age=31536000,immutable 0 ms | //"
+    ],
+    "logs": [
+     "[error] (!) Failed to run dependency scan. Skipping dependency pre-bundling. TypeError: pattern.includes is not a function at globEntries (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/"
+    ]
+   },
+   "no_html_at_all": {
+    "main": 200,
+    "imports": [
+     "/node_modules/.vite/deps/dep-esm.js?v=…",
+     "/node_modules/.vite/deps/dep-cjs.js?v=…"
+    ],
+    "logs": []
+   }
+  },
+  "ms": 7320
+ },
+ "dep_cache": {
+  "result": {
+   "run1_cold": {
+    "v": "285d4081",
+    "content": "esm-v1",
+    "log": []
+   },
+   "run2_warm_nothing_changed": {
+    "v": "bf23005f",
+    "content": "esm-v1",
+    "log": []
+   },
+   "run3_dep_edited_no_force": {
+    "v": "bf23005f",
+    "content": "esm-v1",
+    "log": []
+   },
+   "run4_dep_edited_force": {
+    "v": "307f0ded",
+    "content": "esm-v2",
+    "log": [
+     "[info] Forced re-optimization of dependencies"
+    ]
+   },
+   "run5_force_again": {
+    "v": "4f7dbd65",
+    "content": "esm-v2",
+    "log": [
+     "[info] Forced re-optimization of dependencies"
+    ]
+   },
+   "run6_dep_version_bumped_lock_unchanged": {
+    "v": "bf23005f",
+    "content": "esm-v2",
+    "log": []
+   },
+   "run7_lockfile_whitespace_changed": {
+    "v": "bf23005f",
+    "content": "esm-v2",
+    "log": []
+   },
+   "run8_second_lockfile_added": {
+    "v": "03729be9",
+    "content": "esm-v4",
+    "log": [
+     "[info] Re-optimizing dependencies because lockfile has changed"
+    ]
+   },
+   "run9_second_lockfile_changed": {
+    "v": "b77aa486",
+    "content": "esm-v5",
+    "log": [
+     "[info] Re-optimizing dependencies because lockfile has changed"
+    ]
+   },
+   "run10_no_lockfile": {
+    "v": "b8d73f7c",
+    "content": "esm-v6",
+    "log": [
+     "[info] Re-optimizing dependencies because lockfile has changed"
+    ]
+   },
+   "run11_no_lockfile_dep_edited": {
+    "v": "bf23005f",
+    "content": "esm-v6",
+    "log": []
+   },
+   "run12_config_define_changed": {
+    "v": "bf23005f",
+    "content": "esm-v6",
+    "log": []
+   },
+   "run13_config_optimizeDeps_changed": {
+    "v": "6be7970f",
+    "content": "esm-v7",
+    "log": [
+     "[info] Re-optimizing dependencies because vite config has changed"
+    ]
+   }
+  },
+  "ms": 5458
+ },
+ "dep_linked": {
+  "result": {
+   "imports": [
+    "/packages/linked-esm/index.js",
+    "/packages/linked-cjs/index.js"
+   ],
+   "deps": {
+    "/packages/linked-esm/index.js": "200 no-cache 2 ms | export const l = \"linked-esm-v1\" //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2V",
+    "/packages/linked-cjs/index.js": "200 no-cache 1 ms | module.exports = { l: \"linked-cjs-v1\" } //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJz"
+   },
+   "browser": [
+    "PAGEERROR The requested module '/packages/linked-cjs/index.js' does not provide an export named 'default'",
+    "(ページの読み込み 1 回目)"
+   ],
+   "after_edit": {
+    "deps": {
+     "/packages/linked-esm/index.js?t=1797241002889": "200 no-cache 2 ms | export const l = \"linked-esm-v2\" //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2V",
+     "/packages/linked-cjs/index.js": "200 no-cache 0 ms | module.exports = { l: \"linked-cjs-v1\" } //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJz"
+    },
+    "log": [
+     "[info] page reload packages/linked-esm/index.js"
+    ]
+   },
+   "logs": []
+  },
+  "ms": 2810
+ },
+ "dep_hold": {
+  "result": {
+   "hold_true": {
+    "main": "200 10 ms",
+    "dep": "timeout 7002 ms",
+    "totalMs": 7012,
+    "logs": []
+   },
+   "hold_false": {
+    "main": "200 14 ms",
+    "dep": "200 5 ms",
+    "totalMs": 19,
+    "logs": []
+   }
+  },
+  "ms": 7063
+ },
+ "followup_rapid_writes": {
+  "result": {
+   "gap_5ms": {
+    "stale_after_1300ms": "0/6",
+    "served_at_100ms_then_1300ms": [
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3"
+    ]
+   },
+   "gap_20ms": {
+    "stale_after_1300ms": "0/6",
+    "served_at_100ms_then_1300ms": [
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3"
+    ]
+   },
+   "gap_40ms": {
+    "stale_after_1300ms": "0/6",
+    "served_at_100ms_then_1300ms": [
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3"
+    ]
+   },
+   "gap_70ms": {
+    "stale_after_1300ms": "0/6",
+    "served_at_100ms_then_1300ms": [
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3"
+    ]
+   },
+   "gap_150ms": {
+    "stale_after_1300ms": "0/6",
+    "served_at_100ms_then_1300ms": [
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3",
+     "v3→v3"
+    ]
+   }
+  },
+  "ms": 48925
+ },
+ "followup_browser": {
+  "result": {
+   "dispose_never_resolves": {
+    "after_a_edit": [],
+    "after_b_edit": [],
+    "reloads": 0
+   },
+   "dispose_throws": {
+    "after_a_edit": [
+     "PAGEERROR dispose threw"
+    ],
+    "after_b_edit": [
+     "b v2",
+     "[vite] hot updated: /b.js"
+    ],
+    "after_a_edit_again": [
+     "PAGEERROR dispose threw"
+    ],
+    "reloads": 0
+   },
+   "close_after_send_small": {
+    "serverGot": [
+     1
+    ],
+    "close": "closed (1 ms)"
+   },
+   "close_after_send_30mb": {
+    "serverGot": [
+     30000000
+    ],
+    "close": "closed (3 ms)"
+   }
+  },
+  "ms": 15491
+ },
+ "followup_cli_misc": {
+  "result": {
+   "logLevel_debug": {
+    "status": 500,
+    "output": "(何も出ない)"
+   },
+   "logLevel_info": {
+    "status": 500,
+    "output": "VITE v8.4.2 ready in 117 ms ➜ Local: http://localhost:18611/ ➜ Network: use --host to expose 9:37:59 AM [vite] Internal server error: Failed to resolve import \"./nope.js\" from \"main.js\". Does the file exist? Plugin: vite"
+   },
+   "logLevel_error": {
+    "status": 500,
+    "output": "9:38:01 AM [vite] Internal server error: Failed to resolve import \"./nope.js\" from \"main.js\". Does the file exist? Plugin: vite:import-analysis File: /tmp/vite-work/proj/lvl-8774-40/main.js:1:8 1 | import './nope.js' | ^"
+   },
+   "html_typo_serve": {
+    "html": "<p>%VITE_TYPO%</p><p>%NON_EXISTENT%</p>",
+    "logs": [
+     "[warn] (!) %VITE_TYPO% is not defined in env variables found in /index.html. Is the variable mistyped?"
+    ]
+   },
+   "html_typo_build": {
+    "html": "<p>%VITE_TYPO%</p><p>%NON_EXISTENT%</p>",
+    "logs": [
+     "[warn] (!) %VITE_TYPO% is not defined in env variables found in /index.html. Is the variable mistyped?"
+    ]
+   }
+  },
+  "ms": 6896
+ }
+}

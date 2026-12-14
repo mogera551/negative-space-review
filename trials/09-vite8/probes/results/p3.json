@@ -1,0 +1,427 @@
+{
+ "cli_args": {
+  "result": {
+   "port_abc": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Error: No available ports found between abc and 65535\n      at httpServerStart (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:14702:8)\n      at startServer (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:26151:36)\n      a"
+   },
+   "port_0": {
+    "how": "running",
+    "url": "http://localhost:38375/",
+    "out": "VITE v8.4.2  ready in 129 ms\n\n  ➜  Local:   http://localhost:38375/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "port_-1": {
+    "how": "exit 1",
+    "out": "",
+    "err": "node:net:2092\n    validatePort(options.port, 'options.port');\n    ^\n\nRangeError [ERR_SOCKET_BAD_PORT]: options.port should be >= 0 and < 65536. Received type number (-1).\n    at Server.listen (node:net:2092:5)\n    at httpServer.listen (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/nod"
+   },
+   "port_99999": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Error: No available ports found between 99999 and 65535\n      at httpServerStart (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:14702:8)\n      at startServer (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:26151:36)\n     "
+   },
+   "port_5173.5": {
+    "how": "exit 1",
+    "out": "",
+    "err": "node:net:2092\n    validatePort(options.port, 'options.port');\n    ^\n\nRangeError [ERR_SOCKET_BAD_PORT]: options.port should be >= 0 and < 65536. Received type number (15173.5).\n    at Server.listen (node:net:2092:5)\n    at httpServer.listen (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunk"
+   },
+   "port_1e4": {
+    "how": "running",
+    "url": "http://localhost:10000/",
+    "out": "VITE v8.4.2  ready in 126 ms\n\n  ➜  Local:   http://localhost:10000/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "port_0x4000": {
+    "how": "running",
+    "url": "http://localhost:16384/",
+    "out": "VITE v8.4.2  ready in 132 ms\n\n  ➜  Local:   http://localhost:16384/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "port_empty": {
+    "how": "running",
+    "url": "http://localhost:44187/",
+    "out": "VITE v8.4.2  ready in 118 ms\n\n  ➜  Local:   http://localhost:44187/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "port_missing_value": {
+    "how": "exit 1",
+    "out": "",
+    "err": "file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:320\n\t\t\t\tif (value === true || value === false && !hasNegated) throw new CACError(`option \\`${option.rawName}\\` value is missing`);\n\t\t\t\t                                                            ^\n\nCACError: option `--port <port>` value is"
+   },
+   "port_twice": {
+    "how": "running",
+    "url": "http://localhost:15302/",
+    "out": "VITE v8.4.2  ready in 103 ms\n\n  ➜  Local:   http://localhost:15302/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "typo_prot": {
+    "how": "exit 1",
+    "out": "",
+    "err": "file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:307\n\t\t\tfor (const name of Object.keys(options)) if (name !== \"--\" && !this.hasOption(name) && !globalCommand.hasOption(name)) throw new CACError(`Unknown option \\`${name.length > 1 ? `--${name}` : `-${name}`}\\``);\n\t\t\t                      "
+   },
+   "typo_strictport": {
+    "how": "exit 1",
+    "out": "",
+    "err": "file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:307\n\t\t\tfor (const name of Object.keys(options)) if (name !== \"--\" && !this.hasOption(name) && !globalCommand.hasOption(name)) throw new CACError(`Unknown option \\`${name.length > 1 ? `--${name}` : `-${name}`}\\``);\n\t\t\t                      "
+   },
+   "unknown_flag": {
+    "how": "exit 1",
+    "out": "",
+    "err": "file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:307\n\t\t\tfor (const name of Object.keys(options)) if (name !== \"--\" && !this.hasOption(name) && !globalCommand.hasOption(name)) throw new CACError(`Unknown option \\`${name.length > 1 ? `--${name}` : `-${name}`}\\``);\n\t\t\t                      "
+   },
+   "logLevel_debug": {
+    "how": "running (no ready output)",
+    "out": "",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "logLevel_silent": {
+    "how": "running (no ready output)",
+    "out": "",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "logLevel_INFO": {
+    "how": "running (no ready output)",
+    "out": "",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "mode_empty": {
+    "how": "running",
+    "url": "http://localhost:15308/",
+    "out": "VITE v8.4.2  ready in 133 ms\n\n  ➜  Local:   http://localhost:15308/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "index": 200,
+    "exitAfterSigterm": 143
+   },
+   "mode_path": {
+    "how": "running",
+    "url": "http://localhost:15309/",
+    "out": "VITE v8.4.2   ../x   ready in 115 ms\n\n  ➜  Local:   http://localhost:15309/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "index": 200,
+    "exitAfterSigterm": 143
+   },
+   "mode_local": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Error: \"local\" cannot be used as a mode name because it conflicts with the .local postfix for .env files.\n      at loadEnv (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:8191:30)\n      at resolveConfig (file:///tmp/vite-work/pkg/node_modules/v"
+   },
+   "mode_space": {
+    "how": "running",
+    "url": "http://localhost:15311/",
+    "out": "VITE v8.4.2   a b   ready in 122 ms\n\n  ➜  Local:   http://localhost:15311/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "index": 200,
+    "exitAfterSigterm": 143
+   },
+   "mode_missing_value": {
+    "how": "exit 1",
+    "out": "",
+    "err": "file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:320\n\t\t\t\tif (value === true || value === false && !hasNegated) throw new CACError(`option \\`${option.rawName}\\` value is missing`);\n\t\t\t\t                                                            ^\n\nCACError: option `-m, --mode <mode>` valu"
+   },
+   "host_eq_false": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Error: getaddrinfo ENOTFOUND false\n      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26) {\n    errno: -3008,\n    code: 'ENOTFOUND',\n    syscall: 'getaddrinfo',\n    hostname: 'false'\n  }"
+   },
+   "host_eq_true": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Error: getaddrinfo ENOTFOUND true\n      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26) {\n    errno: -3008,\n    code: 'ENOTFOUND',\n    syscall: 'getaddrinfo',\n    hostname: 'true'\n  }"
+   },
+   "host_bare": {
+    "how": "running",
+    "url": "http://localhost:15315/",
+    "out": "VITE v8.4.2  ready in 116 ms\n\n  ➜  Local:   http://localhost:15315/\n  ➜  Network: http://192.0.2.2:15315/  eth0",
+    "err": "",
+    "listen": "127.0.0.2 でも受ける",
+    "exitAfterSigterm": 143
+   },
+   "host_empty": {
+    "how": "running",
+    "out": "VITE v8.4.2  ready in 127 ms\n\n  ➜  Network: http://0:15316/",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "host_0": {
+    "how": "running",
+    "out": "VITE v8.4.2  ready in 107 ms\n\n  ➜  Network: http://0:15317/",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "configLoader_foo": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Error: Unsupported configLoader: foo. Accepted values are 'bundle', 'runner', and 'native'.\n      at loadConfigFromFile (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:38618:97)\n      at resolveConfig (file:///tmp/vite-work/pkg/node_modules/vit"
+   },
+   "root_missing": {
+    "how": "running",
+    "url": "http://localhost:15319/",
+    "out": "VITE v8.4.2  ready in 113 ms\n\n  ➜  Local:   http://localhost:15319/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "index": 404,
+    "exitAfterSigterm": 143
+   },
+   "root_is_file": {
+    "how": "running",
+    "url": "http://localhost:15320/",
+    "out": "VITE v8.4.2  ready in 100 ms\n\n  ➜  Local:   http://localhost:15320/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "index": 404,
+    "exitAfterSigterm": 143
+   },
+   "unknown_command": {
+    "how": "running",
+    "url": "http://localhost:15321/",
+    "out": "VITE v8.4.2  ready in 104 ms\n\n  ➜  Local:   http://localhost:15321/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "index": 404,
+    "exitAfterSigterm": 143
+   },
+   "cors_flag": {
+    "how": "running",
+    "url": "http://localhost:15322/",
+    "out": "VITE v8.4.2  ready in 102 ms\n\n  ➜  Local:   http://localhost:15322/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "acao": "*",
+    "exitAfterSigterm": 143
+   },
+   "cors_false": {
+    "how": "running",
+    "url": "http://localhost:15323/",
+    "out": "VITE v8.4.2  ready in 120 ms\n\n  ➜  Local:   http://localhost:15323/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "acao": "(なし)",
+    "exitAfterSigterm": 143
+   },
+   "config_missing": {
+    "how": "exit 1",
+    "out": "",
+    "err": "failed to load config from /tmp/vite-work/proj/cli-3314-32/nope.config.js\nerror when starting dev server:\n  Error: Build failed with 1 error:\n  \n  [UNRESOLVED_ENTRY] Cannot resolve entry module nope.config.js.\n  \n      at aggregateBindingErrorsIntoJsError (file:///tmp/vite-work/pkg/node_modules/roll"
+   },
+   "base_noslash": {
+    "how": "running",
+    "url": "http://localhost:15325/sub",
+    "out": "VITE v8.4.2  ready in 121 ms\n\n  ➜  Local:   http://localhost:15325/sub\n  ➜  Network: use --host to expose",
+    "err": "(!) \"base\" option should start with a slash.",
+    "exitAfterSigterm": 143
+   },
+   "open_flag_no_browser": {
+    "how": "running",
+    "url": "http://localhost:15326/",
+    "out": "VITE v8.4.2  ready in 109 ms\n\n  ➜  Local:   http://localhost:15326/\n  ➜  Network: use --host to expose",
+    "err": "Error: spawn /nonexistent-browser ENOENT\n    at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n    at onErrorNT (node:internal/child_process:483:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)",
+    "exitAfterSigterm": 143
+   },
+   "force": {
+    "how": "running",
+    "url": "http://localhost:15327/",
+    "out": "8:58:17 AM [vite] (client) Forced re-optimization of dependencies\n\n  VITE v8.4.2  ready in 127 ms\n\n  ➜  Local:   http://localhost:15327/\n  ➜  Network: use --host to expose",
+    "err": "",
+    "exitAfterSigterm": 143
+   },
+   "help": {
+    "how": "exit 0",
+    "out": "vite/8.4.2\n\nUsage:\n  $ vite [root]\n\nCommands:\n  [root]           start dev server\n  build [root]     build for production\n  optimize [root]  pre-bundle dependencies (deprecated, the pre-bundle process runs automatically and does not need to be called)\n  previe",
+    "err": ""
+   },
+   "version": {
+    "how": "exit 0",
+    "out": "vite/8.4.2 linux-x64 node-v22.23.5",
+    "err": ""
+   }
+  },
+  "ms": 27562
+ },
+ "cli_port_in_use": {
+  "result": {
+   "fallback": {
+    "how": "running",
+    "url": "http://localhost:15401/",
+    "out": "Port 15400 is in use, trying another one...\n\n  VITE v8.4.2  ready in 105 ms\n\n  ➜  Local:   http://localhost:15401/\n  ➜  Network: use --host to expose"
+   },
+   "strict": {
+    "how": "exit 1",
+    "err": "error when starting dev server:\n  Error: Port 15400 is already in use\n      at httpServerStart (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:14693:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async startServer (file:///tmp/",
+    "out": ""
+   }
+  },
+  "ms": 618
+ },
+ "lock": {
+  "result": {
+   "first": {
+    "how": "running",
+    "url": "http://localhost:15500/"
+   },
+   "lockFiles": [
+    "fbbc8cca9254fe32.json {\n  \"command\": \"dev\",\n  \"root\": \"/tmp/vite-work/proj/cli-3314-40\",\n  \"configFile\": null,\n  \"mode\": \"development\",\n  \"pid\": 4092,\n  \"startTime\": \"linux:1797237687:101117\",\n  \"urls\": {\n    \"local\": [\n      \"http://localhost:15500/\"\n    ],\n    \"network\": []\n  }\n}\n"
+   ],
+   "second_same": {
+    "how": "exit 1",
+    "out": "",
+    "err": "error when starting dev server:\n  Plugin: vite:command-lock\n  Error: Found another Vite dev process for this project at http://localhost:15500/ (PID 4092).\n  Pass --bypass-lock to bypass this check.\n      at scanCommandLocks (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:741:9)\n      at async Object.publish (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/cli.js:808:4)\n      at async BasicMinimalPluginContext.configureServer (file:///tmp/vite-work/pkg/node_modules/vite/dist/"
+   },
+   "second_bypass": {
+    "how": "running",
+    "url": "http://localhost:15502/",
+    "err": ""
+   },
+   "second_other_mode": {
+    "how": "running",
+    "url": "http://localhost:15503/",
+    "err": ""
+   },
+   "second_alias_serve": {
+    "how": "exit 1",
+    "err": "error when starting dev server:\n  Plugin: vite:command-lock\n  Error: Found another Vite dev process for this project at http://localhost:15500/ (PID 4092).\n  Pass --bypass-lock to bypass this check.\n "
+   },
+   "build_while_dev": {
+    "how": "exit 0",
+    "out": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 4 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                0.09 kB │ gzip: 0.10 kB\ndis",
+    "err": ""
+   },
+   "preview_while_dev": {
+    "how": "running",
+    "url": "http://localhost:15505/",
+    "err": ""
+   },
+   "js_api_while_cli": "JS API の createServer は起動した(ポート 15506)",
+   "lockFiles_after_kill9": [
+    "fbbc8cca9254fe32.json"
+   ],
+   "after_kill9": {
+    "how": "running",
+    "url": "http://localhost:15507/",
+    "err": ""
+   },
+   "sigterm_exit": 143,
+   "lockFiles_after_sigterm": [],
+   "simultaneous": [
+    {
+     "how": "exit 1",
+     "err": "error when starting dev server:\n  Plugin: vite:command-lock\n  Error: Found another Vite dev process for this project (PID 4266).\n  Pass --bypass-lock to bypass "
+    },
+    {
+     "how": "running",
+     "url": "http://localhost:15511/",
+     "err": ""
+    }
+   ],
+   "different_roots": [
+    {
+     "how": "running",
+     "url": "http://localhost:15512/"
+    },
+    {
+     "how": "running",
+     "url": "http://localhost:15513/",
+     "err": ""
+    }
+   ],
+   "cacheDir_is_file": {
+    "how": "exit 1",
+    "err": "error when starting dev server:\n  [Error: ENOTDIR: not a directory, lstat '/tmp/vite-work/proj/cli-3314-44/node_modules/.vite/deps'] {\n    errno: -20,\n    code: 'ENOTDIR',\n    syscall: 'lstat',\n    path: '/tmp/vite-work/proj/cli-3314-44/node_modules/.vite/deps'\n  }"
+   }
+  },
+  "ms": 3860
+ },
+ "exit_paths": {
+  "result": {
+   "sigterm_with_inflight": {
+    "exit": 143,
+    "exitMs": 310,
+    "inflight": {
+     "err": "ECONNRESET",
+     "ms": 304
+    }
+   },
+   "q_enter_with_inflight": {
+    "exit": "still running after 8000 ms",
+    "exitMs": 8302,
+    "inflight": {
+     "status": 200,
+     "headers": {
+      "vary": "Origin"
+     },
+     "body": "slow done",
+     "len": 9,
+     "ms": 3011
+    }
+   },
+   "stdin_closed": {
+    "exit": 1
+   },
+   "sighup": 1
+  },
+  "ms": 9858
+ },
+ "restart": {
+  "result": {
+   "env_change_default": {
+    "before": "1",
+    "after": "2",
+    "log": "8:58:32 AM [vite] .env changed, restarting server... | 8:58:32 AM [vite] server restarted."
+   },
+   "config_syntax_error": {
+    "log": "8:58:33 AM [vite] vite.config.js changed, restarting server... | failed to load config from /tmp/vite-work/proj/cli-3314-46/vite.config.js | 8:58:33 AM [vite] Build failed with 1 error: |  | [PARSE_ERROR] Unexpected token |    ╭─[ vite.config.js:1:314 ] |    │ |  1 │ const __vite_injected_original_dirname = \"/tmp/vite-work/proj/cli-3314-46\";const __vite_injected_original_filename = \"/tmp/vite-work/proj/cli-3314-46/vite.config.js\";const __vite_injected_original_import_meta_url = \"file:///tmp/vite",
+    "alive": true,
+    "stillServing": 200
+   },
+   "config_fixed": {
+    "log": "8:58:35 AM [vite] vite.config.js changed, restarting server... | 8:58:35 AM [vite] server restarted.",
+    "alive": true,
+    "serving": 200
+   },
+   "config_throws": {
+    "log": "8:58:36 AM [vite] vite.config.js changed, restarting server... | failed to load config from /tmp/vite-work/proj/cli-3314-46/vite.config.js | 8:58:36 AM [vite] boom in config | 8:58:36 AM [vite] server restart failed",
+    "alive": true,
+    "stillServing": 200
+   },
+   "config_port_to_busy_strict": {
+    "log": "8:58:38 AM [vite] vite.config.js changed, restarting server... | 8:58:38 AM [vite] server restarted.",
+    "alive": true,
+    "old": 200
+   },
+   "config_deleted": {
+    "log": "8:58:39 AM [vite] vite.config.js changed, restarting server... | 8:58:39 AM [vite] server restarted.",
+    "alive": true,
+    "serving": 200
+   },
+   "watch_null": {
+    "before": "1",
+    "afterEnv": "1",
+    "envLog": "",
+    "configLog": "",
+    "afterSourceEdit": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"de",
+    "sourceLog": ""
+   },
+   "restart_port_and_inflight": {
+    "url_before": "http://localhost:15721/",
+    "log": "8:58:45 AM [vite] .env changed, restarting server... | 8:58:45 AM [vite] server restarted.",
+    "on15720": "no response",
+    "on15721": 200,
+    "inflightProxy": {
+     "err": "ECONNRESET",
+     "ms": 432
+    },
+    "targetSaw": 1
+   },
+   "config_port_changed": {
+    "log": "8:58:47 AM [vite] vite.config.js changed, restarting server... | 8:58:47 AM [vite] server restarted. |  |   ➜  Local:   http://localhost:15731/ |   ➜  Network: use --host to expose",
+    "old15730": "no response",
+    "new15731": 200
+   }
+  },
+  "ms": 16571
+ }
+}

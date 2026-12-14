@@ -1,0 +1,72 @@
+F-01 this=undefined => SYNC-THROW TypeError:C must be a constructor
+F-01 this=arrow => SYNC-THROW TypeError:C must be a constructor
+F-02 executor not called => SYNC-THROW TypeError:executor must provide valid resolve and 
+F-04 resolve getter throws => R Error:resolve-getter
+F-06 resolve getter runs for non-object arg => R Error:resolve-getter getterRuns=2
+S-0x non-object undef => R TypeError:`promises` must be an object
+S-0x non-object nul => R TypeError:`promises` must be an object
+S-0x non-object num => R TypeError:`promises` must be an object
+S-0x non-object str => R TypeError:`promises` must be an object
+S-0x non-object sym => R TypeError:`promises` must be an object
+S-0x non-object big => R TypeError:`promises` must be an object
+S-0x non-object bool => R TypeError:`promises` must be an object
+F-08 reject throws on non-object => SYNC-THROW Error:reject-throws
+F-11 ctor returns plain object => returns-ctor-object
+F-12 ownKeys throws => R Error:ownKeys
+F-13 ownKeys duplicates => R TypeError:'ownKeys' on proxy: trap returned duplic
+F-14 symbol keys => F null-proto{a:1,Symbol(e):2}
+F-17-19 getter mutates later keys => F null-proto{a:1}
+F-20 descriptor vs get => F null-proto{a:"get"}
+F-21 getter this is input => F null-proto{a:true}
+F-22 getter throws mid-loop => R Error:getter-b laterThenCalled=false
+F-24 resolve returns primitive => R TypeError:Function.prototype.apply was called on u
+F-26 all thens call back synchronously => F null-proto{a:1,b:2}
+F-27 onFulfilled twice => F null-proto{a:1}
+F-28 fulfil then reject (all) => F null-proto{a:1,b:2}
+F-29 settled fulfil then reject => F null-proto{a:obj{status:"fulfilled",value:1}}
+F-30 settled reject then fulfil => F null-proto{a:obj{status:"rejected",reason:"x"}}
+F-34 empty object => F null-proto{} order=allKeyed({})>Promise.resolve()
+F-36 proxy key order b,a,1 => F null-proto{1:3,b:2,a:1}
+F-37 result descriptor => true,true,true
+F-41 key then = resolver fn => F "hijacked"
+F-41 key then = noop fn (W-08) => pending
+F-41 key then = throwing fn => R Error:then-key
+F-41 settled key then = fn => F null-proto{then:obj{status:"fulfilled",value:fn:then}}
+F-41 key then via promise of fn => F "hijacked-2"
+F-42 __proto__ key => F null-proto{__proto__:1,x:2}
+F-43/44 settled entry => F null-proto{a:obj{status:"fulfilled",value:1},b:obj{status:"rejected",reason:"no"}}
+F-45 onFulfilled length/name/prototype => 1,"",false
+F-46 onRejected shared across keys (all) => false
+F-46 onRejected shared (settled) => false len=1
+F-47 resolve throws at end => returned log=resolve,reject:Error:resolve-throws
+F-48 resolve throws in callback => pending log=resolve
+F-50 array => F null-proto{0:"x",1:"y"}
+F-51 sparse array => F null-proto{0:1,2:3}
+F-52 typed array => F null-proto{0:7,1:8}
+F-53 promise as input => F null-proto{}
+F-54 Map as input => F null-proto{}
+F-55 entries array => F null-proto{0:array{0:"a",1:1,length:2}}
+F-58 trap order => ownKeys gOPD:a get:a gOPD:b get:b
+F-60 same promise for 2 keys => F null-proto{a:"s",b:"s"}
+F-64 sync reject then later getter => R "early" laterGetterRan=true
+F-65 then call order => 1,2,b,a,sym
+F-66 result order independent of settlement => F null-proto{a:"A",b:"B"}
+F-67 first rejection wins by time => R "second-key-first"
+F-68 ticks to observe resolution (3 keys) => 2
+F-68 same for Promise.all (reference) => 2
+F-69 typed array detached mid-loop => F null-proto{0:1}
+W-04 one input never settles => pending
+W-09 onFulfilled() => F null-proto{a:undefined}
+V-01 mutate after call => F null-proto{a:1}
+S-05 String object => F null-proto{0:"a",1:"b"}
+S-06 function => F null-proto{x:1}
+S-07 arguments => F null-proto{0:1,1:2}
+S-09 numeric-like keys => F null-proto{1:5,4294967294:4,b:0,01:1,-0:2,4294967295:3}
+S-10 empty key => F null-proto{:1}
+S-11 Symbol.iterator key => F null-proto{Symbol(Symbol.iterator):1}
+S-13 undefined and null values => F null-proto{u:undefined,n:null}
+S-16 bound Promise as this => R TypeError:`resolve` method is not callable
+S-18 length/name/desc => 1,"allKeyed",true,false,true,true
+S-18 new Promise.allKeyed => TypeError:C must be a constructor
+F-63 recursive getter => F null-proto{a:1}
+S-15 subclass result instance => true F null-proto{a:1}

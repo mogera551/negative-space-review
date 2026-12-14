@@ -1,0 +1,858 @@
+{
+ "F-01": {
+  "r": {
+   "r": "throw [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactiv",
+   "c": 0
+  },
+  "diag": []
+ },
+ "F-04": {
+  "r": {
+   "runs": 301,
+   "d": 300
+  },
+  "diag": []
+ },
+ "F-05": {
+  "r": {
+   "r": "throw [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactiv",
+   "o": 0
+  },
+  "diag": []
+ },
+ "F-09": {
+  "r": {
+   "inMemo": "ok",
+   "inEffect": "ok"
+  },
+  "diag": [
+   "FLUSH_IN_EFFECT_CALLBACK"
+  ]
+ },
+ "F-10": {
+  "r": {
+   "thrown": "boom",
+   "rightAfter": 5,
+   "afterFlush": 5
+  },
+  "diag": []
+ },
+ "F-12": {
+  "r": {
+   "sync": 0,
+   "micro": 1,
+   "later": 1
+  },
+  "diag": []
+ },
+ "F-13": {
+  "r": {
+   "ran": 1
+  },
+  "diag": [
+   "ON_FLUSH_IN_OWNED_SCOPE"
+  ]
+ },
+ "F-15": {
+  "r": {
+   "order": [
+    "a",
+    "b",
+    "nested"
+   ],
+   "thrown": "no"
+  },
+  "diag": []
+ },
+ "F-18": {
+  "r": {
+   "THROWN": "Error: effect callback returned an invalid cleanup value. Return a cleanup function or undefined."
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "F-20": {
+  "r": {
+   "v": 1
+  },
+  "diag": []
+ },
+ "F-22": {
+  "r": {
+   "computations": 2
+  },
+  "diag": []
+ },
+ "F-24": {
+  "r": {
+   "afterFirst": {
+    "cleaned": 0,
+    "unob": 1,
+    "n": 1
+   },
+   "afterSecond": {
+    "cleaned": 0,
+    "unob": 2,
+    "n": 1
+   }
+  },
+  "diag": []
+ },
+ "F-25": {
+  "r": {
+   "unobNeverSubscribed": 0
+  },
+  "diag": []
+ },
+ "F-27": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "F-28": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "F-29": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "F-30": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "F-31": {
+  "r": {
+   "a": "throw [PRIMITIVE_IN_FORBIDDEN_SCOPE] Cannot create reactive primit",
+   "b": "throw [PRIMITIVE_IN_FORBIDDEN_SCOPE] Cannot create reactive primit"
+  },
+  "diag": []
+ },
+ "F-32": {
+  "r": {
+   "call": "ok",
+   "sync": [],
+   "micro": [
+    "ran"
+   ],
+   "later": [
+    "ran"
+   ]
+  },
+  "diag": []
+ },
+ "F-34": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "F-36": {
+  "r": {
+   "second": "ok",
+   "cleanups": 1
+  },
+  "diag": []
+ },
+ "F-39": {
+  "r": {
+   "r": "ok"
+  },
+  "diag": [
+   "RUN_WITH_ANCESTOR_OWNER"
+  ]
+ },
+ "F-40": {
+  "r": {
+   "r": "ok",
+   "cl": 0
+  },
+  "diag": [
+   "RUN_WITH_DISPOSED_OWNER"
+  ]
+ },
+ "F-43": {
+  "r": {
+   "setUndefNoDefault": "ok",
+   "setUndefWithDefault": "ok",
+   "innerNoDefault": "throw Error: Context was provided with `undefined`, which counts as not provided: `",
+   "innerWithDefault": "def",
+   "noOwnerWithDefault": "throw Error: Context can only be accessed under a reactive root.",
+   "noOwnerNoDefault": "throw Error: Context can only be accessed under a reactive root."
+  },
+  "diag": []
+ },
+ "F-49": {
+  "r": {
+   "b": 2
+  },
+  "diag": []
+ },
+ "F-50": {
+  "r": {
+   "create": "ok",
+   "read1": "throw Error: boom",
+   "set1": "throw Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an ow",
+   "read2": "throw Error: boom"
+  },
+  "diag": []
+ },
+ "F-51": {
+  "r": {
+   "before": [],
+   "after": [
+    7
+   ]
+  },
+  "diag": []
+ },
+ "F-52": {
+  "r": {
+   "seen": [
+    "caught",
+    7
+   ]
+  },
+  "diag": [
+   "CAUGHT_REACTIVE_READ"
+  ]
+ },
+ "F-53": {
+  "r": {
+   "read": "throw Error: ",
+   "after": 7
+  },
+  "diag": []
+ },
+ "F-56": {
+  "r": {
+   "log": [
+    1,
+    "err:boom2",
+    3
+   ],
+   "readAfterErr": "throw Error: boom2",
+   "isPendingWhenErrored": false,
+   "latestWhenErrored": "throw Error: boom2",
+   "final": 3
+  },
+  "diag": []
+ },
+ "F-56b": {
+  "r": {
+   "log": [
+    "err:boom",
+    "ok2"
+   ],
+   "refreshPromise": "res ok2",
+   "final": "ok2"
+  },
+  "diag": []
+ },
+ "F-68": {
+  "r": {
+   "latest": "throw Error: ",
+   "isPending": false
+  },
+  "diag": []
+ },
+ "F-69": {
+  "r": {
+   "r": "throw Cannot call resolve inside a reactive scope; it only resolves the curr"
+  },
+  "diag": []
+ },
+ "F-75": {
+  "r": {
+   "r": "throw [REACTIVE_WRITE_IN_OWNED_SCOPE] Calling refresh() inside an owned scop"
+  },
+  "diag": []
+ },
+ "F-77": {
+  "r": {
+   "plain": "throw it.next is not a function",
+   "async": "throw it.next is not a function"
+  },
+  "diag": []
+ },
+ "F-78": {
+  "r": {
+   "rej": "rejected boom",
+   "during": {
+    "n": 0,
+    "o": 1
+   },
+   "after": {
+    "n": 1,
+    "o": 0
+   }
+  },
+  "diag": []
+ },
+ "F-79": {
+  "r": {
+   "before": 0,
+   "afterFlush": 0,
+   "later": 0
+  },
+  "diag": []
+ },
+ "F-81": {
+  "r": {
+   "call": "ok",
+   "pending": false,
+   "later": false
+  },
+  "diag": []
+ },
+ "F-83": {
+  "r": {
+   "v": "res true",
+   "inMemo": "throw Cannot call until inside a reactive scope; await i"
+  },
+  "diag": []
+ },
+ "F-84": {
+  "r": {
+   "during": "Bob",
+   "after": "Alice"
+  },
+  "diag": []
+ },
+ "W-01": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "W-02": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "W-02b": {
+  "r": {
+   "runs": 1,
+   "err": "throw Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an ow"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "W-04": {
+  "r": {
+   "ranWhilePending": 0,
+   "ranAfterDispose": 0
+  },
+  "diag": []
+ },
+ "W-05": {
+  "r": {
+   "ranAfterOwnerDisposedBeforeFlush": 0
+  },
+  "diag": []
+ },
+ "W-06": {
+  "r": {
+   "before": 1,
+   "ranAfterError": 1
+  },
+  "diag": []
+ },
+ "W-08": {
+  "r": {
+   "clAtDispose": 1,
+   "cl": 1,
+   "seen": []
+  },
+  "diag": []
+ },
+ "W-10": {
+  "r": {
+   "seen": [
+    "async0",
+    "sync1",
+    "async2"
+   ]
+  },
+  "diag": []
+ },
+ "W-11": {
+  "r": {
+   "log": [
+    1,
+    2,
+    "err:boom"
+   ],
+   "read": "throw Error: boom"
+  },
+  "diag": []
+ },
+ "W-12": {
+  "r": {
+   "log": [
+    1,
+    2
+   ],
+   "read": 2,
+   "pending": false
+  },
+  "diag": []
+ },
+ "W-13": {
+  "r": {
+   "log": [
+    1,
+    2,
+    3
+   ]
+  },
+  "diag": []
+ },
+ "W-14": {
+  "r": {
+   "returns": 1,
+   "err": "no",
+   "log": [
+    0,
+    1,
+    10,
+    11
+   ]
+  },
+  "diag": []
+ },
+ "W-18": {
+  "r": {
+   "held": {
+    "seenOpen": [
+     true
+    ],
+    "latestOpen": false,
+    "committedOpen": true
+   },
+   "afterReject": {
+    "seenOpen": [
+     true,
+     false
+    ],
+    "seenM": [
+     "A"
+    ],
+    "seenB": [
+     "content",
+     "fallback:nav failed"
+    ],
+    "committedOpen": false
+   }
+  },
+  "diag": []
+ },
+ "W-19": {
+  "r": {
+   "held": [
+    true
+   ],
+   "afterSecondWrite": [
+    true
+   ],
+   "committedOpen": true,
+   "latestOpen": true,
+   "unrelatedWriteShows": [
+    0,
+    1
+   ]
+  },
+  "diag": [
+   "NO_OWNER_EFFECT"
+  ]
+ },
+ "W-22": {
+  "r": {
+   "r": "rej boom"
+  },
+  "diag": []
+ },
+ "W-28": {
+  "r": {
+   "r": "res 1",
+   "computations": 1
+  },
+  "diag": []
+ },
+ "W-31": {
+  "r": {
+   "log": [
+    "start1",
+    "start2",
+    "end1",
+    "end2"
+   ]
+  },
+  "diag": []
+ },
+ "W-32": {
+  "r": {
+   "during": 2,
+   "after": 1,
+   "serverHas": 2,
+   "seen": [
+    1,
+    2,
+    1
+   ]
+  },
+  "diag": []
+ },
+ "W-33": {
+  "r": {
+   "first": "placeholder",
+   "log": [
+    "placeholder",
+    "err:boom"
+   ],
+   "read": "throw Error: boom"
+  },
+  "diag": []
+ },
+ "W-34": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "V-01": {
+  "r": {
+   "afterFlushFn": {
+    "seenOpen": [
+     true
+    ],
+    "committed": true
+   },
+   "afterLanding": [
+    true,
+    false
+   ]
+  },
+  "diag": []
+ },
+ "V-02": {
+  "r": {
+   "order": [
+    "onFlush start c=2",
+    "flush inside: ok",
+    "onFlush registered inside flush(fn)"
+   ],
+   "flushFnReturn": "ret"
+  },
+  "diag": []
+ },
+ "V-07": {
+  "r": {
+   "read": 1,
+   "latest": 1,
+   "pending": false,
+   "afterOutsideWrite": 5,
+   "after": 0
+  },
+  "diag": []
+ },
+ "V-13": {
+  "r": {
+   "afterUnsub": {
+    "n": 1,
+    "cl": 0
+   },
+   "afterResolve": {
+    "n": 2,
+    "cl": 1
+   },
+   "read": "A",
+   "flights": 2
+  },
+  "diag": []
+ },
+ "V-17": {
+  "r": {
+   "flush": "throw Error: [FLUSH_IN_ACTION] flush() inside an action body is not allowed. An act",
+   "inAction": {
+    "o": 0,
+    "n": 0
+   },
+   "after": {
+    "o": 0,
+    "n": 1
+   }
+  },
+  "diag": []
+ },
+ "V-18": {
+  "r": {
+   "log": [
+    "action end",
+    "settled"
+   ]
+  },
+  "diag": []
+ },
+ "V-19": {
+  "r": {
+   "THROWN": "Error: [ACTION_CALLED_IN_OWNED_SCOPE] Calling an action inside an owned scope (component, computation) is not allowed. Call it from an event handle"
+  },
+  "diag": []
+ },
+ "S-01": {
+  "r": {
+   "log": [
+    "thenable"
+   ]
+  },
+  "diag": []
+ },
+ "S-02": {
+  "r": {
+   "log": [
+    "via iterator"
+   ]
+  },
+  "diag": []
+ },
+ "S-03": {
+  "r": {
+   "array": true,
+   "gen": "function"
+  },
+  "diag": []
+ },
+ "S-04": {
+  "r": {
+   "log": [
+    "inner",
+    "it1"
+   ]
+  },
+  "diag": []
+ },
+ "S-05": {
+  "r": {
+   "log": [
+    "undefined"
+   ],
+   "read": "undefined"
+  },
+  "diag": []
+ },
+ "S-06": {
+  "r": {
+   "log": [
+    "1",
+    "undefined",
+    "2"
+   ]
+  },
+  "diag": []
+ },
+ "S-08": {
+  "r": {
+   "missingKey": "ok",
+   "symbol": "ok",
+   "index": "ok",
+   "plainObject": "throw [INVALID_AFFECTS_TARGET] affects() expects a Solid",
+   "number": "throw [INVALID_AFFECTS_TARGET] affects() expects a Solid"
+  },
+  "diag": []
+ },
+ "S-09": {
+  "r": {
+   "r": "ok"
+  },
+  "diag": []
+ },
+ "S-11": {
+  "r": {
+   "zero": "rej TimeoutError (0ms)",
+   "negative": "rej TimeoutError (2ms)",
+   "nan": "rej TimeoutError (2ms)",
+   "inf": "rej TimeoutError (1ms)",
+   "aborted": "rej AbortError (0ms)"
+  },
+  "diag": []
+ },
+ "S-12": {
+  "r": {
+   "v": 5,
+   "w": 20
+  },
+  "diag": []
+ },
+ "S-13": {
+  "r": {
+   "initialIsFn": true,
+   "afterSetterWithFn": "fn stored"
+  },
+  "diag": []
+ },
+ "S-14": {
+  "r": {
+   "primitive": "throw TypeError: Invalid value used as weak map key",
+   "frozen": "ok {\"a\":1} seedNow={\"a\":0}"
+  },
+  "diag": []
+ },
+ "S-15": {
+  "r": {
+   "fn": "function stored as value",
+   "promise": "promise stored as value"
+  },
+  "diag": []
+ },
+ "S-16": {
+  "r": {
+   "unknown": "ok 1",
+   "lazyLoading": "lv computations=1"
+  },
+  "diag": []
+ },
+ "S-17": {
+  "r": {
+   "before": 2,
+   "afterSameValue": 2,
+   "equalsThrows": "no"
+  },
+  "diag": []
+ },
+ "S-18": {
+  "r": {
+   "plainSignal": "returned promise -> resolved",
+   "plainStore": "throw [INVALID_REFRESH_TARGET] refresh() expec",
+   "nested": "throw [INVALID_REFRESH_TARGET] refresh() expec",
+   "wrapper": "throw [INVALID_REFRESH_TARGET] refresh() expec"
+  },
+  "diag": []
+ },
+ "S-19": {
+  "r": {
+   "untilConstFalse": "pending@60ms",
+   "resolveConst": "res 5"
+  },
+  "diag": []
+ },
+ "S-20": {
+  "r": {
+   "isPromise": true,
+   "afterReturn": 1,
+   "afterAwait": 2,
+   "later": 2
+  },
+  "diag": []
+ },
+ "S-21": {
+  "r": {
+   "noEffect": "throw TypeError: node._effectFn is not a function",
+   "number": "ok",
+   "missing": "throw Error: [MISSING_EFFECT_FN] createEffect requires both a compute function and "
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "T-01": {
+  "r": {
+   "THROWN": "TypeError: node._effectFn is not a function"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "T-02": {
+  "r": {
+   "setValue": 5,
+   "setUpdater": 6,
+   "final": 6
+  },
+  "diag": []
+ },
+ "T-03": {
+  "r": {
+   "before": 0,
+   "after": 2
+  },
+  "diag": []
+ },
+ "T-04": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "T-05": {
+  "r": {
+   "first": 1,
+   "afterMove": 1,
+   "afterMoveBack": 1
+  },
+  "diag": []
+ },
+ "T-06": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "T-07": {
+  "r": {
+   "fetchesAfterFirst": 1,
+   "pendingAfterB": true,
+   "pendingAfterBackToA": true,
+   "fetchesTotal": 3,
+   "finalPending": false,
+   "value": "A"
+  },
+  "diag": []
+ },
+ "T-08": {
+  "r": {
+   "THROWN": "Error: [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state inside an owned scope (component, computation) is not allowed. Move the write outs"
+  },
+  "diag": []
+ },
+ "P-03": {
+  "r": {
+   "res": "rejected TimeoutError",
+   "during": 1,
+   "afterTimeout": 0,
+   "afterLateEcho": 1,
+   "seen": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "diag": []
+ },
+ "P-07": {
+  "r": {
+   "res": "rejected read failed",
+   "serverHas": 2,
+   "screenLen": "throw Error: read failed",
+   "seen": [
+    1,
+    2,
+    "err:read failed"
+   ]
+  },
+  "diag": []
+ }
+}

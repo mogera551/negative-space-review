@@ -1,0 +1,25 @@
+試行 7(Solid 2.0)実行の記録  2026-12-14 JST
+
+対象: solidjs/solid ef969a3fe62079ec8b40de210d389584fb7be2bb(solid-js、@solidjs/signals、@solidjs/web 2.0.5)
+環境: Node v22.23.5(.nvmrc は 24)、pnpm 11.1.1。リポジトリの写し(.git なし)を一時の場所に作り、そこで実行した。元のクローンは変更していない。
+
+既存のテスト(packages/signals、dev のビルド)
+- 1 回目(ビルド前): 580 ファイル中 576 通過、4 失敗。テスト 7,380 件中 7,272 通過、81 失敗、想定どおりの失敗 17、スキップ 10。
+  失敗 81 件はすべて dist のファイルがないことによるもの(Cannot find module .../dist/...)。
+- ビルド(pnpm run build:js)の後、dist に依存する 7 ファイルだけを再実行: 7 ファイル、112 件、すべて通過。
+- 全体の再実行はしていない(失敗した分だけをやり直した)。
+
+確認用のテスト(probes/、台帳の行の id を名前にしている。結果は probes/results/)
+- probe1.test.ts 96 本、probe2.test.ts 27 本、probe3.test.ts 8 本、probe4.test.ts 5 本。計 136 本。
+- SIGNALS_TIER=dev と SIGNALS_TIER=prod の両方で実行した。テストとしては全部通る(結果を記録するだけで、落とさない作り)。
+- 1 回目の probe1 では、ルートの本体の中で書き込みと flush をしていたため、dev で 11 本が
+  REACTIVE_WRITE_IN_OWNED_SCOPE で止まった。probe2 で、作るのはルートの中、書き込みと flush は外、に直してやり直した。
+  この失敗から、F-09(所有スコープの中の flush)の項目が見つかった。probe4 で確かめた。
+- 前の行の残りが次の行に混ざるのを防ぐため、各行の前に停止の解除と flush を入れ、結果はその時点の写しを取るように直した。
+- probe1 の未処理のエラー(Error: boom、SETTLED_CLEANUP_UNOWNED、S-11 の until の拒否)は確認用テストの作りによるもの。
+
+dev と本番で結果が違った行(probe1、probe2): F-01、F-05、F-18、F-31、F-43(F-46)、F-69、F-75、F-83、V-17、S-08、S-18、S-21 ほか。
+F-46 のほかは、08-dev-diagnostics.md にある診断(本番では外れる)で説明が付く。
+
+issue の検索(題名と本文、6 通り): until の timeout、_effectFn、MISSING_EFFECT_FN は 0 件。
+flush と所有スコープでは #4165(解決済み、cleanup が計算の owner を引き継いで停止する)が近い。同じものは見つからなかった。

@@ -15,7 +15,7 @@ Negative-space Review を 1 つの対象に当てるときに、上から順に�
 | [scripts/tally.py](scripts/tally.py) | 手順 8。台帳の集計 |
 | [prompts.md](prompts.md) | AI に台帳を作らせるときの依頼文(案) |
 
-作業用のフォルダを 1 つ作り、テンプレートを写して使う。
+作業用のフォルダを `work/` の下に 1 つ作り、テンプレートを写して使う。`work/` は git の管理外である。試行が終わったら、結果を `trials/` に移す(手順 8)。
 
 ```sh
 mkdir -p work/<対象> && cp practice/templates/* work/<対象>/
@@ -152,6 +152,8 @@ python3 practice/scripts/tally.py work/<対象>/ledger-final.tsv
 - [ ] [templates/report.md](templates/report.md) に記録を書く。予想と突き合わせ、当たり外れを書く。
 - [ ] 弱点を必ず書く。判定を付けたのが誰か、対象がいくつか、どの環境で動かしたか、学習より前の文書かどうか。
 - [ ] 結果が出た後で決めた線引きがあれば、後付けと書く。
+- [ ] 結果を `trials/<フォルダ>/` に移す。記録は `record.md` にする。形は [trials/README.md](../trials/README.md) に従う。報告して決着していない脆弱性に関わる試行は、決着するまで移さない。
+- [ ] `trials/recount.py` に読み方を足し、docs の数と合うかを確かめる。
 
 ### 書き方
 

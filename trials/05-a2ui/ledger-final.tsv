@@ -1,0 +1,123 @@
+ID	出どころ	場所	ずらした条件	固定時の分類	固定時の根拠または問い	照合後の判定	重み	テストケースが触れる	照合で分かったこと
+F-01	自由	ストリーム	JSON として読めないメッセージが来た	黙っている	捨てて続けるのか、ストリームを止めるのか。error に入れる surfaceId がない	未決	低	いいえ	MCP の文書は「その読み取りを失敗させる」と決める。error は surfaceId か functionCallId が必須で、読めないメッセージは報告できない(実行で確認)
+F-02	自由	エンベロープ	決められたキーが 2 つある、1 つもない、知らないキーがある	根拠あり	exactly one of the following keys。スキーマで検証する	文書どおり		はい	スキーマが拒否する(実行で確認)
+F-03	自由	エンベロープ	version がない、0.9、2.0	黙っている	本文のプロパティ一覧に version がない。例にはすべて付いている	スキーマだけ		いいえ	スキーマは version を必須、値は 1.0 だけ。本文 1428 行の例は version がなくスキーマに通らない
+F-04	自由	検証	検証に失敗したメッセージの中に正しい部分がある(10 個中 1 個だけ不正)	黙っている	メッセージ全体を捨てるのか、不正な 1 個だけ飛ばすのか	通信路の文書だけ		いいえ	A2A と MCP の文書: 原子性はメッセージ 1 つ単位。残りは続けて処理する
+F-05	自由	createSurface	すでにある surfaceId で作る	根拠あり	INTEGRITY_ERROR	文書どおり		いいえ	スキーマの説明も同じ
+F-06	自由	createSurface	deleteSurface の後に同じ surfaceId を使い直す	文書内	without first deleting it、deleted and recreated と、globally unique for the renderer's lifetime	文書内の食い違い	中	いいえ	MCP の文書は、消した後に同じ surfaceId で作り直すことを前提にしている。スキーマの説明は lifetime の文を 8 か所で繰り返す。移行の手引きは「レンダラーのセッションごとに一意」と書く
+F-07	自由	createSurface	createSurface なしで既にあるサーフェスを更新する。その持ち主、catalogId、sendDataModel	黙っている	preexisting surface that it has permission to modify。permission の定義がない	未決	中	いいえ	MCP の文書は持ち主を決める。本文と A2A の文書は決めない
+F-08	自由	カタログ解決	コンポーネントにも surface にも catalogId がない	根拠あり	resolution fails immediately with an error and the component is not rendered	文書どおり		はい	スキーマは catalogId を任意にしている
+F-09	自由	カタログ解決	解決に失敗したときのエラーコード	黙っている	an error、a catalog error とだけある	未決	低	いいえ	スキーマはどんなコードの文字列も通す(実行で確認)
+F-10	自由	createSurface	catalogId がレンダラーの知らないカタログ	黙っている	callRendererFunction では INVALID_FUNCTION_CALL。surface とコンポーネントには書いていない	未決	中	いいえ	MCP の文書はサーバー側の義務だけを決める。レンダラーの応答はない
+F-11	自由	createSurface	theme を持っている	根拠あり	A v1.0 createSurface that carries theme is invalid	文書どおり		はい	スキーマが拒否する
+F-12	自由	components	1 つのリストに同じ id が 2 回ある	黙っている	どちらが残るか、エラーか	未決	中	いいえ	スキーマは通す(実行で確認)
+F-13	自由	updateDataModel	根を null、配列、文字列で置き換える	黙っている	entire data model is replaced と、null は削除。根を消すと何になるか	未決	中	いいえ	updateDataModel のスキーマは根に null、配列、文字列を通す。renderer_data_model.json はオブジェクトだけ。スキーマ同士が合わない(実行で確認)
+F-14	自由	updateComponents	存在しない surfaceId に送る	黙っている	may only be sent to a surface that has already been created。レンダラーの応答がない	通信路の文書だけ		いいえ	A2A と MCP の文書: 報告して(SHOULD)残りを続ける(MUST)。エラーコードは決まっていない
+F-15	自由	updateDataModel	存在しない surfaceId に送る	黙っている	同上	通信路の文書だけ		いいえ	同上
+F-16	自由	deleteSurface	存在しない surfaceId を消す	黙っている	何もしないのか、エラーか	通信路の文書だけ		いいえ	同上
+F-17	自由	components	カタログにない component の型	根拠あり	conform to the catalog。検証エラーの形式	文書どおり		いいえ	スキーマが拒否する(実行で確認)
+F-18	自由	components	参照が輪になっている。自分自身を子にする	黙っている	どこで止めるか、エラーか	未決	高	いいえ	スキーマは通す(実行で確認)。本文に輪、深さ、上限の語がない
+F-19	自由	components	1 つのコンポーネントを 2 つの親が参照する	黙っている	2 回描くのか、エラーか	未決	低	いいえ	スキーマは通す(実行で確認)
+F-20	自由	components	どこからも参照されなくなったコンポーネント	黙っている	消すメッセージがない。持ち続けるのか	未決	低	いいえ	コンポーネントを消すメッセージがスキーマにない
+F-21	自由	components	id が UAX #31 に反する	根拠あり	MUST follow the Catalog Entity Naming Rules	食い違い	中	いいえ	本文は MUST。スキーマの ComponentId は文字列というだけで、user-card、1st_item、空文字を通す(実行で確認)
+F-22	自由	構成の制約	allowedParents、allowedChildren に反する配置	根拠あり	UNALLOWED_PARENT、UNALLOWED_CHILD を出す	文書どおり		はい	スキーマに 2 つのコードがある
+F-23	自由	構成の制約	制約に反したコンポーネントを描画するか	黙っている	エラーを出すとだけある	未決	低	いいえ	
+F-24	自由	updateDataModel	途中の親がないパス。途中が文字列や数値	黙っている	If the path does not exist, the value is created	未決	低	いいえ	
+F-25	自由	updateDataModel	配列の要素に null を書く。範囲外の添字に書く	黙っている	the key at that path is removed。詰めるのか、穴を残すのか	未決	高	いいえ	スキーマは通す。削除の意味は key/value at path としか書いていない
+F-26	自由	パス	/ は RFC 6901 では空のキーを指す。空文字は根か。相対パスは RFC 6901 にない	文書内	RFC 6901 を引きながら、/ を根とし、先頭に / のないパスを使う	文書内の食い違い	中	いいえ	スキーマは空文字のパスも相対パスも通す(実行で確認)
+F-27	自由	関数の応答	value と error の両方がある。どちらもない	根拠あり	MUST include either value or error	文書どおり		はい	スキーマとテストケースが一致
+F-28	自由	関数の応答	戻り値が void の関数の応答に入れる value	黙っている	even if the function's return type is void と、value か error	スキーマだけ		はい	テストケースが value: null を有効としている
+F-29	自由	callRendererFunction	セッションが始まる前に呼ぶ	黙っている	only be called after a session has been initiated by the renderer	未決	低	いいえ	
+F-30	自由	callRendererFunction	rendererOnly、ジェスチャーなし、引数不正、未登録、カタログ未登録、surface なし	根拠あり	INVALID_FUNCTION_CALL。6 つの場合を列挙	文書どおり		はい	規則はスキーマと一致。ただし本文の例(336 行)は基本カタログにない関数を呼んでいて、この規則で拒否される
+F-31	自由	callRendererFunction	実行中に失敗する	根拠あり	EXECUTION_ERROR の例	文書どおり		はい	
+F-32	自由	action	event と functionCall の両方がある	根拠あり	either trigger an event or execute a local function	文書どおり		いいえ	スキーマが拒否する(実行で確認)
+F-33	自由	action	remaining steps of that action は複数の手順を前提にする。定義は event か functionCall の 1 つ	文書内	Defining actions と Action Pipeline Failure	文書内の食い違い	低	いいえ	スキーマは手順の並びを許さない(実行で確認)
+F-34	自由	action	context の束縛が undefined に解決された	黙っている	null を送るのか、キーを省くのか	未決	低	いいえ	スキーマは context を必須にし、値は何でも通す
+F-35	自由	action	同じボタンを続けて押す	黙っている	callAgentFunction は毎回新しく送ると書いてある。event は書いていない	未決	中	いいえ	action には timestamp だけがあり、通し番号も重複よけの識別子もない
+F-36	自由	checks	severity が warning や info で valid が false。ボタンは無効になるか	黙っている	If any check fails, the button is automatically disabled	未決	中	いいえ	
+F-37	自由	checks	condition が真偽でも ValidationResult でもない値	黙っている	DynamicBoolean の変換表が condition に当てはまるか	未決	中	いいえ	スキーマは string を返す関数も condition に通す。付属のテストは余分なキーで落ちているだけ(実行で確認)
+F-38	自由	DynamicBoolean	真偽以外の値(文字列、数値、null、オブジェクト、配列)	根拠あり	変換表が 8 行ですべての型を覆う	文書どおり		いいえ	
+F-39	自由	束縛	パスに値がない	根拠あり	undefined。空文字か読み込み表示	文書どおり		いいえ	
+F-40	自由	テンプレート	path が配列でない(オブジェクト、文字列、null)	黙っている	何も作らないのか、エラーか	未決	低	いいえ	
+F-41	自由	テンプレート	配列の要素が文字列や数値。要素そのものを指すパス	黙っている	相対パスの書き方がない	未決	低	いいえ	
+F-42	自由	相対パス	テンプレートの外で、先頭に / のないパスを使う	黙っている	テンプレートの中の規則しかない	未決	低	いいえ	スキーマは通す(実行で確認)
+F-43	自由	入力	入力コンポーネントの value がパスでなく、リテラルや関数呼び出し	黙っている	書き戻す先がない	未決	低	いいえ	スキーマは通す(実行で確認)
+F-44	自由	型変換	数値を文字列にするときの表し方(1.0、1e21、大きい整数)	黙っている	Standard string representation。言語で違う	未決	低	いいえ	
+F-45	自由	@index	テンプレートの外の束縛で使う	黙っている	error or invalid の 2 通り。コードは callRendererFunction の場合しか書いていない	未決	低	いいえ	スキーマは通す。callRendererFunction の中では EXECUTION_ERROR と書いてある
+F-46	自由	関数	カタログにない関数名	根拠あり	エージェントに送る。UNKNOWN_FUNCTION	食い違い	中	いいえ	本文はカタログにない関数もエージェントに回すと書く。スキーマはカタログにない関数名を拒否し、回した callAgentFunction もスキーマに通らない(実行で確認)
+F-47	自由	error	検証エラーの節は surfaceId と path が必須。error の節は surfaceId が任意で path がない	文書内	Standard validation error format と error	文書内の食い違い	低	はい	スキーマは 2 つの形を oneOf でまとめている。error の節の一覧どおりに VALIDATION_FAILED を書くと path がなく通らない(実行で確認)
+F-48	自由	error	エージェントが error を受けて直して送り、また error になる。上限	黙っている	prompt-generate-validate loop	未決	中	いいえ	MCP の文書は a2ui_error の入れ子 1 段だけを禁じる。本文と A2A の文書に上限はない
+F-49	自由	能力	エージェントとレンダラーに共通のカタログがない	黙っている	本文にない	未決	低	いいえ	MCP の文書はテキストに落とすと決める。A2A の文書は決めない
+F-50	自由	能力	版が合わない(片方が 0.9 だけ、もう片方が 1.0 だけ)	黙っている	本文にない	通信路の文書だけ		はい	A2A の文書: ほかの版のキーは無視し、自分の版がなければ A2UI なしとして扱う
+F-51	自由	能力	acceptsInlineCatalogs が false のエージェントに inlineCatalogs を送る	黙っている	when supported by the agent	未決	低	いいえ	
+F-52	自由	能力	能力を付けなかったターンに、エージェントが A2UI メッセージを送る	黙っている	omitting them withdraws A2UI for that turn	通信路の文書だけ		いいえ	A2A の文書: MUST NOT。MCP の文書: テキストに落とす
+F-53	自由	拡張	extensions のキーが UAX #31 に反する。接頭辞がない	黙っている	MUST NOT reject と MUST be valid。拒否か無視か	スキーマだけ		はい	スキーマとテストケースは、名前の規則に反するキーを拒否する。接頭辞は検査しない(実行で確認)
+F-54	自由	拡張	updateComponents が @metadata を省いた	根拠あり	clears any previously stored component metadata	文書どおり		いいえ	
+F-55	自由	カタログ	カタログの読み込みエラーを誰に、どのコードで伝えるか	黙っている	MUST report a catalog error when the catalog is loaded	未決	低	いいえ	
+F-56	自由	通信路	順序が入れ替わる、重複する、失われる	根拠あり	通信路の契約(Reliable delivery)で排除	文書どおり		いいえ	
+F-57	自由	通信路	要求応答型で、2 つの POST の応答が生成順と違う順で届く	黙っている	arrival order と order they were generated	未決	中	いいえ	MCP の文書は到着順と決め、同時の呼び出しは直列にせよ(SHOULD)と書く。本文と A2A の文書は決めない
+F-58	自由	通信路	戻りの経路がない通信路で callRendererFunction を送る	黙っている	戻りの経路は optional。応答は MUST	通信路の文書だけ		いいえ	MCP の文書: 応答用のツールがなければ実行せずに拒否する(SHOULD)
+W-01	待ち	root を待つ(レンダラー)	(c) root がいつまでも来ない	黙っている	見えないサーフェスが残る。期限もエラーもない	未決	中	いいえ	スキーマは root のない一覧を通す(実行で確認)
+W-02	待ち	root を待つ(レンダラー)	(b) root が来ないままターンが終わる、ストリームが切れる	黙っている	MUST have id root の違反として報告するか	未決	低	いいえ	
+W-03	待ち	root を待つ(レンダラー)	(b) deleteSurface が来る	根拠あり	サーフェスごと消える	文書どおり		いいえ	
+W-04	待ち	子の定義を待つ(レンダラー)	(c) 参照された子がいつまでも来ない	根拠あり	placeholders、skipping invalid references	文書どおり		いいえ	
+W-05	待ち	データを待つ(レンダラー)	(c) 束縛したパスのデータが来ない	根拠あり	空文字か読み込み表示	文書どおり		いいえ	
+W-06	待ち	rendererFunctionResponse を待つ(エージェント)	(c) 応答が来ない(関数が終わらない、画面が閉じた)	黙っている	Upon completing execution。期限がない	未決	高	いいえ	本文、スキーマ、通信路の文書のどこにも期限がない。本文に timeout の語は agentFunctionResponse の側に 1 回だけ
+W-07	待ち	rendererFunctionResponse を待つ(エージェント)	出口: エージェントが呼び出しを取り消す	黙っている	取り消しのメッセージがない	未決	高	いいえ	エージェントからレンダラーへのメッセージは 6 種類で、取り消しがない
+W-08	待ち	rendererFunctionResponse を待つ(エージェント)	(b) error メッセージが functionCallId つきで来る	根拠あり	Malformed callRendererFunction payload の例	文書どおり		はい	
+W-09	待ち	rendererFunctionResponse を待つ(エージェント)	(b) 同じ id の応答が 2 回来る。知らない id の応答が来る	黙っている	本文にない	未決	低	いいえ	
+W-10	待ち	rendererFunctionResponse を待つ(エージェント)	(b) 待っている間にレンダラーが再起動する、つなぎ直す	黙っている	本文にない	未決	中	いいえ	
+W-11	待ち	rendererFunctionResponse を待つ(エージェント)	繰り返し: 応答が来ないので同じ呼び出しを送り直す	黙っている	副作用のある関数が 2 回動く	未決	中	いいえ	
+W-12	待ち	rendererFunctionResponse を待つ(要求応答型)	(c) レンダラーが応答を運ぶ次の POST を送らない	黙っている	4 手順の図だけがある	未決	中	いいえ	MCP の文書: 応答の呼び出しが失敗したら手元に記録するだけ
+W-13	待ち	agentFunctionResponse を待つ(レンダラー)	(c) 応答が来ない	根拠あり	times out は失敗として 3 つの規則で扱う	文書どおり		いいえ	
+W-14	待ち	agentFunctionResponse を待つ(レンダラー)	期限の値と、期限を持つことが必須か	黙っている	times out とだけある	未決	中	いいえ	MCP の文書は要求の時間切れを通信路の失敗として扱う。値と、期限を持つ義務は書いていない
+W-15	待ち	agentFunctionResponse を待つ(レンダラー)	(b) error の応答	根拠あり	Failure Propagation & Recovery Rules	文書どおり		はい	
+W-16	待ち	agentFunctionResponse を待つ(レンダラー)	(b) 通信路のエラー	根拠あり	triggers a transport error	文書どおり		いいえ	
+W-17	待ち	agentFunctionResponse を待つ(レンダラー)	(b) 時間切れの後に応答が届く	黙っている	本文にない	未決	中	いいえ	
+W-18	待ち	agentFunctionResponse を待つ(レンダラー)	(b) 知らない id の応答。2 回目の応答	黙っている	本文にない	未決	低	いいえ	MCP の文書は受け入れる範囲だけを決める
+W-19	待ち	agentFunctionResponse を待つ(レンダラー)	(b) 待っている間に引数の元の値が変わり、古い呼び出しの応答が後から届く	黙っている	古い応答で上書きするか	未決	中	いいえ	MCP の文書は callMcpTool の targetDataPath にだけ「後の呼び出しが勝つ」を決めている。callAgentFunction にはない
+W-20	待ち	agentFunctionResponse を待つ(レンダラー)	(b) 待っている間に surface が消える	黙っている	本文にない	未決	低	いいえ	
+W-21	待ち	agentFunctionResponse を待つ(レンダラー)	待っている間の check。ボタンは押せるか	黙っている	pending/loading state。未確定の check は有効か無効か	未決	中	いいえ	
+W-22	待ち	agentFunctionResponse を待つ(レンダラー)	繰り返し: 依存する値が変わるたびに新しい呼び出しを出す。間引きや上限	黙っている	共有とキャッシュは MAY	未決	中	いいえ	
+W-23	待ち	agentFunctionResponse を待つ(レンダラー)	繰り返し: キャッシュした答えをいつ捨てるか	黙っている	MAY reuse the settled answer。答えが変わる関数	未決	中	いいえ	
+W-24	待ち	action を送った後(レンダラー)	(b) 送信に失敗する	黙っている	利用者に見せるか、送り直すか	未決	中	いいえ	
+W-25	待ち	action を送った後(レンダラー)	(c) エージェントが何も返さない	黙っている	action に受領の合図がない	未決	低	いいえ	
+W-26	待ち	表示した後(エージェント)	(c) 利用者が何もしない。セッションが終わる	黙っている	サーフェスの寿命。誰が消すか	未決	低	いいえ	
+W-27	待ち	表示した後(エージェント)	(b) レンダラーが再起動してサーフェスを失う	黙っている	状態を合わせ直す手段がない	未決	中	いいえ	
+W-28	待ち	ストリームを受ける(レンダラー)	(c) メッセージやターンの途中で止まる	黙っている	途中まで組んだ画面が残る	未決	低	いいえ	A2A と MCP の文書は、一覧を処理し終えるまで描き直さない(SHOULD)とだけ書く
+W-29	待ち	能力の受け渡し(エージェント)	(c) 能力が来ない	根拠あり	omitting them withdraws A2UI for that turn	文書どおり		いいえ	通信路の文書も同じ
+V-01	値	サーフェスの有無	deleteSurface × 送信中の action	黙っている	消えたサーフェスの action をどう扱うか	未決	低	いいえ	
+V-03	値	サーフェスの有無	deleteSurface × 実行中の callRendererFunction(surfaceId つき)	黙っている	応答は返すか。どのデータで計算するか	未決	低	いいえ	
+V-04	値	サーフェスの有無	deleteSurface と同じ id の createSurface × 古い画面からの action や応答	黙っている	surfaceId だけでは世代を区別できない	未決	中	いいえ	action にあるのは surfaceId、sourceComponentId、timestamp。世代を表す値がない
+V-05	値	サーフェスの有無	2 つのエージェントが同じ surfaceId で createSurface。error はどちらに届くか	黙っている	INTEGRITY_ERROR の宛先	未決	低	いいえ	本文は取りまとめ役のエージェントに接頭辞などで避けさせる。MCP の文書はサーバーごとに分ける
+V-06	値	サーフェスの持ち主	エージェント A のサーフェスを、エージェント B が更新する、消す	黙っている	permission の定義がない	未決	中	いいえ	MCP の文書はほかのサーバーからの変更を拒否する。本文と A2A の文書は決めない
+V-07	値	コンポーネントの定義	同じ id への updateComponents が続く	根拠あり	replaces a component definition in full	文書どおり		いいえ	
+V-08	値	コンポーネントの定義	updateComponents でボタンを置き換える、外す × 直前の押下	黙っている	sourceComponentId がもうない定義を指す	未決	低	いいえ	
+V-09	値	コンポーネントの定義	updateComponents で入力欄を置き換える × 利用者が入力中	黙っている	フォーカスと入力途中の値	未決	低	いいえ	
+V-10	値	コンポーネントの定義	updateComponents で束縛を置き換える × その束縛が出した callAgentFunction の応答待ち	黙っている	応答をどこに当てるか	未決	低	いいえ	
+V-11	値	データモデル	updateDataModel × 同じパスへの利用者の入力	黙っている	後から来たほうが勝つのか。エージェントは古い状態を見て更新を作る	未決	中	いいえ	データモデルに版や改訂番号がない
+V-12	値	データモデル	根の置き換え × 入力欄が束縛しているパス	根拠あり	パスがなければ入力時に作る	文書どおり		いいえ	
+V-13	値	データモデル	updateDataModel × 実行中の callRendererFunction が読む値	黙っている	先に来た変更は反映と書いてある。実行中に来た変更は書いていない	未決	低	いいえ	
+V-14	値	データモデル	配列の先頭に要素を足す × テンプレートで作った各行の状態	黙っている	行の同一性を添字で決めるのか	未決	低	いいえ	
+V-16	値	データモデル	1 つの createSurface の dataModel × components	根拠あり	dataModel を先に適用する	文書どおり		はい	
+V-17	値	functionCallId	エージェントが付けた id × レンダラーが付けた id が同じ文字列	黙っている	error の functionCallId がどちらの呼び出しか	未決	中	いいえ	本文は error の functionCallId に、エージェントが付けた id とレンダラーが付けた id の両方を入れる。CallId は文字列というだけ
+V-18	値	functionCallId	2 つのエージェントが同じ id を付ける	黙っている	一意である範囲が書いていない	未決	低	いいえ	MCP の文書は (UI セッション, サーバー) ごとに分ける
+V-19	値	functionCallId	終わった呼び出しの id を使い直す	黙っている	同上	未決	低	いいえ	
+V-20	値	能力とカタログ	途中のターンで supportedCatalogIds が変わる × 前のカタログで作ったサーフェス	黙っている	本文にない	未決	低	いいえ	
+V-21	値	能力とカタログ	inlineCatalogs の catalogId が登録済みのカタログと同じ	黙っている	どちらを使うか	未決	低	いいえ	
+V-22	値	関数の答えのキャッシュ	失敗した答え × 次の評価	黙っている	失敗も使い回すか	未決	低	いいえ	
+V-23	値	関数の答えのキャッシュ	同じ id でサーフェスを作り直す × 前の世代の答え	黙っている	on that surface の範囲	未決	低	いいえ	
+V-24	値	メタデータ	SDK からの変更 × 後から来た updateComponents	根拠あり	定義ごと置き換わる	文書どおり		いいえ	
+V-25	値	利用者の操作の有効期間	押下 × エージェント関数を待った後の openUrl	黙っている	待った後もジェスチャーは有効か	未決	低	いいえ	
+V-27	値	sendDataModel	複数のサーフェス × 1 つの action。どのサーフェスのデータを付けるか	根拠あり	every message、surfaces の対応表	文書どおり		いいえ	MCP の文書は、そのサーバーが持つサーフェスだけに絞る
+T-01	通信路(MCP)	rendererFunctionResponse を待つ(エージェント)	(b) 応答は別の tools/call(a2ui_function_response)で届く。受けたサーバーがその id を知らない(状態を持たないサーバー、別のインスタンス、再起動の後)	黙っている	Server that issued functionCallId とだけある	未決	中	いいえ	
+T-02	通信路(MCP)	rendererFunctionResponse を待つ(エージェント)	(b) a2ui_function_response の呼び出しそのものが失敗する	根拠あり	logging locally if the reply invocation fails。送り直さないので、エージェント側は W-06 と同じになる	文書どおり		いいえ	通信路の文書どおり
+T-03	通信路(A2A)	rendererFunctionResponse を待つ(エージェント)	(b) 待っている間に A2A のタスクが完了する、取り消される。応答をどのタスクに付けて送るか	黙っている	A2A の文書は DataPart の形と metadata だけを決めている	未決	中	いいえ	
+T-04	通信路(MCP)	agentFunctionResponse を待つ(レンダラー)	(b) 完了した結果に、対応する agentFunctionResponse が入っていない	根拠あり	MUST be treated by the client as a transport failure	文書どおり		いいえ	通信路の文書どおり
+T-05	通信路(MCP)	agentFunctionResponse を待つ(レンダラー)	(b) ある呼び出しの結果に、別の待ち中の id の agentFunctionResponse が入っている。その後、その id 自身の結果には応答がない	黙っている	受け入れる範囲は (UI session, MCP server) とだけある	未決	低	いいえ	
+T-06	通信路(MCP)	agentFunctionResponse と action の後(レンダラー)	(b) tools/call が input_required を返す	根拠あり	ホストが答えてやり直すか、きれいに失敗させる	文書どおり		いいえ	通信路の文書どおり
+T-07	通信路(MCP)	action を送った後(レンダラー)	(b) サーバーが a2ui_action を持っていない	根拠あり	ホストの会話に渡すか、手元でエラーにする。ほかのサーバーには送らない	文書どおり		いいえ	通信路の文書どおり
+T-08	通信路(MCP)	表示した後(エージェント)	(b) 利用者がサーフェスを閉じる。エージェントに知らせるか	黙っている	closed by the user という言葉だけが MCP の文書にある	未決	中	いいえ	レンダラーからエージェントへのメッセージは 4 種類で、閉じた知らせがない
+T-09	通信路(MCP)	サーフェスの世代	テンプレートの差し替えで同じ surfaceId を暗黙に消して作り直す × 進行中の a2ui_action、a2ui_call_function、callRendererFunction	黙っている	implicitly deleting the existing surface before createSurface	未決	中	いいえ	
+T-10	通信路(MCP)	callMcpTool の結果を待つ(レンダラー)	(b) 古い呼び出しの応答が、新しい呼び出しが始まった後に届く	根拠あり	latest-call-wins。targetDataPath は上書きしない。応答に入った A2UI メッセージは到着順に当てる	文書どおり		いいえ	通信路の文書どおり
+T-11	通信路(A2A)	ストリームを受ける	(b) data が配列でない。1 つのメッセージに A2UI の DataPart が複数ある	黙っている	It MUST be an array of messages。受け手の動きがない	未決	低	いいえ	MCP の文書は配列でない 1 個を受けてよい(MAY)とする

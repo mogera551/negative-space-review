@@ -1,0 +1,15 @@
+P1 clients: 1
+P1 before: [true,null,true,null]
+P1 after 4301: [true,{"code":"PUSHER_CHANNEL_CONNECTION_ERROR","message":"Client event rate limit","pusherCode":4301},true,{"code":"PUSHER_CHANNEL_CONNECTION_ERROR","message":"Client event rate limit","pusherCode":4301}]
+P1 after message and same error again: [{"event":"E","data":1},{"code":"PUSHER_CHANNEL_CONNECTION_ERROR","message":"Client event rate limit","pusherCode":4301},1]
+P1 after equal subscribe(): [true,{"code":"PUSHER_CHANNEL_CONNECTION_ERROR","message":"Client event rate limit","pusherCode":4301}]
+P1 after filter update: [true,{"code":"PUSHER_CHANNEL_CONNECTION_ERROR","message":"Client event rate limit","pusherCode":4301}]
+P2 subscription_error: {"code":"PUSHER_CHANNEL_SUBSCRIBE_FAILED","message":"Invalid signature: Expected HMAC SHA256 hex digest of 1.1:private-x, but got deadbeef"}
+P2 4009: {"code":"PUSHER_CHANNEL_SUBSCRIBE_FAILED","message":"Invalid signature: got deadbeef","pusherCode":4009}
+P3: {"ok":false,"error":{"code":"PUSHER_CHANNEL_AUTH_FAILED","message":"Channel authorization failed: 401 from /auth with Bearer sk_live_123"}}
+P3 fetch: {"ok":false,"error":{"code":"PUSHER_CHANNEL_AUTH_FAILED","message":"Channel authorization failed: fetch failed: https://user:pw@h/auth"}}
+P4 subscribed: true
+P4 send result: true
+P4 triggered on private-a: [["client-typing",{"n":1}]]
+P4 after microtask: ["private-b",false,["private-b"]]
+P5 clients after: first, new equal authorizer closure, headers, equal headers in other order: [1,2,3,3]

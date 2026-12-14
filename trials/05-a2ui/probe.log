@@ -1,0 +1,111 @@
+# a2ui の試行: 検証器で確かめた記録
+# 対象: a2ui-project/a2ui 0ceb6de の specification/v1_0。検証器: ajv 8(draft 2020-12、strict なし)と ajv-formats、Node v22.23.5
+# 実装(typescript、dart、python、swift)は開いていない。スキーマとカタログはデータとして読んだだけ。
+
+## 1. 付属のテストケースを手元の検証器で再現(run_cases.mjs)
+{"pass":180,"fail":0,"skipped":[],"jsonl_pass":4,"jsonl_fail":0}
+
+## 2. 文書の例を検証(examples.mjs)
+{"blocks":56,"parsed":52,"unparsed":["docs/a2ui_protocol.md:611","docs/a2ui_protocol.md:951","docs/a2ui_protocol.md:1018","docs/a2ui_protocol.md:1158"],"messages":35,"valid":28,"invalid":7}
+INVALID docs/a2ui_protocol.md:336 callRendererFunction |  must have required property 'createSurface' {"missingProperty":"createSurface"}
+INVALID docs/a2ui_protocol.md:871 action |  must have required property 'version' {"missingProperty":"version"}
+INVALID docs/a2ui_protocol.md:892 action |  must have required property 'version' {"missingProperty":"version"}
+INVALID docs/a2ui_protocol.md:1186 action |  must have required property 'version' {"missingProperty":"version"}
+INVALID docs/a2ui_protocol.md:1428 error |  must have required property 'action' {"missingProperty":"action"}
+INVALID docs/a2ui_protocol.md:1500 callAgentFunction | /callAgentFunction/callFunction/@call must be equal to constant {"allowedValue":"required"}
+INVALID extensions/mcp/docs/a2ui_extension_specification.md:697 updateComponents |  must have required property 'createSurface' {"missingProperty":"createSurface"}
+{"docs/a2ui_protocol.md":[19,6],"extensions/a2a/docs/a2ui_extension_specification.md":[3,0],"extensions/mcp/docs/a2ui_extension_specification.md":[6,1]}
+# 注: 871、892、1186 行はコンポーネントの断片で、メッセージではない(誤検出)。1500 行と MCP の 697 行は基本カタログ以外の関数を使う例。
+
+## 3. 行ごとの入力(probes.mjs)
+F-03	通らない	version がない	(根) must have required property 'version'
+F-03	通らない	version が 0.9	/version must be equal to constant
+F-03	通らない	version が 2.0	/version must be equal to constant
+F-03	通らない	version が数値の 1.0	/version must be equal to constant
+F-02	通らない	キーが 2 つ(createSurface と deleteSurface)	(根) must NOT have additional properties
+F-02	通らない	知らないキーが追加である	(根) must NOT have additional properties
+F-02	通らない	メッセージのキーがない	(根) must have required property 'createSurface'
+F-08	通る	catalogId のない createSurface	
+F-11	通らない	theme を持つ createSurface	/createSurface must NOT have additional properties
+F-12	通る	同じ id が 2 回ある	
+F-21	通る	id が user-card	
+F-21	通る	id が 1st_item	
+F-21	通る	id が空文字	
+F-18	通る	自分自身を子にする Card	
+F-19	通る	2 つの親が同じ子を参照する	
+W-01	通る	root のない components	
+F-17	通らない	カタログにない component の型	(根) must have required property 'createSurface'
+F-13	通らない	updateDataModel に value がない	(根) must have required property 'createSurface'
+F-13	通る	根(path なし)を null にする	
+F-13	通る	根(/)を配列にする	
+F-13	通る	根(/)を文字列にする	
+F-13	通らない	createSurface の dataModel が配列	/createSurface/dataModel must be object
+F-26	通る	path が空文字	
+F-42	通る	path が先頭に / のない相対パス	
+F-25	通る	配列の要素に null を書く	
+F-25	通る	path が /items/-(RFC 6901 の末尾)	
+W-07	通る	callRendererFunction に surfaceId がない	
+F-30	通らない	callRendererFunction に catalogId がない	(根) must have required property 'createSurface'
+F-30	通らない	callRendererFunction が基本カタログにない関数を呼ぶ(本文の例の getScreenResolution)	(根) must have required property 'createSurface'
+F-30	通る	callRendererFunction が rendererOnly の関数(formatNumber)を呼ぶ	
+F-27	通らない	agentFunctionResponse に value と error の両方	(根) must have required property 'createSurface'
+F-27	通らない	agentFunctionResponse にどちらもない	(根) must have required property 'createSurface'
+F-28	通る	agentFunctionResponse の value が null	
+F-32	通らない	action に event と functionCall の両方	(根) must have required property 'createSurface'
+F-33	通らない	action が functionCall の配列(複数の手順)	(根) must have required property 'createSurface'
+F-37	通らない	check の condition がリテラルの true	(根) must have required property 'createSurface'
+F-37	通る	check の condition が string を返す関数(formatNumber)	
+F-43	通る	TextField の value がリテラル	
+F-43	通る	TextField の value が関数呼び出し	
+F-45	通る	テンプレートの外で @index を使う	
+F-46	通らない	カタログにない関数名を束縛に使う	(根) must have required property 'createSurface'
+F-40	通る	テンプレートの path が相対	
+F-53	通らない	extensions のキーが my-ext	/createSurface/metadata/extensions must NOT have additional properties
+F-53	通る	extensions のキーに接頭辞がない(foo)	
+F-53	通る	extensions のキーが a2ui_ で始まる	
+F-16	通らない	deleteSurface に余分なキー	(根) must have required property 'createSurface'
+F-03	通らない	action に version がない(本文 1428 行の例の形)	(根) must have required property 'action'
+F-34	通らない	action に context がない	/action must have required property 'context'
+F-34	通る	action の context の値が null	
+F-35	通る	action に余分なキー(seq)	
+F-47	通らない	VALIDATION_FAILED で path がない(error の節の一覧どおり)	/error must have required property 'path'
+F-47	通らない	VALIDATION_FAILED で surfaceId がない	/error must have required property 'surfaceId'
+F-47	通らない	VALIDATION_FAILED で functionCallId を使う	/error must have required property 'surfaceId'
+F-47	通る	INTEGRITY_ERROR に path を付ける	
+F-01	通らない	surfaceId も functionCallId もない error(JSON として読めないメッセージの報告)	/error must have required property 'path'
+F-09	通る	知らないコード(CATALOG_ERROR)と surfaceId	
+F-46	通らない	カタログにない関数の callAgentFunction	/callAgentFunction/callFunction/@call must be equal to constant
+W-13	通る	カタログにある関数の callAgentFunction	
+V-17	通る	functionCallId が空文字の応答	
+W-09	通らない	rendererFunctionResponse の error に余分なキー	/rendererFunctionResponse/error must NOT have additional properties
+F-02	通らない	renderer 側でキーが 2 つ(action と error)	(根) must have required property 'callAgentFunction'
+F-50	通らない	0.9 だけの renderer capabilities	(根) must have required property '1.0'
+F-50	通る	1.0 と 0.9 の両方	
+F-49	通る	supportedCatalogIds が空の配列	
+F-51	通る	supportedCatalogIds のない agent capabilities	
+V-27	通らない	データモデルの surfaces の値が配列	/surfaces/s1 must be object
+# probes 66
+
+## 4. カタログの混在と returnType(mixed.mjs)
+catalogs/basic/v1/catalog.json 通らない
+catalogs/mcp/v1/catalog.json 通らない
+tests 180 named invalid returnType (wire): 9
+check の condition が formatString(string を返す): 通る
+同じ呼び出しに returnType のキーを足す(付属のテストの形): 通らない
+
+## 5. returnType と名の付くテスト(returntype.mjs)
+button_checks.json | Button with invalid check structure (invalid returnType) | そのまま: 通らない | returnType のキーを外す: 通る
+checkable_components.json | TextField with invalid function returnType in check | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | required: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | formatString: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | openUrl: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | not: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | regex: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | and: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+function_catalog_validation.json | @index: Invalid returnType | そのまま: 通らない | returnType のキーを外す: 通る
+{"n":9,"flips":9}
+
+## 6. issue の題名の検索(gh api search/issues、is:issue repo:a2ui-project/a2ui、20 通り)
+# 近い題名: #1504 Define array-index deletion semantics for updateDataModel (open) / #235 Define component garbage collection behavior (open) / #1745 children are unkeyed (open) / #2420 DataModel accepts unbounded list indices (open) / #1316 Replace CRUD operations with JSON patch (open) / #3689 swift: unregistered @call function is not routed to agent (closed) / #3596 callRendererFunction without catalogId: schema says malformed, protocol doc says INVALID_FUNCTION (closed)
+# 題名で見つからなかった語: circular/cycle、callRendererFunction timeout、cancel、stale agentFunctionResponse、functionCallId unique、debounce、user input overwritten、surface closed、warning severity
+# issue の本文は読んでいない。
