@@ -86,6 +86,7 @@ AI に実装させると、この問題は見えにくくなる。人間が書�
 | [docs/example-order.md](docs/example-order.md) | 具体例。「入金済みで在庫があれば出荷する」の 1 文から質問 14 件を出すまで |
 | [docs/trials.md](docs/trials.md) | 試行の記録の要約。対象ごとの数、出どころ別の当たり、予想の当たり外れ、繰り返し出た型 |
 | [docs/limitations.md](docs/limitations.md) | 限界と補い方、まだ言えないこと、検出率の試験の計画、未決の論点 |
+| [practice/](practice/) | 実践の手順。上から順に従う手引き、台帳などのテンプレート、集計のスクリプト |
 | [CLAUDE.md](CLAUDE.md) | このリポジトリで作業する Claude への指示 |
 
 ## 状態
