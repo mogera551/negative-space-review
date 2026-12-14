@@ -103,9 +103,11 @@ def main():
            fixed=lambda r: r["出どころ"] not in {"照合で追加"},
            silent=lambda r: r["根拠"] != "あり")
 
-    rows = md_table("csbc-webauthn/rows.md", section_source=True)
+    rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
-           fixed=lambda r: r["出どころ"] != "実装を読んで足した行")
+           fixed=lambda r: not r["ID"].startswith("E-"),
+           silent=lambda r: r["固定時"] == "黙")
+    print("(webauthn は対象のリポジトリ側の全行 rows-repo.md で数える。rows.md と ID、判定、項目はすべて同じ)\n")
 
     rows = md_table("csbc-auth0/rows.md")
     report("auth0", rows, "出どころ", "判定", silent=lambda r: r["固定時"].startswith("黙"))
