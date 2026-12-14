@@ -1,0 +1,57 @@
+{
+ "X-1 flush outside the root": {
+  "r": {
+   "cleanups": 0,
+   "ownerInCallback": "none",
+   "write": "ok",
+   "onCleanup": "ok",
+   "flush": "ok",
+   "cleanupsAfterDispose": 0
+  },
+  "diag": [
+   "NO_OWNER_CLEANUP"
+  ]
+ },
+ "X-1 flush inside the root body": {
+  "r": {
+   "cleanups": 1,
+   "ownerInCallback": "the root",
+   "write": "throw [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state in",
+   "onCleanup": "ok",
+   "flush": "ok",
+   "cleanupsAfterDispose": 1
+  },
+  "diag": []
+ },
+ "X-1 flush inside a memo": {
+  "r": {
+   "write": "throw [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state in",
+   "flush": "ok",
+   "after": "ok"
+  },
+  "diag": []
+ },
+ "X-1 no try/catch: flush inside the root body, effect writes": {
+  "r": {
+   "ran": 1,
+   "flush": "throw [REACTIVE_WRITE_IN_OWNED_SCOPE] Writing to reactive state in"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "T-01b read own write": {
+  "r": {
+   "memoUntracked": 5,
+   "memoTracked": 6,
+   "eventRead": 0,
+   "effectCallbackRead": 0,
+   "afterFlush": {
+    "c": 6,
+    "e": 9,
+    "p": 3
+   }
+  },
+  "diag": []
+ }
+}

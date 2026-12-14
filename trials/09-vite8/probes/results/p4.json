@@ -1,0 +1,604 @@
+{
+ "env_precedence": {
+  "result": {
+   "files_only": {
+    "VITE_E": "file",
+    "VITE_L": "dev",
+    "VITE_ONLY_ENV": "1",
+    "VITE_P": "devlocal",
+    "VITE_D": "dev"
+   },
+   "with_shell": {
+    "VITE_E": "",
+    "VITE_L": "dev",
+    "VITE_ONLY_ENV": "1",
+    "VITE_P": "shell",
+    "VITE_D": "dev",
+    "VITE_SHELL_ONLY": "yes"
+   },
+   "mode_production": {
+    "VITE_E": "file",
+    "VITE_L": "local",
+    "VITE_ONLY_ENV": "1",
+    "VITE_P": "local"
+   },
+   "mode_empty": {
+    "env": {
+     "VITE_E": "file",
+     "VITE_L": "local",
+     "VITE_ONLY_ENV": "1",
+     "VITE_P": "local"
+    }
+   },
+   "mode_local": {
+    "threw": "Error: \"local\" cannot be used as a mode name because it conflicts with the .local postfix for .env files."
+   },
+   "mode_traversal": {
+    "env": {}
+   },
+   "dev_env_with_shell": {
+    "VITE_E": "",
+    "VITE_L": "dev",
+    "VITE_ONLY_ENV": "1",
+    "VITE_P": "devlocal",
+    "VITE_D": "dev",
+    "VITE_SHELL_ONLY": "yes",
+    "BASE_URL": "/",
+    "MODE": "development",
+    "DEV": true,
+    "PROD": false
+   }
+  },
+  "ms": 993
+ },
+ "env_expand": {
+  "result": {
+   "doc_example": {
+    "env": {
+     "VITE_K1": "test",
+     "VITE_K2": "test$foo",
+     "VITE_K3": "test123"
+    },
+    "all": {
+     "KEY": "123",
+     "NEW_KEY1": "test",
+     "NEW_KEY2": "test$foo",
+     "NEW_KEY3": "test123"
+    }
+   },
+   "reverse_order": {
+    "VITE_BAR": "bar",
+    "VITE_FOO": "foobar"
+   },
+   "expansions": {
+    "VITE_A": "$VITE_A",
+    "VITE_B": "",
+    "VITE_DD": "a$",
+    "VITE_DEFAULT": "fallback",
+    "VITE_DEFAULT2": "fallback2",
+    "VITE_DQ": "double foobar",
+    "VITE_END": "cost$",
+    "VITE_FROM_LOCAL": "fromlocal",
+    "VITE_FROM_MODE": "frommode",
+    "VITE_HOME": "/home/someone",
+    "VITE_OPEN": "a${b",
+    "VITE_PRICE": "$100",
+    "VITE_PW": "p@ss!",
+    "VITE_SELF": "",
+    "VITE_SELF2": "x",
+    "VITE_SHELL": "shell-secret-value",
+    "VITE_SQ": "single ",
+    "VITE_UNDEF": "ab",
+    "VITE_X": "foobar",
+    "VITE_IN_LOCAL": "fromlocal",
+    "VITE_IN_MODE": "frommode"
+   },
+   "reverse_with_shell": {
+    "VITE_BAR": "from-shell",
+    "VITE_FOO": "foofrom-shell"
+   },
+   "secret_via_expansion_in_build": "ビルドの出力に foobar が入った"
+  },
+  "ms": 677
+ },
+ "env_format": {
+  "result": {
+   "lf": {
+    "VITE_": "prefix-only",
+    "VITE_BT": "back",
+    "VITE_DQ": "double",
+    "VITE_DUP": "second",
+    "VITE_EMPTY": "",
+    "VITE_EQ": "a=b=c",
+    "VITE_EXPORT": "1",
+    "VITE_HASH": "va",
+    "VITE_INLINE": "value",
+    "VITE_LEADING": "lead",
+    "VITE_MULTI": "line1\nline2",
+    "VITE_NL": "a\nb",
+    "VITE_QHASH": "va # lue",
+    "VITE_SPACES": "spaced value",
+    "VITE_SQ": "single",
+    "VITE_TAB": "tab",
+    "VITE_UNCLOSED": "never closed\nVITE_AFTER_UNCLOSED=after\nVITE_BOOL=true\nVITE_NUM=123\nVITE_JSON={",
+    "VITE_UNI": "日本語"
+   },
+   "crlf": {
+    "VITE_A": "\"1\"",
+    "VITE_B": "\"two\"",
+    "VITE_C": "\"three\""
+   },
+   "bom": {
+    "VITE_SECOND": "2"
+   },
+   "env_is_directory": {
+    "env": {}
+   },
+   "envDir_missing": {
+    "env": {}
+   },
+   "dev_transform": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"development\", \"PROD\": false, \"SSR\": false, \"VITE_BOOL\": \"true\", \"VITE_SOME_KEY\": \"123\"};console.log(\"SOME\", import.meta.env.VITE_SOME_KEY); ⏎ console.log(\"DB\", import.meta.env.DB_PASSWORD); ⏎ console.log(\"MODE\", import.meta.env.MODE, \"DEV\", import.meta.env.DEV, \"PROD\", import.meta.env.PROD, \"SSR\", import.meta.env.SSR, \"BASE\", import.meta.env.BASE_URL); ⏎ const k = \"VITE_SOME_KEY\"; ⏎ console.log(\"DYN\", import.meta.env[k]); ⏎ console.log(\"ALL\", JSON.stringify(",
+   "build_output": "// proj/env-4620-10/main.js ⏎ console.log(\"SOME\", \"123\"); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", false, \"PROD\", true, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_BOOL\": \"true\", ⏎ \t\"VITE_SOME_KEY\": \"123\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON.stringify({ ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_BOOL\":"
+  },
+  "ms": 985
+ },
+ "env_html": {
+  "result": {
+   "dev": {
+    "html": "<h1>development</h1><p id=\"a\">https://api.test</p><p id=\"b\">%NON_EXISTENT%</p><p id=\"c\">%DB_PASSWORD%</p><p id=\"d\">/ true false %SSR%</p><p id=\"e\">%vite_api_url% % VITE_API_URL % %%VITE_API_URL%%</p><a id=\"f\" href=\"javascript:alert(1)\">x</a><p id=\"g\"><img src=x onerror=alert(1)></p><p id=\"h\">%MODE%</p><!-- https://api.test --><script>window.x = \"\";alert(1);//\"</script><p id=\"i\">100https://api.test</p><p id=\"j\"></p>"
+   },
+   "build": {
+    "html": "<h1>production</h1><p id=\"a\">https://api.test</p><p id=\"b\">%NON_EXISTENT%</p><p id=\"c\">%DB_PASSWORD%</p><p id=\"d\">/ false true %SSR%</p><p id=\"e\">%vite_api_url% % VITE_API_URL % %%VITE_API_URL%%</p><a id=\"f\" href=\"javascript:alert(1)\">x</a><p id=\"g\"><img src=x onerror=alert(1)></p><p id=\"h\">%MODE%</p><!-- https://api.test --><script>window.x = \"\";alert(1);//\"</script><p id=\"i\">100https://api.test</p><p id=\"j\"></p>",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 43ms"
+    ]
+   }
+  },
+  "ms": 413
+ },
+ "env_modes": {
+  "result": {
+   "dev_default": {
+    "mode": "development",
+    "isProduction": false,
+    "NODE_ENV_after": "development",
+    "code": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"development\", \"PROD\": false, \"SSR\": false, \"VITE_SOME_KEY\": \"123\"};console.log(\"SOME\", import.meta.env.VITE_SOME_KEY); ⏎ console.log(\"DB\", import.meta.env.DB_PASSWORD); ⏎ console.log(\"MODE\", import.meta.env.MODE, \"DEV\", import.meta.env.DEV, \"PROD\", import.meta.env.PROD, \"SSR\", import.meta.env.SSR, \"BASE\", import.meta.env"
+   },
+   "dev_mode_production": {
+    "mode": "production",
+    "isProduction": false,
+    "NODE_ENV_after": "development",
+    "code": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"production\", \"PROD\": false, \"SSR\": false, \"VITE_SOME_KEY\": \"123\"};console.log(\"SOME\", import.meta.env.VITE_SOME_KEY); ⏎ console.log(\"DB\", import.meta.env.DB_PASSWORD); ⏎ console.log(\"MODE\", import.meta.env.MODE, \"DEV\", import.meta.env.DEV, \"PROD\", import.meta.env.PROD, \"SSR\", import.meta.env.SSR, \"BASE\", import.meta.env."
+   },
+   "dev_shell_NODE_ENV_production": {
+    "mode": "development",
+    "isProduction": true,
+    "NODE_ENV_after": "production",
+    "code": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": false, \"MODE\": \"development\", \"PROD\": true, \"SSR\": false, \"VITE_SOME_KEY\": \"123\"};console.log(\"SOME\", import.meta.env.VITE_SOME_KEY); ⏎ console.log(\"DB\", import.meta.env.DB_PASSWORD); ⏎ console.log(\"MODE\", import.meta.env.MODE, \"DEV\", import.meta.env.DEV, \"PROD\", import.meta.env.PROD, \"SSR\", import.meta.env.SSR, \"BASE\", import.meta.env"
+   },
+   "dev_dotenv_NODE_ENV_production": {
+    "mode": "development",
+    "isProduction": false,
+    "NODE_ENV_after": "development",
+    "code": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"development\", \"PROD\": false, \"SSR\": false, \"VITE_SOME_KEY\": \"123\", \"VITE_USER_NODE_ENV\": \"production\"};console.log(\"SOME\", import.meta.env.VITE_SOME_KEY); ⏎ console.log(\"DB\", import.meta.env.DB_PASSWORD); ⏎ console.log(\"MODE\", import.meta.env.MODE, \"DEV\", import.meta.env.DEV, \"PROD\", import.meta.env.PROD, \"SSR\", import.m",
+    "logs": [
+     "[warn] NODE_ENV=production is not supported in the .env file. Only NODE_ENV=development is supported to create a development build of your project. If you need to set process.env.NODE_ENV, you can set it in the Vite config instead."
+    ]
+   },
+   "dev_dotenv_mode_NODE_ENV_production": {
+    "mode": "development",
+    "isProduction": false,
+    "NODE_ENV_after": "development",
+    "code": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"development\", \"PROD\": false, \"SSR\": false, \"VITE_USER_NODE_ENV\": \"production\"};console.log(\"SOME\", import.meta.env.VITE_SOME_KEY); ⏎ console.log(\"DB\", import.meta.env.DB_PASSWORD); ⏎ console.log(\"MODE\", import.meta.env.MODE, \"DEV\", import.meta.env.DEV, \"PROD\", import.meta.env.PROD, \"SSR\", import.meta.env.SSR, \"BASE\", imp",
+    "logs": [
+     "[warn] NODE_ENV=production is not supported in the .env file. Only NODE_ENV=development is supported to create a development build of your project. If you need to set process.env.NODE_ENV, you can set it in the Vite config instead."
+    ]
+   },
+   "build_default": {
+    "NODE_ENV_after": "production",
+    "code": "// proj/env-4620-17/main.js ⏎ console.log(\"SOME\", \"123\"); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", false, \"PROD\", true, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_SOME_KEY\": \"123\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON.stringi",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 37ms"
+    ]
+   },
+   "build_mode_development": {
+    "NODE_ENV_after": "production",
+    "code": "// proj/env-4620-18/main.js ⏎ console.log(\"SOME\", \"123\"); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"development\", \"DEV\", false, \"PROD\", true, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"development\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_SOME_KEY\": \"123\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON.strin",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for development...",
+     "[info] ✓ built in 41ms"
+    ]
+   },
+   "build_shell_NODE_ENV_development": {
+    "NODE_ENV_after": "development",
+    "code": "// proj/env-4620-19/main.js ⏎ console.log(\"SOME\", \"123\"); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", true, \"PROD\", false, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": true, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": false, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_SOME_KEY\": \"123\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON.stringi",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 41ms"
+    ]
+   },
+   "build_shell_NODE_ENV_other": {
+    "NODE_ENV_after": "other",
+    "code": "// proj/env-4620-20/main.js ⏎ console.log(\"SOME\", \"123\"); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", true, \"PROD\", false, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": true, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": false, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_SOME_KEY\": \"123\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON.stringi",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 34ms"
+    ]
+   },
+   "build_mode_testing_with_file": {
+    "NODE_ENV_after": "development",
+    "code": "// proj/env-4620-21/main.js ⏎ console.log(\"SOME\", void 0); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"testing\", \"DEV\", true, \"PROD\", false, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": true, ⏎ \t\"MODE\": \"testing\", ⏎ \t\"PROD\": false, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_USER_NODE_ENV\": \"development\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for testing...",
+     "[info] ✓ built in 36ms"
+    ]
+   },
+   "build_dotenv_NODE_ENV_development": {
+    "NODE_ENV_after": "development",
+    "code": "// proj/env-4620-22/main.js ⏎ console.log(\"SOME\", void 0); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", true, \"PROD\", false, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": true, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": false, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_USER_NODE_ENV\": \"development\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\"",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 40ms"
+    ]
+   },
+   "build_dotenv_NODE_ENV_other": {
+    "NODE_ENV_after": "production",
+    "code": "// proj/env-4620-23/main.js ⏎ console.log(\"SOME\", void 0); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", false, \"PROD\", true, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_USER_NODE_ENV\": \"staging\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JS",
+    "logs": [
+     "[warn] NODE_ENV=staging is not supported in the .env file. Only NODE_ENV=development is supported to create a development build of your project. If you need to set process.env.NODE_ENV, you can set it in the Vite config instead.",
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 34ms"
+    ]
+   },
+   "build_shell_production_dotenv_development": {
+    "NODE_ENV_after": "production",
+    "code": "// proj/env-4620-24/main.js ⏎ console.log(\"SOME\", void 0); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", false, \"PROD\", true, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_USER_NODE_ENV\": \"development\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\"",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 39ms"
+    ]
+   },
+   "build_shell_development_dotenv_production": {
+    "NODE_ENV_after": "development",
+    "code": "// proj/env-4620-25/main.js ⏎ console.log(\"SOME\", void 0); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", true, \"PROD\", false, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": true, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": false, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_USER_NODE_ENV\": \"production\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\",",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 37ms"
+    ]
+   },
+   "build_mode_empty": {
+    "NODE_ENV_after": "production",
+    "code": "// proj/env-4620-26/main.js ⏎ console.log(\"SOME\", \"123\"); ⏎ console.log(\"DB\", void 0); ⏎ console.log(\"MODE\", \"production\", \"DEV\", false, \"PROD\", true, \"SSR\", false, \"BASE\", \"/\"); ⏎ console.log(\"DYN\", { ⏎ \t\"BASE_URL\": \"/\", ⏎ \t\"DEV\": false, ⏎ \t\"MODE\": \"production\", ⏎ \t\"PROD\": true, ⏎ \t\"SSR\": false, ⏎ \t\"VITE_SOME_KEY\": \"123\" ⏎ }[\"VITE_SOME_KEY\"]); ⏎ console.log(\"ALL\", JSON.stringi",
+    "logs": [
+     "[info] vite v8.4.2 building client environment for production...",
+     "[info] ✓ built in 42ms"
+    ]
+   }
+  },
+  "ms": 2883
+ },
+ "env_browser": {
+  "result": {
+   "only_files": {
+    "BROWSER": "from-mode-file",
+    "BROWSER_ARGS": "--from-dotenv"
+   },
+   "shell_and_files": {
+    "BROWSER": "from-shell",
+    "BROWSER_ARGS": "--from-dotenv"
+   },
+   "shell_empty": {
+    "BROWSER": ""
+   }
+  },
+  "ms": 501
+ },
+ "followup_cli_crash": {
+  "result": {
+   "rewrite_throws": {
+    "request": "ECONNRESET",
+    "exit": "終了コード 1",
+    "nextRequest": "(プロセスは終了済み)",
+    "log": "file:///tmp/vite-work/proj/env-4620-28/vite.config.js.timestamp-1797238900712-6fd2786eac983.mjs:5 | \t\tthrow new Error(\"boom in rewrite\"); | \t\t      ^ | "
+   },
+   "rewrite_returns_number": {
+    "request": "ECONNRESET",
+    "exit": "終了コード 1",
+    "nextRequest": "(プロセスは終了済み)",
+    "log": "file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:20426 | \t\tif (url === \"\" || url?.startsWith(\"?\")) return url; | \t\t                       ^ | "
+   },
+   "proxyTimeout_negative": {
+    "request": "ECONNRESET",
+    "exit": "終了コード 1",
+    "nextRequest": "(プロセスは終了済み)",
+    "log": "node:internal/timers:404 |     throw new ERR_OUT_OF_RANGE(name, 'a non-negative finite number', msecs); |           ^ | "
+   },
+   "timeout_string": {
+    "request": "ECONNRESET",
+    "exit": "終了コード 1",
+    "nextRequest": "(プロセスは終了済み)",
+    "log": "node:internal/timers:402 |   validateNumber(msecs, name); |   ^ | "
+   },
+   "bypass_throws": {
+    "request": 500,
+    "exit": "動いている",
+    "nextRequest": 200,
+    "log": "9:01:43 AM [vite] Internal server error: boom in bypass |       at Object.bypass (file:///tmp/vite-work/proj/env-4620-32/vite.config.js.timestamp-1797238903230-aebf0bc66f34c.mjs:5:9) |       at viteProxyMiddleware (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:21370:38) |       at call (file:///tmp/vite-wo"
+   },
+   "configure_throws": {
+    "request": "ECONNREFUSED",
+    "exit": "終了コード 1",
+    "nextRequest": "(プロセスは終了済み)",
+    "log": ""
+   },
+   "headers_invalid_value": {
+    "request": 500,
+    "exit": "動いている",
+    "nextRequest": 500,
+    "log": "9:01:49 AM [vite] Internal server error: Invalid character in header content [\"X-Test\"] |       at ServerResponse.setHeader (node:_http_outgoing:703:3) |       at send (file:///tmp/vite-work/pkg/node_modules/vite/dist/node/chunks/node.js:18998:47) |       at viteTransformMiddleware (file:///tmp/vite-work/pkg/node_modules/vite/di"
+   },
+   "port_negative_in_config": {
+    "request": 200,
+    "exit": "動いている",
+    "nextRequest": 200,
+    "log": ""
+   }
+  },
+  "ms": 10453
+ },
+ "followup_misc": {
+  "result": {
+   "ws_proxy_dead_target": {
+    "closedAfterMs": 6,
+    "got": ""
+   },
+   "ws_proxy_silent_target": {
+    "stillOpenAfterMs": 2500,
+    "got": ""
+   },
+   "ws_proxy_logs": [
+    "[error] ws proxy error:\nError: connect ECONNREFUSED 127.0.0.1:15899\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)"
+   ],
+   "env_query_leak": {
+    "/.env?worker": "200 秘密の値なし export default function WorkerWrapper(options) {             return ne",
+    "/.env?worker_file&type=module": "403 秘密の値なし      <body>       <h1>403 Restricted</h1>       <p>The request id &quo",
+    "/.env?sharedworker": "200 秘密の値なし export default function WorkerWrapper(options) {             return ne",
+    "/.env?worker&inline": "403 秘密の値なし      <body>       <h1>403 Restricted</h1>       <p>The request id &quo",
+    "/.env?worker&url": "403 秘密の値なし      <body>       <h1>403 Restricted</h1>       <p>The request id &quo",
+    "/.env?import&worker": "200 秘密の値なし export default function WorkerWrapper(options) {             return ne",
+    "/.env?html-proxy&index=0.js": "500 秘密の値なし          <!DOCTYPE html>         <html lang=\"en\">           <head>    ",
+    "/.env?direct": "403 秘密の値なし      <body>       <h1>403 Restricted</h1>       <p>The request id &quo",
+    "/.env?t=1": "403 秘密の値なし      <body>       <h1>403 Restricted</h1>       <p>The request id &quo",
+    "/@id/__x00__/.env": "200 秘密の値なし <!doctype html><html> <script type=\"module\" src=\"/@vite/client\"></scri",
+    "/.env?import&url": "403 秘密の値なし      <body>       <h1>403 Restricted</h1>       <p>The request id &quo"
+   },
+   "dev_env_objects": {
+    "viteEnvHasSecret": false,
+    "mainHasSecret": false,
+    "mainEnv": "{\"BASE_URL\": \"/\", \"DEV\": true, \"MODE\": \"development\", \"PROD\": false, \"SSR\": false, \"VITE_SOME_KEY\": \"1\"}"
+   },
+   "client_values": {
+    "default": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15830/\"",
+     "serverHost": "\"localhost:15830/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "timeout_0": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15831/\"",
+     "serverHost": "\"localhost:15831/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "timeout_neg": {
+     "hmrTimeout": "-5",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15832/\"",
+     "serverHost": "\"localhost:15832/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "timeout_2p31": {
+     "hmrTimeout": "2147483648",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15833/\"",
+     "serverHost": "\"localhost:15833/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "timeout_str": {
+     "hmrTimeout": "\"30s\"",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15834/\"",
+     "serverHost": "\"localhost:15834/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "timeout_inf": {
+     "hmrTimeout": "null",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15835/\"",
+     "serverHost": "\"localhost:15835/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "clientPort_0": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15836/\"",
+     "serverHost": "\"localhost:15836/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "clientPort_neg": {
+     "hmrTimeout": "30000",
+     "hmrPort": "-1",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15837/\"",
+     "serverHost": "\"localhost:15837/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "clientPort_big": {
+     "hmrTimeout": "30000",
+     "hmrPort": "99999",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15838/\"",
+     "serverHost": "\"localhost:15838/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "clientPort_str": {
+     "hmrTimeout": "30000",
+     "hmrPort": "\"abc\"",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15839/\"",
+     "serverHost": "\"localhost:15839/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "protocol_http": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "\"http\" || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15840/\"",
+     "serverHost": "\"localhost:15840/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "protocol_colon": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "\"wss:\" || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15841/\"",
+     "serverHost": "\"localhost:15841/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "path_noslash": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15842/\"",
+     "serverHost": "\"localhost:15842/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "host_url": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"https://evil.test/x:15843/\"",
+     "serverHost": "\"localhost:15843/\"",
+     "enableOverlay": "true",
+     "warn": []
+    },
+    "overlay_str": {
+     "hmrTimeout": "30000",
+     "hmrPort": "null",
+     "socketProtocol": "null || (importMetaUrl.protocol === \"https:\" ? \"wss\" : \"ws\")",
+     "directSocketHost": "\"localhost:15844/\"",
+     "serverHost": "\"localhost:15844/\"",
+     "enableOverlay": "true",
+     "warn": []
+    }
+   },
+   "watch_runtime": {
+    "default": {
+     "changeEvents": 1,
+     "servedAfterEdit": "console.log(\"edited\")  //# sourceMapping",
+     "cpuMsIn900ms": 8,
+     "warn": []
+    },
+    "false": {
+     "changeEvents": 1,
+     "servedAfterEdit": "console.log(\"edited\")  //# sourceMapping",
+     "cpuMsIn900ms": 3,
+     "warn": []
+    },
+    "true": {
+     "changeEvents": 1,
+     "servedAfterEdit": "console.log(\"edited\")  //# sourceMapping",
+     "cpuMsIn900ms": 6,
+     "warn": []
+    },
+    "array": {
+     "changeEvents": 1,
+     "servedAfterEdit": "console.log(\"edited\")  //# sourceMapping",
+     "cpuMsIn900ms": 6,
+     "warn": []
+    },
+    "interval_0": {
+     "changeEvents": 1,
+     "servedAfterEdit": "console.log(\"edited\")  //# sourceMapping",
+     "cpuMsIn900ms": 104,
+     "warn": []
+    },
+    "interval_neg": {
+     "changeEvents": 0,
+     "servedAfterEdit": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV",
+     "cpuMsIn900ms": 1039,
+     "warn": [
+      "[error] file watcher error: The value of \"interval\" is out of range. It must be >= 0 && <= 4294967295. Received -100",
+      "[error] file watcher error: The value of \"interval\" is out of range. It must be >= 0 && <= 4294967295. Received -100"
+     ]
+    },
+    "interval_str": {
+     "changeEvents": 0,
+     "servedAfterEdit": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV",
+     "cpuMsIn900ms": 975,
+     "warn": [
+      "[error] file watcher error: The \"interval\" argument must be of type number. Received type string ('100')",
+      "[error] file watcher error: The \"interval\" argument must be of type number. Received type string ('100')"
+     ]
+    },
+    "interval_2p31": {
+     "changeEvents": 0,
+     "servedAfterEdit": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV",
+     "cpuMsIn900ms": 2,
+     "warn": []
+    },
+    "ignored_custom": {
+     "changeEvents": 0,
+     "servedAfterEdit": "import.meta.env = {\"BASE_URL\": \"/\", \"DEV",
+     "cpuMsIn900ms": 3,
+     "warn": []
+    }
+   },
+   "watch_ignored_default": [
+    "sub/a.js"
+   ],
+   "cli_host_empty": {
+    "127.0.0.1": "接続できた",
+    "127.0.0.2": "接続できた",
+    "out": "VITE v8.4.2  ready in 103 ms |  |   ➜  Network: http://0:15881/"
+   },
+   "cli_host_0": {
+    "127.0.0.2": "接続できた",
+    "out": "VITE v8.4.2  ready in 101 ms |  |   ➜  Network: http://0:15882/"
+   },
+   "cli_logLevel_debug": {
+    "badModuleStatus": 200,
+    "output": "(何も出ない)"
+   },
+   "cli_logLevel_error": {
+    "badModuleStatus": 200,
+    "output": "(何も出ない)"
+   }
+  },
+  "ms": 23170
+ }
+}

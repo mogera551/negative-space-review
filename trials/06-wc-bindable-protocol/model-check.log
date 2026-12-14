@@ -1,0 +1,30 @@
+as expected  calls                                                holds                  1,859,901 states, depth 26 (45s)
+as expected  cache                                                holds                  593,400 states, depth 22 (23s)
+as expected  combined                                             holds                  4,210,501 states, depth 24 (100s)
+             witnesses reached: 23 of 23
+as expected  liveness / everyCallSettles                          holds                  193,788 states, depth 22 (26s)
+as expected  withoutSyncTimeout / everyCallSettles                fails after 6 steps     (19s)
+             init → sendsSyncRequest → shellReceives → makesCall → makesCall → aborts → (nothing further happens)
+as expected  sendsBeforeBaseline / nothingBeforeBaseline          fails after 2 steps     (16s)
+             init → sendsSyncRequest → makesCall
+as expected  sendsBeforeBaseline / legacyProducerAppliesNothing   fails after 4 steps     (15s)
+             init → sendsSyncRequest → makesCall → shellReceives → shellReceives
+as expected  sendsBeforeBaseline / callerOrder                    fails after 7 steps     (18s)
+             init → makesCall → sendsSyncRequest → makesCall → shellReceives → shellFinishesSnapshot → consumerReceives → completesSync
+as expected  appliesEarlyUpdate / absentBeforeFirstSync           fails after 3 steps     (16s)
+             init → sendsSyncRequest → coreChanges → consumerReceives
+as expected  appliesEarlyUpdate / cacheSurvivesFailure            fails after 3 steps     (15s)
+             init → sendsSyncRequest → coreChanges → consumerReceives
+as expected  keepsSettledEntry / settledAtMostOnce                fails after 3 steps     (15s)
+             init → makesCall → callTimesOut → disposes
+as expected  keepsSettledEntry / tablesMatchPhases                fails after 2 steps     (14s)
+             init → makesCall → aborts
+as expected  sendsUpdatesDuringSnapshot / convergesAtRest         fails after 7 steps     (15s)
+             init → sendsSyncRequest → shellReceives → coreChanges → consumerReceives → shellFinishesSnapshot → consumerReceives → completesSync
+as expected  keepsUnreportedProperty / convergesAtRest            fails after 12 steps    (25s)
+             init → sendsSyncRequest → shellReceives → shellFinishesSnapshot → consumerReceives → transportCloses → coreLosesProperty → reconnects → sendsSyncRequest → shellReceives → shellFinishesSnapshot → consumerReceives → completesSync
+as expected  losesFramesTowardConsumer / convergesAtRest          fails after 9 steps     (17s)
+             init → sendsSyncRequest → shellReceives → shellFinishesSnapshot → consumerReceives → completesSync → outageBegins → coreChanges → frameIsLost → outageEnds
+
+15 checks, each as expected.
+exit=0

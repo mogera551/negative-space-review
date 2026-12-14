@@ -1,0 +1,73 @@
+試行 9 Vite 8.4.2 確認用のコードの記録(2026-12-14 JST)
+
+環境
+- 配布物 vite@8.4.2(npm)を /tmp/vite-work/pkg に入れ、dist/node/index.js と bin/vite.js を動かした。Node 22.23.5、Linux、root。
+- ブラウザーは Chrome for Testing 158(Playwright 1.64.1、headless)。
+- この環境には IPv6 がない。エージェント用の環境変数(AI_AGENT など)があるので、server.forwardConsole の既定は「有効」になる。
+- リポジトリは読み取りだけ。既存のテストはコピー(/tmp/vite-work/repo)で動かした。
+
+既存のテスト(リポジトリのコピー、vitest run、単体テストだけ)
+- 80 ファイル。1 回目は 1,300 通過、35 失敗、7 スキップ。
+- 失敗 34 件は create-vite をビルドしていなかったため。ビルドしてその 1 ファイルだけ動かし直し、34/34 通過。
+- 残る 1 件は packages/vite/src/node/__tests__/http.spec.ts:127。:: で待ち受けるテストで、IPv6 がないこの環境では EAFNOSUPPORT になる。
+- まとめ: 1,334 通過、環境が原因の失敗 1、スキップ 7。playground の e2e は動かしていない。
+
+確認用のコード(probes/、結果は probes/results/*.json)
+p1.mjs  ポートの値、使用中のポート、host の値、allowedHosts、HMR の WebSocket と Origin、fs、CORS のヘッダー
+p2.mjs  fs(作り直し)、host、プロキシ、プロキシの時間、preview、設定の解決、open と warmup とミドルウェアモード
+p3.mjs  CLI の引数 38 通り、使用中のポート、起動の排他、終了、再起動
+p4.mjs  .env の優先順位、展開、書式、HTML の置き換え、mode と NODE_ENV 15 通り、BROWSER、追いかけ(CLI が落ちるか、ws の値、監視の値)
+p5.mjs  ブラウザーでの HMR: accept(自分、依存)、prune と data、invalidate、hot.send、切断と再接続、hmr: false と ws: false、連続した変更、accept の書き方 14 通り、forwardConsole、ws.timeout と ping、接続先の不正な値
+p6.mjs  依存の事前バンドル: 基本、失敗、進行中、起動後の発見、共通の部分、include と exclude、不正な値、キャッシュ 13 回の起動、リンクした依存、holdUntilCrawlEnd、追いかけ
+p7.mjs  確かめ直し: --force の後の普通の起動、50 ms 以内の 2 回の書き込み
+p8.mjs  残りの小さな確認: 条件で囲まない import.meta.hot、dispose の複数登録、クエリ違いの data、繰り上がったポートと HMR、host の優先、preview の mode、allow の外の HTML
+ほかに: dotenv 16.6.1 と Node の parseEnv の比較(/tmp/vite-work/dotenv-check)
+
+中の項目の再現(要点)
+
+U-1 --force の後の普通の起動(p7 stale_dep_after_force_then_normal_start。同じブラウザーの文脈、同じポート)
+  0 初回の起動            サーバー ?v=7274d921 esm-v1
+  1 普通の起動、開く      ブラウザー esm-v1、要求 ?v=76a65c6a
+  2 依存を書き換えて普通に起動  ブラウザー esm-v1(文書どおり)。サーバーへの依存の要求 0
+  3 force で起動          ブラウザー esm-v2、要求 ?v=44ecacff
+  4 次の普通の起動        ブラウザー esm-v1、要求 ?v=76a65c6a、サーバーへの依存の要求 0。サーバーが同じ URL で返す中身は esm-v2
+  5 もう一度、普通の起動  4 と同じ
+  実装: 保存される browserHash は getHash(hash + JSON.stringify(deps)) で時刻を含まない(optimizer/index.ts 542、1408)。応答は max-age=31536000,immutable。
+
+U-2 50 ms 以内の 2 回の書き込み(p7)
+  サーバーだけ: 最初の変更のイベントの直後に /main.js を取り、10、30、45 ms 後に 2 回目を書くと、1.3 秒後も v2 のまま(各 6/6、監視のイベントは 1 回)。60、100、200 ms 後なら v3(各 0/6、イベント 2 回)。
+  ブラウザー: 間隔 15 ms と 30 ms では、ブラウザーは v2 で止まり、サーバーの配信も v2(各 5/5)。80 ms では v3(0/5)。
+  既知: vitejs/vite#23719(open、2026-10-10)「Dev server ignores a file save made within 50ms of the previous one (chokidar 3 change throttle)」
+
+U-3 プロキシの rewrite の例外(p4 followup_cli_crash、CLI)
+  rewrite が例外を投げる       要求は ECONNRESET、プロセスは終了コード 1
+  rewrite が数値を返す         同じ
+  proxyTimeout: -1            同じ(ERR_OUT_OF_RANGE)
+  timeout: '200'              同じ
+  bypass が例外を投げる        500 を返し、プロセスは動き続ける
+  headers に改行               全要求が 500、プロセスは動き続ける
+
+U-4 cors の値(p1 cors_headers と p2 hosts2、Origin: https://evil.com で要求)
+  既定                              Access-Control-Allow-Origin なし
+  cors: 'https://my-site.test'      *
+  cors: ['https://my-site.test']    *
+  cors: '*'、1、null、0、''         *
+  cors: { origin: 5 }               要求の Origin をそのまま返す
+  cors: { origin: 'https://my-site.test' }  https://my-site.test
+  cors: false                       なし
+
+低の項目の要点は ledger-final.tsv のメモの列にある。
+
+issue の検索(GitHub の検索 API、repo:vitejs/vite is:issue、23 通り)
+- 同じ報告が見つかったのは U-2(#23719)だけ。
+- U-1、U-3、U-4 と、X-1 から X-9 のうち検索した分(allowedHosts の大文字、logLevel、BOM、ws: false、dispose)は見つからなかった。検索の語が合っていないだけの可能性はある。
+- 近いもの: #24269(open の PR、fs.strict: 'extended' のときだけ CSS と worker の参照を登録する)は X-4 と同じ場所を触っている。
+
+CHANGELOG 8.4.0〜8.4.2 との突き合わせ(範囲に関わる修正 6 件)
+  #24287 scanner: Svelte の #snippet の中の import        同じ問いの行なし
+  #24020 起動に失敗したらサーバーを閉じる                 同じ問いの行なし(W-02、W-04 は失敗の伝わり方を問うた)
+  #24206 fs.strict が 'extended' のときだけ参照を登録する  あり(N-08、F-28)
+  #24126 patch ファイルの上書きをロックファイルのハッシュで検出  同じ問いの行なし
+  #21483 Trusted Types の下でサーバーの復帰を待つ          同じ問いの行なし(W-14 は復帰の後を問うた)
+  #24080 transformCjsImport の名前のエスケープ             同じ問いの行なし
+  → 6 件中 1 件

@@ -1,0 +1,111 @@
+{
+ "T-01": {
+  "r": {
+   "seq": [
+    "memo runs, c before=0",
+    "c inside after set=5",
+    "after createMemo, c=0",
+    "after root, c=0",
+    "after flush, c=5"
+   ],
+   "f": "ok"
+  },
+  "diag": []
+ },
+ "S-11b": {
+  "r": {
+   "2^31-1": "pending@80ms (81ms)",
+   "2^31": "rej TimeoutError (3ms)",
+   "30days": "rej TimeoutError (2ms)",
+   "50ms": "rej TimeoutError (49ms)"
+  },
+  "diag": []
+ },
+ "W-02c": {
+  "r": {
+   "runs": 150001,
+   "f": "throw Error: guard150000",
+   "ms": 324
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "F-28c": {
+  "r": {
+   "log": [
+    "a0",
+    "o0",
+    "a1"
+   ],
+   "f0": "ok",
+   "f1": "throw Error: boom",
+   "writeAfterHalt": "no throw",
+   "f2": "ok",
+   "reads": {
+    "c": 1,
+    "o": 0
+   }
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "W-01c": {
+  "r": {
+   "log": [
+    "a0",
+    "b0",
+    "a1"
+   ],
+   "f1": "throw Error: boom"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "W-01d": {
+  "r": {
+   "log": [
+    "a0",
+    "a1"
+   ],
+   "errs": [
+    "uncaught: boom-micro"
+   ]
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "F-27": {
+  "r": {
+   "atCreate": [
+    0
+   ],
+   "afterRoot": [
+    0
+   ],
+   "afterFlush": [
+    0
+   ],
+   "afterSet": [
+    0
+   ],
+   "afterFlush2": [
+    0,
+    1
+   ]
+  },
+  "diag": []
+ },
+ "F-18c": {
+  "r": {
+   "log": [
+    "ran"
+   ],
+   "f": "ok"
+  },
+  "diag": []
+ }
+}

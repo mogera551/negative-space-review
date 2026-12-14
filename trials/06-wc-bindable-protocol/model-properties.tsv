@@ -1,0 +1,16 @@
+種類	名前	言っていること	台帳に対応する行	2 つ以上の動作の入れ替わりか
+不変条件	settledAtMostOnce	Promise は 2 回決着しない	あり: F-18、F-48、V-08、V-11、W-13	はい
+不変条件	tablesMatchPhases	キューと保留の表は、開いている呼び出しだけを持つ	一部: W-14、V-11	はい
+不変条件	openCallsAreCovered	開いた呼び出しは、sync 待ちのキューか、使用中の transport の上にある	あり: F-37、W-04、W-15、W-16、F-56	はい
+不変条件	acknowledgedMeansApplied	解決した呼び出しは適用済み。どの呼び出しも 2 回適用されない	なし(再接続をまたいで送り直さないこと、2 回適用しないことを問う行がない)	はい
+不変条件	nothingBeforeBaseline	sync 応答を受け入れるまで、sync 要求以外を送らない	あり: F-77、W-15	はい
+不変条件	legacyProducerAppliesNothing	baseline のない producer は呼び出しを適用しない	あり: F-77、V-18	はい
+不変条件	callerOrder	呼び出しは、呼んだ順に wire と Core に届く	あり: V-12、F-53	はい
+不変条件	absentBeforeFirstSync	最初の sync 応答の前は、property はなく、bind も何も聞いていない	あり: F-57、F-39	はい
+不変条件	bindAgreesWithCache	bind が最後に聞いた値は、proxy が返す値と同じ	一部: V-05、F-45(イベントを出さない場合だけ)	はい
+不変条件	cacheSurvivesFailure	終了、再接続、新しい sync 待ちは、キャッシュも bind も変えない	一部: F-39、V-02	はい
+不変条件	convergesAtRest	不正なフレームと読み取り失敗がなければ、静止した proxy は Core と同じ値を持つ	あり: F-27、F-45、W-24、V-01、V-06(F-36 は前提の外)	はい
+時相の性質	everyCallSettles	時間がたてば、どの呼び出しも決着する(期限なしで送信済み、transport が生きている場合を除く)	あり: W-01、W-07、W-08	はい
+証人(23 個)	failedEntryDoesNotCancelTheNext	失敗したエントリーが、後のエントリーを取り消さない	なし	はい
+証人(23 個)	ほかの 22 個	状態や決着の理由ごとの到達(callIsAborted、resyncRemovesProperty など)	あり	
+規則を外した範囲(7 つ)	withoutSyncTimeout ほか 6 つ	規則を 1 つ外すと、対応する性質が破れる	7 つとも、外した規則に当たる行がある(W-01、W-15、F-39、F-18、F-27、F-45、W-24)	

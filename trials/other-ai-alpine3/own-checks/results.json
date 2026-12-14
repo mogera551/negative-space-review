@@ -1,0 +1,502 @@
+{
+ "min": {
+  "Q1": {
+   "plain": {
+    "handlerRead": "AB",
+    "formData": "AB",
+    "modelLater": "AB",
+    "afterTypingC": null
+   },
+   ".blur": {
+    "handlerRead": "AB",
+    "formData": "AB",
+    "modelLater": "AB",
+    "afterTypingC": null
+   },
+   ".debounce.500ms": {
+    "handlerRead": "",
+    "formData": "AB",
+    "modelLater": "AB",
+    "afterTypingC": null
+   },
+   ".throttle.500ms": {
+    "handlerRead": "A",
+    "formData": "AB",
+    "modelLater": "A",
+    "afterTypingC": "ABC"
+   }
+  },
+  "Q2": {
+   "model": {
+    "right": {
+     "inputs": 0,
+     "out": "saved"
+    },
+    "later": {
+     "inputs": 0,
+     "out": "old"
+    }
+   },
+   "listener": {
+    "connected": false,
+    "afterPending": 1,
+    "afterNewEventOnRemoved": 1
+   }
+  },
+  "Q3": {
+   "q": "B",
+   "afterB": "result-B",
+   "afterA": "result-A"
+  },
+  "Q4": {
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "after": [
+    "",
+    "ok"
+   ],
+   "errors": 4
+  },
+  "Q5": {
+   "mid": {
+    "control": "ok",
+    "thrower": "pending",
+    "sameTickAfter": "ok",
+    "later": "pending"
+   },
+   "end": {
+    "control": "ok",
+    "thrower": "pending",
+    "sameTickAfter": "ok",
+    "later": "ok"
+   },
+   "errors": [
+    "pageerror: tick"
+   ]
+  },
+  "Q6": {
+   "cycleInLaterUpdate": {
+    "ok": {
+     "ao": "1",
+     "hits": 1
+    },
+    "after": {
+     "aState": 2,
+     "ao": "1",
+     "hits": 1,
+     "bState": 3,
+     "bo": "1"
+    }
+   },
+   "errors1": [
+    "pageerror: Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    --- property 's"
+   ],
+   "cycleAtRegistration": {
+    "aState": 2,
+    "ao": "2",
+    "hits": 0,
+    "bState": 2,
+    "bo": "2"
+   },
+   "errors2": [
+    "warning: Alpine Expression Error: Converting circular structure to JSON\n    --> starting at object with constructor 'Ob",
+    "pageerror: Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    --- property 's"
+   ],
+   "callbackThrows": {
+    "aState": 2,
+    "ao": "2",
+    "hits": 2,
+    "bState": 3,
+    "bo": "3"
+   }
+  },
+  "Q7": {
+   "start": {
+    "model": "b",
+    "select": "b",
+    "formData": "b"
+   },
+   "removed": {
+    "model": "b",
+    "select": "a",
+    "formData": "a"
+   },
+   "readded": {
+    "model": "b",
+    "select": "b",
+    "formData": "b"
+   }
+  },
+  "Q8": {
+   "cancelled": {
+    "beforeReset": "init",
+    "model": "abc",
+    "input": "abc"
+   },
+   "notCancelled": {
+    "beforeReset": "init",
+    "model": "",
+    "input": ""
+   }
+  },
+  "Q9": {
+   "lists": 0,
+   "items": 0,
+   "errors": [
+    "warning: Alpine Expression Error: Cannot read properties of undefined (reading 'has')\n\nExpression: \"index\"\n\n JSHandle@n",
+    "warning: Alpine Expression Error: Cannot read properties of undefined (reading 'has')\n\nExpression: \"index\"\n\n JSHandle@n"
+   ]
+  },
+  "Q10_T1": {
+   "debounced_hiddenBeforeRun": 1,
+   "debounced_clickWhileHidden": 1,
+   "xShowHidden": 0,
+   "visibilityHidden": 1
+  },
+  "Q11": {
+   "start": {
+    "runs": 1,
+    "seen": 1
+   },
+   "afterB": {
+    "runs": 1,
+    "seen": 1
+   },
+   "afterA": {
+    "runs": 2,
+    "seen": 2
+   }
+  },
+  "Q12": {
+   "model": [
+    "None"
+   ],
+   "selected": [],
+   "formData": []
+  },
+  "X1_X2": {
+   "once_reentrant": 2,
+   "once_sequential": 1,
+   "throttle.500ms_reentrant": 2,
+   "throttle.500ms_sequential": 1
+  },
+  "X3": {
+   "oneZero": {
+    "userPicksNo": {
+     "model": false,
+     "select": "1",
+     "formData": "1"
+    },
+    "modelSetFalse": {
+     "model": false,
+     "select": "1",
+     "formData": "1"
+    }
+   },
+   "trueFalse": {
+    "userPicksNo": {
+     "model": false,
+     "select": "false",
+     "formData": "false"
+    },
+    "modelSetFalse": {
+     "model": false,
+     "select": "false",
+     "formData": "false"
+    }
+   }
+  },
+  "X4": {
+   "trueFalse": {
+    "afterNo": {
+     "arr": [
+      false
+     ],
+     "yesChecked": false,
+     "noChecked": false
+    },
+    "afterYes": {
+     "arr": [
+      false,
+      true
+     ],
+     "yesChecked": false,
+     "noChecked": false
+    }
+   },
+   "oneZero": {
+    "afterNo": {
+     "arr": [
+      false
+     ],
+     "yesChecked": false,
+     "noChecked": true
+    },
+    "afterYes": {
+     "arr": [
+      false,
+      true
+     ],
+     "yesChecked": true,
+     "noChecked": true
+    }
+   }
+  },
+  "T2": {
+   "childSawLength": 0,
+   "parentLater": 2
+  }
+ },
+ "full": {
+  "Q1": {
+   "plain": {
+    "handlerRead": "AB",
+    "formData": "AB",
+    "modelLater": "AB",
+    "afterTypingC": null
+   },
+   ".blur": {
+    "handlerRead": "AB",
+    "formData": "AB",
+    "modelLater": "AB",
+    "afterTypingC": null
+   },
+   ".debounce.500ms": {
+    "handlerRead": "",
+    "formData": "AB",
+    "modelLater": "AB",
+    "afterTypingC": null
+   },
+   ".throttle.500ms": {
+    "handlerRead": "A",
+    "formData": "AB",
+    "modelLater": "A",
+    "afterTypingC": "ABC"
+   }
+  },
+  "Q2": {
+   "model": {
+    "right": {
+     "inputs": 0,
+     "out": "saved"
+    },
+    "later": {
+     "inputs": 0,
+     "out": "old"
+    }
+   },
+   "listener": {
+    "connected": false,
+    "afterPending": 1,
+    "afterNewEventOnRemoved": 1
+   }
+  },
+  "Q3": {
+   "q": "B",
+   "afterB": "result-B",
+   "afterA": "result-A"
+  },
+  "Q4": {
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "after": [
+    "",
+    "ok"
+   ],
+   "errors": 4
+  },
+  "Q5": {
+   "mid": {
+    "control": "ok",
+    "thrower": "pending",
+    "sameTickAfter": "ok",
+    "later": "pending"
+   },
+   "end": {
+    "control": "ok",
+    "thrower": "pending",
+    "sameTickAfter": "ok",
+    "later": "ok"
+   },
+   "errors": [
+    "pageerror: tick"
+   ]
+  },
+  "Q6": {
+   "cycleInLaterUpdate": {
+    "ok": {
+     "ao": "1",
+     "hits": 1
+    },
+    "after": {
+     "aState": 2,
+     "ao": "1",
+     "hits": 1,
+     "bState": 3,
+     "bo": "1"
+    }
+   },
+   "errors1": [
+    "pageerror: Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    --- property 's"
+   ],
+   "cycleAtRegistration": {
+    "aState": 2,
+    "ao": "2",
+    "hits": 0,
+    "bState": 2,
+    "bo": "2"
+   },
+   "errors2": [
+    "warning: Alpine Expression Error: Converting circular structure to JSON\n    --> starting at object with constructor 'Ob",
+    "pageerror: Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    --- property 's"
+   ],
+   "callbackThrows": {
+    "aState": 2,
+    "ao": "2",
+    "hits": 2,
+    "bState": 3,
+    "bo": "3"
+   }
+  },
+  "Q7": {
+   "start": {
+    "model": "b",
+    "select": "b",
+    "formData": "b"
+   },
+   "removed": {
+    "model": "b",
+    "select": "a",
+    "formData": "a"
+   },
+   "readded": {
+    "model": "b",
+    "select": "b",
+    "formData": "b"
+   }
+  },
+  "Q8": {
+   "cancelled": {
+    "beforeReset": "init",
+    "model": "abc",
+    "input": "abc"
+   },
+   "notCancelled": {
+    "beforeReset": "init",
+    "model": "",
+    "input": ""
+   }
+  },
+  "Q9": {
+   "lists": 0,
+   "items": 0,
+   "errors": [
+    "warning: Alpine Expression Error: Cannot read properties of undefined (reading 'has')\n\nExpression: \"index\"\n\n JSHandle@n",
+    "warning: Alpine Expression Error: Cannot read properties of undefined (reading 'has')\n\nExpression: \"index\"\n\n JSHandle@n"
+   ]
+  },
+  "Q10_T1": {
+   "debounced_hiddenBeforeRun": 1,
+   "debounced_clickWhileHidden": 1,
+   "xShowHidden": 0,
+   "visibilityHidden": 1
+  },
+  "Q11": {
+   "start": {
+    "runs": 1,
+    "seen": 1
+   },
+   "afterB": {
+    "runs": 1,
+    "seen": 1
+   },
+   "afterA": {
+    "runs": 2,
+    "seen": 2
+   }
+  },
+  "Q12": {
+   "model": [
+    "None"
+   ],
+   "selected": [],
+   "formData": []
+  },
+  "X1_X2": {
+   "once_reentrant": 2,
+   "once_sequential": 1,
+   "throttle.500ms_reentrant": 2,
+   "throttle.500ms_sequential": 1
+  },
+  "X3": {
+   "oneZero": {
+    "userPicksNo": {
+     "model": false,
+     "select": "1",
+     "formData": "1"
+    },
+    "modelSetFalse": {
+     "model": false,
+     "select": "1",
+     "formData": "1"
+    }
+   },
+   "trueFalse": {
+    "userPicksNo": {
+     "model": false,
+     "select": "false",
+     "formData": "false"
+    },
+    "modelSetFalse": {
+     "model": false,
+     "select": "false",
+     "formData": "false"
+    }
+   }
+  },
+  "X4": {
+   "trueFalse": {
+    "afterNo": {
+     "arr": [
+      false
+     ],
+     "yesChecked": false,
+     "noChecked": false
+    },
+    "afterYes": {
+     "arr": [
+      false,
+      true
+     ],
+     "yesChecked": false,
+     "noChecked": false
+    }
+   },
+   "oneZero": {
+    "afterNo": {
+     "arr": [
+      false
+     ],
+     "yesChecked": false,
+     "noChecked": true
+    },
+    "afterYes": {
+     "arr": [
+      false,
+      true
+     ],
+     "yesChecked": true,
+     "noChecked": true
+    }
+   }
+  },
+  "T2": {
+   "childSawLength": 0,
+   "parentLater": 2
+  }
+ }
+}

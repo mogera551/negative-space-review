@@ -1,0 +1,77 @@
+{
+ "build_unguarded_hot": {
+  "result": {
+   "code": "// \\0vite/modulepreload-polyfill.js (function polyfill() { const relList = document.createElement(\"link\").relList; if (relList && relList.supports && relList.supports(\"modulepreload\")) return; for (const link of document.querySelectorAll(\"link[rel=\\\"modulepreload\\\"]\")) processPreload(link); new Muta"
+  },
+  "ms": 57
+ },
+ "hmr_small": {
+  "result": {
+   "multiple_dispose_and_reload": {
+    "afterEdit": [
+     "a v2",
+     "[vite] hot updated: /a.js"
+    ],
+    "afterFullReload": [
+     "main v2, pruned flag: null disposed flag: null"
+    ],
+    "loads": 2
+   },
+   "data_per_query": {
+    "initial": [
+     "c v1 as ?a data {\"n\":1}",
+     "c v1 as ?b data {\"n\":1}",
+     "c v1 as data {\"n\":1}"
+    ],
+    "afterEdit": [
+     "c v2 as &a data {\"n\":2,\"tag\":\"?a\"}",
+     "c v2 as &b data {\"n\":2,\"tag\":\"?b\"}",
+     "c v2 as data {\"n\":2,\"tag\":\"\"}",
+     "[vite] hot updated: /c.js?a",
+     "[vite] hot updated: /c.js?b",
+     "[vite] hot updated: /c.js"
+    ],
+    "loads": 1
+   }
+  },
+  "ms": 4676
+ },
+ "port_fallback_hmr": {
+  "result": {
+   "configured": 20602,
+   "actual": 20603,
+   "initial": [
+    "[vite] connecting...",
+    "main v1",
+    "[vite] connected.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "afterEdit": [
+    "main v2",
+    "[vite] hot updated: /main.js"
+   ]
+  },
+  "ms": 1605
+ },
+ "cli_small": {
+  "result": {
+   "config_all_cli_loopback": {
+    "127.0.0.2": "ECONNREFUSED",
+    "127.0.0.1": "接続できた",
+    "out": "MODE=development NODE_ENV=production command=serve isPreview=undefined VITE v8.4.2 ready in 122 ms ➜ Local: http://127.0.0.1:20604/ "
+   },
+   "preview_mode": "MODE=production NODE_ENV=production command=serve isPreview=undefined ➜ Local: http://localhost:20605/ ➜ Network: http://192.0.2.2:20605/ eth0 ",
+   "preview_mode_staging": "MODE=staging NODE_ENV=production command=serve isPreview=undefined ➜ Local: http://localhost:20606/ ➜ Network: http://192.0.2.2:20606/ eth0 "
+  },
+  "ms": 5568
+ },
+ "fs_html_and_hosts": {
+  "result": {
+   "/@fs<outside>/page.html": "403 中身なし",
+   "/@fs<outside>/page.html?raw": "403 中身なし",
+   "/@fs<outside>/page.html?html-proxy&index=0.js": "500 中身なし",
+   "/../outside-html-9970/page.html": "200 中身なし"
+  },
+  "ms": 28
+ }
+}

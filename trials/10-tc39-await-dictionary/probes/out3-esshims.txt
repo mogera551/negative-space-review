@@ -1,0 +1,33 @@
+F-03 non-callable resolve => SYNC-THROW TypeError:executor must provide valid re
+F-05 resolve not callable => reject TypeError:`resolve` method is not callab
+F-09 perform throws + reject throws => SYNC-THROW Error:reject-throws
+F-23 resolve throws for value => reject Error:resolve-2 laterGetter=false
+F-25 then getter throws => reject Error:then-get
+F-25 then not callable => reject TypeError:Function.prototype.apply was c
+F-27 onFulfilled twice (direct) => resolve {a:1}
+F-28 fulfil then reject (all, direct) => reject "late" | after b: reject "late";resolve {a:1,b:2}
+F-29 settled f then r (direct) => resolve {a:obj}
+F-30 settled r then f (direct) => resolve {a:obj}
+F-31/O-01 reject then other fulfils => reject "no"
+F-32 then calls f then throws => reject Error:then-throws laterGetter=false
+F-33/V-06 sync callbacks => resolve {a:1,b:2} logLenAfterEachThen=a:0,b:0
+F-39 accessor to data => reject TypeError:Function.prototype.apply was c
+F-40 non-promise values => F {n:1,o:obj}
+F-57 revoked proxy => R TypeError:Cannot perform 'ownKeys' on a 
+F-61 subclass promise value => F {a:1} Sub.then
+F-62 own then on promise => F {a:1} own-then
+W-05 then calls nothing => (no call)
+W-10 value is result promise (native) => pending
+V-02 call after result => resolve {a:1}
+V-05 value is input => true
+S-08 null-proto input => F {a:1}
+S-12 one key => F {a:1}
+S-19 extra arg => F {a:1}
+S-14 then getter reads (native) => F {a:1} reads=1
+S-14 then getter reads (direct) => resolve {a:1} reads=1
+O-02 same object for every key => thenCalls=2 resolve {a:"A",b:"B"}
+O-03 reentrant callbacks => resolve {a:"A",b:"B"}
+O-06 then throws then calls back => reject Error:then-throws
+F-10 TypeError realm => current(allKeyed) realm
+F-70 entry and result proto realm => entry=current result=null
+host unhandledRejection events => 0

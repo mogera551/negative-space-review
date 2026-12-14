@@ -1,0 +1,8 @@
+python [1, 2] -> {"version": "1.0", "surfaces": {"s1": [1, 2]}}
+python "x" -> {"version": "1.0", "surfaces": {"s1": "x"}}
+python null -> {"version": "1.0", "surfaces": {"s1": {}}}
+python {"a": 1} -> {"version": "1.0", "surfaces": {"s1": {"a": 1}}}
+typescript [1,2] -> {"version":"1.0","surfaces":{"s1":[1,2]}}
+typescript "x" -> {"version":"1.0","surfaces":{"s1":"x"}}
+typescript null -> {"version":"1.0","surfaces":{"s1":{}}}
+typescript {"a":1} -> {"version":"1.0","surfaces":{"s1":{"a":1}}}

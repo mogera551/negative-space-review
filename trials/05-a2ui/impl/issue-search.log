@@ -1,0 +1,36 @@
+### updateDataModel value required
+total 65
+  #3929 [open] [BUG]: The TypeScript agent SDK streams an updateDataModel before its value, and web_core's v1.0 schema accept
+  #3448 [open] [Docs][v1.0] 'v0.9 and later' tabs in public docs teach {"path": "..."}, {"call": "..."}, and Text variant "h1
+  #2932 [open] [FEATURE]: How should post-action surface state survive a history replay? (one-shot / ephemeral surfaces)
+  #4161 [open] [dart/a2ui_core] Discussion: Unresolved (null) required arguments silently bypass argumentSchema checks during
+  #989 [open] [v0.10] Configuration Schemas for Data-Bound Components
+  #4240 [open] [BUG]: A check on a field the data model does not hold yet reports EXPRESSION_ERROR in web_core
+### component id UAX python
+total 12
+  #4609 [open] [v1.0][eval] UAX #31 component-id rule is missing from common_types.json ComponentId and the eval system promp
+  #4451 [open] [BUG]: web_core applies a message to a surface created at another protocol version
+  #3560 [closed] [v1.0][python] MessageProcessor accepts non-UAX 31 keys in component metadata.extensions
+  #3390 [closed] Express identifiers: grammar and decompilers are ASCII-only instead of UAX 31, and SDKs disagree on non-identi
+  #3478 [closed] [v1.0][agent] ExpressDecompiler throws ExpressInvalidIdentifierError on hyphenated component IDs instead of em
+  #2897 [closed] [FEATURE]: Support A2UI Protocol v1.0 in Agent SDK Macros
+### theme permissive createSurface
+total 2
+  #4098 [closed] [BUG]: Swift rejects a v1.0 createSurface with theme in relaxed mode instead of dropping it
+  #4045 [open] core: configurable URL security policy and domain allowlists across SDKs to mitigate data exfiltration
+### validationConfig default strict relaxed
+total 6
+  #725 [open] Define how A2UI renderers should handle errors where a data model path doesn't exist or is the wrong type
+  #4098 [closed] [BUG]: Swift rejects a v1.0 createSurface with theme in relaxed mode instead of dropping it
+  #3842 [open] Audit: Conformance test skips and remediation effort across all SDKs
+  #3522 [closed] [v1.0][web_core] MessageProcessor with STRICT_VALIDATION throws A2uiIntegrityError (Dangling reference) on top
+  #2727 [closed] fix(python-core): duplicate RELAXED_VALIDATION definition shadows allow_missing_root=True
+  #2373 [closed] Add the prerequisite functionality in Dart `a2ui_core` to support the new `a2ui_agent` library, limited to 0.9
+### updateDataModel missing value web_core
+total 9
+  #3929 [open] [BUG]: The TypeScript agent SDK streams an updateDataModel before its value, and web_core's v1.0 schema accept
+  #4240 [open] [BUG]: A check on a field the data model does not hold yet reports EXPRESSION_ERROR in web_core
+  #2576 [open] [BUG]: Missing JSON Pointer Sanitization Allows Prototype Pollution Payloads in DataModel
+  #4525 [closed] [BUG]: web_core: MessageProcessor.processUpdateDataModelOp omits preserveNull on pre-1.0 surfaces
+  #2896 [closed] [FEATURE]: Streaming in the express compiler
+  #2389 [closed] [BUG]: Expression parser has no template length or parts cap (multi-second parses per binding)

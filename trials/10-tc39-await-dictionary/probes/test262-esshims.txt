@@ -1,0 +1,5 @@
+esshims: 85/89 passed
+FAIL test/built-ins/Promise/allKeyed/not-a-constructor.js: not-a-constructor.js:94 |   throw new Test262Error(message); |   ^ | 
+FAIL test/built-ins/Promise/allKeyed/resolve-element-function-properties.js: resolve-element-function-properties.js:94 |   throw new Test262Error(message); |   ^ | 
+FAIL test/built-ins/Promise/allSettledKeyed/element-function-properties.js: element-function-properties.js:94 |   throw new Test262Error(message); |   ^ | 
+FAIL test/built-ins/Promise/allSettledKeyed/not-a-constructor.js: not-a-constructor.js:94 |   throw new Test262Error(message); |   ^ | 

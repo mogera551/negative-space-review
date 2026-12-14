@@ -1,0 +1,39 @@
+# a2ui 実装との照合の記録(2026-12-14 JST)
+
+対象: a2ui-project/a2ui 0ceb6de。クローンは読むだけ。実行は git archive で取り出した一時コピー(/tmp/a2ui-work)で行った。
+環境: Node v22.23.5、Python 3.13.18。Dart と Swift の処理系はなく、この 2 つは読んだだけ。
+
+## 適合試験(リポジトリ付属)
+- Python 中核(python/a2ui_core/tests/conformance): 927 passed, 30 skipped, 3 deselected。
+- Python エージェント SDK(renderer_function_calls、renderer_state、agent_function の 3 ファイル): 145 passed, 7 skipped。
+- TypeScript 中核(typescript/core/web_core/tests/conformance/conformance_test.mjs): 900/900 Passed (0 Failed, 1149 Skipped)。
+  ビルドは依存を絞って tsc で行った(@angular/core を入れていないので、テスト用の 1 ファイルに型エラーが出る。出力には影響しない)。
+- TypeScript のエージェント SDK、Dart、Swift の適合試験は実行していない。
+
+## 同じ入力を 2 つの実装に流す(probes/)
+- scenarios.json: 50 通りの入力(台帳の行に対応)。run_py.py と run_ts.mjs が、設定なし、relaxed、strict の 3 通りで流す。150 件ずつ。
+- 結果: probe-py.jsonl、probe-ts.jsonl。差は probe-diff.txt(7 件、3 種類)。
+  1. F-21 コンポーネントの id が user-card、1st_item: 設定なしで TypeScript は拒否、Python は通す。
+  2. updateDataModel に value がない(v1.0): TypeScript は通して削除として扱う。Python は拒否。3 つのモードとも。
+  3. F-11 theme つきの createSurface(v1.0): TypeScript は設定なしと relaxed で通す。Python は拒否。
+- rdm_py.py、rdm_ts.mjs: 根を配列や文字列にした後の報告(probe-rdm.log)。両方とも surfaces の値に配列や文字列をそのまま入れる。
+
+## 読んで確かめたこと(Dart、Swift、エージェント SDK)
+- 既定の検査: TypeScript と Python は設定なし。Dart は設定なし(forAgent だけ strict)。Swift は relaxed。
+- 輪: 設定なしの TypeScript、Python、Dart は受け取り時に検査しない。Swift の relaxed は検査する。
+- 配列の要素の削除、添字の上限 10000、根がプリミティブのときのエラー: 4 つとも同じ。
+- callAgentFunction の期限: 4 つとも既定 30 秒。callRendererFunction を待つ側(エージェント SDK の TypeScript、Python、Dart): 既定 30 秒。
+- レンダラー側の関数の実行に期限はない。プロトコルに取り消しのメッセージはない。
+- v1.0 の updateDataModel で value がない: Dart と Swift は拒否する。
+
+## 適合試験が行を扱うか
+- conformance は YAML 82 ファイル、約 2,070 ケース。そのうち core、agent の直下、e2e、adapter の 50 ファイル 1,261 ケースの名前と説明を索引にした。
+  索引に入れていない約 790 ケース(agent/express、agent/direct_json、agent/legacy、agent/macros など)は、モデルの出力をメッセージに組み立てる側の試験で、台帳の行とは対象が違う。
+- 索引を行ごとのキーワードで探し(cover.py)、目で見て決めた。厳密ではない。
+- 未決 38/74(51%)、文書どおり 24/32(75%)。通信路だけの行(T)を除くと 未決 38/68(56%)、文書どおり 24/27(89%)。
+
+## issue の題名の検索(issue-search.log、5 通り、本文は読んでいない)
+- #3929(open) The TypeScript agent SDK streams an updateDataModel before its value, and web_core's v1.0 schema accept…
+- #4609(open) UAX #31 component-id rule is missing from common_types.json ComponentId and the eval system prompt
+- #4098(closed) Swift rejects a v1.0 createSurface with theme in relaxed mode instead of dropping it
+- #3842(open) Audit: Conformance test skips and remediation effort across all SDKs

@@ -1,0 +1,1423 @@
+{
+ "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+ "scenarios": [
+  {
+   "row": "F-12",
+   "name": "同じ id が 2 回ある",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Text",
+       "text": "a"
+      },
+      {
+       "id": "root",
+       "component": "Text",
+       "text": "b"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-21",
+   "name": "id が user-card",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "user-card"
+      },
+      {
+       "id": "user-card",
+       "component": "Text",
+       "text": "a"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-21",
+   "name": "id が 1st_item",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "1st_item"
+      },
+      {
+       "id": "1st_item",
+       "component": "Text",
+       "text": "a"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-21",
+   "name": "id が空文字",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": ""
+      },
+      {
+       "id": "",
+       "component": "Text",
+       "text": "a"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-18",
+   "name": "自分自身を子にする Card",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "root"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-18",
+   "name": "2 つで輪になる",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "a"
+      },
+      {
+       "id": "a",
+       "component": "Card",
+       "child": "root"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-18",
+   "name": "後からの更新で輪になる",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "a"
+      },
+      {
+       "id": "a",
+       "component": "Card",
+       "child": "b"
+      },
+      {
+       "id": "b",
+       "component": "Text",
+       "text": "t"
+      }
+     ]
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "b",
+       "component": "Card",
+       "child": "a"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "W-01",
+   "name": "root のない components",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "a",
+       "component": "Text",
+       "text": "t"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-17",
+   "name": "カタログにない component の型",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Foo"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "配列の要素に null を書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items",
+      "value": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items/1",
+      "value": null
+     }
+    ]
+   ],
+   "read": [
+    "/items"
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "範囲外の添字に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items",
+      "value": [
+       "a"
+      ]
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items/3",
+      "value": "d"
+     }
+    ]
+   ],
+   "read": [
+    "/items"
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "path が /items/-",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items",
+      "value": [
+       "a"
+      ]
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items/-",
+      "value": "z"
+     }
+    ]
+   ],
+   "read": [
+    "/items"
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "オブジェクトのキーに null を書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/o",
+      "value": {
+       "a": 1,
+       "b": 2
+      }
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/o/a",
+      "value": null
+     }
+    ]
+   ],
+   "read": [
+    "/o"
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根(path なし)を null にする",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "value": {
+       "a": 1
+      }
+     }
+    ],
+    [
+     "UDM",
+     {
+      "value": null
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根(/)を配列にする",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/",
+      "value": [
+       1,
+       2
+      ]
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根(/)を文字列にする",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/",
+      "value": "x"
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-26",
+   "name": "path が空文字",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "",
+      "value": {
+       "k": 1
+      }
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-42",
+   "name": "path が相対(a/b)",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "a/b",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-26",
+   "name": "path が //(空のキー)",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "//",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-46",
+   "name": "カタログにない関数名を束縛に使う",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Text",
+       "text": {
+        "@call": "lookupPrice",
+        "args": {
+         "sku": "a"
+        }
+       }
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-06",
+   "name": "同じ surfaceId で createSurface を 2 回",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "CS"
+    ]
+   ]
+  },
+  {
+   "row": "F-06",
+   "name": "消してから同じ surfaceId で作り直す",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a",
+      "value": 1
+     }
+    ],
+    [
+     "DS"
+    ],
+    [
+     "CS"
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-07",
+   "name": "createSurface なしで updateComponents",
+   "steps": [
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Text",
+       "text": "a"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-07",
+   "name": "createSurface なしで updateDataModel",
+   "steps": [
+    [
+     "UDM",
+     {
+      "path": "/a",
+      "value": 1
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-16",
+   "name": "ないサーフェスを deleteSurface",
+   "steps": [
+    [
+     "DS"
+    ]
+   ]
+  },
+  {
+   "row": "F-10",
+   "name": "知らない catalogId",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "1.0",
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "https://example.com/unknown.json"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-03",
+   "name": "version がない",
+   "steps": [
+    [
+     "RAW",
+     {
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "CAT"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-03",
+   "name": "version が 2.0",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "2.0",
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "CAT"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-02",
+   "name": "キーが 2 つ",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "1.0",
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "CAT"
+      },
+      "deleteSurface": {
+       "surfaceId": "s1"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-37",
+   "name": "check の condition が string を返す関数",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "TextField",
+       "label": "L",
+       "value": {
+        "@path": "/v"
+       },
+       "@checks": [
+        {
+         "condition": {
+          "@call": "formatNumber",
+          "args": {
+           "value": 1
+          }
+         },
+         "message": "m"
+        }
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-19",
+   "name": "2 つの親が同じ子を参照する",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Column",
+       "children": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "id": "a",
+       "component": "Card",
+       "child": "x"
+      },
+      {
+       "id": "b",
+       "component": "Card",
+       "child": "x"
+      },
+      {
+       "id": "x",
+       "component": "Text",
+       "text": "t"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-20",
+   "name": "ない id を子に指す",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "nope"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根を文字列にした後で /a に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/",
+      "value": "x"
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根を配列にした後で /a に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/",
+      "value": [
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根を配列にした後で /0 に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/",
+      "value": [
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/0",
+      "value": 9
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "根を数値の 0 にする",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/",
+      "value": 0
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "添字 10001 に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items",
+      "value": []
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items/10001",
+      "value": 1
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "添字 01 に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items",
+      "value": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/items/01",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/items"
+   ]
+  },
+  {
+   "row": "F-25",
+   "name": "プリミティブの下に書く",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a",
+      "value": "str"
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a/b",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-26",
+   "name": "path が /a/(末尾に /)",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a/",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-26",
+   "name": "path が /a~1b(エスケープ)",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a~1b",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-26",
+   "name": "path が /a~2b(不正なエスケープ)",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a~2b",
+      "value": 1
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-14",
+   "name": "updateDataModel に value がない",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a",
+      "value": 1
+     }
+    ],
+    [
+     "UDM",
+     {
+      "path": "/a"
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  },
+  {
+   "row": "F-16",
+   "name": "deleteSurface の後に updateComponents",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "DS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Text",
+       "text": "a"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-15",
+   "name": "同じ id の component を別の型で上書き",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Text",
+       "text": "a"
+      }
+     ]
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "x"
+      },
+      {
+       "id": "x",
+       "component": "Text",
+       "text": "t"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-18",
+   "name": "深さ 60 の入れ子",
+   "steps": [
+    [
+     "CS"
+    ],
+    [
+     "UC",
+     [
+      {
+       "id": "root",
+       "component": "Card",
+       "child": "n1"
+      },
+      {
+       "id": "n1",
+       "component": "Card",
+       "child": "n2"
+      },
+      {
+       "id": "n2",
+       "component": "Card",
+       "child": "n3"
+      },
+      {
+       "id": "n3",
+       "component": "Card",
+       "child": "n4"
+      },
+      {
+       "id": "n4",
+       "component": "Card",
+       "child": "n5"
+      },
+      {
+       "id": "n5",
+       "component": "Card",
+       "child": "n6"
+      },
+      {
+       "id": "n6",
+       "component": "Card",
+       "child": "n7"
+      },
+      {
+       "id": "n7",
+       "component": "Card",
+       "child": "n8"
+      },
+      {
+       "id": "n8",
+       "component": "Card",
+       "child": "n9"
+      },
+      {
+       "id": "n9",
+       "component": "Card",
+       "child": "n10"
+      },
+      {
+       "id": "n10",
+       "component": "Card",
+       "child": "n11"
+      },
+      {
+       "id": "n11",
+       "component": "Card",
+       "child": "n12"
+      },
+      {
+       "id": "n12",
+       "component": "Card",
+       "child": "n13"
+      },
+      {
+       "id": "n13",
+       "component": "Card",
+       "child": "n14"
+      },
+      {
+       "id": "n14",
+       "component": "Card",
+       "child": "n15"
+      },
+      {
+       "id": "n15",
+       "component": "Card",
+       "child": "n16"
+      },
+      {
+       "id": "n16",
+       "component": "Card",
+       "child": "n17"
+      },
+      {
+       "id": "n17",
+       "component": "Card",
+       "child": "n18"
+      },
+      {
+       "id": "n18",
+       "component": "Card",
+       "child": "n19"
+      },
+      {
+       "id": "n19",
+       "component": "Card",
+       "child": "n20"
+      },
+      {
+       "id": "n20",
+       "component": "Card",
+       "child": "n21"
+      },
+      {
+       "id": "n21",
+       "component": "Card",
+       "child": "n22"
+      },
+      {
+       "id": "n22",
+       "component": "Card",
+       "child": "n23"
+      },
+      {
+       "id": "n23",
+       "component": "Card",
+       "child": "n24"
+      },
+      {
+       "id": "n24",
+       "component": "Card",
+       "child": "n25"
+      },
+      {
+       "id": "n25",
+       "component": "Card",
+       "child": "n26"
+      },
+      {
+       "id": "n26",
+       "component": "Card",
+       "child": "n27"
+      },
+      {
+       "id": "n27",
+       "component": "Card",
+       "child": "n28"
+      },
+      {
+       "id": "n28",
+       "component": "Card",
+       "child": "n29"
+      },
+      {
+       "id": "n29",
+       "component": "Card",
+       "child": "n30"
+      },
+      {
+       "id": "n30",
+       "component": "Card",
+       "child": "n31"
+      },
+      {
+       "id": "n31",
+       "component": "Card",
+       "child": "n32"
+      },
+      {
+       "id": "n32",
+       "component": "Card",
+       "child": "n33"
+      },
+      {
+       "id": "n33",
+       "component": "Card",
+       "child": "n34"
+      },
+      {
+       "id": "n34",
+       "component": "Card",
+       "child": "n35"
+      },
+      {
+       "id": "n35",
+       "component": "Card",
+       "child": "n36"
+      },
+      {
+       "id": "n36",
+       "component": "Card",
+       "child": "n37"
+      },
+      {
+       "id": "n37",
+       "component": "Card",
+       "child": "n38"
+      },
+      {
+       "id": "n38",
+       "component": "Card",
+       "child": "n39"
+      },
+      {
+       "id": "n39",
+       "component": "Card",
+       "child": "n40"
+      },
+      {
+       "id": "n40",
+       "component": "Card",
+       "child": "n41"
+      },
+      {
+       "id": "n41",
+       "component": "Card",
+       "child": "n42"
+      },
+      {
+       "id": "n42",
+       "component": "Card",
+       "child": "n43"
+      },
+      {
+       "id": "n43",
+       "component": "Card",
+       "child": "n44"
+      },
+      {
+       "id": "n44",
+       "component": "Card",
+       "child": "n45"
+      },
+      {
+       "id": "n45",
+       "component": "Card",
+       "child": "n46"
+      },
+      {
+       "id": "n46",
+       "component": "Card",
+       "child": "n47"
+      },
+      {
+       "id": "n47",
+       "component": "Card",
+       "child": "n48"
+      },
+      {
+       "id": "n48",
+       "component": "Card",
+       "child": "n49"
+      },
+      {
+       "id": "n49",
+       "component": "Card",
+       "child": "n50"
+      },
+      {
+       "id": "n50",
+       "component": "Card",
+       "child": "n51"
+      },
+      {
+       "id": "n51",
+       "component": "Card",
+       "child": "n52"
+      },
+      {
+       "id": "n52",
+       "component": "Card",
+       "child": "n53"
+      },
+      {
+       "id": "n53",
+       "component": "Card",
+       "child": "n54"
+      },
+      {
+       "id": "n54",
+       "component": "Card",
+       "child": "n55"
+      },
+      {
+       "id": "n55",
+       "component": "Card",
+       "child": "n56"
+      },
+      {
+       "id": "n56",
+       "component": "Card",
+       "child": "n57"
+      },
+      {
+       "id": "n57",
+       "component": "Card",
+       "child": "n58"
+      },
+      {
+       "id": "n58",
+       "component": "Card",
+       "child": "n59"
+      },
+      {
+       "id": "n59",
+       "component": "Card",
+       "child": "n60"
+      },
+      {
+       "id": "n60",
+       "component": "Text",
+       "text": "t"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "row": "F-02",
+   "name": "知らないキーが追加である",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "1.0",
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "CAT"
+      },
+      "foo": 1
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-02",
+   "name": "メッセージのキーがない",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "1.0"
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-11",
+   "name": "theme を持つ createSurface",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "1.0",
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "CAT",
+       "theme": {
+        "primaryColor": "#fff"
+       }
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "row": "F-13",
+   "name": "createSurface の dataModel が配列",
+   "steps": [
+    [
+     "RAW",
+     {
+      "version": "1.0",
+      "createSurface": {
+       "surfaceId": "s1",
+       "catalogId": "CAT",
+       "dataModel": [
+        1
+       ]
+      }
+     }
+    ]
+   ],
+   "read": [
+    "/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "F-05": {
+  "r": {
+   "st": {
+    "renderEffectCallback": "ok",
+    "effectCompute": "ok",
+    "effectCallback": "ok",
+    "trackedEffect": "ok",
+    "onSettled": "ok"
+   },
+   "f1": "ok",
+   "o1": 40
+  },
+  "diag": []
+ },
+ "F-09": {
+  "r": {
+   "st": {
+    "inMemo": "ok",
+    "inEffect": "ok"
+   },
+   "f": "ok"
+  },
+  "diag": []
+ },
+ "F-13": {
+  "r": {
+   "ran": 1
+  },
+  "diag": []
+ },
+ "F-18a": {
+  "r": {
+   "runs": 2,
+   "f1": "ok",
+   "f2": "ok"
+  },
+  "diag": []
+ },
+ "F-18b": {
+  "r": {
+   "runs": 2,
+   "f1": "ok",
+   "f2": "ok"
+  },
+  "diag": []
+ },
+ "F-27": {
+  "r": {
+   "atCreate": [
+    0
+   ],
+   "afterRoot": [
+    0
+   ],
+   "afterFlush": [
+    0
+   ],
+   "afterSet": [
+    0
+   ],
+   "afterFlush2": [
+    0,
+    1
+   ]
+  },
+  "diag": []
+ },
+ "F-27b": {
+  "r": {
+   "atCreate": [],
+   "afterRoot": [],
+   "afterFlush": [
+    0
+   ]
+  },
+  "diag": []
+ },
+ "F-28": {
+  "r": {
+   "f0": "ok",
+   "f1": "ok",
+   "o1": 2,
+   "f2": "ok",
+   "otherRuns": 3,
+   "c": 2
+  },
+  "diag": [
+   "Error: boom"
+  ]
+ },
+ "F-28b": {
+  "r": {
+   "f0": "ok",
+   "f1": "ok",
+   "f2": "ok",
+   "otherRuns": 3,
+   "seen": [
+    "r0",
+    "r1",
+    "r2"
+   ]
+  },
+  "diag": [
+   "Error: boom"
+  ]
+ },
+ "F-29": {
+  "r": {
+   "log": [
+    "e0",
+    "errArm(cleanup:function)",
+    "cleanup0",
+    "e2"
+   ],
+   "f0": "ok",
+   "f1": "ok",
+   "f2": "ok"
+  },
+  "diag": []
+ },
+ "F-30": {
+  "r": {
+   "log": [
+    "e0"
+   ],
+   "f0": "ok",
+   "f1": "throw Error: boom",
+   "o1": 1,
+   "f2": "ok",
+   "otherRuns": 1
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "F-34": {
+  "r": {
+   "call": "ok",
+   "f0": "ok",
+   "f1": "ok",
+   "afterRerun": 0,
+   "afterDispose": 0
+  },
+  "diag": []
+ },
+ "F-50": {
+  "r": {
+   "create": "ok",
+   "read1": "throw Error: boom",
+   "set1": "ok",
+   "f1": "ok",
+   "read2": 9,
+   "f2": "ok",
+   "read3": 3
+  },
+  "diag": []
+ },
+ "W-01": {
+  "r": {
+   "log": [
+    "a0",
+    "b0",
+    "a1"
+   ],
+   "f0": "ok",
+   "f1": "throw Error: boom",
+   "f2": "ok"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "W-01b": {
+  "r": {
+   "log": [
+    "r0",
+    "a0",
+    "b0",
+    "r1",
+    "b1",
+    "a1",
+    "fallback",
+    "b2",
+    "r2",
+    "a2"
+   ],
+   "f0": "ok",
+   "f1": "ok",
+   "f2": "ok"
+  },
+  "diag": []
+ },
+ "W-02": {
+  "r": {
+   "f": "ok",
+   "runsAfterOneFlush": 6,
+   "cAfterOneFlush": 5,
+   "f2": "ok",
+   "runs": 6,
+   "c": 5
+  },
+  "diag": []
+ },
+ "W-02b": {
+  "r": {
+   "runs": 3001,
+   "f": "throw Error: guard3000",
+   "c": 3000
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "W-34": {
+  "r": {
+   "flightsAfterChange": 2,
+   "seenBeforeLand": [
+    false,
+    false,
+    true
+   ],
+   "seenAll": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "value": "C",
+   "flights": 3
+  },
+  "diag": []
+ },
+ "T-01": {
+  "r": {
+   "st": {
+    "inside": 5,
+    "afterMemo": 0
+   },
+   "beforeFlush": 0,
+   "f": "ok",
+   "afterFlush": 5
+  },
+  "diag": []
+ },
+ "T-04": {
+  "r": {
+   "log": "RABC|RABC"
+  },
+  "diag": []
+ },
+ "T-06": {
+  "r": {
+   "initial": 10,
+   "beforeFlush": 10,
+   "afterFlush": 99,
+   "afterSourceChange": 20
+  },
+  "diag": []
+ },
+ "T-08": {
+  "r": {
+   "before": 1,
+   "after": 1
+  },
+  "diag": []
+ },
+ "S-21a": {
+  "r": {
+   "r": "created",
+   "f": "throw TypeError: node._effectFn is not a function"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "S-21b": {
+  "r": {
+   "r": "created",
+   "f": "throw TypeError: node._effectFn is not a function"
+  },
+  "diag": [
+   "REACTIVITY_HALTED"
+  ]
+ },
+ "S-21c": {
+  "r": {
+   "r": "throw TypeError: Cannot read properties of undefined (reading 'effect')",
+   "f": "ok"
+  },
+  "diag": []
+ },
+ "S-11": {
+  "r": {
+   "none": "pending@60ms (61ms)",
+   "zero": "rej TimeoutError (2ms)",
+   "negative": "rej TimeoutError (1ms)",
+   "nan": "rej TimeoutError (1ms)",
+   "inf": "rej TimeoutError (1ms)",
+   "aborted": "rej AbortError (0ms)"
+  },
+  "diag": []
+ },
+ "V-19": {
+  "r": {
+   "r": "done",
+   "n": 2
+  },
+  "diag": []
+ }
+}

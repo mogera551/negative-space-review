@@ -1,0 +1,150 @@
+{"impl":"typescript","mode":"default","row":"F-12","name":"同じ id が 2 回ある","steps":["ok","A2uiIntegrityError: Duplicate component ID: 'root'"],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-12","name":"同じ id が 2 回ある","steps":["ok","A2uiIntegrityError: Duplicate component ID: 'root'"],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-12","name":"同じ id が 2 回ある","steps":["ok","A2uiIntegrityError: Duplicate component ID: 'root'"],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-21","name":"id が user-card","steps":["ok","A2uiValidationError: Component id 'user-card' must be a valid UAX #31 identifier"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-21","name":"id が user-card","steps":["ok","A2uiValidationError: Component id 'user-card' must be a valid UAX #31 identifier"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-21","name":"id が user-card","steps":["ok","A2uiValidationError: Component id 'user-card' must be a valid UAX #31 identifier"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-21","name":"id が 1st_item","steps":["ok","A2uiValidationError: Component id '1st_item' must be a valid UAX #31 identifier"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-21","name":"id が 1st_item","steps":["ok","A2uiValidationError: Component id '1st_item' must be a valid UAX #31 identifier"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-21","name":"id が 1st_item","steps":["ok","A2uiValidationError: Component id '1st_item' must be a valid UAX #31 identifier"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-21","name":"id が空文字","steps":["ok","A2uiValidationError: Component 'Text' is missing an 'id'; entries require a valid string 'id'."],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-21","name":"id が空文字","steps":["ok","A2uiValidationError: Component 'Text' is missing an 'id'; entries require a valid string 'id'."],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-21","name":"id が空文字","steps":["ok","A2uiValidationError: Component 'Text' is missing an 'id'; entries require a valid string 'id'."],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-18","name":"自分自身を子にする Card","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-18","name":"自分自身を子にする Card","steps":["ok","A2uiRecursionError: Circular reference detected: Component 'root' references itself in field 'child' (Self-reference detected)"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-18","name":"自分自身を子にする Card","steps":["ok","A2uiRecursionError: Circular reference detected: Component 'root' references itself in field 'child' (Self-reference detected)"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-18","name":"2 つで輪になる","steps":["ok","ok"],"componentIds":["a","root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-18","name":"2 つで輪になる","steps":["ok","A2uiRecursionError: Circular reference detected involving component 'a'"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-18","name":"2 つで輪になる","steps":["ok","A2uiRecursionError: Circular reference detected involving component 'root'"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-18","name":"後からの更新で輪になる","steps":["ok","ok","ok"],"componentIds":["a","b","root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-18","name":"後からの更新で輪になる","steps":["ok","ok","A2uiRecursionError: Circular reference detected involving component 'a'"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":["a","b","root"]}
+{"impl":"typescript","mode":"strict","row":"F-18","name":"後からの更新で輪になる","steps":["ok","ok","A2uiRecursionError: Circular reference detected involving component 'a'"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":["a","b","root"]}
+{"impl":"typescript","mode":"default","row":"W-01","name":"root のない components","steps":["ok","ok"],"componentIds":["a"]}
+{"impl":"typescript","mode":"relaxed","row":"W-01","name":"root のない components","steps":["ok","ok"],"componentIds":["a"]}
+{"impl":"typescript","mode":"strict","row":"W-01","name":"root のない components","steps":["ok","A2uiIntegrityError: Missing root component: No component has id='root'"],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-17","name":"カタログにない component の型","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-17","name":"カタログにない component の型","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"strict","row":"F-17","name":"カタログにない component の型","steps":["ok","A2uiValidationError: Unknown component type 'Foo' not found in catalog 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json'."],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"配列の要素に null を書く","steps":["ok","ok","ok"],"read":{"/items":["a",null,"c"]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"配列の要素に null を書く","steps":["ok","ok","ok"],"read":{"/items":["a",null,"c"]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"配列の要素に null を書く","steps":["ok","ok","ok"],"read":{"/items":["a",null,"c"]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"範囲外の添字に書く","steps":["ok","ok","ok"],"read":{"/items":["a",null,null,"d"]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"範囲外の添字に書く","steps":["ok","ok","ok"],"read":{"/items":["a",null,null,"d"]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"範囲外の添字に書く","steps":["ok","ok","ok"],"read":{"/items":["a",null,null,"d"]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"path が /items/-","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment '-' on an array in path '/items/-'."],"errorCodes":["DATA_ERROR"],"read":{"/items":["a"]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"path が /items/-","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment '-' on an array in path '/items/-'."],"errorCodes":["DATA_ERROR"],"read":{"/items":["a"]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"path が /items/-","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment '-' on an array in path '/items/-'."],"errorCodes":["DATA_ERROR"],"read":{"/items":["a"]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"オブジェクトのキーに null を書く","steps":["ok","ok","ok"],"read":{"/o":{"b":2}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"オブジェクトのキーに null を書く","steps":["ok","ok","ok"],"read":{"/o":{"b":2}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"オブジェクトのキーに null を書く","steps":["ok","ok","ok"],"read":{"/o":{"b":2}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根(path なし)を null にする","steps":["ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根(path なし)を null にする","steps":["ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根(path なし)を null にする","steps":["ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根(/)を配列にする","steps":["ok","ok"],"read":{"/":[1,2]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根(/)を配列にする","steps":["ok","ok"],"read":{"/":[1,2]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根(/)を配列にする","steps":["ok","ok"],"read":{"/":[1,2]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根(/)を文字列にする","steps":["ok","ok"],"read":{"/":"x"},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根(/)を文字列にする","steps":["ok","ok"],"read":{"/":"x"},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根(/)を文字列にする","steps":["ok","ok"],"read":{"/":"x"},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-26","name":"path が空文字","steps":["ok","ok"],"read":{"/":{"k":1}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-26","name":"path が空文字","steps":["ok","ok"],"read":{"/":{"k":1}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-26","name":"path が空文字","steps":["ok","ok"],"read":{"/":{"k":1}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-42","name":"path が相対(a/b)","steps":["ok","A2uiValidationError: Invalid path syntax: 'a/b' (path must be a valid RFC 6901 JSON Pointer starting with '/')"],"errorCodes":["VALIDATION_FAILED"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-42","name":"path が相対(a/b)","steps":["ok","A2uiValidationError: Invalid path syntax: 'a/b' (path must be a valid RFC 6901 JSON Pointer starting with '/')"],"errorCodes":["VALIDATION_FAILED"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-42","name":"path が相対(a/b)","steps":["ok","A2uiValidationError: Invalid path syntax: 'a/b' (path must be a valid RFC 6901 JSON Pointer starting with '/')"],"errorCodes":["VALIDATION_FAILED"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-26","name":"path が //(空のキー)","steps":["ok","ok"],"read":{"/":1},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-26","name":"path が //(空のキー)","steps":["ok","ok"],"read":{"/":1},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-26","name":"path が //(空のキー)","steps":["ok","ok"],"read":{"/":1},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-46","name":"カタログにない関数名を束縛に使う","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-46","name":"カタログにない関数名を束縛に使う","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"strict","row":"F-46","name":"カタログにない関数名を束縛に使う","steps":["ok","A2uiValidationError: Unrecognized function 'lookupPrice'"],"errorCodes":["VALIDATION_FAILED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-06","name":"同じ surfaceId で createSurface を 2 回","steps":["ok","A2uiIntegrityError: Surface s1 already exists."],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-06","name":"同じ surfaceId で createSurface を 2 回","steps":["ok","A2uiIntegrityError: Surface s1 already exists."],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-06","name":"同じ surfaceId で createSurface を 2 回","steps":["ok","A2uiIntegrityError: Surface s1 already exists."],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-06","name":"消してから同じ surfaceId で作り直す","steps":["ok","ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-06","name":"消してから同じ surfaceId で作り直す","steps":["ok","ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-06","name":"消してから同じ surfaceId で作り直す","steps":["ok","ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-07","name":"createSurface なしで updateComponents","steps":["A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-07","name":"createSurface なしで updateComponents","steps":["A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-07","name":"createSurface なしで updateComponents","steps":["A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-07","name":"createSurface なしで updateDataModel","steps":["A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-07","name":"createSurface なしで updateDataModel","steps":["A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-07","name":"createSurface なしで updateDataModel","steps":["A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-16","name":"ないサーフェスを deleteSurface","steps":["ok"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-16","name":"ないサーフェスを deleteSurface","steps":["ok"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-16","name":"ないサーフェスを deleteSurface","steps":["ok"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-10","name":"知らない catalogId","steps":["A2uiCatalogError: Catalog not found: https://example.com/unknown.json"],"errorCodes":["CATALOG_NOT_FOUND"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-10","name":"知らない catalogId","steps":["A2uiCatalogError: Catalog not found: https://example.com/unknown.json"],"errorCodes":["CATALOG_NOT_FOUND"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-10","name":"知らない catalogId","steps":["A2uiCatalogError: Catalog not found: https://example.com/unknown.json"],"errorCodes":["CATALOG_NOT_FOUND"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-03","name":"version がない","steps":["A2uiValidationError: [VersionAdapterFactory] Message payload is missing a valid 'version' string."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-03","name":"version がない","steps":["A2uiValidationError: [VersionAdapterFactory] Message payload is missing a valid 'version' string."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-03","name":"version がない","steps":["A2uiValidationError: [VersionAdapterFactory] Message payload is missing a valid 'version' string."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-03","name":"version が 2.0","steps":["A2uiValidationError: [VersionAdapterFactory] Unsupported protocol version '2.0'. Supported versions: 1.0, v0.8, v0.9, v0.9.1."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-03","name":"version が 2.0","steps":["A2uiValidationError: [VersionAdapterFactory] Unsupported protocol version '2.0'. Supported versions: 1.0, v0.8, v0.9, v0.9.1."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-03","name":"version が 2.0","steps":["A2uiValidationError: [VersionAdapterFactory] Unsupported protocol version '2.0'. Supported versions: 1.0, v0.8, v0.9, v0.9.1."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-02","name":"キーが 2 つ","steps":["A2uiValidationError: Message contains multiple conflicting update actions: createSurface, deleteSurface."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-02","name":"キーが 2 つ","steps":["A2uiValidationError: Message contains multiple conflicting update actions: createSurface, deleteSurface."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-02","name":"キーが 2 つ","steps":["A2uiValidationError: Message contains multiple conflicting update actions: createSurface, deleteSurface."],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-37","name":"check の condition が string を返す関数","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-37","name":"check の condition が string を返す関数","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"strict","row":"F-37","name":"check の condition が string を返す関数","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"default","row":"F-19","name":"2 つの親が同じ子を参照する","steps":["ok","ok"],"componentIds":["a","b","root","x"]}
+{"impl":"typescript","mode":"relaxed","row":"F-19","name":"2 つの親が同じ子を参照する","steps":["ok","ok"],"componentIds":["a","b","root","x"]}
+{"impl":"typescript","mode":"strict","row":"F-19","name":"2 つの親が同じ子を参照する","steps":["ok","ok"],"componentIds":["a","b","root","x"]}
+{"impl":"typescript","mode":"default","row":"F-20","name":"ない id を子に指す","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-20","name":"ない id を子に指す","steps":["ok","ok"],"componentIds":["root"]}
+{"impl":"typescript","mode":"strict","row":"F-20","name":"ない id を子に指す","steps":["ok","A2uiIntegrityError: Component 'root' references non-existent component 'nope' in field 'child' (Dangling reference 'nope' in component 'root')"],"errorCodes":["INTEGRITY_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根を文字列にした後で /a に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/a': the data model root is a primitive value."],"errorCodes":["DATA_ERROR"],"read":{"/":"x"},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根を文字列にした後で /a に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/a': the data model root is a primitive value."],"errorCodes":["DATA_ERROR"],"read":{"/":"x"},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根を文字列にした後で /a に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/a': the data model root is a primitive value."],"errorCodes":["DATA_ERROR"],"read":{"/":"x"},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根を配列にした後で /a に書く","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment 'a' on an array in path '/a'."],"errorCodes":["DATA_ERROR"],"read":{"/":[1,2]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根を配列にした後で /a に書く","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment 'a' on an array in path '/a'."],"errorCodes":["DATA_ERROR"],"read":{"/":[1,2]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根を配列にした後で /a に書く","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment 'a' on an array in path '/a'."],"errorCodes":["DATA_ERROR"],"read":{"/":[1,2]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根を配列にした後で /0 に書く","steps":["ok","ok","ok"],"read":{"/":[9,2]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根を配列にした後で /0 に書く","steps":["ok","ok","ok"],"read":{"/":[9,2]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根を配列にした後で /0 に書く","steps":["ok","ok","ok"],"read":{"/":[9,2]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-13","name":"根を数値の 0 にする","steps":["ok","ok"],"read":{"/":0},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"根を数値の 0 にする","steps":["ok","ok"],"read":{"/":0},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"根を数値の 0 にする","steps":["ok","ok"],"read":{"/":0},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"添字 10001 に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/items/10001': array index '10001' exceeds maximum supported index (10000)."],"errorCodes":["DATA_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"添字 10001 に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/items/10001': array index '10001' exceeds maximum supported index (10000)."],"errorCodes":["DATA_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"添字 10001 に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/items/10001': array index '10001' exceeds maximum supported index (10000)."],"errorCodes":["DATA_ERROR"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"添字 01 に書く","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment '01' on an array in path '/items/01'."],"errorCodes":["DATA_ERROR"],"read":{"/items":["a","b"]},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"添字 01 に書く","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment '01' on an array in path '/items/01'."],"errorCodes":["DATA_ERROR"],"read":{"/items":["a","b"]},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"添字 01 に書く","steps":["ok","ok","A2uiDataError: Cannot use non-numeric segment '01' on an array in path '/items/01'."],"errorCodes":["DATA_ERROR"],"read":{"/items":["a","b"]},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-25","name":"プリミティブの下に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/a/b': segment 'a' is a primitive value."],"errorCodes":["DATA_ERROR"],"read":{"/":{"a":"str"}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-25","name":"プリミティブの下に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/a/b': segment 'a' is a primitive value."],"errorCodes":["DATA_ERROR"],"read":{"/":{"a":"str"}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-25","name":"プリミティブの下に書く","steps":["ok","ok","A2uiDataError: Cannot set path '/a/b': segment 'a' is a primitive value."],"errorCodes":["DATA_ERROR"],"read":{"/":{"a":"str"}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-26","name":"path が /a/(末尾に /)","steps":["ok","ok"],"read":{"/":{"a":1}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-26","name":"path が /a/(末尾に /)","steps":["ok","ok"],"read":{"/":{"a":1}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-26","name":"path が /a/(末尾に /)","steps":["ok","ok"],"read":{"/":{"a":1}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-26","name":"path が /a~1b(エスケープ)","steps":["ok","ok"],"read":{"/":{"a/b":1}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-26","name":"path が /a~1b(エスケープ)","steps":["ok","ok"],"read":{"/":{"a/b":1}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-26","name":"path が /a~1b(エスケープ)","steps":["ok","ok"],"read":{"/":{"a/b":1}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-26","name":"path が /a~2b(不正なエスケープ)","steps":["ok","A2uiValidationError: Invalid path syntax: '/a~2b' (path must be a valid RFC 6901 JSON Pointer starting with '/')"],"errorCodes":["VALIDATION_FAILED"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-26","name":"path が /a~2b(不正なエスケープ)","steps":["ok","A2uiValidationError: Invalid path syntax: '/a~2b'"],"errorCodes":["VALIDATION_FAILED"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-26","name":"path が /a~2b(不正なエスケープ)","steps":["ok","A2uiValidationError: Invalid path syntax: '/a~2b'"],"errorCodes":["VALIDATION_FAILED"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-14","name":"updateDataModel に value がない","steps":["ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-14","name":"updateDataModel に value がない","steps":["ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-14","name":"updateDataModel に value がない","steps":["ok","ok","ok"],"read":{"/":{}},"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-16","name":"deleteSurface の後に updateComponents","steps":["ok","ok","A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-16","name":"deleteSurface の後に updateComponents","steps":["ok","ok","A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-16","name":"deleteSurface の後に updateComponents","steps":["ok","ok","A2uiIntegrityError: Surface not found for message: s1"],"errorCodes":["INTEGRITY_ERROR"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-15","name":"同じ id の component を別の型で上書き","steps":["ok","ok","ok"],"componentIds":["root","x"]}
+{"impl":"typescript","mode":"relaxed","row":"F-15","name":"同じ id の component を別の型で上書き","steps":["ok","ok","ok"],"componentIds":["root","x"]}
+{"impl":"typescript","mode":"strict","row":"F-15","name":"同じ id の component を別の型で上書き","steps":["ok","ok","ok"],"componentIds":["root","x"]}
+{"impl":"typescript","mode":"default","row":"F-18","name":"深さ 60 の入れ子","steps":["ok","ok"],"componentIds":["n1","n10","n11","n12","n13","n14","n15","n16","n17","n18","n19","n2","n20","n21","n22","n23","n24","n25","n26","n27","n28","n29","n3","n30","n31","n32","n33","n34","n35","n36","n37","n38","n39","n4","n40","n41","n42","n43","n44","n45","n46","n47","n48","n49","n5","n50","n51","n52","n53","n54","n55","n56","n57","n58","n59","n6","n60","n7","n8","n9","root"]}
+{"impl":"typescript","mode":"relaxed","row":"F-18","name":"深さ 60 の入れ子","steps":["ok","A2uiRecursionError: Global recursion limit exceeded: logical depth > 50"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-18","name":"深さ 60 の入れ子","steps":["ok","A2uiRecursionError: Global recursion limit exceeded: logical depth > 50"],"errorCodes":["RECURSION_LIMIT_EXCEEDED"],"componentIds":[]}
+{"impl":"typescript","mode":"default","row":"F-02","name":"知らないキーが追加である","steps":["A2uiValidationError: Invalid 1.0 message: root: Unrecognized key(s) in object: 'foo'"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-02","name":"知らないキーが追加である","steps":["A2uiValidationError: Invalid 1.0 message: root: Unrecognized key(s) in object: 'foo'"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-02","name":"知らないキーが追加である","steps":["A2uiValidationError: Invalid 1.0 message: root: Unrecognized key(s) in object: 'foo'"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-02","name":"メッセージのキーがない","steps":["A2uiValidationError: Invalid 1.0 message: message must contain exactly one update action: agentFunctionResponse, callRendererFunction, createSurface, deleteSurface, update"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-02","name":"メッセージのキーがない","steps":["A2uiValidationError: Invalid 1.0 message: message must contain exactly one update action: agentFunctionResponse, callRendererFunction, createSurface, deleteSurface, update"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-02","name":"メッセージのキーがない","steps":["A2uiValidationError: Invalid 1.0 message: message must contain exactly one update action: agentFunctionResponse, callRendererFunction, createSurface, deleteSurface, update"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-11","name":"theme を持つ createSurface","steps":["ok"],"componentIds":[]}
+{"impl":"typescript","mode":"relaxed","row":"F-11","name":"theme を持つ createSurface","steps":["ok"],"componentIds":[]}
+{"impl":"typescript","mode":"strict","row":"F-11","name":"theme を持つ createSurface","steps":["A2uiValidationError: Invalid 1.0 message: createSurface: Unrecognized key(s) in object: 'theme'"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"default","row":"F-13","name":"createSurface の dataModel が配列","steps":["A2uiValidationError: Invalid 1.0 message: createSurface.dataModel: Expected object, received array"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"relaxed","row":"F-13","name":"createSurface の dataModel が配列","steps":["A2uiValidationError: Invalid 1.0 message: createSurface.dataModel: Expected object, received array"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
+{"impl":"typescript","mode":"strict","row":"F-13","name":"createSurface の dataModel が配列","steps":["A2uiValidationError: Invalid 1.0 message: createSurface.dataModel: Expected object, received array"],"errorCodes":["VALIDATION_FAILED"],"surface":null}
