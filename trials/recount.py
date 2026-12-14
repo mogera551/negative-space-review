@@ -113,6 +113,18 @@ def main():
     rows = md_table("csbc-feature-flags/rows.md")
     report("feature-flags", rows, "出どころ", "判定", fixed=lambda r: r["出どころ"] != "実装から")
 
+    rows = md_table("csbc-lambda/rows.md")
+    report("lambda", rows, "出どころ", "判定",
+           fixed=lambda r: not r["ID"].startswith("I-"),
+           silent=lambda r: r["SPEC"] == "黙")
+    print("(lambda の判定「対象なし」は機能がない行で、照合の途中で足した判定。当たりに数えない)\n")
+
+    rows = md_table("csbc-s3-uploader/rows.md")
+    report("s3-uploader", rows, "出どころ", "判定",
+           fixed=lambda r: not r["ID"].startswith("X"),
+           silent=lambda r: r["固定時"] == "黙")
+    print("(s3-uploader の固定時は「黙」108、「根拠」45、「文書内で食い違う」1)\n")
+
 
 if __name__ == "__main__":
     main()

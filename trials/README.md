@@ -45,6 +45,10 @@
 | [csbc-webauthn](csbc-webauthn/) | webauthn v0.3.0(決定と修正まで) | 記録と、全行の表(`rows.md`) |
 | [csbc-auth0](csbc-auth0/) | auth0 v0.6.0(決定と修正まで) | 記録、全行の表、集計のスクリプトと出力 |
 | [csbc-feature-flags](csbc-feature-flags/) | feature-flags 0.3.0(決定と修正まで) | 記録、全行の表、集計のスクリプトと出力 |
+| [csbc-lambda](csbc-lambda/) | lambda 0.2.0(決定と修正まで) | 記録と、全行の表(`rows.md`)。予想と台帳のハッシュ、確認用のコードは入っていない |
+| [csbc-s3-uploader](csbc-s3-uploader/) | s3-uploader v0.3.0(決定と修正まで) | 記録と、全行の表(`rows.md`)。台帳のハッシュは記録の本文にある。予想の本文と確認用のコードは入っていない |
+
+lambda と s3-uploader の記録は、ほかの書き手(別のセッションの Claude)が対象のリポジトリに書いたものです。メンテナーから受け取った 2 つずつのファイルを、名前を `record.md` と `rows.md` に変え、互いへのリンクと、対象のリポジトリの文書(SPEC.md、README)へのリンクだけを書き換えました。行は数え直して記録の数と合うことを確かめましたが、動かし直してはいません。
 
 確認用のコードの多くは、作業したときの絶対パス(`/tmp/...`)を参照しています。動かし直すときは、記録に書いた版の対象を用意し、パスを書き換えてください。
 
@@ -52,7 +56,7 @@
 
 ## 数え直し
 
-[recount.py](recount.py) は、最終の台帳が表の形で残っている 9 つの試行を数え直します。出力は [recount.txt](recount.txt) です。
+[recount.py](recount.py) は、最終の台帳が表の形で残っている 11 の試行を数え直します。出力は [recount.txt](recount.txt) です。
 
 ```sh
 python3 trials/recount.py
@@ -62,7 +66,7 @@ docs の数と突き合わせた結果は次のとおりです。
 
 | 試行 | 結果 |
 |---|---|
-| 06、10、webauthn、auth0、feature-flags | docs の数と合いました |
+| 06、10、webauthn、auth0、feature-flags、lambda、s3-uploader | docs の数と合いました |
 | 05 a2ui | 判定と出どころ別の数は合いました。docs の当たり 80/122 は、固定した後で足した 11 行を含みます。固定した 111 行では 74/111(67%)です |
 | 07 Solid 2.0 | docs の当たり 19/187 は、足した 21 行(相手側 13、2 つの実装 8)を含みます。固定した 166 行では 11/166(7%)です |
 | 09 Vite 8.4 | docs の当たり 40/203 は、足した 12 行(相手側)を含みます。固定した 191 行では 36/191(19%)です |
