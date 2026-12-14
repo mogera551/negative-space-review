@@ -103,15 +103,29 @@ def main():
            fixed=lambda r: r["出どころ"] not in {"照合で追加"},
            silent=lambda r: r["根拠"] != "あり")
 
-    rows = md_table("csbc-webauthn/rows.md", section_source=True)
+    rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
-           fixed=lambda r: r["出どころ"] != "実装を読んで足した行")
+           fixed=lambda r: not r["ID"].startswith("E-"),
+           silent=lambda r: r["固定時"] == "黙")
+    print("(webauthn は対象のリポジトリ側の全行 rows-repo.md で数える。rows.md と ID、判定、項目はすべて同じ)\n")
 
     rows = md_table("csbc-auth0/rows.md")
     report("auth0", rows, "出どころ", "判定", silent=lambda r: r["固定時"].startswith("黙"))
 
     rows = md_table("csbc-feature-flags/rows.md")
     report("feature-flags", rows, "出どころ", "判定", fixed=lambda r: r["出どころ"] != "実装から")
+
+    rows = md_table("csbc-lambda/rows.md")
+    report("lambda", rows, "出どころ", "判定",
+           fixed=lambda r: not r["ID"].startswith("I-"),
+           silent=lambda r: r["SPEC"] == "黙")
+    print("(lambda の判定「対象なし」は機能がない行で、照合の途中で足した判定。当たりに数えない)\n")
+
+    rows = md_table("csbc-s3-uploader/rows.md")
+    report("s3-uploader", rows, "出どころ", "判定",
+           fixed=lambda r: not r["ID"].startswith("X"),
+           silent=lambda r: r["固定時"] == "黙")
+    print("(s3-uploader の固定時は「黙」108、「根拠」45、「文書内で食い違う」1)\n")
 
 
 if __name__ == "__main__":

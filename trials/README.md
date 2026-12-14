@@ -42,9 +42,15 @@
 | [10-tc39-await-dictionary](10-tc39-await-dictionary/) | 試行 10(Await Dictionary) | 記録、予想と台帳の各段階とハッシュ、3 つの実装での確認の出力 |
 | [other-ai-svelte5](other-ai-svelte5/) | 別の生成 AI の台帳(Svelte 5.61) | 記録と、Claude が書いた確認用のコード。相手の台帳そのものは入れていない |
 | [other-ai-alpine3](other-ai-alpine3/) | 別の生成 AI の台帳(Alpine 3.17.6) | 記録と、Claude が書いた確認用のコード。相手の台帳そのものは入れていない |
-| [csbc-webauthn](csbc-webauthn/) | webauthn v0.3.0(決定と修正まで) | 記録と、全行の表(`rows.md`) |
+| [csbc-webauthn](csbc-webauthn/) | webauthn v0.3.0(決定と修正まで) | 記録と全行の表が 2 組ある。`record.md` と `rows.md` は Claude の文書から書き出したもの(質問と既定案を含む)。`record-repo.md` と `rows-repo.md` は対象のリポジトリに置かれた記録で、行ごとの固定時の分類、重さ、対応、直した動きを固定したテストの名前を含む |
 | [csbc-auth0](csbc-auth0/) | auth0 v0.6.0(決定と修正まで) | 記録、全行の表、集計のスクリプトと出力 |
 | [csbc-feature-flags](csbc-feature-flags/) | feature-flags 0.3.0(決定と修正まで) | 記録、全行の表、集計のスクリプトと出力 |
+| [csbc-lambda](csbc-lambda/) | lambda 0.2.0(決定と修正まで) | 記録と、全行の表(`rows.md`)。予想と台帳のハッシュ、確認用のコードは入っていない |
+| [csbc-s3-uploader](csbc-s3-uploader/) | s3-uploader v0.3.0(決定と修正まで) | 記録と、全行の表(`rows.md`)。台帳のハッシュは記録の本文にある。予想の本文と確認用のコードは入っていない |
+
+lambda と s3-uploader の記録は、ほかの書き手(別のセッションの Claude)が対象のリポジトリに書いたものです。メンテナーから受け取った 2 つずつのファイルを、名前を `record.md` と `rows.md` に変え、互いへのリンクと、対象のリポジトリの文書(SPEC.md、README)へのリンクだけを書き換えました。行は数え直して記録の数と合うことを確かめましたが、動かし直してはいません。
+
+webauthn は、対象のリポジトリ側の記録を後から受け取りました。先に入れた Claude の文書の書き出しと突き合わせると、211 行の ID、判定、項目の対応はすべて同じで、数(当たり 58/197、黙っている行 167/197、実装から 12/14、37 項目)も合いました。違いは書き方だけです(確かめ方の「実測」と「動かした」など)。
 
 確認用のコードの多くは、作業したときの絶対パス(`/tmp/...`)を参照しています。動かし直すときは、記録に書いた版の対象を用意し、パスを書き換えてください。
 
@@ -52,7 +58,7 @@
 
 ## 数え直し
 
-[recount.py](recount.py) は、最終の台帳が表の形で残っている 9 つの試行を数え直します。出力は [recount.txt](recount.txt) です。
+[recount.py](recount.py) は、最終の台帳が表の形で残っている 11 の試行を数え直します。出力は [recount.txt](recount.txt) です。
 
 ```sh
 python3 trials/recount.py
@@ -62,7 +68,7 @@ docs の数と突き合わせた結果は次のとおりです。
 
 | 試行 | 結果 |
 |---|---|
-| 06、10、webauthn、auth0、feature-flags | docs の数と合いました |
+| 06、10、webauthn、auth0、feature-flags、lambda、s3-uploader | docs の数と合いました |
 | 05 a2ui | 判定と出どころ別の数は合いました。docs の当たり 80/122 は、固定した後で足した 11 行を含みます。固定した 111 行では 74/111(67%)です |
 | 07 Solid 2.0 | docs の当たり 19/187 は、足した 21 行(相手側 13、2 つの実装 8)を含みます。固定した 166 行では 11/166(7%)です |
 | 09 Vite 8.4 | docs の当たり 40/203 は、足した 12 行(相手側)を含みます。固定した 191 行では 36/191(19%)です |
