@@ -177,7 +177,7 @@ python3 practice/scripts/tally.py work/<対象>/ledger-final.tsv
 - 「仕様に違反しない実装を 2 つ以上考えられるか」の問い([docs/procedure.md](../docs/procedure.md))。
 - 待ちの表に決まった行として足す候補(間引きの窓、破棄の後で終わる仕事、終わった後でもう一度始める、「自動で〜する」のきっかけ)([docs/sources-and-verdicts.md](../docs/sources-and-verdicts.md))。
 - 値の置き場所を分けて並べる、共有する値を並べる、キャッシュの鍵を並べる、書き戻しを問う、誰が書けるかを問う、依存ライブラリの上限を並べる([docs/sources-and-verdicts.md](../docs/sources-and-verdicts.md))。
-- 肯定形の言い切りを拾う、機械が読む宣言を条項として拾う、拒否や失敗の後に何が残るかを問う、文書のコード例を抜き出して動かす、同じリポジトリの文書どうしを照合の最初に突き合わせる、直した形にもう一度台帳を当てる([docs/procedure.md](../docs/procedure.md))。
+- 肯定形の言い切りを拾う、機械が読む宣言を条項として拾う、拒否や失敗の後に何が残るかを問う、文書のコード例を抜き出して動かす、同じリポジトリの文書どうしを照合の最初に突き合わせる、直した形にもう一度台帳を当てる、直した後に経緯を知らない読み手のレビューと順番をランダムに変える試験を足す、守りのある経路と同じ値を書く別の経路を問う([docs/procedure.md](../docs/procedure.md))。
 - 質問を作った後で、当たりの行がどれもどれかの質問に含まれるかを確かめる。決める前に、決定どうしの前提を見る([docs/procedure.md](../docs/procedure.md))。
 - 個数の端、特別扱いされる名前、許す側の意味を持つ値に化けないか、を問う行([docs/sources-and-verdicts.md](../docs/sources-and-verdicts.md))。
 - 判定「採用経緯あり」と、根拠を「手順が決める」と「人が決めた」に分ける列([docs/sources-and-verdicts.md](../docs/sources-and-verdicts.md))。
