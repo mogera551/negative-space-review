@@ -127,6 +127,16 @@ def main():
            silent=lambda r: r["固定時"] == "黙")
     print("(s3-uploader の固定時は「黙」108、「根拠」45、「文書内で食い違う」1)\n")
 
+    rows = md_table("csbc-stripe/rows.md", section_source=True)
+    for r in rows:
+        # 判定に重さが「未決(高)」の形で付いているので外す。「文書内」は略記
+        v = re.sub(r"[((].*[))]$", "", r["判定"])
+        r["判定"] = "文書内の食い違い" if v == "文書内" else v
+    report("stripe", rows, "出どころ", "判定",
+           fixed=lambda r: r["出どころ"] != "実装を読んで足した行",
+           silent=lambda r: r["固定時"] == "仕様未定義")
+    print("(stripe の判定は重さのかっこを外して数える。黙っている行は固定時の分類が「仕様未定義」の行)\n")
+
 
 if __name__ == "__main__":
     main()
