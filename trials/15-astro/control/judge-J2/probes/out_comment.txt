@@ -1,0 +1,2 @@
+raw has comment: true
+wrap after island load: <script/><!--[if astro]>server-island-start<![endif]--><span id="fb1">FB-BEFORE</span><span id="island-content">ISLAND</span>

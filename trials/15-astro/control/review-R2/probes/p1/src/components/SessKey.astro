@@ -1,0 +1,5 @@
+---
+const { k } = Astro.props;
+await Astro.session?.set(k, 'yes');
+---
+<p class="sk">set {k}</p>

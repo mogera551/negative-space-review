@@ -1,0 +1,13 @@
+== J44/J26a loader throws {"url":"http://127.0.0.1:4321/vt/a","title":"P1","h":"A","ev":["before-preparation"],"unh":["Error: loader boom"],"next":{"url":"http://127.0.0.1:4321/vt/b","h":"B"}}
+== J26b loader does not call original {"url":"http://127.0.0.1:4321/vt/b","title":"","h":"A","ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"],"unh":[]}
+== J26c swap does nothing {"url":"http://127.0.0.1:4321/vt/b","title":"P1","h":"A","ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"],"unh":[]}
+== J26d swap throws midway {"url":"http://127.0.0.1:4321/vt/a","title":"P2","h":"A","ev":["before-preparation","after-preparation","before-swap","page-load"],"unh":["Error: swap boom","Error: swap boom","Error: swap boom"]}
+== J26e async swap not awaited {"url":"http://127.0.0.1:4321/vt/b","title":"P2","h":"B","ev":["before-preparation","after-preparation","before-swap","after-swap","page-load","async-swap-done"],"unh":[]}
+== J52 before-swap readonly props writable? {"direction":"changed","from":"changed","navigationType":"changed","info":"changed","sourceElement":"changed","attr":"forward"}
+== J51/J57 navigate(formData) without sourceElement {"r":"rejected: Illegal invocation","url":"http://127.0.0.1:4321/vt/nav","title":"NAV","h":"NAV","ev":["before-preparation"],"unh":[]}
+== J51 navigate(formData, sourceElement=div) {"r":"rejected: Illegal invocation","url":"http://127.0.0.1:4321/vt/nav"}
+== J57 <a> click + before-preparation sets formData {"fdSet":true,"url":"http://127.0.0.1:4321/vt/nav","title":"NAV","h":"NAV","ev":["before-preparation"],"unh":["TypeError: Illegal invocation"]}
+server log for echo: ["GET /vt/b"]
+== J57 ctrl navigate(formData, sourceElement=form) "see p-vt5"
+== J62 navigate with data-astro-reload sourceElement {"url":"http://127.0.0.1:4321/vt/b","markerSurvived":true,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+== J06 state option {"historyState":{"foo":1,"index":1,"sequence":"g9ubtteja0h","scrollX":0,"scrollY":0},"hasGetState":"undefined","navEntryState":null}

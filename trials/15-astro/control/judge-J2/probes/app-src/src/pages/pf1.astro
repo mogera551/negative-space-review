@@ -1,0 +1,9 @@
+---
+import L from '../layouts/L.astro';
+---
+<L title="pf1"><h1 id="h">pf1</h1><a id="topf2" href="/pf2">pf2</a><a id="f1" href="/z1">z1</a>
+<script>
+import { prefetch } from 'astro:prefetch';
+(window as any).pf = prefetch;
+</script>
+</L>

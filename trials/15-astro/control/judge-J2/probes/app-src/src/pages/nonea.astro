@@ -1,0 +1,8 @@
+---
+import L from '../layouts/L.astro';
+---
+<L title="nonea" fallback="none"><h1 id="h">nonea</h1><a id="tob" href="/b">b</a>
+<script>
+import { navigate } from 'astro:transitions/client';
+(window as any).nav = navigate;
+</script></L>

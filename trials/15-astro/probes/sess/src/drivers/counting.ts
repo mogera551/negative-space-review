@@ -1,0 +1,2 @@
+const g = globalThis as any; g.__mem ??= new Map(); g.__factoryCalls ??= 0;
+export default function () { g.__factoryCalls++; console.log('FACTORY_CALL', g.__factoryCalls); return { async getItem(k: string) { return g.__mem.has(k) ? g.__mem.get(k) : (process.env.RET_UNDEF ? undefined : null); }, async setItem(k: string, v: any) { g.__mem.set(k, v); }, async removeItem(k: string) { g.__mem.delete(k); } }; }

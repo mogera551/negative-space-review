@@ -1,0 +1,225 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	view-transitions.mdx §Naming a transition L92	transition:name の値は 1 ページで 1 回だけ使える	同じ transition:name を 1 ページで 2 回使ったとき、ビルドで止まるか、警告だけか、黙ってどちらかの要素が組になるか	黙っている									
+F-02	自由	view-transitions.mdx §Naming a transition L82-92	transition:name で旧ページと新ページの要素を組にする	旧ページにある transition:name が新ページに無いとき、旧要素はどのアニメーションで消えるか	黙っている									
+F-03	自由	view-transitions.mdx §Transition directives L72	Astro は要素の種類と DOM 上の位置から組を推定し、一意の view-transition-name を付ける	要素の種類と位置で推定した組が、意味の違う要素どうし(例: 別の記事の画像)になったとき、それを避ける手段は transition:name の手書きだけか	黙っている									
+F-04	自由	view-transitions.mdx §Client-side navigation process 手順5 L528	transition:persist の要素は新ページに対応する要素があれば移す	新ページに対応する要素が無いとき、persist した要素は捨てられるか(body の全置き換えで消えるか)	根拠あり	view-transitions.mdx §Client-side navigation process L526-528; astro-transitions.mdx §swapBodyElement() L283								
+F-05	自由	view-transitions.mdx §Maintaining state L111	persist した島は状態を保って表示が続く	新ページに対応が無く persist した島が DOM から外れるとき、UI フレームワークの部品の後片付け(unmount)は呼ばれるか	黙っている									
+F-06	自由	view-transitions.mdx §Maintaining state L98-123	transition:persist の要素を次のページへ持ち越す	transition:name を付けない persist 要素では、旧と新の要素が「同じ」かをどう判定するか(種類と位置か、島の部品名か)	黙っている									
+F-07	自由	view-transitions.mdx §Maintaining state L125-143	別の部品でも transition:name で対応を指定できる	対応先が別の UI フレームワークの部品(React の島と Vue の島など)のとき、旧の島が残り新の島は描かれないか	黙っている									
+F-08	自由	view-transitions.mdx §transition:persist-props L159	persist-props は persist に加えて付ける	transition:persist 無しで transition:persist-props だけを付けたとき、無視されるか、エラーか	黙っている									
+F-09	自由	view-transitions.mdx §Maintaining state L98	HTML 要素も persist できる	persist した要素の属性が新ページでは違う値のとき(class や data-* が違う)、旧の属性のままか新の属性になるか	黙っている									
+F-10	自由	view-transitions.mdx §Maintaining state Known limitations L120	CSS アニメーションの再開始と iframe の再読込は避けられない	persist した要素の中の入力欄に打った値は保たれるか	黙っている									
+F-11	自由	view-transitions.mdx §Maintaining state Known limitations L120	CSS アニメーションの再開始と iframe の再読込は避けられない	persist した要素の中のスクロール位置(overflow の要素)は保たれるか	黙っている									
+F-12	自由	astro-transitions.mdx §saveFocus() L273	persist した要素に焦点があればそこへ戻す	焦点のある要素が persist されないとき、swap の後の焦点はどこに置かれるか(body か、何もしないか)	黙っている									
+F-13	自由	view-transitions.mdx §Built-in animations L168-170	<html> に none を付け、個々の要素で上書きできる	<html> の transition:animate と子要素の transition:animate が両方あるとき、子要素の指定が勝つか	根拠あり	view-transitions.mdx §Built-in animations L168-170								
+F-14	自由	view-transitions.mdx §Fallback control Known limitations L504	initial のアニメーションは代替動作で再現しない	View Transition API が無いブラウザで initial を指定した要素は動かないか	根拠あり	view-transitions.mdx §Fallback control L503-505								
+F-15	自由	view-transitions.mdx §Preventing client-side navigation L311,323	data-astro-reload を付けた <a> と <form> は全ページ遷移になる	<a> と <form> 以外の要素(<area>、<button formaction>)に data-astro-reload を付けたとき、効くか	黙っている									
+F-16	自由	view-transitions.mdx §Router control L296-299	ルーターは <a> のクリックを拾う	Ctrl、Meta、Shift を押したままのクリックや中ボタンのクリックを、ルーターは拾うか、ブラウザの既定(新しいタブ)に任せるか	黙っている									
+F-17	自由	view-transitions.mdx §Router control L296-299	ルーターは <a> のクリックを拾う	target="_blank" などの target 付きの <a> を、ルーターは拾うか	黙っている									
+F-18	自由	view-transitions.mdx §Router control L296-299	ルーターは <a> のクリックを拾う	download 属性付きの <a> を、ルーターは拾うか	黙っている									
+F-19	自由	view-transitions.mdx §Client-side navigation process 手順1 L513	サイト内の別ページへの <a> のクリックで遷移が始まる	同じページ内のアンカー(href="#section")へのクリックは、ルーターの遷移になるか、ブラウザのスクロールだけか	黙っている									
+F-20	自由	view-transitions.mdx §Client-side navigation process 手順1 L513	サイト内の別ページへの <a> のクリックで遷移が始まる	今いるページと同じ URL への <a> のクリックは、取り直して swap するか、何もしないか	黙っている									
+F-21	自由	view-transitions.mdx §Client-side navigation process 手順1 L513	サイト内の別ページへの <a> のクリックで遷移が始まる	SVG の中の <a> のクリックをルーターは拾うか	黙っている									
+F-22	自由	view-transitions.mdx §Preventing client-side navigation L309	両方のページが <ClientRouter /> を使わないと全ページ再読込になる	遷移先に <ClientRouter /> が無いとき、全ページ再読込になるか	根拠あり	view-transitions.mdx §Preventing client-side navigation L309								
+F-23	自由	view-transitions.mdx §Preventing client-side navigation L309	両方のページが <ClientRouter /> を使わないと全ページ再読込になる	遷移先に <ClientRouter /> が無いと分かるのは取得した後か。その場合、同じページを 2 回要求するか	黙っている									
+F-24	自由	view-transitions.mdx §Client-side navigation process 手順2 L516	ルーターは次のページを取得する	取得した応答が 404 や 500 のとき、その本文を swap して見せるか、全ページ遷移に切り替えるか	黙っている									
+F-25	自由	view-transitions.mdx §Client-side navigation process 手順2 L516	ルーターは次のページを取得する	応答がリダイレクト(3xx)のとき、履歴に書く URL はリダイレクト後の URL か、元の URL か	黙っている									
+F-26	自由	view-transitions.mdx §Client-side navigation process 手順2 L516	ルーターは次のページを取得する	応答が HTML でない(PDF、JSON、画像)とき、どうなるか	黙っている									
+F-27	自由	view-transitions.mdx §Client-side navigation process 手順2 L516	ルーターは次のページを取得する	リダイレクト先が別のオリジンのとき、どうなるか	黙っている									
+F-28	自由	view-transitions.mdx §Trigger navigation L403	サーバー側の描画中に navigate() を呼んでも効果がない	サーバー側の描画中に navigate() を呼んだとき、何も起きないか	根拠あり	view-transitions.mdx §Trigger navigation L403								
+F-29	自由	astro-transitions.mdx §history option L150; view-transitions.mdx L417	auto は pushState を試み、遷移できない URL なら履歴を変えない	「遷移できない URL」とは何か(別オリジン、別プロトコル、ルーターの無いページのどれを含むか)	黙っている									
+F-30	自由	view-transitions.mdx §Replace entries in the browser history L411	data-astro-history は <a> に付ける	<form> に data-astro-history を付けたとき、効くか	黙っている									
+F-31	自由	view-transitions.mdx §Transitions with forms L431	ルーターは GET と POST の <form> で遷移する	method="dialog" の <form> を、ルーターは拾うか	黙っている									
+F-32	自由	view-transitions.mdx §Transitions with forms L433	POST の既定は multipart/form-data、enctype で urlencoded にできる	enctype="text/plain" を指定したとき、その形式で送るか	黙っている									
+F-33	自由	view-transitions.mdx §Transitions with forms L431	ルーターは <form> の送信で遷移する	送信ボタンの formaction、formmethod、formenctype 属性は使われるか	黙っている									
+F-34	自由	view-transitions.mdx §Transitions with forms L431	ルーターは <form> の送信で遷移する	target 属性付きの <form> を、ルーターは拾うか	黙っている									
+F-35	自由	view-transitions.mdx §Transitions with forms L431	POST の送信もルーターが扱う	POST で遷移した後に戻る、進むを押したとき、POST を送り直すか、GET で取り直すか、確認を出すか	黙っている									
+F-36	自由	view-transitions.mdx §Fallback control L492	fallback=none なら非対応ブラウザで全ページ遷移になる	fallback=none で非対応ブラウザのとき、ライフサイクルイベント(before-preparation など)は発火するか	黙っている									
+F-37	自由	astro-transitions.mdx §ClientRouter L37	<ClientRouter /> は <head> に置く	<ClientRouter /> を 1 ページに 2 つ置いた(レイアウトとページの両方)とき、どうなるか	黙っている									
+F-38	自由	astro-transitions.mdx §ClientRouter L37	<ClientRouter /> は <head> に置く	<ClientRouter /> を <body> に置いたとき、動くか	黙っている									
+F-39	自由	view-transitions.mdx §Route announcement L782-786	読み上げ文は title、最初の h1、pathname の順で決める	<title> も <h1> も無いとき、pathname を読み上げるか	根拠あり	view-transitions.mdx §Route announcement L782-786								
+F-40	自由	view-transitions.mdx §Route announcement L782-786	読み上げ文は title、最初の h1、pathname の順で決める	<title> はあるが中身が空(空白だけ)のとき、空を読み上げるか、h1 へ進むか	黙っている									
+F-41	自由	view-transitions.mdx §Route announcement L778	読み上げはルーターの遷移で行う	戻る、進むの遷移でも読み上げるか	黙っている									
+F-42	自由	view-transitions.mdx §prefers-reduced-motion L792	prefers-reduced-motion のときはすべてのアニメーションを止める	prefers-reduced-motion のとき、ライフサイクルイベントの順番と発火は変わらないか	黙っている									
+F-43	自由	view-transitions.mdx §Script re-execution L549	バンドルされたモジュールスクリプトは 1 回だけ実行する	最初のページに無く、後のページで初めて現れたバンドルスクリプトは、そのとき実行されるか	根拠あり	view-transitions.mdx §Client-side navigation process 手順7 L535; §Script re-execution L549								
+F-44	自由	astro-transitions.mdx §deselectScripts() L244	現在の文書にすでにあるスクリプトは実行しない印を付ける	スクリプトが「すでにある」かをどう判定するか(src の一致か、本文の一致か)	黙っている									
+F-45	自由	view-transitions.mdx §Script order L545	スクリプトはブラウザに合わせて順に実行する	async や defer の付いたスクリプトも、書かれた順に 1 つずつ実行するか	黙っている									
+F-46	自由	view-transitions.mdx §data-astro-rerun L584	属性を付けると is:inline が暗に付く	バンドルされるはずのスクリプトに data-astro-rerun を付けると、インラインになり毎回実行されるか	根拠あり	view-transitions.mdx §data-astro-rerun L584								
+F-47	自由	view-transitions.mdx §Client-side navigation process 手順5 L522	スタイルシートは新ページにもあれば残す	スタイルシートが「同じ」かをどう判定するか(href か、<style> の本文か)	黙っている									
+F-48	自由	astro-transitions.mdx §swapHeadElements() L264	persist しない head の要素は消し、新しい head の要素を足す	head の transition:persist 要素で新ページに対応が無いものは消えるか	根拠あり	astro-transitions.mdx §swapHeadElements() L264; view-transitions.mdx L524								
+F-49	自由	astro-transitions.mdx §swapRootAttributes() L253	文書の根の属性を入れ替える	旧の <html> にあり新の <html> に無い属性は消えるか	黙っている									
+F-50	自由	view-transitions.mdx §Client-side navigation process 手順5 L530	必要ならスクロール位置を戻す	「必要なとき」とはどんなときか(戻る、進むだけか、push のときは先頭か)	黙っている									
+F-51	自由	view-transitions.mdx §Client-side navigation process 手順5 L530	必要ならスクロール位置を戻す	URL にフラグメント(#id)が付いた遷移で、その要素までスクロールするか	黙っている									
+F-52	自由	view-transitions.mdx §astro:page-load L755; astro-transitions.mdx §astro:page-load event L465	page-load は最初の表示でも発火する	最初の表示がオンデマンドで描いたページ(prerender でない)のときも page-load は発火するか(VT は prerender のページと書き、AT は限定していない)	根拠あり	astro-transitions.mdx §astro:page-load event L465(VT L755 は prerender に限って書いている)								
+F-53	自由	astro-transitions.mdx §astro:page-load event L465	page-load はブラウザ本来の遷移でも発火する	bfcache から戻ったとき(pageshow で persisted)に page-load は発火するか	黙っている									
+F-54	自由	astro-transitions.mdx §supportsViewTransitions L212	ブラウザで対応し有効か	「有効」とは何を指すか(prefers-reduced-motion で無効か、fallback の設定を見るか)	黙っている									
+F-55	自由	astro-transitions.mdx §astro:before-swap event L433	before-swap は取り消せない	before-preparation で preventDefault() を呼んだとき、遷移は取り消されるか	黙っている									
+F-56	自由	astro-transitions.mdx §navigate() 注記 L18	このAPIはブラウザ本来の MPA の遷移では使えない	<ClientRouter /> の無いページで navigate() を呼んだとき、何が起きるか(エラー、全ページ遷移、何もしない)	黙っている									
+F-57	自由	astro-transitions.mdx §state option L188	state は history.getState で取り出せる	state はどこから読めるか(History API に getState は無い。history.state か、Navigation API の getState か)	黙っている									
+F-58	自由	astro-transitions.mdx §info L475-484	info は before-preparation と before-swap に入る	after-swap や page-load から info を読めるか	根拠あり	astro-transitions.mdx §astro:before-preparation event L397-405, §astro:after-swap event, §astro:page-load event(属性の一覧に無い)								
+F-59	自由	astro-transitions.mdx §sourceElement L486-495	遷移を起こした要素	戻る、進むによる遷移のとき、sourceElement は undefined か	黙っている									
+F-60	自由	astro-transitions.mdx §sourceElement L486-495	遷移を起こした要素	<form> の送信のとき、sourceElement は <form> か、押された送信ボタンか	黙っている									
+F-61	自由	prefetch.mdx §Enable prefetching L24	prefetch:true でスクリプトが全ページに入る	prefetch を有効にしていないのに data-astro-prefetch を付けたとき、黙って何もしないか、警告が出るか	黙っている									
+F-62	自由	prefetch.mdx §Prefetch strategies L54	素早く通り過ぎるホバーやスクロールでは先読みしない	「素早く」の閾値(何 ms)はいくつか	黙っている									
+F-63	自由	prefetch.mdx §Prefetch strategies L41	tap はクリックの直前に先読みする	「直前」はどの出来事か(touchstart、mousedown、pointerdown)	黙っている									
+F-64	自由	prefetch.mdx §Prefetch strategies L42	viewport は画面に入ったリンクを先読みする	ページの読み込みの後に DOM に足されたリンク(島が描いたもの、swap で入ったもの)も viewport の対象になるか	黙っている									
+F-65	自由	prefetch.mdx §Prefetch strategies L43	load はページの読み込み後に全リンクを先読みする	ルーターで遷移した後の新しいページでも、load の先読みはやり直すか	黙っている									
+F-66	自由	prefetch.mdx §Prefetch strategies L53	遅い接続では tap に切り替える	「遅い接続」の判定に使う effectiveType の値はどれか	黙っている									
+F-67	自由	prefetch.mdx §Prefetch strategies L53	データ節約や遅い接続を検出する	NetworkInformation API の無いブラウザでは、遅くないとみなすか	黙っている									
+F-68	自由	prefetch.mdx §Prefetch programmatically L111-115	ignoreSlowConnection は prefetch() の引数	属性で先読みするリンクで、遅い接続の検出を無視する手段はあるか	黙っている									
+F-69	自由	prefetch.mdx §Prefetch all links by default L84	prefetchAll のとき data-astro-prefetch="false" で外せる	prefetchAll:true で data-astro-prefetch="false" のリンクは先読みしないか	根拠あり	prefetch.mdx §Prefetch all links by default L84								
+F-70	自由	prefetch.mdx §Prefetch programmatically L94	prefetch() で先読みできる	設定が prefetch:false のときに prefetch() を呼ぶと、先読みするか、何もしないか、エラーか	黙っている									
+F-71	自由	prefetch.mdx §Prefetch programmatically L171	prefetch() はクライアントのスクリプトでだけ import する	サーバー側で prefetch() を import や呼び出しをしたとき、ビルドで止まるか、実行時のエラーか	黙っている									
+F-72	自由	prefetch.mdx §eagerness L126	eagerness は clientPrerender の実験フラグが有効なときに使う	フラグ無しで eagerness を渡したとき、無視するか、エラーか	黙っている									
+F-73	自由	prefetch.mdx §eagerness L126; §Chrome L209	clientPrerender で Speculation Rules を使う	clientPrerender を有効にし、Speculation Rules の無いブラウザで prefetch() を呼んだとき、<link rel=prefetch> や fetch() に戻るか	黙っている									
+F-74	自由	prefetch.mdx §Using with view transitions L175	ClientRouter のページでは先読みも有効になる	ルーターが遷移のために次のページを取得するとき、先読みで取った応答を使うか(HTTP キャッシュ頼みか、ルーター自身が持つか)	黙っている									
+F-75	自由	server-islands.mdx §Server island components L17	アダプターを入れたうえで server:defer を使う	アダプター無しで server:defer を使ったとき、ビルドで止まるか	黙っている									
+F-76	自由	server-islands.mdx §Server island fallback content L48-50	fallback スロットの中身を先に描く	fallback スロットが無いとき、読み込みまでの間は空か	黙っている									
+F-77	自由	server-islands.mdx §Accessing the page URL L95	島の中の Astro.url は routePrefix から作った URL を返す	島の中の Astro.params は何を返すか	黙っている									
+F-78	自由	server-islands.mdx §Accessing the page URL L95	prerender のページではクエリを props に渡せない	prerender のページの島では、クエリを Referer から読むしかないか	根拠あり	server-islands.mdx §Accessing the page URL L95-97								
+F-79	自由	server-islands.mdx §Reusing the encryption key L126	ASTRO_KEY はビルド環境に設定する	ASTRO_KEY を実行環境にだけ設定し、ビルド環境に無いとき、どちらの鍵が使われるか	黙っている									
+F-80	自由	server-islands.mdx §Server island components L26-34	島はクッキーにアクセスできる	島の中で Astro.cookies.set() を呼んだとき、そのクッキーはブラウザに届くか	黙っている									
+F-81	自由	server-islands.mdx §Server island components L13-17	島は普通の Astro 部品	島の中にさらに server:defer の島を入れたとき、どうなるか	黙っている									
+F-82	自由	sessions.mdx §Configuring sessions L31	セッションには保存先のドライバーが要る	prerender のページで Astro.session を使ったとき、undefined か、エラーか	黙っている									
+F-83	自由	sessions.mdx §Disabling sessions L141	session:false でセッションを使わない	session:false のとき Astro.session は undefined か、使うとエラーか	黙っている									
+F-84	自由	sessions.mdx §Configuring sessions L31; §Disabling sessions L141	ほかのアダプターは手動でドライバーを指定する	ドライバーの無いアダプターで設定を忘れたとき、Astro.session は undefined か、ビルドで止まるか	黙っている									
+F-85	自由	sessions.mdx §Middleware L222	edge のミドルウェアではセッションを使えない	edge のミドルウェアで context.session を使ったとき、undefined か、例外か	黙っている									
+F-86	自由	sessions.mdx §Session data types L259	無いキーの get は型で undefined になる	保存していないキーを get したとき、undefined を返すか	根拠あり	sessions.mdx §Session data types L258-259(型の注記)								
+F-87	自由	sessions.mdx §Interacting with session data L157	regenerate() で作り直せる	regenerate() の後、それまでのデータは新しい ID に引き継がれるか	黙っている									
+F-88	自由	sessions.mdx §Interacting with session data L157	regenerate() で作り直せる	regenerate() の後、古い ID のデータは保存先から消えるか	黙っている									
+F-89	自由	sessions.mdx §Interacting with session data L157	destroy() で消せる	destroy() の後、同じ要求の中で set() を呼ぶと新しいセッションが作られるか	黙っている									
+F-90	自由	sessions.mdx §Interacting with session data L157	destroy() で消せる	destroy() の後、同じ要求の中で get() は何を返すか	黙っている									
+F-91	自由	sessions.mdx §Interacting with session data L157	セッションは最初に使ったときに作る	セッションの有効期限はあるか。期限が切れたら何が起きるか	黙っている									
+F-92	自由	sessions.mdx §Session data types L238	devalue で直列化し、Date や Map を扱える	Date を set して get したとき、Date として返るか	根拠あり	sessions.mdx §Session data types L238								
+F-93	自由	sessions.mdx §Session data types L270	型は実行時に影響しない	保存済みのデータと違う形の型に変えたとき、実行時の検査や変換は無いか	根拠あり	sessions.mdx §Session data types L269-271								
+F-94	自由	sessions.mdx §Overriding the configuration at runtime L53-55	ドライバーの設定はビルド時に決まり、環境変数は埋め込まれる	entrypoint の中で読む astro:env/server の値は、実行時の値か、ビルド時の値か	黙っている									
+F-95	自由	sessions.mdx §Sessions L18	セッションはクライアントの JavaScript 無しで働く	ブラウザがクッキーを拒むとき、要求のたびに新しいセッションを作るか	黙っている									
+W-01	待ち	view-transitions.mdx §Client-side navigation process 手順2 L516	次のページを取得する(期待外: ネットワークエラー)	取得がネットワークエラーで失敗したとき、全ページ遷移に切り替えるか、何もしないか、エラーを出すか	黙っている									
+W-02	待ち	view-transitions.mdx §Client-side navigation process 手順2 L516	次のページを取得する(何も起きない)	取得が終わらないとき、タイムアウトはあるか。出口は利用者の次のクリックだけか	黙っている									
+W-03	待ち	view-transitions.mdx §Client-side navigation process 手順2 L516	取得中に次の遷移が始まる(期待外の出来事)	取得中に別のリンクをクリックしたとき、先の遷移は取り消されるか、どちらが勝つか	黙っている									
+W-04	待ち	view-transitions.mdx §Client-side navigation process 手順4-8	view transition の途中で次の遷移が始まる	swap やアニメーションの途中で戻るボタンを押したとき、どうなるか	黙っている									
+W-05	待ち	view-transitions.mdx §Client-side navigation process 手順2 L516	2 つの取得の応答の順番が入れ替わる	後から始めた遷移の応答が先に届き、先の遷移の応答が後に届いたとき、古い方で上書きされないか	黙っている									
+W-06	待ち	view-transitions.mdx §Client-side navigation process 手順6 L534	新しいスタイルシートの読み込みを待つ(期待外: 読み込み失敗)	スタイルシートが 404 などで失敗したとき、待ちを抜けて先へ進むか	黙っている									
+W-07	待ち	view-transitions.mdx §Client-side navigation process 手順6 L534	新しいスタイルシートの読み込みを待つ(何も起きない)	スタイルシートの読み込みが終わらないとき、遷移はいつまでも終わらないか	黙っている									
+W-08	待ち	view-transitions.mdx §Client-side navigation process 手順7-8 L535-536	新しいスクリプトを実行し page-load を出す	新しいスクリプトの読み込みが失敗したとき、または実行中に例外を投げたとき、page-load は発火するか	黙っている									
+W-09	待ち	view-transitions.mdx §Client-side navigation process 手順4 L518	document.startViewTransition を呼ぶ	ブラウザが view transition を飛ばした、または中断した(タブが裏に回った、別の遷移が始まった)とき、swap と page-load は行われるか	黙っている									
+W-10	待ち	astro-transitions.mdx §navigate() L127	navigate() は Promise<void> を返す	navigate() の Promise はどの時点で解決するか(swap の後か、page-load の後か)	黙っている									
+W-11	待ち	astro-transitions.mdx §navigate() L127	navigate() は Promise<void> を返す	遷移が失敗したとき、navigate() の Promise は reject するか、解決するか	黙っている									
+W-12	待ち	astro-transitions.mdx §navigate() L127	navigate() で遷移する(重複して届く)	同じ href で navigate() を続けて 2 回呼んだとき、取得と履歴の書き込みは 2 回になるか	黙っている									
+W-13	待ち	view-transitions.mdx §Transitions with forms L431	POST の送信を扱う(重複して届く)	送信ボタンを 2 回続けて押したとき、POST は 2 回送られるか	黙っている									
+W-14	待ち	prefetch.mdx §Prefetch strategies L40-43	先読みの最中に利用者がクリックする	先読みが終わる前にリンクがクリックされたとき、ルーターは先読みの完了を待つか、別に取得するか	黙っている									
+W-15	待ち	prefetch.mdx §Migrating L272	先読みは自動で最適に予定を組む	同じ URL に何度もホバーしたとき、先読みは 1 回だけか	黙っている									
+W-16	待ち	prefetch.mdx §Firefox L215-217	Firefox ではキャッシュの見出しが無いと NS_BINDING_ABORTED になる	Firefox で先読みが中断されたとき、先読みは効かないか	根拠あり	prefetch.mdx §Firefox L215-217								
+W-17	待ち	server-islands.mdx §How it works L77	島を特別な端点へ要求する(何も起きない)	島の応答が返らないとき、fallback はいつまでも表示されたままか。タイムアウトはあるか	黙っている									
+W-18	待ち	server-islands.mdx §How it works L77	島を特別な端点へ要求する(期待外: 失敗)	島の要求が失敗したとき、再試行するか。何回までか	黙っている									
+W-19	待ち	server-islands.mdx §How it works L77; view-transitions.mdx §Client-side navigation process	島の応答の到着とルーターの遷移の順番が入れ替わる	島の応答が届く前にルーターで別のページへ移ったとき、届いた HTML はどこにも挿入されないか(新しいページの同じ場所に入らないか)	黙っている									
+W-20	待ち	sessions.mdx §Middleware L231	例のミドルウェアは set() を await しない	set() を await しないで next() を返したとき、書き込みは応答の前に終わるか。失敗はどこに出るか	黙っている									
+W-21	待ち	sessions.mdx §API endpoints L187-195	get して push して set する	同じセッションへの 2 つの要求が同時に get、push、set したとき、片方の追加が失われないか	黙っている									
+W-22	待ち	sessions.mdx §Configuring sessions L31	ドライバーで保存先へ読み書きする(何も起きない)	保存先が応答しないとき、要求はいつまでも待つか。タイムアウトはあるか	黙っている									
+W-23	待ち	view-transitions.mdx §astro:page-load L751-768; astro-transitions.mdx §navigate()	page-load の中で navigate() を呼ぶ	page-load のリスナーが毎回 navigate() を呼ぶとき、遷移が終わらず繰り返すのを止める仕組みはあるか	黙っている									
+P-01	相手側	view-transitions.mdx §Client-side navigation process 手順2 L516	次のページをサーバーに要求する(要求が届いていない)	オフラインで要求が届かないとき、ルーターはブラウザ本来の遷移に任せるか、黙って止まるか	黙っている									
+P-02	相手側	view-transitions.mdx §Client-side navigation process 手順2 L516	次のページをサーバーに要求する(処理の途中)	サーバーの処理中に利用者が別の遷移を始めたとき、ルーターは先の要求を中断するか(サーバー側の処理は続くか)	黙っている									
+P-03	相手側	view-transitions.mdx §Transitions with forms L431	POST を送る(処理は終えて応答だけ失われた)	サーバーが POST を処理し終え、応答だけが失われたとき、利用者に何を見せるか。再送で二重に処理されないか	黙っている									
+P-04	相手側	server-islands.mdx §How it works L77	島を要求する(要求が届いていない)	島の要求が広告ブロッカーや CSP で止められたとき、fallback が残るか、エラーが出るか	黙っている									
+P-05	相手側	server-islands.mdx §How it works L77	島を要求する(処理の途中で失敗)	島の部品が描画中に例外を投げたとき(例の Referer が無いときの throw)、ブラウザには何が表示されるか	黙っている									
+P-06	相手側	server-islands.mdx §How it works L77	島を要求する(応答が途中で切れた)	島の応答の HTML が途中で切れたとき、途中までの HTML を挿入するか	黙っている									
+P-07	相手側	server-islands.mdx §Reusing the encryption key L118	鍵が違うと props を復号できない	復号できないとき、島の端点は何を返し、ブラウザには何が表示されるか	黙っている									
+P-08	相手側	sessions.mdx §Overriding the configuration at runtime L79-99	ドライバーで保存先から読む(要求が届いていない)	保存先(Redis など)に繋がらないとき、get() は例外を投げるか、undefined を返すか	黙っている									
+P-09	相手側	sessions.mdx §Overriding the configuration at runtime L79-99	ドライバーで保存先に書く(処理は終えて応答だけ失われた)	保存先が書き込みを終えたが応答がタイムアウトしたとき、set() は失敗を返すか。そのとき要求の応答はどうなるか	黙っている									
+P-10	相手側	prefetch.mdx §Firefox L215; §Prefetch strategies	先読みで GET を送る(サーバーは処理を終え、応答は捨てられる)	先読みの応答が捨てられた(Firefox の中断、使われない先読み)とき、サーバー側で起きた処理(ログ、セッションの更新)はそのまま残るか	黙っている									
+V-01	値	astro-transitions.mdx §to L545; §loader() L567	to は書き換えられる。最後の値が履歴に使われる	before-preparation で to を書き換えたとき、取得するのは書き換えた URL か	黙っている									
+V-02	値	astro-transitions.mdx §to L545; §astro:before-swap event	to は書き換えられる。最後の値が履歴に使われる	before-swap で to を書き換えたとき、取得し直すか。取得し直さないなら、表示中の内容と履歴の URL が違ってよいか	黙っている									
+V-03	値	astro-transitions.mdx §direction L526-527	before-preparation で direction に任意の文字列を書ける。before-swap で読める	before-preparation で書いた direction を before-swap で読むと、書いた値になっているか	根拠あり	astro-transitions.mdx §direction L527								
+V-04	値	astro-transitions.mdx §direction L526; view-transitions.mdx 手順3 L517	direction は任意の文字列。data-astro-transition は forward か back	任意の文字列の direction は、<html> の data-astro-transition 属性にそのまま入るか	黙っている									
+V-05	値	astro-transitions.mdx §direction L526; view-transitions.mdx §Customizing animations L227-230	アニメーションは forwards と backwards だけを定義する	direction が forward でも back でもない文字列のとき、組み込みのアニメーションと自作のアニメーションはどちらの向きを使うか	黙っている									
+V-06	値	astro-transitions.mdx §formData L555	formData を設定すると POST になる	<a> の遷移で before-preparation から formData を設定したとき、POST で取得するか	根拠あり	astro-transitions.mdx §formData L555								
+V-07	値	astro-transitions.mdx §formData L555-557	<form> の送信では formData が自動で入る	<form> の送信で before-preparation から formData を undefined にしたとき、GET になるか。そのとき入力値はクエリに付くか	黙っている									
+V-08	値	astro-transitions.mdx §swapRootAttributes() L253; view-transitions.mdx 手順3 L517	ルーターが data-astro-transition を書き、swapRootAttributes も Astro の内部属性を扱う	swap の後も data-astro-transition に今回の向きが入っているか	根拠あり	astro-transitions.mdx §swapRootAttributes() L253								
+V-09	値	astro-transitions.mdx §swapRootAttributes() L253; view-transitions.mdx §astro:after-swap L738	根の属性を入れ替える。after-swap が dark-mode の class を付ける最後の安全な時点	before-swap より前に現在の <html> に付けた class は、swap の後に残るか、新しい文書の class で置き換わるか	黙っている									
+V-10	値	view-transitions.mdx §Transition directives L72	Astro が view-transition-name を自動で付ける	利用者の CSS で view-transition-name を同じ要素に書いたとき、どちらが勝つか	黙っている									
+V-11	値	view-transitions.mdx §Transition directives L72; §Naming L92	自動で付く名前と利用者の名前が同じ値の空間に入る	利用者の transition:name が自動で付いた名前と同じ値になったとき、名前が重なるか	黙っている									
+V-12	値	view-transitions.mdx §Maintaining state L145	transition:persist は名前を値に取れる	transition:persist="a" と transition:name="b" を同じ要素に書いたとき、どちらの名前を使うか	黙っている									
+V-13	値	prefetch.mdx §Using with view transitions L175; §Default prefetch strategy L58	ClientRouter は prefetchAll:true を既定にする。利用者は prefetch の設定で上書きする	ClientRouter を使い、設定が prefetch:{defaultStrategy:'viewport'} だけ(prefetchAll を書かない)とき、prefetchAll は true のままか	黙っている									
+V-14	値	prefetch.mdx §Using with view transitions L175; §Enable prefetching L20	ClientRouter は prefetchAll:true を既定にする	ClientRouter を使い、設定が prefetch:true のとき、prefetchAll は true か false か	黙っている									
+V-15	値	prefetch.mdx §Using with view transitions L175	ClientRouter のあるページで prefetchAll:true になる	ClientRouter の無いページ(同じサイトの別のページ)でも prefetchAll:true になるか	黙っている									
+V-16	値	sessions.mdx §API endpoints L187-195	get で受け取った配列に push してから set する	get で受け取ったオブジェクトを変更し、set を呼ばなかったとき、変更は保存されるか	黙っている									
+V-17	値	sessions.mdx §Interacting with session data L159	get と set で読み書きする	同じ要求の中で同じキーを 2 回 get したとき、同じオブジェクトが返るか、保存先を 2 回読むか	黙っている									
+V-18	値	sessions.mdx §Middleware L231; §Astro components L171	ミドルウェアが set し、ページが get する	同じ要求の中でミドルウェアが set した値を、ページの get は読めるか(書き込みの完了前でも)	黙っている									
+V-19	値	astro-transitions.mdx §state option L188; view-transitions.mdx §Client-side navigation process 手順5 L530	ルーターは履歴とスクロールを管理し、state を履歴に結び付ける	利用者が history.replaceState で自分の state を書いたとき、ルーターが戻るときに使う情報(スクロール位置など)が壊れないか	黙っている									
+V-20	値	astro-transitions.mdx §info L484	info は navigate() に渡した値そのもの	before-preparation と before-swap の info は、渡したオブジェクトと同じ参照か	根拠あり	astro-transitions.mdx §info L484								
+V-21	値	view-transitions.mdx §astro:after-swap L740; astro-transitions.mdx §astro:after-swap event L456	after-swap の時点でスクロール位置は設定済み	after-swap で scrollTo を呼ぶと、ルーターのスクロール復元を上書きできるか	根拠あり	view-transitions.mdx §astro:after-swap L740-749								
+S-01	入力の構造	view-transitions.mdx §Built-in animations L163-168	組み込みは fade、initial、slide、none	transition:animate に知らない名前("fdae")を書いたとき、ビルドで止まるか、黙って既定の fade になるか、何も動かないか	黙っている									
+S-02	入力の構造	view-transitions.mdx §Naming a transition L82-92	transition:name に名前を書く	CSS の識別子に使えない文字(空白、数字で始まる、記号)を含む名前を書いたとき、どうなるか	黙っている									
+S-03	入力の構造	view-transitions.mdx §Naming a transition L82-92	transition:name に名前を書く	transition:name に空文字列を書いたとき、どうなるか	黙っている									
+S-04	入力の構造	view-transitions.mdx §Customizing animations L227-230	TransitionDirectionalAnimations は forwards と backwards を持つ	backwards を書かず forwards だけのオブジェクトを渡したとき、戻る遷移で何が起きるか	黙っている									
+S-05	入力の構造	astro-transitions.mdx §fade L72-87	duration は string か number	duration に数を渡したとき、単位はミリ秒か秒か	黙っている									
+S-06	入力の構造	astro-transitions.mdx §fade L72	duration は string か number	duration に負の数、0、2^31 ms を超える数を渡したとき、どうなるか	黙っている									
+S-07	入力の構造	view-transitions.mdx §Customizing animations L213-214	name はキーフレームの名前	定義されていないキーフレームの名前を書いたとき、警告は出るか	黙っている									
+S-08	入力の構造	astro-transitions.mdx §Fallback L314	fallback は none、animate、swap	fallback に知らない値("fade")を書いたとき、ビルドで止まるか、animate になるか	黙っている									
+S-09	入力の構造	view-transitions.mdx §Replace entries L413-417	data-astro-history は auto、push、replace	data-astro-history に知らない値や大文字違い("Push")を書いたとき、auto になるか	黙っている									
+S-10	入力の構造	view-transitions.mdx §Navigating with user input L451-453	navigate() は URL を無害化しない	navigate() に javascript: の URL を渡すと、コードが実行されうるか	根拠あり	view-transitions.mdx §Navigating with user input L453; astro-transitions.mdx §navigate() L135								
+S-11	入力の構造	astro-transitions.mdx §navigate() L127	href は文字列	URL として解釈できない href("http://[")を渡したとき、例外を投げるか、Promise を reject するか	黙っている									
+S-12	入力の構造	astro-transitions.mdx §navigate() L127	href は文字列	別のオリジンの href を渡したとき、全ページ遷移になるか、取得しようとするか	黙っている									
+S-13	入力の構造	astro-transitions.mdx §navigate() L127	href は文字列	相対の href("../x"、"?q=1"、"#id")は何を基準に解決するか	黙っている									
+S-14	入力の構造	astro-transitions.mdx §formData option L164	formData を渡すと POST で送る	クエリ文字列付きの href と formData を同時に渡したとき、クエリは残るか	黙っている									
+S-15	入力の構造	prefetch.mdx §Prefetch strategies L45-48	data-astro-prefetch に戦略を書ける	data-astro-prefetch に知らない値("hovr")を書いたとき、既定の戦略になるか、先読みしないか	黙っている									
+S-16	入力の構造	prefetch.mdx §Prefetch strategies L45-48; §Prefetch all links L84	data-astro-prefetch の値は戦略名か false	data-astro-prefetch="true" と書いたとき、どう扱うか	黙っている									
+S-17	入力の構造	prefetch.mdx §Enable prefetching L30	先読みはサイト内のリンクだけ	「サイト内」の判定は何か(同じオリジンか。サブドメイン、base の外のパスはどうか)	黙っている									
+S-18	入力の構造	prefetch.mdx §Prefetch programmatically L94	prefetch() に URL を渡す	prefetch() に別のオリジンの URL を渡したとき、先読みするか	黙っている									
+S-19	入力の構造	prefetch.mdx §Default prefetch strategy L58	defaultStrategy で既定を変えられる	defaultStrategy に知らない値を書いたとき、設定の検査で止まるか	黙っている									
+S-20	入力の構造	prefetch.mdx §eagerness L121	eagerness は immediate、eager、moderate、conservative	eagerness に知らない値を渡したとき、どうなるか	黙っている									
+S-21	入力の構造	server-islands.mdx §Passing props L41	関数は props に渡せない	関数を props に渡したとき、ビルドで止まるか、実行時のエラーか、黙ってその prop が落ちるか	黙っている									
+S-22	入力の構造	server-islands.mdx §Passing props L41	循環参照のオブジェクトは直列化できない	循環参照のオブジェクトを props に渡したとき、ビルドで止まるか、実行時のエラーか	黙っている									
+S-23	入力の構造	server-islands.mdx §Passing props L43-44	使える型の一覧に boolean、null、undefined が無い	boolean、null、undefined の prop を渡したとき、使えるか	黙っている									
+S-24	入力の構造	server-islands.mdx §Passing props L43-44	使える型の一覧に Infinity はあるが NaN、-Infinity は無い	NaN、-Infinity、-0 の prop を渡したとき、そのまま届くか	黙っている									
+S-25	入力の構造	server-islands.mdx §Passing props L43-44	型付き配列は Uint8Array、Uint16Array、Uint32Array だけ	Float64Array、Int32Array、BigInt64Array の prop を渡したとき、どうなるか	黙っている									
+S-26	入力の構造	server-islands.mdx §Caching L87	URL が 2048 バイトを超えると POST にする	2048 バイトに数えるのは URL 全体(オリジンを含む)か、クエリだけか。ちょうど 2048 バイトのときは GET か POST か	黙っている									
+S-27	入力の構造	server-islands.mdx §Accessing the page URL L97-108	Referer にページのアドレスが入る	Referrer-Policy で Referer が無い、またはオリジンだけに切られたとき、ページの URL を得る手段はあるか	黙っている									
+S-28	入力の構造	server-islands.mdx §Reusing the encryption key L120-126	astro create-key の値を ASTRO_KEY に設定する	ASTRO_KEY が形式の違う値(長さが違う、base64 でない)のとき、ビルドで止まるか	黙っている									
+S-29	入力の構造	server-islands.mdx §How it works L75; §Accessing the page URL L95	島ごとに特別なルートを作る(例 /_server-islands/Avatar)	別のフォルダにある同じ名前の部品(どちらも Avatar)を島にしたとき、ルートの名前は重ならないか	黙っている									
+S-30	入力の構造	server-islands.mdx §Accessing the page URL L95	serverIslands.routePrefix でルートの頭を決める	routePrefix が利用者のページのパスと重なったとき、どちらが応答するか	黙っている									
+S-31	入力の構造	view-transitions.mdx §Maintaining state L98-123	persist する要素を持ち越す	persist した要素の中に、さらに persist した要素があるとき、どうなるか	黙っている									
+S-32	入力の構造	astro-transitions.mdx §swapBodyElement() L283	persist する要素は新しい body の中の対応する位置に戻す	対応する要素が新ページでは別の親の下にあるとき、旧の要素は新ページの位置へ移るか	根拠あり	astro-transitions.mdx §swapBodyElement() L283								
+S-33	入力の構造	sessions.mdx §Session data types L238	どのキーにも任意のデータを置ける	キーに "__proto__" や空文字列を使ったとき、正しく読み書きできるか	黙っている									
+S-34	入力の構造	sessions.mdx §Session data types L238	devalue が扱える型だけ保存できる	関数、クラスのインスタンス、Symbol を set したとき、set の時点で例外か、保存の時点で失敗するか	黙っている									
+S-35	入力の構造	sessions.mdx §Session data types L238	devalue で直列化する	循環参照のあるオブジェクトを set したとき、保存して読み戻せるか	黙っている									
+S-36	入力の構造	sessions.mdx §Interacting with session data L155-157	セッション ID をクッキーで持つ	クッキーのセッション ID が保存先に無い値(改ざん、期限切れ)のとき、その ID のまま空のセッションを使うか、新しい ID を発行するか	黙っている									
+S-37	入力の構造	sessions.mdx §Overriding the configuration at runtime L128	entrypoint にファイルの URL を書く	entrypoint のファイルが無いとき、ビルドで止まるか	黙っている									
+S-38	入力の構造	sessions.mdx §Configuring sessions L40-42	lruCache に max を渡す	max に 0 や負の数を渡したとき、どうなるか	黙っている									
+N-01	否定形の言い切り	view-transitions.mdx §Script re-execution L549; server-islands.mdx §How it works L75	バンドルされたスクリプトは 1 回だけ実行する × 島は差し込まれたスクリプトで読み込む	ルーターで遷移した先のページにある server:defer の島は、差し込まれたスクリプトが走って読み込まれるか	黙っている									
+N-02	否定形の言い切り	astro-transitions.mdx §astro:before-swap event L433	before-swap は取り消せない × event.swap を差し替えられる	event.swap を何もしない関数にしたとき、遷移は事実上取り消されるか。そのとき履歴と after-swap、page-load はどうなるか	黙っている									
+N-03	否定形の言い切り	view-transitions.mdx §Preventing client-side navigation L323	data-astro-reload のリンクはルーターが無視する × ClientRouter は prefetchAll を有効にする	data-astro-reload の付いたリンクも先読みされるか	黙っている									
+N-04	否定形の言い切り	view-transitions.mdx §Preventing client-side navigation L311	data-astro-reload は ClientRouter を上書きする × navigate() の sourceElement	data-astro-reload の付いた要素を sourceElement にして navigate() を呼んだとき、全ページ遷移になるか	黙っている									
+N-05	否定形の言い切り	prefetch.mdx §Enable prefetching L30	外部リンクは先読みしない × サイト内のリンクが外部へリダイレクトする	サイト内の URL が外部へリダイレクトするとき、先読みはリダイレクト先まで取りに行くか	黙っている									
+N-06	否定形の言い切り	prefetch.mdx §Prefetch strategies L51	必要なときだけ先読みして帯域を節約する × ClientRouter の既定の prefetchAll	ClientRouter を入れただけで、副作用のある GET のリンク(ログアウトなど)も先読みされるか	黙っている									
+N-07	否定形の言い切り	prefetch.mdx §Using with view transitions L175; sessions.mdx §Interacting with session data L157	先読みは表示に影響しない前提 × セッションは最初に使ったときに作る	先読みの要求でもミドルウェアやページが走り、セッションが作られたり書き換えられたりするか(例のミドルウェアの lastVisit)	黙っている									
+N-08	否定形の言い切り	server-islands.mdx §Reusing the encryption key L114; §Caching L87	props を暗号化して誤って漏れるのを防ぐ × 2048 バイトを超えると POST の本文で送る	POST の本文で送る props も暗号化されるか	黙っている									
+N-09	否定形の言い切り	server-islands.mdx §Reusing the encryption key L114; §Caching L85	props を暗号化して誤って漏れるのを防ぐ × 暗号化した文字列を URL のクエリに載せる	暗号化した props の文字列を、別の利用者や別のページの要求でそのまま使い回せるか(改ざんや再送の検出はあるか)	黙っている									
+N-10	否定形の言い切り	server-islands.mdx §Caching L85; §Server island components L26-34	Cache-Control でキャッシュできる × 島はクッキーで利用者ごとの内容を描く	利用者ごとの内容を描く島が共有キャッシュ(CDN)に保存され、別の利用者に返されるのを防ぐ仕組みはあるか	黙っている									
+N-11	否定形の言い切り	server-islands.mdx §How it works L79; sessions.mdx §Interacting with session data L157	島は互いに独立に読み込む × セッションは最初に使ったときに作る	セッションのクッキーがまだ無いページで、セッションを使う島が 2 つ同時に要求されたとき、別々のセッション ID が作られ、片方が失われないか	黙っている									
+N-12	否定形の言い切り	sessions.mdx §Sessions L18; §Configuring sessions L40-42	サーバーに置くので大きさを気にしなくてよい × lruCache の max	lruCache の max を超えたとき、古いセッションが黙って消えるか(カートが消える)	黙っている									
+N-13	否定形の言い切り	sessions.mdx §Sessions L16-18; §Configuring sessions L40-42	セッションは要求の間でデータを共有する × lruCache はプロセスのメモリ	複数のインスタンスやサーバーレスで lruCache を使ったとき、別のインスタンスに届いた要求からセッションが見えるか	黙っている									
+N-14	否定形の言い切り	sessions.mdx §Sessions L18; §Interacting with session data L157	セキュリティの問題を気にしなくてよい × ID の作り直しは regenerate() を呼んだとき	ログインなどで権限が変わるとき、Astro が自動で ID を作り直すことはあるか(呼ばなければ同じ ID のままか)	黙っている									
+N-15	否定形の言い切り	sessions.mdx §Disabling sessions L141; §Configuring sessions L31	ドライバーを設定しなければセッションの実行部を含めない × Node などのアダプターは既定のドライバーを自動で設定する	Node のアダプターで session を何も書かないとき、実行部は含まれるか(「設定しない」に、アダプターの自動の設定は入るか)	黙っている									
+N-16	否定形の言い切り	view-transitions.mdx §Navigating with user input L451	navigate() は無害化しない × ルーターは <a> のクリックを拾う	<a href="javascript:..."> のクリックをルーターは拾うか、ブラウザに任せるか	黙っている									
+N-17	否定形の言い切り	prefetch.mdx §Prefetch strategies L54	素早いホバーでは先読みしない × hover は焦点でも先読みする	キーボードの Tab で焦点が素早く通り過ぎたとき、先読みするか	黙っている									
+N-18	否定形の言い切り	sessions.mdx §Sessions L18	クライアントの JavaScript 無しで働く × server:defer の島は JavaScript で取得する	島の中でセッションを使うと、JavaScript の無い利用者にはその部分が出ないか	黙っている									
+C-01	コールバック	astro-transitions.mdx §loader() L567; view-transitions.mdx §astro:before-preparation L634-647	loader を上書きできる(例外)	上書きした loader が例外を投げた、または reject したとき、遷移はどうなるか(全ページ遷移、止まる、エラーの表示)	黙っている									
+C-02	コールバック	astro-transitions.mdx §loader() L567; view-transitions.mdx L630-631	loader を上書きしてテンプレートから内容を作れる(呼ばれない)	上書きした loader が元の loader を呼ばないとき、newDocument は何になるか。自分で内容を入れる手段は書かれているか	黙っている									
+C-03	コールバック	astro-transitions.mdx §loader() L567	loader を上書きできる(2 回呼ばれる)	上書きした loader が元の loader を 2 回呼んだとき、取得は 2 回になるか	黙っている									
+C-04	コールバック	astro-transitions.mdx §loader() L567	loader を上書きできる(終わらない)	上書きした loader の Promise が解決しないとき、遷移を抜ける出口はあるか	黙っている									
+C-05	コールバック	astro-transitions.mdx §swap() L579-593; view-transitions.mdx §astro:before-swap L690-698	swap を差し替えられる(例外)	差し替えた swap が途中で例外を投げたとき、途中まで入れ替わった DOM のまま after-swap と page-load は発火するか	黙っている									
+C-06	コールバック	astro-transitions.mdx §swap() L583	swap の型は () => void	差し替えた swap が async 関数(Promise を返す)のとき、ルーターは待つか	黙っている									
+C-07	コールバック	astro-transitions.mdx §swapRootAttributes() L255	自作の swap では swapRootAttributes を呼ぶべき	自作の swap で swapRootAttributes を呼ばないとき、アニメーションが壊れるか	根拠あり	astro-transitions.mdx §swapRootAttributes() L255								
+C-08	コールバック	astro-transitions.mdx §deselectScripts() L244	deselectScripts で実行しないスクリプトに印を付ける(呼ばれない)	自作の swap で deselectScripts を呼ばないとき、既にあるスクリプトがもう一度実行されるか	黙っている									
+C-09	コールバック	astro-transitions.mdx §saveFocus() L273	saveFocus は戻す関数を返す(2 回呼ばれる)	返された関数を 2 回呼んだとき、または swapBodyElement の前に呼んだとき、どうなるか	黙っている									
+C-10	コールバック	view-transitions.mdx §Lifecycle events L602-620	利用者がライフサイクルイベントのリスナーを書く(再入)	before-preparation のリスナーの中で navigate() を呼んだとき、今の遷移と新しい遷移はどうなるか	黙っている									
+C-11	コールバック	view-transitions.mdx §astro:before-swap L671-686	利用者が before-swap のリスナーを書く(再入)	before-swap のリスナーの中で navigate() を呼んだとき、どうなるか	黙っている									
+C-12	コールバック	view-transitions.mdx §astro:after-swap L732-738	利用者が after-swap のリスナーを書く(例外)	after-swap のリスナーが例外を投げたとき、ほかのリスナー、スタイルの待ち、page-load は続くか	黙っている									
+C-13	コールバック	view-transitions.mdx §Script re-execution L557-562	page-load のリスナーで要素を探す(例: .hamburger)	page-load のリスナーが例外を投げたとき(新しいページに .hamburger が無く null 参照になる)、同じイベントのほかのリスナーは呼ばれるか	黙っている									
+C-14	コールバック	view-transitions.mdx §data-astro-rerun L590-592	再実行されるスクリプトは何度でも走る	data-astro-rerun のスクリプトの中で addEventListener を呼ぶと、遷移のたびにリスナーが積み重なるか	根拠あり	view-transitions.mdx §data-astro-rerun L592(global state の確認は利用者に任されている)								
+C-15	コールバック	sessions.mdx §Overriding the configuration at runtime L79-99	entrypoint の既定の関数がドライバーを返す	entrypoint の関数は何回呼ばれるか(プロセスで 1 回か、要求ごとか)	黙っている									
+C-16	コールバック	sessions.mdx §Overriding the configuration at runtime L79-99	entrypoint の既定の関数がドライバーを返す(例外)	entrypoint の関数が例外を投げたとき、起動で止まるか、セッションを使う要求ごとに失敗するか	黙っている									
+C-17	コールバック	sessions.mdx §Overriding the configuration at runtime L92-102	例のドライバーは setItem?.() と removeItem?.() で呼ぶ	下の unstorage ドライバーに setItem が無いとき、書き込みは黙って捨てられ、成功に見えるか	黙っている									
+C-18	コールバック	sessions.mdx §Overriding the configuration at runtime L92-94	ドライバーの getItem が値を返す	getItem が無いキーに null を返すか undefined を返すかで、session.get() の戻り値は変わるか	黙っている									
+C-19	コールバック	sessions.mdx §Overriding the configuration at runtime L92-102	ドライバーの関数は Promise を返す(終わらない)	ドライバーの getItem や setItem が解決しない Promise を返したとき、要求はいつまでも待つか	黙っている									

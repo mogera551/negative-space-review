@@ -1,0 +1,6 @@
+---
+import Ok from '../../components/Ok.astro';
+const withc = Astro.url.searchParams.has('c');
+const html = withc ? '<span id="fb1">fb-before</span><!-- c --><span id="fb2">fb-after</span>' : '<span id="fb1">fb-before</span><span id="fb2">fb-after</span>';
+---
+<html><body><h1>COMMENT</h1><div id="wrap"><Ok server:defer><Fragment slot="fallback" set:html={html} /></Ok></div></body></html>

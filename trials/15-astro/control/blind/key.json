@@ -1,0 +1,450 @@
+[
+ {
+  "jid": "J-01",
+  "arm": "L",
+  "id": "F-04",
+  "severity": "中(書き込みが黙って消える)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-02",
+  "arm": "L",
+  "id": "F-09",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-03",
+  "arm": "L",
+  "id": "F-19",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-04",
+  "arm": "R",
+  "id": "F-21",
+  "severity": "低",
+  "checked": "読んだだけ - slide({ duration }) の戻る方向: 生成された CSS では、戻る方向は animation-name だけを上書きし、時間は前へ進む方向の規則を引き継いでいました。問題はありませんでした。 - prefetch のデータセーバー: saveData を模すと、hover では prefetch されず、mousedown(tap)で prefetch されました。プログラムからの prefetch() は行われませんでした。文書どおりです。 - サーバーの島の Astro.url: 文書どおり、`/_server-islands/<名前>` の URL でした。Referer には元のページが入っていました。props が長いときは POST に切り替わりました。 - session.destroy() の後の set: 新しい ID で値が保存されました(delete を挟まない場合)。 - 判定と重さは、私が一人で付けました。 - 動かした環境は Linux の Chromium(ヘッドレス)だけです。Firefox と Safari では試していません。F-6 の「非対応ブラウザ」は、API を消して模しただけです。 - astro dev では動かしていません。dev だけの経路(prepareForClientOnlyComponents など)は見ていません。 - 既存のテスト(packages/astro/test)は動かしていません。テストのファイルは、server-islands.test.ts で props の型を確かめる試験が無いことだけを確認しました。 - セッションは @astrojs/node が既定で用意するドライバーだけで試しました。"
+ },
+ {
+  "jid": "J-05",
+  "arm": "L",
+  "id": "F-43",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-06",
+  "arm": "L",
+  "id": "F-23",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-07",
+  "arm": "R",
+  "id": "F-1",
+  "severity": "高",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-08",
+  "arm": "L",
+  "id": "F-28",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-09",
+  "arm": "L",
+  "id": "F-20",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-10",
+  "arm": "L",
+  "id": "F-41",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-11",
+  "arm": "R",
+  "id": "F-11",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-12",
+  "arm": "L",
+  "id": "F-24",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-13",
+  "arm": "R",
+  "id": "F-20",
+  "severity": "低",
+  "checked": "読んだだけ"
+ },
+ {
+  "jid": "J-14",
+  "arm": "R",
+  "id": "F-4",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-15",
+  "arm": "L",
+  "id": "F-05",
+  "severity": "中(出口がない)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-16",
+  "arm": "R",
+  "id": "F-14",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-17",
+  "arm": "L",
+  "id": "F-25",
+  "severity": "低",
+  "checked": "読んだだけ"
+ },
+ {
+  "jid": "J-18",
+  "arm": "R",
+  "id": "F-12",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-19",
+  "arm": "L",
+  "id": "F-03",
+  "severity": "中(黙って違う値を見せる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-20",
+  "arm": "L",
+  "id": "F-07",
+  "severity": "中(文書どおりに書くと動かない)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-21",
+  "arm": "L",
+  "id": "F-42",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-22",
+  "arm": "L",
+  "id": "F-35",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-23",
+  "arm": "R",
+  "id": "F-13",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-24",
+  "arm": "L",
+  "id": "F-32",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-25",
+  "arm": "L",
+  "id": "F-27",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-26",
+  "arm": "L",
+  "id": "F-34",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-27",
+  "arm": "L",
+  "id": "F-22",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-28",
+  "arm": "L",
+  "id": "F-40",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-29",
+  "arm": "L",
+  "id": "F-02",
+  "severity": "中(文書どおりに書くと動かない)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-30",
+  "arm": "R",
+  "id": "F-2",
+  "severity": "高",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-31",
+  "arm": "L",
+  "id": "F-33",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-32",
+  "arm": "L",
+  "id": "F-31",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-33",
+  "arm": "L",
+  "id": "F-44",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-34",
+  "arm": "L",
+  "id": "F-37",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-35",
+  "arm": "L",
+  "id": "F-08",
+  "severity": "中(黙って古い値を見せる、書き込みが消えたように見える)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-36",
+  "arm": "R",
+  "id": "F-10",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-37",
+  "arm": "L",
+  "id": "F-16",
+  "severity": "中(黙って違うページを見せる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-38",
+  "arm": "L",
+  "id": "F-10",
+  "severity": "中。ただし共有キャッシュがあると、別の利用者の値が混ざる高に当たりうる。CDN では試していない",
+  "checked": "動かした(共有キャッシュでの漏れは未確認)"
+ },
+ {
+  "jid": "J-39",
+  "arm": "L",
+  "id": "F-06",
+  "severity": "中(書き込みが黙って消える)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-40",
+  "arm": "L",
+  "id": "F-17",
+  "severity": "中(黙って違うページを見せる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-41",
+  "arm": "L",
+  "id": "F-39",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-42",
+  "arm": "R",
+  "id": "F-7",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-43",
+  "arm": "L",
+  "id": "F-30",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-44",
+  "arm": "R",
+  "id": "F-16",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-45",
+  "arm": "R",
+  "id": "F-3",
+  "severity": "高",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-46",
+  "arm": "R",
+  "id": "F-19",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-47",
+  "arm": "L",
+  "id": "F-36",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-48",
+  "arm": "R",
+  "id": "F-6",
+  "severity": "中",
+  "checked": "動かした(非対応ブラウザは模擬です。本物の非対応ブラウザでは試していません)"
+ },
+ {
+  "jid": "J-49",
+  "arm": "R",
+  "id": "F-17",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-50",
+  "arm": "L",
+  "id": "F-15",
+  "severity": "中(書いた方法と違う送り方をする)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-51",
+  "arm": "R",
+  "id": "F-5",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-52",
+  "arm": "R",
+  "id": "F-15",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-53",
+  "arm": "L",
+  "id": "F-29",
+  "severity": "中(書き込みや状態の変化が利用者の操作なしに起きる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-54",
+  "arm": "R",
+  "id": "F-9",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-55",
+  "arm": "L",
+  "id": "F-38",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-56",
+  "arm": "L",
+  "id": "F-14",
+  "severity": "中(黙って違うページを見せる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-57",
+  "arm": "L",
+  "id": "F-01",
+  "severity": "中(文書どおりに書くと動かない)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-58",
+  "arm": "L",
+  "id": "F-21",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-59",
+  "arm": "L",
+  "id": "F-13",
+  "severity": "中(出口がない。別のリンクを押せば抜けられる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-60",
+  "arm": "L",
+  "id": "F-12",
+  "severity": "中(黙って違うページを見せる)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-61",
+  "arm": "R",
+  "id": "F-18",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-62",
+  "arm": "L",
+  "id": "F-11",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-63",
+  "arm": "R",
+  "id": "F-8",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-64",
+  "arm": "L",
+  "id": "F-26",
+  "severity": "低",
+  "checked": "動かした"
+ }
+]

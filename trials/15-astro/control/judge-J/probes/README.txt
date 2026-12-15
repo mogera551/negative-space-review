@@ -1,0 +1,11 @@
+probes の中身
+- app-src/: 確かめに使ったアプリ(/home/user/arms/J/app の src と astro.config.mjs の写し)。PROBE_DRIVER(lru2, lru, fs, hang, noset, env)と PROBE_PREFIX で設定を切り替えてビルドする。
+- server.sh: 本番ビルド(@astrojs/node standalone)を 127.0.0.1:4321 で起動する。cfg-run.sh: 環境変数つきでビルドして起動する。
+- lib.cjs: Playwright(Chromium 158 headless)の共通処理。
+- p-*.cjs / p-*.sh: 確かめのコード。out-*.txt: その出力。
+  - p-forms.cjs / p-forms2.cjs / p-forms3.cjs: J-09 J-14 J-16 J-27 J-37 J-42 J-50 J-56 J-58(J-27 と J-37 は p-forms3 の結果を採用。p-forms と p-forms2 の J-27/J-37 は途中の版)
+  - p-vt1..5.cjs: J-03 J-59 J-11 J-40 J-13 J-34 J-18 J-23 J-29 J-46 J-47 J-22 J-24 J-26 J-44 J-52 J-51 J-57 J-62 J-06 J-48
+  - p-anim.cjs(+out-anim.html): J-12 J-41。p-names.cjs: J-28 J-31。p-bfcache.cjs: J-17(復元が起きず確かめられなかった)
+  - p-pf.cjs: J-08 J-32 J-36 J-43 J-53 J-61
+  - p-si.cjs / p-si2.cjs / p-si3.sh / p-len.cjs / p-prefix.cjs: J-02 J-04 J-07 J-10 J-19 J-21 J-25 J-30 J-33 J-38 J-49 J-60 J-63
+  - p-ss.cjs / p-ss2.cjs / p-lru2.cjs / p-multi.sh / p-hang.sh / p-noset.sh / out-env.txt / out-pre.txt: J-01 J-05 J-15 J-20 J-35 J-39 J-45 J-54 J-55 J-64

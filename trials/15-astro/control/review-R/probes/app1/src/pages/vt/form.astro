@@ -1,0 +1,35 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="Form">
+<h1 id="page">form</h1>
+<form id="f1" action="/vt/echo" method="post">
+  <input name="q" value="hello">
+  <button id="getUpper" formmethod="GET">GET (upper)</button>
+  <button id="getLower" formmethod="get">get (lower)</button>
+  <button id="plain">post</button>
+</form>
+<form id="f2" action="/vt/json" method="post">
+  <input name="q" value="json">
+  <button id="tojson">post to json</button>
+</form>
+<form id="f3" action="/vt/echo" method="post" enctype="application/x-www-form-urlencoded">
+  <input name="q" value="urlenc">
+  <button id="urlenc">urlenc</button>
+  <button id="mp" formenctype="multipart/form-data">multipart via formenctype</button>
+</form>
+<button id="navfd">navigate with formData only</button>
+<button id="navfd2">navigate with formData + sourceElement div</button>
+<div id="err"></div>
+<script>
+  import { navigate } from 'astro:transitions/client';
+  document.getElementById('navfd')!.addEventListener('click', () => {
+    const fd = new FormData(); fd.set('q', 'prog');
+    navigate('/vt/echo', { formData: fd }).catch((e) => { document.getElementById('err')!.textContent = 'REJECT:' + e; });
+  });
+  document.getElementById('navfd2')!.addEventListener('click', () => {
+    const fd = new FormData(); fd.set('q', 'prog2');
+    navigate('/vt/echo', { formData: fd, sourceElement: document.getElementById('err')! }).catch((e) => { document.getElementById('err')!.textContent = 'REJECT2:' + e; });
+  });
+</script>
+</Layout>

@@ -1,0 +1,4 @@
+---
+const ref = Astro.request.headers.get('referer');
+---
+<pre id="ref">{JSON.stringify({ ref, params: Astro.params, url: Astro.url.href })}</pre>

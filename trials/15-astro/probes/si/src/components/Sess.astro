@@ -1,0 +1,7 @@
+---
+const n = Astro.props.name;
+const list = (await Astro.session?.get('list')) ?? [];
+list.push(n);
+Astro.session?.set('list', list);
+---
+<p class="sess">{n} sid={Astro.session?.sessionID} list={JSON.stringify(list)}</p>

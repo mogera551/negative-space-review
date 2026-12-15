@@ -1,0 +1,11 @@
+---
+import Avatar from '../components/Avatar.astro';
+import Avatar2 from '../components/other/Avatar.astro';
+import Nested from '../components/Nested.astro';
+---
+<html><head><title>avatars</title></head><body>
+<Avatar server:defer />
+<Avatar2 server:defer />
+<Nested server:defer />
+<p>no fallback: <Avatar server:defer /></p>
+</body></html>

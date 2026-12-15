@@ -1,0 +1,5 @@
+---
+import Isl from '../components/Isl.astro';
+const big = 'x'.repeat(3000);
+---
+<html><body><div id="w"><Isl server:defer big={big}><span slot="fallback">fb</span></Isl></div></body></html>

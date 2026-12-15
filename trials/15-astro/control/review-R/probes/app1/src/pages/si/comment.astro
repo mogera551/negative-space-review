@@ -1,0 +1,11 @@
+---
+import Hello from '../../components/Hello.astro';
+---
+<html><head><title>comment</title></head><body>
+<div id="wrap"><Hello server:defer>
+  <div slot="fallback"><span id="fb1">FB-BEFORE</span><!-- a comment --><span id="fb2">FB-AFTER</span></div>
+</Hello></div>
+<div id="wrap2"><Hello server:defer>
+  <Fragment slot="fallback"><span id="fc1">FRAG-BEFORE</span><!-- c --><span id="fc2">FRAG-AFTER</span></Fragment>
+</Hello></div>
+</body></html>

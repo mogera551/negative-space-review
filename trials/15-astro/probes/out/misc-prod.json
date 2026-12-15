@@ -1,0 +1,24 @@
+{
+ "S-30 重なる prefix /blog/ 島": {
+  "islandUrl": "/blog/Avatar?e=6773B9EEFEF8691AE3F71293y",
+  "status": 200,
+  "body": "<!DOCTYPE html><p id=\"user\">USER PAGE /blog/Avatar</p>"
+ },
+ "S-30 重なる prefix /blog/ /blog/Avatar を直接": "200 <!DOCTYPE html><p id=\"user\">USER PAGE /blog/Avatar</p>",
+ "S-30 対照: 既定の prefix 島": {
+  "islandUrl": "/_server-islands/Avatar?e=A5327C30EF014E",
+  "status": 200,
+  "body": "<span id=\"isl\">island-avatar</span>"
+ },
+ "S-30 対照: 既定の prefix /blog/Avatar を直接": "200 <!DOCTYPE html><p id=\"user\">USER PAGE /blog/Avatar</p>",
+ "N-13 driver=lru": {
+  "sameProcess": "x"
+ },
+ "N-13 driver=default": {
+  "sameProcess": "x",
+  "otherProcess": "x"
+ },
+ "F-94 ビルド時 REDIS_HOST=build-host、実行時 REDIS_HOST=runtime-host": [
+  "ENV_IN_DRIVER public=build-host secret=runtime-secret"
+ ]
+}

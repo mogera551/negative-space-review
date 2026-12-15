@@ -1,0 +1,10 @@
+== J18 inline script rerun A->B->A x2 + back [1,1,1,["/vt/sa",1]]
+== J23 script types direct ["appjs","textjs","none"]
+== J23 script types via router ["textjs","none"]
+== J29 order direct ["first","second","async"]
+== J29 order via router ["second","async","first"]
+== J46 head script element identity {"count":1,"mark":null,"same":false,"order":["head"]}
+== J47 persisted scroll {"before":300,"after":300,"url":"http://127.0.0.1:4321/vt/ps2"}
+== J22 navigate() inside page-load loops [50,"/vt/loop2"]
+== J24 skipTransition in before-swap {"url":"http://127.0.0.1:4321/vt/b","h":"B","unh":["AbortError: Transition was skipped. skipTransition() called"],"errors":["pageerror: Transition was skipped. skipTransition() called"]}
+== J24 ctrl no skip {"url":"http://127.0.0.1:4321/vt/b","unh":[],"errors":[]}

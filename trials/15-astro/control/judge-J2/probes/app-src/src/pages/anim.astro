@@ -1,0 +1,11 @@
+---
+import L from '../layouts/L.astro';
+import { fade } from 'astro:transitions';
+const multi = { forwards: { old: [{name:'a1',duration:'1s'},{name:'a2'},{name:'a3',duration:'3s'}], new: {name:'n1'} }, backwards: { old: {name:'o'}, new: {name:'n'} } };
+---
+<L title="anim"><h1 id="h">anim</h1>
+<div id="z" transition:animate={fade({ duration: 0 })}>zero</div>
+<div id="m" transition:animate={multi}>multi</div>
+<div id="s" transition:animate="slide">slide</div>
+<a id="toanim2" href="/anim2">anim2</a>
+</L>

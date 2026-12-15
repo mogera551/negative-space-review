@@ -1,0 +1,17 @@
+---
+import L from '../layouts/L.astro';
+---
+<L title="forms"><h1 id="h">forms</h1>
+<form id="f-blank" action="/echo" method="post" target="_blank"><input name="v" value="1"><button id="b-blank">blank</button></form>
+<form id="f-fm" action="/echo" method="post"><input name="v" value="2"><button id="b-GET" formmethod="GET">GET</button><button id="b-get" formmethod="get">get</button></form>
+<form id="f-fa" action="/echo" method="get"><input name="v" value="3"><button id="b-fa" formaction="/echo">rel formaction</button><button id="b-faabs" formaction="http://127.0.0.1:4321/echo">abs formaction</button></form>
+<form id="f-json" action="/json" method="post"><input name="v" value="4"><button id="b-json">json</button></form>
+<form id="f-enc" action="/echo" method="post"><input name="v" value="5"><button id="b-enc" formenctype="application/x-www-form-urlencoded">urlenc</button></form>
+<form id="f-file" action="/echo" method="get"><input type="file" name="up" id="up"><button id="b-file">file</button></form>
+<dialog id="dlg" open><form method="post" action="/echo"><button id="b-dialog" formmethod="DIALOG">close</button></form></dialog>
+<div id="outside"></div>
+<script>
+import { navigate } from 'astro:transitions/client';
+(window as any).nav = navigate;
+</script>
+</L>

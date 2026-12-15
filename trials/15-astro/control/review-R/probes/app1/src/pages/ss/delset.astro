@@ -1,0 +1,10 @@
+---
+const s = Astro.session!;
+const mode = Astro.url.searchParams.get('mode');
+if (mode === 'init') { s.set('cart', ['old']); }
+else if (mode === 'delset') { s.delete('cart'); s.set('cart', ['new']); }
+else if (mode === 'destroyset') { s.destroy(); s.set('cart', ['afterdestroy']); }
+else if (mode === 'delsetdestroy') { s.delete('cart'); s.destroy(); s.set('cart', ['x']); }
+const cart = await s.get('cart');
+---
+<pre id="out">{JSON.stringify({ mode, cart, id: s.sessionID })}</pre>

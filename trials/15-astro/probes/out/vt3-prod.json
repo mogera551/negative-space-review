@@ -1,0 +1,520 @@
+{
+ "persist p1->p2": {
+  "paSame": true,
+  "paClass": "old",
+  "paDataV": "old",
+  "paText": "",
+  "inpValue": "typed",
+  "focus": "inp",
+  "boxScroll": 0,
+  "gone": false,
+  "innerSame": true,
+  "innerText": "in-old",
+  "mvSame": true,
+  "mvParent": "ARTICLE/sec2",
+  "mvText": "mv-old",
+  "anonSame": false,
+  "anonText": "anon-new",
+  "anonAttrOnP1": "astro-oe7u3mnj-1",
+  "anonAttrOnP2": "astro-dsukhjza-1",
+  "ppAttr": "<div id=\"pp\" data-astro-transition-persist-props>",
+  "bothAttr": "<div data-astro-transition-persist=\"a1\" data-astro-transition-scope=\"astro-hzxjjgt7-2\" id=\"both\">"
+ },
+ "F-12 focus not persisted": "BODY#",
+ "F-01 duplicate transition:name": {
+  "ready": "rejected:InvalidStateError:Transition was aborted because of invalid state. Snapshot capture failed",
+  "h": "b",
+  "url": "/b",
+  "errs": [
+   "console:Unexpected duplicate view-transition-name: dup"
+  ]
+ },
+ "scripts s1->s2->s1": {
+  "before": {
+   "inl": 1,
+   "rerun": 1,
+   "s1": 1
+  },
+  "mid": {
+   "inl": 1,
+   "rerun": 2,
+   "s1": 1,
+   "s2": 1,
+   "order": [
+    "second",
+    "async",
+    "first"
+   ],
+   "afterthrow": "before",
+   "events": [
+    "before-preparation /s1",
+    "after-preparation /s1",
+    "before-swap /s1",
+    "after-swap /s2",
+    "page-load /s2"
+   ]
+  },
+  "after": {
+   "inl": 1,
+   "rerun": 3,
+   "s1": 1,
+   "s2": 1
+  },
+  "errs": [
+   "pageerror:boom-inline",
+   "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "scripts order control: s2 loaded directly": [
+  "first",
+  "second",
+  "async"
+ ],
+ "F-39 no title no h1": [
+  "/announce"
+ ],
+ "F-40 blank title": [
+  "H1 text"
+ ],
+ "F-41 back announces": [
+  "Page a"
+ ],
+ "F-42 reduced motion events": [
+  "before-preparation /a",
+  "after-preparation /a",
+  "before-swap /a",
+  "after-swap /b",
+  "page-load /b"
+ ],
+ "F-49 html attribute removed": [
+  "lang",
+  "data-astro-transition"
+ ],
+ "F-37 two routers": {
+  "metas": 2,
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /tworouters",
+    "after-preparation /tworouters",
+    "before-swap /tworouters",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "errs": []
+ },
+ "F-38 router in body": {
+  "first": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "back": {
+   "url": "/bodyrouter",
+   "h": "bodyrouter",
+   "sameDoc": true,
+   "events": [
+    "page-load /b",
+    "before-preparation /b",
+    "after-preparation /b",
+    "before-swap /b",
+    "after-swap /bodyrouter",
+    "page-load /bodyrouter"
+   ],
+   "histLen": 4
+  },
+  "errs": []
+ },
+ "F-36 fallback none without VT API": {
+  "defaultAnimateWithoutVT": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  }
+ },
+ "S-08 fallback=\"fade\" (unknown) without VT API": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "ms": 12
+ },
+ "F-36b fallback=none without VT API": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": false,
+   "events": [
+    "page-load /b"
+   ],
+   "histLen": 3
+  }
+ },
+ "C-01 loader throws": {
+  "st": {
+   "url": "/a",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a"
+   ],
+   "histLen": 2
+  },
+  "nav2": "rejected:loader-boom",
+  "errs": [
+   "pageerror:loader-boom"
+  ]
+ },
+ "C-02 loader does not call original": {
+  "st": {
+   "url": "/b",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "errs": [],
+  "log": []
+ },
+ "C-02b loader builds newDocument": {
+  "st": {
+   "url": "/b",
+   "h": "made",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "log": []
+ },
+ "C-03 loader calls original twice": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "C-04 loader never resolves": {
+  "after5s": {
+   "url": "/a",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a"
+   ],
+   "histLen": 2
+  },
+  "thenNavigateC": {
+   "url": "/c",
+   "h": "c",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 3
+  }
+ },
+ "C-05 swap throws midway": {
+  "st": {
+   "url": "/a",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "page-load /a"
+   ],
+   "histLen": 2
+  },
+  "title": "Page b",
+  "errs": [
+   "console:[astro] Error swap-boom Error: swap-boom\n    at e.swap (eval at evaluate (:311:30), <anonymous>:1:182)\n    at T (http://127.0.0.1:47344/_astro/client.BVWwwTXF.js:1:5058)\n    at async Z (http://127.0.0",
+   "pageerror:swap-boom",
+   "pageerror:swap-boom",
+   "pageerror:swap-boom"
+  ]
+ },
+ "C-06 async swap": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "swappedAfterEventCount": 5
+ },
+ "N-02 swap noop": {
+  "h0": 2,
+  "st": {
+   "url": "/b",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  }
+ },
+ "C-07 custom swap without swapRootAttributes": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "dirAttr": null,
+  "errs": []
+ },
+ "C-08 custom swap without deselectScripts": {
+  "before": {
+   "inl": 1,
+   "s1": 1
+  },
+  "after": {
+   "inl": 2,
+   "s1": 2
+  }
+ },
+ "C-08 control: default swap": {
+  "before": {
+   "inl": 1,
+   "s1": 1
+  },
+  "after": {
+   "inl": 1,
+   "s1": 1
+  }
+ },
+ "C-09 restore fn twice / before body swap": {
+  "focus": "inp",
+  "errs": []
+ },
+ "C-10 navigate inside before-preparation": {
+  "st": {
+   "url": "/c",
+   "h": "c",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 3
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/c",
+    "purpose": "",
+    "ct": ""
+   }
+  ],
+  "errs": []
+ },
+ "C-11 navigate inside before-swap": {
+  "st": {
+   "url": "/c",
+   "h": "c",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "before-preparation /a",
+    "after-swap /b",
+    "page-load /b",
+    "after-preparation /b",
+    "before-swap /b",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 4
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/c",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ],
+  "errs": []
+ },
+ "C-12 after-swap listener throws": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "second": 1,
+  "errs": [
+   "pageerror:as-boom"
+  ]
+ },
+ "C-13 page-load listener throws": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "second": 1,
+  "errs": [
+   "pageerror:Cannot read properties of null (reading 'addEventListener')"
+  ]
+ },
+ "C-14 rerun script listeners accumulate": {
+  "rerunCount": 4
+ },
+ "W-08 page-load after script 404/throw": {
+  "events": [
+   "before-preparation /s1",
+   "after-preparation /s1",
+   "before-swap /s1",
+   "after-swap /s2",
+   "page-load /s2"
+  ],
+  "errs": [
+   "pageerror:boom-inline",
+   "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "W-09 skipTransition in before-swap": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3
+  },
+  "errs": [
+   "pageerror:Transition was skipped. skipTransition() called"
+  ]
+ },
+ "W-23 page-load navigate loop": {
+  "loops": 50,
+  "log": 51
+ },
+ "F-53 bfcache return page-load": {},
+ "slide duration on back (impl row)": {
+  "durs": []
+ }
+}

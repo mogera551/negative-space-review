@@ -1,0 +1,6 @@
+---
+import L from '../../layouts/L.astro';
+const code = Number(Astro.params.code);
+Astro.response.status = code;
+---
+<L title={`Status ${code}`}><h1 id="h">status {code}</h1></L>

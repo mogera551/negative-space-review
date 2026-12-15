@@ -1,0 +1,13 @@
+---
+import L from '../../layouts/L.astro';
+const req = Astro.request;
+let body = '';
+if (req.method === 'POST') {
+  if (Astro.url.searchParams.has('slow')) await new Promise((r) => setTimeout(r, 300));
+  body = await req.text();
+}
+globalThis.__echo = globalThis.__echo || [];
+const rec = { m: req.method, ct: (req.headers.get('content-type') || '').split(';')[0], body: body.slice(0, 200), q: Astro.url.search };
+globalThis.__echo.push(rec);
+---
+<L title="ECHO"><h1 id="h">ECHO</h1><pre id="rec">{JSON.stringify(rec)}</pre></L>

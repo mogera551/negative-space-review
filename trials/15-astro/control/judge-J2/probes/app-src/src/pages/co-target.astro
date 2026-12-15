@@ -1,0 +1,5 @@
+---
+import L from '../layouts/L.astro';
+import Counter from '../components/Counter.jsx';
+---
+<L title="co-target"><h1 id="h">co-target {Astro.request.method}</h1><Counter client:only="preact" label="co" /></L>

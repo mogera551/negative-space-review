@@ -1,0 +1,10 @@
+---
+import Props from '../components/Props.astro';
+const k = Astro.url.searchParams.get('k');
+---
+<html><head><title>onebig</title></head><body>
+{k === 'big' && <Props server:defer v={10n} />}
+{k === 'num' && <Props server:defer v={10} />}
+{k === 'map' && <Props server:defer v={new Map([['a', 1]])} />}
+{k === 'obj' && <Props server:defer v={{ a: 1 }} />}
+</body></html>

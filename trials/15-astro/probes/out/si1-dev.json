@@ -1,0 +1,190 @@
+{
+ "props types (GET)": {
+  "props": "{\"map\":{\"type\":\"[object Object]\",\"json\":\"{}\"},\"set\":{\"type\":\"[object Object]\",\"json\":\"{}\"},\"re\":{\"type\":\"[object Object]\",\"json\":\"{}\"},\"date\":{\"type\":\"[object String]\",\"json\":\"\\\"2024-01-02T03:04:05.000Z\\\"\"},\"url\":{\"type\":\"[object String]\",\"json\":\"\\\"https://example.com/x?y=1\\\"\"},\"u8\":{\"type\":\"[object Object]\",\"json\":\"{\\\"0\\\":1,\\\"1\\\":2,\\\"2\\\":3}\"},\"inf\":{\"type\":\"[object Null]\",\"json\":\"null\"},\"ninf\":{\"type\":\"[object Null]\",\"json\":\"null\"},\"nan\":{\"type\":\"[object Null]\",\"json\":\"null\"},\"negz\":{\"type\":\"[object Number]\",\"json\":\"0\"},\"bool\":{\"type\":\"[object Boolean]\",\"json\":\"true\"},\"nul\":{\"type\":\"[object Null]\",\"json\":\"null\"},\"f64\":{\"type\":\"[object Object]\",\"json\":\"{\\\"0\\\":1.5}\"},\"i32\":{\"type\":\"[object Object]\",\"json\":\"{\\\"0\\\":-1}\"}}",
+  "errs": [],
+  "log": [
+   {
+    "m": "GET",
+    "p": "/props-nobig",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Props?e=91B2DFCE8660A5B6DEE1BF54Vr2mkpTjGx8o99ubgquu1bcYKdZgfpM%3D&p=0A45DB4EF4A5106C06E48BF6puIxfoTchTmom3GCfa0xa9OKLdg4e8WPL3Zu%2BuIvdhwfjiUq3LAz7YnlnLePqlR%2FmWDB1%2Fj5Hw8AJlqkbQFPIXI5y0Q97NmBUfzpiaC4bZTtUIuxdgWQa%2Fx8xIdKOpmHwz4TsIiELKqGS4kLiiCCV1fdWzvTHlmUfeGT308kCgB1fcLICFt6jWe8G0wblpuCOHJ%2BpR3eqMzcYX7xrsWI%2FyfqtPLm5Q1VxMtmxoIxv1WI0q7rmaqXBaT%2BJCcxFROQzVWVSNit1hAYKh8rdM6G5Sul%2FanWMQhJWuCPq5X%2Flf%2FXoJihZPEwYAg%3D&s=",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "S-21 function prop": {
+  "status": 200,
+  "body": "<!DOCTYPE html><html><head><title>fn</title><script type=\"module\" src=\"/@vite/client\"></script><link rel=\"preload\" as=\"fetch\" href=\"/_server-islands/Props?e=37B723FA75BDD7B80748559DTX8ZVcR%2BaKmPtM0My",
+  "island": "200 <pre id=\"props\">{&quot;keep&quot;:{&quot;type&quot;:&quot;[object String]&quot;,&quot;json&quot;:&quot;\\&quot;yes\\&quot;&quot;}}</pre>"
+ },
+ "S-22 circular prop": {
+  "status": 500,
+  "body": "<title>TypeError</title><script type=\"module\" src=\"/@vite/client\"></script>"
+ },
+ "BigInt prop": {
+  "status": 500,
+  "body": "<title>TypeError</title><script type=\"module\" src=\"/@vite/client\"></script>"
+ },
+ "S-26 URL length boundary": "see si-pad",
+ "F-77 params/url/referer, S-29 same-named, F-81 nested, F-76 no fallback": {
+  "html": "[script]<span class=\"avatar\" data-which=\"components/Avatar\">A1 url=/_server-islands/Avatar params={\"name\":\"Avatar\"} ref=http://127.0.0.1:47351/avatars?user=7</span><span class=\"avatar\" data-which=\"other/Avatar\">A2</span><link rel=\"preload\" as=\"fetch\" href=\"/_server-islands/Avatar?e=865DA4CEF669F45EEA1494BFK4QWP8vFRN8QbqlhZ%2F8iU1xuK9rvNh4%3D&amp;p=&amp;s=\" crossorigin=\"anonymous\"><div id=\"nested\">outer [script]<span class=\"avatar\" data-which=\"components/Avatar\">A1 url=/_server-islands/Avatar params={\"name\":\"Avatar\"} ref=http://127.0.0.1:47351/avatars?user=7</span></div><p>no fallback: <span class=\"avatar\" data-which=\"components/Avatar\">A1 url=/_server-islands/Avatar params={\"name\":\"Avatar\"} ref=http://127.0.0.1:47351/avatars?user=7</span></p><vite-error-overlay dir=\"ltr\"></vite-error-overlay>",
+  "errs": [],
+  "log": [
+   {
+    "m": "GET",
+    "p": "/avatars?user=7",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Avatar?e=3872A2364F521798E50BC90DHQNxp538waXjX8AlVfo1Swmosb9P99o%3D&p=&s=",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Avatar2?e=7FC0D84D9200834462BFD699hI6%2FP%2ByjjpW1%2Br8kYRAicI2qEDBC5QU%3D&p=&s=",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Nested?e=1A0EC04C272DB1667C33E2ECaQarySNLLJyEm%2BEIBBPpj%2FmQPEMq86I%3D&p=&s=",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Avatar?e=8D1077178F277D41A18C33A3VsnVDvr%2F8xI1jPb6ejL0T%2FmRtQ3tplU%3D&p=&s=",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Avatar?e=865DA4CEF669F45EEA1494BFK4QWP8vFRN8QbqlhZ%2F8iU1xuK9rvNh4%3D&p=&s=",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-76 no fallback: initial html": "<!DOCTYPE html><html><head><title>avatars</title>[script][link][link][link][link]</head><body>[script]<!--[if astro]>server-island-start<![endif]-->[script]<!--[if astro]>server-island-start<![endif]-->[script]<!--[if astro]>server-island-start<![endif]-->[script]<p>no fallback: <!--[if astro]>server-island-start<![endif]-->[script]</p></body></html>",
+ "P-05 island throws": {
+  "st": {
+   "fb": true,
+   "body": "fallback"
+  },
+  "endpoint": "500 text/html <title>Error</title><script type=\"module\" src=\"/@vite/client\"></script>",
+  "errs": [
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "console:Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ]
+ },
+ "P-07/N-09 tampered and replayed props": {
+  "ok": "200 <span class=\"avatar\" data-which=\"components/Avatar\">A1 url=/_server-islands/Avat",
+  "tampered": "400 Bad request: Encrypted componentExport value is invalid.",
+  "replayOtherUser": 200
+ },
+ "W-17 island response hangs": {
+  "fbStill": true
+ },
+ "W-18 island request fails once (retry?)": {
+  "requests": 2,
+  "fbStill": false
+ },
+ "P-04 blocked by CSP-like abort": {
+  "fbStill": true,
+  "errs": []
+ },
+ "P-06 truncated island response": {
+  "html": "<h1 id=\"h\">routerisland</h1>[script]<span class=\"avatar\">trunc<b>bold</b></span><a id=\"toPlain\" href=\"/plain\">plain</a>"
+ },
+ "N-01 island on page reached by router": {
+  "html": "routerisland\nA1 url=/_server-islands/Avatar params={\"name\":\"Avatar\"} ref=http://127.0.0.1:47351/plainplain\nri",
+  "log": [
+   {
+    "m": "GET",
+    "p": "/plain",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/routerisland",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/_server-islands/Avatar?e=4F10EA3CF1D0C186A0FBB612Lo0X0o14jltVJ28xaYp75aL1XUFXNz0%3D&p=&s=",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "W-19 navigate away before island arrives": {
+  "h": "plain",
+  "slot": "",
+  "errs": []
+ },
+ "W-19b slow->plain->slow quickly (prod: fresh host ids)": {
+  "slot": "[script]<p class=\"slow\">slow done 2000</p>",
+  "count": 1
+ },
+ "F-80 cookie set in island": {
+  "cookies": [
+   "islandcookie=v1"
+  ]
+ },
+ "N-18 no JS": {
+  "fb": true
+ },
+ "N-11 two session islands, no cookie yet": {
+  "first": [
+   "one sid=f8dbf44f-ddbf-4773-87f7-d31ca4da5502 list=[\"one\"]",
+   "two sid=355a94c3-a972-4f11-9f27-8e4bfebbd160 list=[\"two\"]"
+  ],
+  "cookies": [
+   "astro-session=355a94c3-a972-4f11-9f27-8e4bfebbd160"
+  ],
+  "second": [
+   "one sid=355a94c3-a972-4f11-9f27-8e4bfebbd160 list=[\"two\",\"one\"]",
+   "two sid=355a94c3-a972-4f11-9f27-8e4bfebbd160 list=[\"two\",\"two\"]"
+  ]
+ },
+ "N-10 cache headers / Vary on personalized island": {
+  "sameUrlForAnyUser": true,
+  "cacheControl": "public, max-age=60",
+  "vary": "Origin",
+  "alice": "<p id=\"who\">hello alice</p>",
+  "bob": "<p id=\"who\">hello bob</p>"
+ },
+ "S-30 routePrefix vs user page": "see si2",
+ "prerendered page island": {
+  "html": "A1 url=/_server-islands/Avatar params={\"name\":\"Avatar\"} ref=http://127.0.0.1:47351/pre?user=9"
+ }
+}

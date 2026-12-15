@@ -1,0 +1,11 @@
+---
+import L from '../../layouts/L.astro';
+---
+<L title="LOOP"><h1 id="h">LOOP</h1>
+<script>
+import { navigate } from 'astro:transitions/client';
+document.addEventListener('astro:page-load', () => {
+  const w = window as any; w.loops = (w.loops || 0) + 1;
+  if (w.loops < 50) navigate(location.pathname === '/vt/loop' ? '/vt/loop2' : '/vt/loop');
+});
+</script></L>

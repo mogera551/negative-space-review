@@ -1,0 +1,1 @@
+export const GET = () => { (globalThis as any).__loggedOut = ((globalThis as any).__loggedOut ?? 0) + 1; return new Response('<html><head><meta name="astro-view-transitions-enabled" content="true"></head><body>logged out</body></html>', { headers: { 'content-type': 'text/html' } }); };

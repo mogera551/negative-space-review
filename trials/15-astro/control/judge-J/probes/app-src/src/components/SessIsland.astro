@@ -1,0 +1,6 @@
+---
+const { k } = Astro.props;
+await new Promise((r) => setTimeout(r, 50));
+Astro.session?.set(k, 'v-' + k);
+---
+<p class="si">{k} set; id={Astro.session?.sessionID}</p>

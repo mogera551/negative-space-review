@@ -1,0 +1,8 @@
+fade duration=300            "\n\tanimation-duration: 300ms;\n\tanimation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);\n\tanimation-fill-mode: both;\n\tanimation-name: astroFadeIn;"
+fade duration=0              "\n\tanimation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);\n\tanimation-fill-mode: both;\n\tanimation-name: astroFadeIn;"
+fade duration=-100           "\n\tanimation-duration: -100ms;\n\tanimation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);\n\tanimation-fill-mode: both;\n\tanimation-name: astroFadeIn;"
+fade duration=2147483653     "\n\tanimation-duration: 2147483653ms;\n\tanimation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);\n\tanimation-fill-mode: both;\n\tanimation-name: astroFadeIn;"
+fade duration=0.5s           "\n\tanimation-duration: 0.5s;\n\tanimation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);\n\tanimation-fill-mode: both;\n\tanimation-name: astroFadeIn;"
+fade duration=undefined      "\n\tanimation-duration: 180ms;\n\tanimation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);\n\tanimation-fill-mode: both;\n\tanimation-name: astroFadeIn;"
+slide duration=0 back.old    "\n\tanimation-name: astroFadeOut, astroSlideToRight;"
+toTimeValue(0)               "0ms"

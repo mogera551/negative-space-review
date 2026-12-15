@@ -1,0 +1,9 @@
+---
+import Types from '../../components/Types.astro';
+export const prerender = false;
+---
+<html><head><title>props</title></head><body>
+<Types server:defer map={new Map([['a', 1]])} set={new Set([1,2])} re={/ab+c/gi} date={new Date('2020-01-02T03:04:05Z')} url={new URL('https://example.com/x')} u8={new Uint8Array([1,2,3])} u16={new Uint16Array([1,2])} u32={new Uint32Array([7])} inf={Infinity} num={1} str="s" arr={[1,'x']} obj={{ a: { b: 1 } }}>
+  <p slot="fallback">loading</p>
+</Types>
+</body></html>

@@ -1,0 +1,811 @@
+{
+ "F-32 enctype text/plain": {
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "POST ct=multipart/form-data body=------WebKitFormBoundaryOBcyOcBIhSo5Qjq2\nContent-Disposition: form-data; name=\"x\"\n\n1\n------WebKitFormBoundaryOBcyOcBIhSo5Qjq2--\n",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "vqh7fyxj1e",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryOBcyOcBIhSo5Qjq2"
+   }
+  ]
+ },
+ "form urlencoded": {
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "POST ct=application/x-www-form-urlencoded body=x=1",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "lgolipwthff",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form",
+    "purpose": "",
+    "ct": "application/x-www-form-urlencoded;charset=UTF-8"
+   }
+  ]
+ },
+ "F-33 formmethod=post formaction": {
+  "st": {
+   "url": "/form?fa=1",
+   "h": "form",
+   "info": "POST ct=multipart/form-data body=------WebKitFormBoundaryJaQrNmqFlWXbn6Lx\nContent-Disposition: form-data; name=\"x\"\n\n1\n------WebKitFormBoundaryJaQrNmqFlWXbn6Lx--\n",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "1yd7kreh41e",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form?fa=1",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryJaQrNmqFlWXbn6Lx"
+   }
+  ]
+ },
+ "X formmethod=GET uppercase": {
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "POST ct=multipart/form-data body=------WebKitFormBoundaryA1kbkQ38YPVzwM77\nContent-Disposition: form-data; name=\"x\"\n\n1\n------WebKitFormBoundaryA1kbkQ38YPVzwM77--\n",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "55kx48x4us",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryA1kbkQ38YPVzwM77"
+   }
+  ],
+  "errs": [
+   "console:[vite] connecting...",
+   "console:[vite] connected."
+  ]
+ },
+ "X formmethod=GET uppercase (control: no router)": {
+  "url": "http://127.0.0.1:47343/form?x=1",
+  "log": [
+   {
+    "m": "GET",
+    "p": "/form?x=1",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-33 formenctype": {
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "POST ct=multipart/form-data body=------WebKitFormBoundaryfeo07w20gqobZDRK\nContent-Disposition: form-data; name=\"x\"\n\n1\n------WebKitFormBoundaryfeo07w20gqobZDRK--\n",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "mgy9g641ig",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryfeo07w20gqobZDRK"
+   }
+  ]
+ },
+ "F-34 form target=_blank": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "jzjuv0rpqq",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "pages": 1,
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-34 control: form target=_blank without JS": {
+  "url": "http://127.0.0.1:47343/form",
+  "pages": 2
+ },
+ "F-31 dialog form": {
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "GET ",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "4pzf89dh61f",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "open": false,
+  "log": []
+ },
+ "F-35 POST then back/forward": {
+  "afterPost": "POST ct=multipart/form-data body=------WebKitFormBoundaryAkNvDMiQAdpLSf0G\nContent-Disposition: form-data; name=\"x\"\n\n1\n------WebKitFormBoundaryAkNvDMiQAdpLSf0G--\n",
+  "afterBack": "/a undefined",
+  "afterFwd": "/form GET  sameDoc=true",
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryAkNvDMiQAdpLSf0G"
+   },
+   {
+    "m": "GET",
+    "p": "/a",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/form",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "W-13 double submit": {
+  "serverProcessed": 2,
+  "st": {
+   "url": "/slowpost",
+   "h": "slowpost",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /slowpost",
+    "before-preparation /slowpost",
+    "after-preparation /slowpost",
+    "before-swap /slowpost",
+    "after-swap /slowpost",
+    "page-load /slowpost"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "irbq798ony",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/zcount",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "POST",
+    "p": "/slowpost",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundarywBOgJASfDdU0lH9q"
+   },
+   {
+    "m": "POST",
+    "p": "/slowpost",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryHKkVggrBsjjuLqwp"
+   },
+   {
+    "m": "GET",
+    "p": "/zcount",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "P-03 POST processed, response lost": {
+  "postsProcessed": 1,
+  "url": "http://127.0.0.1:47343/form",
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "GET ",
+   "sameDoc": false,
+   "events": [
+    "page-load /form"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "paphaffsjr",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/zcount",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "POST",
+    "p": "/form",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundary6BHtLQhQDBjq0qi6"
+   },
+   {
+    "m": "GET",
+    "p": "/form",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/zcount",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "S-10 navigate javascript:": {
+  "xss": 1,
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "p00ss8xq2i9",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "S-11 navigate invalid URL": {
+  "r1": "rejected:TypeError",
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "kxg5jbcskwl",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "S-12 navigate cross-origin": {
+  "url": "http://localhost:47343/b"
+ },
+ "S-13 navigate relative": {
+  "rel": "/a?x=1",
+  "query": "/a?q=1",
+  "hash": "/a?q=1#zz",
+  "hashEvents": [
+   "after-swap /a",
+   "page-load /a"
+  ]
+ },
+ "tmp": "rejected:Illegal invocation",
+ "S-14 query + formData": {
+  "navResult": "rejected:Illegal invocation",
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "3d8njb292bl",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [],
+  "errs": [
+   "console:[vite] connecting...",
+   "console:[vite] connected."
+  ]
+ },
+ "S-14 control: formData with form sourceElement": {
+  "navResult": "ok",
+  "st": {
+   "url": "/form?q=1",
+   "h": "form",
+   "info": "POST ct=multipart/form-data body=------WebKitFormBoundaryvaLdAO25dUGLNfP8\nContent-Disposition: form-data; name=\"k\"\n\nv\n------WebKitFormBoundaryvaLdAO25dUGLNfP8--\n",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "upxs8p6i23",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "POST",
+    "p": "/form?q=1",
+    "purpose": "",
+    "ct": "multipart/form-data; boundary=----WebKitFormBoundaryvaLdAO25dUGLNfP8"
+   }
+  ]
+ },
+ "W-10 navigate resolves when": [
+  "after-swap",
+  "page-load",
+  "resolved"
+ ],
+ "W-11 navigate on failure (network)": "resolved",
+ "W-12 navigate twice same href": {
+  "h0": 2,
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "pbchsodmwjl",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-28 navigate on server": {
+  "p": "returned:undefined",
+  "out": 0
+ },
+ "F-56 navigate on page without router": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": false,
+   "events": [
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "wza37nnr2u",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "N-04 navigate with sourceElement data-astro-reload": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "gnksqj5dbg",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "F-57 state": {
+  "st": {
+   "mine": 42,
+   "index": 1,
+   "sequence": "l9a0fuyss2t",
+   "scrollX": 0,
+   "scrollY": 0
+  },
+  "getState": "undefined nav:n/a"
+ },
+ "F-58/V-20 info": {
+  "before-preparation": "same-ref",
+  "after-preparation": "undefined",
+  "before-swap": "same-ref",
+  "after-swap": "undefined",
+  "page-load": "undefined"
+ },
+ "F-59/F-60 sourceElement": [
+  "A#toB",
+  "undefined",
+  "undefined",
+  "BUTTON#s1"
+ ],
+ "F-55 preventDefault before-preparation": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": false,
+   "events": [
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "092zkgaqeh8s",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "V-01 rewrite to in before-preparation": {
+  "st": {
+   "url": "/c",
+   "h": "c",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "kdqfl86au3r",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/c",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "V-02 rewrite to in before-swap": {
+  "st": {
+   "url": "/c",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "k183cndts4j",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "V-03/V-04/V-08 direction": {
+  "swapDir": "sideways x",
+  "attrAtSwap": "sideways x",
+  "attrAfterSwap": "sideways x",
+  "attrLater": null
+ },
+ "V-06 formData on <a> navigation": {
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "7xi79kr90sp",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ],
+  "errs": [
+   "console:[vite] connecting...",
+   "console:[vite] connected.",
+   "pageerror:Illegal invocation",
+   "console:[astro] Prefetching http://127.0.0.1:47343/b with <link rel=\"prefetch\">"
+  ]
+ },
+ "V-07 formData=undefined on form POST": {
+  "st": {
+   "url": "/form",
+   "h": "form",
+   "info": "GET ",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /form",
+    "after-preparation /form",
+    "before-swap /form",
+    "after-swap /form",
+    "page-load /form"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "yx886oalqh",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/form",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "V-09 class on html before swap": {
+  "cls": "",
+  "dataX": null,
+  "lang": "en"
+ },
+ "V-19 user replaceState then back": {
+  "st": {
+   "url": "/a",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b",
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /a",
+    "page-load /a"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "mine": 1,
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "errs": [
+   "console:[vite] connecting...",
+   "console:[vite] connected.",
+   "console:[astro] Prefetching http://127.0.0.1:47343/b with <link rel=\"prefetch\">"
+  ]
+ },
+ "V-19 control: no user replaceState": {
+  "st": {
+   "url": "/a",
+   "h": "a",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /b",
+    "page-load /b",
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /a",
+    "page-load /a"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "7on866qha8",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "errs": [
+   "console:[vite] connecting...",
+   "console:[vite] connected.",
+   "console:[astro] Prefetching http://127.0.0.1:47343/b with <link rel=\"prefetch\">"
+  ]
+ },
+ "V-21 scrollTo in after-swap": {
+  "y": 777
+ },
+ "F-51 fragment other page": {
+  "st": {
+   "url": "/sectarget#sec",
+   "h": "sectarget",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /a",
+    "after-preparation /a",
+    "before-swap /a",
+    "after-swap /sectarget",
+    "page-load /sectarget"
+   ],
+   "histLen": 3,
+   "scrollY": 3126,
+   "state": {
+    "index": 1,
+    "sequence": "hz58epk7aak",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "secTop": 0
+ }
+}

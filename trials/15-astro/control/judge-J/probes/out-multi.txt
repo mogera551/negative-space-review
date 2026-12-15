@@ -1,0 +1,6 @@
+== J35 driver=lru cookie=astro-session=7cdda1f3-6358-4af3-b113-be1eeb91acbe
+  read on same process :4321 -> {"id":"7cdda1f3-6358-4af3-b113-be1eeb91acbe","entries":[["cart",["x"]]]}
+  read on other process :4322 -> {"id":"93e160b0-9197-4e3f-b0e5-bf602eafac6d","entries":[]}
+== J35 driver=fs cookie=astro-session=cc66eca9-1874-4801-815e-ab66f390ccd6
+  read on same process :4321 -> {"id":"cc66eca9-1874-4801-815e-ab66f390ccd6","entries":[["cart",["x"]]]}
+  read on other process :4322 -> {"id":"cc66eca9-1874-4801-815e-ab66f390ccd6","entries":[["cart",["x"]]]}

@@ -1,0 +1,5 @@
+---
+const ms = Number(Astro.props.ms ?? 2000);
+await new Promise(r => setTimeout(r, ms));
+---
+<p class="slow">slow done {ms}</p>

@@ -1,0 +1,8 @@
+---
+import Layout from '../../components/Layout.astro';
+import { slide, fade } from 'astro:transitions';
+---
+<Layout title="Slide">
+<main id="m1" transition:animate={slide({ duration: '2s' })}>slide 2s</main>
+<main id="m2" transition:animate={fade({ duration: '3s' })}>fade 3s</main>
+</Layout>

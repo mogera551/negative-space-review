@@ -1,0 +1,11 @@
+page for alice -> island url: /_server-islands/Personal?e=23E52596D529F788CDFB2B23UsfsRWgvhuf1fyXZvGC4qwNgruI6qNQ%3D&p=&s=
+page for bob -> island url: /_server-islands/Personal?e=906B8FB7B30B07D581123886MhGWXy0gVLn5X%2BgQJkxXFWNu4hyQJ9k%3D&p=&s=
+--- island response headers (alice):
+HTTP/1.1 200 OK
+cache-control: public, max-age=60
+content-type: text/html
+<p id="hello">hello alice</p>
+--- J33 replay the same encrypted URL with another user's cookie:
+<p id="hello">hello mallory</p> status=200
+--- J33 tampered p param:
+status=400

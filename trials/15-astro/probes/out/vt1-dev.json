@@ -1,0 +1,777 @@
+{
+ "F-16 ctrl-click": {
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "e3qb3jq2j7u",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "pages": 1,
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ]
+ },
+ "F-17 target=_blank": {
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "u53rve8h37j",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "pages": 2,
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ]
+ },
+ "F-18 download": {
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "5n6ejueuu05",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ]
+ },
+ "F-19 hash same page": {
+  "st": {
+   "url": "/links#sec",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 3,
+   "scrollY": 3222,
+   "state": {
+    "index": 1,
+    "sequence": "3dpf2fwxbp8",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": []
+ },
+ "F-20 same url": {
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /links",
+    "page-load /links"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "zhgvbx53y5",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "h0": 2,
+  "log": [
+   {
+    "m": "GET",
+    "p": "/links",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-21 svg a": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "4zovwmmjszd",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-15 area reload": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": false,
+   "events": [
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "f3pgijpuorn",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-15 button data-astro-reload in form": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "wdvyhglk6p",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-30 form data-astro-history=replace": {
+  "h0": 2,
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "21ktzz9vrik",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-22/F-23 dest without router": {
+  "st": {
+   "url": "/norouter",
+   "h": "norouter",
+   "sameDoc": false,
+   "events": [
+    "page-load /norouter"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": null
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/norouter",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/norouter",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-24 404": {
+  "st": {
+   "url": "/status/404",
+   "h": "status 404",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /status/404",
+    "page-load /status/404"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "6306pi5kqia",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/status/404",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-24 500": {
+  "st": {
+   "url": "/status/500",
+   "h": "status 500",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /status/500",
+    "page-load /status/500"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "kxidg4284ae",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/status/500",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-25 redirect": {
+  "st": {
+   "url": "/c",
+   "h": "c",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "m32zkr81o7f",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/redir?to=/c",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/c",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-27 cross-origin redirect": {
+  "st": {
+   "url": "/",
+   "sameDoc": false,
+   "histLen": 3,
+   "scrollY": 0,
+   "state": null
+  },
+  "url": "chrome-error://chromewebdata/",
+  "log": [
+   {
+    "m": "GET",
+    "p": "/redir?to=http://localhost:47399/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/redir?to=http://localhost:47399/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-26 pdf": {
+  "url": "http://127.0.0.1:47341/links",
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "8bo2zt782m",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/pdf",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/pdf",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/pdf",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ]
+ },
+ "N-16 javascript: link": {
+  "st": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "cb0daogbt65",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "ran": 1,
+  "log": []
+ },
+ "S-09 data-astro-history=Push": {
+  "h0": 2,
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "i5uj5pv168",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "replace link": {
+  "h0": 2,
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "ifg97npgls",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "F-51 fragment on other page": {
+  "st": {
+   "url": "/b#sec",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "777lpxdslif",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   }
+  ]
+ },
+ "F-50 scroll push/back": {
+  "afterPush": 0,
+  "afterBack": 1500,
+  "url": "/a",
+  "sameDoc": true
+ },
+ "W-01 network error": {
+  "n": 2,
+  "url": "http://127.0.0.1:47341/b",
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": false,
+   "events": [
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "cja941hdcm9",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "errs": [
+   "console:[astro] Initializing prefetch script",
+   "console:Failed to load resource: net::ERR_FAILED",
+   "console:[astro] Initializing prefetch script"
+  ]
+ },
+ "P-01 offline": {
+  "url": "chrome-error://chromewebdata/",
+  "st": {
+   "url": "/",
+   "sameDoc": false,
+   "histLen": 3,
+   "scrollY": 0,
+   "state": null
+  }
+ },
+ "W-02 hang": {
+  "after8s": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "my2lqaku2z",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "thenClickB": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "my2lqaku2z",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "W-03/W-05 click during slow fetch": {
+  "st": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "npni0m8837j",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "log": [
+   {
+    "m": "GET",
+    "p": "/slow?ms=1500&t=slowpage",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/slow?ms=1500&t=slowpage",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ],
+  "errs": [
+   "console:[astro] Initializing prefetch script",
+   "console:[astro] Prefetching http://127.0.0.1:47341/slow?ms=1500&t=slowpage with <link rel=\"prefetch\">"
+  ]
+ },
+ "P-02 server continues after abort": {
+  "log": [
+   {
+    "m": "GET",
+    "p": "/slow?ms=1500&t=slowpage",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/b",
+    "purpose": "",
+    "ct": ""
+   },
+   {
+    "m": "GET",
+    "p": "/slow?ms=1500&t=slowpage",
+    "purpose": "prefetch",
+    "ct": ""
+   }
+  ]
+ },
+ "W-04 back during slow fetch": {
+  "st": {
+   "url": "/c",
+   "h": "c",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /c",
+    "after-preparation /c",
+    "before-swap /c",
+    "after-swap /a",
+    "page-load /a",
+    "before-preparation /a",
+    "before-preparation /c",
+    "after-preparation /c",
+    "before-swap /c",
+    "after-swap /c",
+    "page-load /c"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "l7edk1dbzd",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "W-06 css 404": {
+  "st": {
+   "url": "/withcss?css=/missing.css",
+   "h": "withcss",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /withcss",
+    "page-load /withcss"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "n18uegh9uo8",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ },
+ "W-07 css never loads": {
+  "after8s": {
+   "url": "/links",
+   "h": "links",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links"
+   ],
+   "histLen": 2,
+   "scrollY": 0,
+   "state": {
+    "index": 0,
+    "sequence": "eciqvepxzzl",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  },
+  "thenClickB": {
+   "url": "/b",
+   "h": "b",
+   "sameDoc": true,
+   "events": [
+    "before-preparation /links",
+    "before-preparation /links",
+    "after-preparation /links",
+    "before-swap /links",
+    "after-swap /b",
+    "page-load /b"
+   ],
+   "histLen": 3,
+   "scrollY": 0,
+   "state": {
+    "index": 1,
+    "sequence": "eciqvepxzzl",
+    "scrollX": 0,
+    "scrollY": 0
+   }
+  }
+ }
+}

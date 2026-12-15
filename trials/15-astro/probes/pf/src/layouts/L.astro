@@ -1,0 +1,5 @@
+---
+import { ClientRouter } from 'astro:transitions';
+const { router = true } = Astro.props;
+---
+<html><head><title>pf</title>{router && <ClientRouter />}</head><body><slot /></body></html>

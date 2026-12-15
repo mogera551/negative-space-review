@@ -1,0 +1,3 @@
+== J05 lru max:2 session 1 {"id":"9831f24b-3d5c-4af7-9be8-9252cfbd9f20","entries":[]}
+== J05 lru max:2 session 2 {"id":"86459de0-b430-40c3-823d-71dfa9a28789","entries":[["cart",["s2"]]]}
+== J05 lru max:2 session 3 {"id":"4e1efd05-1195-4ec1-8e53-66c1af472476","entries":[["cart",["s3"]]]}

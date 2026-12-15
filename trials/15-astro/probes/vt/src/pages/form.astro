@@ -1,0 +1,21 @@
+---
+import L from '../layouts/L.astro';
+const g = globalThis as any; g.__posts ??= 0;
+let info = '';
+if (Astro.request.method === 'POST') {
+  g.__posts++;
+  const ct = Astro.request.headers.get('content-type') || '';
+  const body = await Astro.request.text();
+  info = `POST ct=${ct.split(';')[0]} body=${body.slice(0,200)}`;
+} else {
+  info = `GET ${Astro.url.search}`;
+}
+---
+<L title="Form"><h1 id="h">form</h1><pre id="info">{info}</pre><p id="posts">{g.__posts}</p>
+<form id="f1" method="post"><input name="x" value="1"><button id="s1">s</button></form>
+<form id="ftext" method="post" enctype="text/plain" action="/form"><input name="x" value="1"><button id="stext">s</button></form>
+<form id="furl" method="post" enctype="application/x-www-form-urlencoded" action="/form"><input name="x" value="1"><button id="surl">s</button></form>
+<form id="fget" method="get" action="/form"><input name="x" value="1"><button id="sget">s</button><button id="sgetpost" formmethod="post" formaction="/form?fa=1">p</button><button id="sGETupper" formmethod="GET" formaction="/form">g</button><button id="sgetlower" formmethod="get" formaction="/form">gl</button><button id="sfenc" formmethod="post" formenctype="application/x-www-form-urlencoded">e</button></form>
+<form id="ftarget" method="get" action="/b" target="_blank"><button id="starget">t</button></form>
+<dialog id="dlg" open><form id="fdialog" method="dialog"><button id="sdialog">d</button></form></dialog>
+</L>

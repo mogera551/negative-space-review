@@ -1,0 +1,2 @@
+B loaded directly {"base":[],"afterFocus":["http://127.0.0.1:4321/vt/b?from=pfb"],"afterDyn":["http://127.0.0.1:4321/vt/b?from=pfb","http://127.0.0.1:4321/vt/echo?dyn=1"]}
+B reached via ClientRouter {"base":[],"afterFocus":["http://127.0.0.1:4321/vt/b?from=pfb"],"afterDyn":["http://127.0.0.1:4321/vt/b?from=pfb"]}

@@ -1,0 +1,5 @@
+---
+import Slow from '../components/Slow.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+<html><head><title>slow</title><ClientRouter /></head><body><h1 id="h">slow page</h1><div id="slot"><Slow server:defer ms={2000}><p slot="fallback" id="fb">fallback</p></Slow></div><a id="toPlain" href="/plain">plain</a></body></html>

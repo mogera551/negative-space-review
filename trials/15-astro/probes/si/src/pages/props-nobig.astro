@@ -1,0 +1,10 @@
+---
+import Props from '../components/Props.astro';
+---
+<html><head><title>props</title></head><body>
+<Props server:defer
+  map={new Map([['a', 1]])} set={new Set([1, 2])} re={/ab+c/i} date={new Date('2024-01-02T03:04:05Z')}
+  url={new URL('https://example.com/x?y=1')} u8={new Uint8Array([1, 2, 3])} inf={Infinity}
+  ninf={-Infinity} nan={NaN} negz={-0} bool={true} nul={null} undef={undefined} f64={new Float64Array([1.5])} i32={new Int32Array([-1])}
+><p slot="fallback" id="fb">fallback</p></Props>
+</body></html>

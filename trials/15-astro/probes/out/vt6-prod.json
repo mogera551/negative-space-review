@@ -1,0 +1,17 @@
+{
+ "X-01 sgetlower": {
+  "url": "/form?x=1",
+  "info": "GET ?x=1",
+  "log": [
+   "GET /form?x=1"
+  ]
+ },
+ "X-01 sGETupper": {
+  "url": "/form",
+  "info": "POST ct=multipart/form-data body=------W",
+  "log": [
+   "POST /form"
+  ]
+ },
+ "W-07 control: stylesheet that loads": "/withcss?css=/ok.css withcss"
+}

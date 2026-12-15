@@ -1,0 +1,10 @@
+---
+import L from '../layouts/L.astro';
+let body = '';
+if (Astro.request.method === 'POST') {
+  const ct = Astro.request.headers.get('content-type') || '';
+  body = ct + ' | ' + (await Astro.request.text()).slice(0, 300);
+}
+---
+<L title="echo"><h1 id="h">echo</h1>
+<pre id="m">{Astro.request.method}</pre><pre id="q">{Astro.url.search}</pre><pre id="b">{body}</pre></L>

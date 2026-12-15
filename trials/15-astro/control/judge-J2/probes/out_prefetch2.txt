@@ -1,0 +1,8 @@
+=== K-12 focus initial page (control)
+before focus=[] after focus=["http://127.0.0.1:4321/z3"]
+REQ GET /pf2 [document]
+REQ GET /z3 [other] purpose=prefetch
+=== K-12 focus after ClientRouter navigation
+before focus=[] after focus=[]
+REQ GET /pf1 [document]
+REQ GET /pf2 [fetch]

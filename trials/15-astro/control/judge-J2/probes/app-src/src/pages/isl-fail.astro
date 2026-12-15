@@ -1,0 +1,9 @@
+---
+import Thrower from '../components/Thrower.astro';
+import Redir from '../components/Redir.astro';
+import Guarded from '../components/Guarded.astro';
+---
+<html><head><title>fail</title></head><body>
+<div id="w1"><Thrower server:defer><span slot="fallback">LOADING-T</span></Thrower></div>
+<div id="w2"><Redir server:defer><span slot="fallback">LOADING-R</span></Redir></div>
+</body></html>

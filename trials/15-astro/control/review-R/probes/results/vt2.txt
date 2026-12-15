@@ -1,0 +1,9 @@
+persist-quote url /vt/p1 h1 P1 title P2 same doc true
+persist-quote errors ["console:[astro] SyntaxError Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector. SyntaxError: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.","SyntaxError: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.","SyntaxError: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.","SyntaxError: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector."]
+404 url /vt/does-not-exist same doc false title 404: Not Found
+404 errors ["console:Failed to load resource: the server responded with a status of 404 (Not Found)","console:Failed to load resource: the server responded with a status of 404 (Not Found)"]
+loader-throws url /vt/l1 h1 L1 same doc true
+loader-throws then next nav (to /vt/b) url /vt/b
+loader-throws errors ["Error: loader failed"]
+head-script after nav [["/_astro/ClientRouter.astro_astro_type_sc","new element"],["/_astro/page.BXEWMBsi.js","new element"]]
+head-script errors []

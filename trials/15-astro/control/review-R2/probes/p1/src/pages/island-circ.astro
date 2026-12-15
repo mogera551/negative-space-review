@@ -1,0 +1,5 @@
+---
+import Isl from '../components/Isl.astro';
+const o: any = { a: 1 }; o.self = o;
+---
+<html><body><h1>circ</h1><Isl server:defer o={o} /></body></html>

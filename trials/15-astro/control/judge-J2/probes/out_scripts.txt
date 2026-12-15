@@ -1,0 +1,86 @@
+order: ["ext1","ext2","inline3"]
+=== K-09 direct load order
+{"url":"/so","h":"so","title":"so","body":"so"}
+REQ GET /so [document]
+REQ GET /slow.js?d=800&t=ext1 [script]
+REQ GET /slow.js?d=0&t=ext2 [script]
+order: ["inline3","ext2","ext1"]
+=== K-09 via ClientRouter
+{"url":"/so","h":"so","title":"so","body":"so\nso"}
+REQ GET /b [document]
+REQ GET /so [fetch]
+REQ GET /slow.js?d=800&t=ext1 [script]
+REQ GET /slow.js?d=0&t=ext2 [script]
+s1count=1
+=== K-10 inline script s1->s2->s1
+{"url":"/s1","h":"s1","title":"s1","body":"s1\ns2\ns1"}
+REQ GET /s1 [document]
+REQ GET /s2 [fetch]
+REQ GET /s1 [fetch]
+same element=false mark=undefined hs=1 count=1
+=== K-15 head script identity
+{"url":"/hs2","h":"hs2","title":"hs2","body":"hs2\nhs2"}
+REQ GET /hs1 [document]
+REQ GET /hs2 [fetch]
+ran: ["text/javascript","application/javascript","text/ecmascript","TEXT/JAVASCRIPT"]
+=== K-47 direct
+{"url":"/types","h":"types","title":"types","body":"types"}
+REQ GET /types [document]
+ran: ["text/javascript"]
+=== K-47 via ClientRouter
+{"url":"/types","h":"types","title":"types","body":"types\ntypes"}
+REQ GET /b [document]
+REQ GET /types [fetch]
+unhandled: ["InvalidStateError: Transition was aborted because of invalid state. Snapshot capture failed"]
+=== K-42 duplicate transition:name
+{"url":"/dup2","h":"dup2","title":"dup2","body":"dup2\nx\ndup1\ndup2"}
+REQ GET /dup1 [document]
+REQ GET /dup2 [fetch]
+CONSOLE error Unexpected duplicate view-transition-name: same
+PAGEERROR Transition was aborted because of invalid state. Snapshot capture failed
+unhandled: undefined
+=== K-42 control: unique names (dup2->dup1 reversed has dup on target)
+{"url":"/b","h":"B","title":"B","body":"B\nto ato c\nB"}
+REQ GET /dup2 [document]
+REQ GET /b [fetch]
+=== K-43 persist name with quote
+{"url":"/q1","h":"q1","title":"q2","body":"q1\npersisted\nq2\nq2"}
+REQ GET /q1 [document]
+REQ GET /q2 [fetch]
+CONSOLE log [astro] SyntaxError Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist="say "hi""]' is not a valid selector. SyntaxError: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist="say "hi""]' is not a valid selector.
+    at c (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:1206)
+    at g (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:3263)
+    at x.swap (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:4416)
+    at w (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:5002)
+    at async X (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:9154)
+    at async http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:11405
+PAGEERROR Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist="say "hi""]' is not a valid selector.
+PAGEERROR Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist="say "hi""]' is not a valid selector.
+PAGEERROR Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist="say "hi""]' is not a valid selector.
+REQ GET /q2 [other] purpose=prefetch
+label=P2 count=0
+=== K-31 persist island props change p1->p2
+{"url":"/p2","h":"p2","title":"p2","body":"p2\nP2 inc 0\np1p2p3pp\np2"}
+REQ GET /p1 [document]
+REQ GET /p2 [fetch]
+label=P1 count=2
+=== K-31 control same props p1->p3
+{"url":"/p3","h":"p3","title":"p3","body":"p3\nP1 inc 2\np1p2p3pp\np3"}
+REQ GET /p1 [document]
+REQ GET /p3 [fetch]
+label=PP0 count=2
+=== K-31 control persist-props pp0->pp
+{"url":"/pp","h":"pp","title":"pp","body":"pp\nPP0 inc 2\npp"}
+REQ GET /pp0 [document]
+REQ GET /pp [fetch]
+anims: ["::view-transition-group(root) -ua-view-transition-group-anim-root 250","::view-transition-new(root) -ua-view-transition-fade-in 250","::view-transition-new(root) -ua-mix-blend-mode-plus-lighter 250","::view-transition-old(root) -ua-view-transition-fade-out 250","::view-transition-old(root) -ua-mix-blend-mode-plus-lighter 250","::view-transition-old(astro-vmzlolkh-1) -ua-view-transition-fade-out 250","::view-transition-old(astro-becq4nwv-2) -ua-view-transition-fade-out 250","::view-transition-old(astro-jqdh6v5e-3) -ua-view-transition-fade-out 250","::view-transition-new(astro-f2xy37uw-1) astroFadeIn 250"]
+=== K-13 fade duration 0: computed durations during native transition
+{"url":"/anim2","h":"anim2","title":"anim2","body":"anim2\nzero2\nanim2"}
+REQ GET /anim [document]
+REQ GET /anim2 [fetch]
+fb: ["old:astroFadeOut 0|astroFadeOut 90|astroSlideToLeft 220","old:astroFadeOut 0","new:astroFadeIn 0"]
+=== K-13 fade duration 0 in fallback=animate (no VT API)
+{"url":"/anim2","h":"anim2","title":"anim2","body":"anim2\nzero2\nanim2"}
+REQ GET /anim [document]
+REQ GET /anim2 [fetch]
+REQ GET /anim2 [other] purpose=prefetch

@@ -1,0 +1,56 @@
+=== K-01a navigate(href,{formData}) no sourceElement
+{"url":"/forms","h":"forms","marker":1,"pages":1}
+REQ GET /forms [document]
+navigate result: rejected: Illegal invocation
+=== K-01b navigate with sourceElement outside form
+{"url":"/forms","h":"forms","marker":1,"pages":1}
+REQ GET /forms [document]
+navigate result: rejected: Illegal invocation
+=== K-01c control: navigate with sourceElement=form
+{"url":"/echo","h":"echo","m":"POST","b":"multipart/form-data; boundary=----WebKitFormBoundaryTFuQKr8C6Aq271Km | ------WebKitFormBoundaryTFuQKr8C6Aq271Km\nContent-Disposition: form-data; name=\"k\"\n\nv\n------WebKitFormBoundaryTFuQKr8C6Aq271Km--\n","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ POST /echo [fetch]
+navigate result: resolved
+=== K-03 form target=_blank
+{"url":"/echo","h":"echo","m":"POST","b":"multipart/form-data; boundary=----WebKitFormBoundaryBDQqAPORF1cADXZw | ------WebKitFormBoundaryBDQqAPORF1cADXZw\nContent-Disposition: form-data; name=\"v\"\n\n1\n------WebKitFormBoundaryBDQqAPORF1cADXZw--\n","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ POST /echo [fetch]
+=== K-04a formmethod=GET (upper)
+{"url":"/echo","h":"echo","m":"POST","b":"multipart/form-data; boundary=----WebKitFormBoundaryxYFaQot4fyZJGUgh | ------WebKitFormBoundaryxYFaQot4fyZJGUgh\nContent-Disposition: form-data; name=\"v\"\n\n2\n------WebKitFormBoundaryxYFaQot4fyZJGUgh--\n","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ POST /echo [fetch]
+=== K-04b formmethod=get (lower, control)
+{"url":"/echo?v=2","h":"echo","m":"GET","b":"","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ GET /echo?v=2 [fetch]
+=== K-04c formmethod=DIALOG
+{"url":"/echo","h":"echo","m":"POST","b":"multipart/form-data; boundary=----WebKitFormBoundaryE3Vrs5ARR7MK1Vn9 | ------WebKitFormBoundaryE3Vrs5ARR7MK1Vn9--\n","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ POST /echo [fetch]
+dialog open=undefined
+=== K-05a GET form relative formaction
+{"url":"/echo?v=3","h":"echo","m":"GET","b":"","marker":null,"pages":1}
+REQ GET /forms [document]
+PAGEERROR Failed to construct 'URL': Invalid URL
+REQ GET /echo?v=3 [document]
+=== K-05b GET form absolute formaction (control)
+{"url":"/echo?v=3","h":"echo","m":"GET","b":"","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ GET /echo?v=3 [fetch]
+=== K-06 POST form -> JSON response
+{"url":"/json","marker":null,"pages":1}
+REQ GET /forms [document]
+REQ POST /json [fetch]
+REQ GET /json [document]
+=== K-06b POST form, before-preparation preventDefault
+{"url":"/echo","h":"echo","m":"GET","b":"","marker":null,"pages":1}
+REQ GET /forms [document]
+REQ GET /echo [document]
+=== K-18a formenctype urlencoded on button
+{"url":"/echo","h":"echo","m":"POST","b":"multipart/form-data; boundary=----WebKitFormBoundaryutBnCB5rAoRbsJ4t | ------WebKitFormBoundaryutBnCB5rAoRbsJ4t\nContent-Disposition: form-data; name=\"v\"\n\n5\n------WebKitFormBoundaryutBnCB5rAoRbsJ4t--\n","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ POST /echo [fetch]
+=== K-18b GET form with file
+{"url":"/echo?up=%5Bobject+File%5D","h":"echo","m":"GET","b":"","marker":1,"pages":1}
+REQ GET /forms [document]
+REQ GET /echo?up=%5Bobject+File%5D [fetch]

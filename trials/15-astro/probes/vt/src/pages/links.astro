@@ -1,0 +1,30 @@
+---
+import L from '../layouts/L.astro';
+---
+<L title="links">
+<h1 id="h">links</h1>
+<a id="hash" href="#sec">hash</a>
+<a id="same" href="/links">same</a>
+<a id="tblank" href="/b" target="_blank">blank</a>
+<a id="dl" href="/b" download>dl</a>
+<a id="js" href="javascript:window.__jsran=1">js</a>
+<a id="reload" href="/b" data-astro-reload>reload</a>
+<a id="rep" href="/b" data-astro-history="replace">rep</a>
+<a id="push" href="/b" data-astro-history="Push">Push</a>
+<a id="nr" href="/norouter">norouter</a>
+<a id="s404" href="/status/404">404</a>
+<a id="s500" href="/status/500">500</a>
+<a id="redir" href="/redir?to=/c">redir</a>
+<a id="redirx" href="/redir?to=http://localhost:47399/b">redirx</a>
+<a id="pdf" href="/pdf">pdf</a>
+<a id="slow" href="/slow?ms=1500&t=slowpage">slow</a>
+<a id="hang" href="/hang">hang</a>
+<a id="b2" href="/b#sec">b#sec</a>
+<svg width="100" height="30"><a id="svga" href="/b"><text x="0" y="20">svg</text></a></svg>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" usemap="#m" width="50" height="50" id="img"><map name="m"><area id="area" shape="rect" coords="0,0,50,50" href="/b" data-astro-reload></map>
+<form id="freload" action="/b" method="get"><button id="breload" data-astro-reload>r</button></form>
+<form id="fhist" action="/b" method="get" data-astro-history="replace"><button id="bhist">h</button></form>
+<div style="height:3000px"></div>
+<h2 id="sec">sec</h2>
+<div style="height:3000px"></div>
+</L>

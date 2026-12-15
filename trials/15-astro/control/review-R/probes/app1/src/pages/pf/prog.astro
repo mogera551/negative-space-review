@@ -1,0 +1,8 @@
+<html><head><title>prog</title></head><body>
+<a id="hov" href="/vt/b?h=1" data-astro-prefetch>hover link</a>
+<a id="vp" href="/vt/b?v=1" data-astro-prefetch="viewport">viewport link</a>
+<script>
+  import { prefetch } from 'astro:prefetch';
+  (window as any).__prefetch = prefetch;
+</script>
+</body></html>

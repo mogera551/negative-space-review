@@ -1,0 +1,6 @@
+---
+import Isl from '../components/Isl.astro';
+---
+<html><body>
+<Isl server:defer m={new Map([['a',1]])} s={new Set([1])} d={new Date(0)} r={/x/g} u={new URL('http://e.com/')} t={new Uint8Array([1,2])} inf={Infinity} />
+</body></html>

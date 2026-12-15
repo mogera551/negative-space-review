@@ -1,0 +1,29 @@
+=== K-30 link -> page with client:only
+server hits: {"GET /co-target":3}
+REQ GET /co-from [document]
+CONSOLE debug [astro] Initializing prefetch script
+CONSOLE debug [vite] connecting...
+CONSOLE debug [vite] connected.
+REQ GET /co-from [document]
+CONSOLE debug [astro] Initializing prefetch script
+CONSOLE debug [vite] connecting...
+CONSOLE debug [vite] connected.
+REQ GET /co-target [fetch]
+REQ GET /co-target [document]
+CONSOLE debug [astro] Prefetching http://127.0.0.1:4322/co-target with <link rel="prefetch">
+REQ GET /co-target [other] purpose=prefetch
+=== K-30 POST form -> page with client:only
+server hits: {"POST /co-target":1,"GET /co-target":1}
+REQ GET /co-from [document]
+CONSOLE debug [astro] Initializing prefetch script
+CONSOLE debug [vite] connecting...
+CONSOLE debug [vite] connected.
+REQ POST /co-target [fetch]
+REQ GET /co-target [document]
+=== K-30 control link -> page without client:only
+server hits: {"GET /co-plain":1}
+REQ GET /co-from [document]
+CONSOLE debug [astro] Initializing prefetch script
+CONSOLE debug [vite] connecting...
+CONSOLE debug [vite] connected.
+REQ GET /co-plain [fetch]

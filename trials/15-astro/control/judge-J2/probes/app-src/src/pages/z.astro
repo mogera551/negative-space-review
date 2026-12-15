@@ -1,0 +1,5 @@
+---
+import L from '../layouts/L.astro';
+if ('z' === 'cached') Astro.response.headers.set('Cache-Control', 'max-age=60');
+---
+<L title="z"><h1 id="h">z</h1></L>

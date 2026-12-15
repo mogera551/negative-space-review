@@ -1,0 +1,8 @@
+---
+export const prerender = true;
+let info;
+try {
+  info = { type: typeof Astro.session, get: Astro.session ? String(await Astro.session.get('x')) : 'n/a' };
+} catch (e) { info = { err: String(e) }; }
+---
+<html><body><pre id="pre">{JSON.stringify(info)}</pre></body></html>

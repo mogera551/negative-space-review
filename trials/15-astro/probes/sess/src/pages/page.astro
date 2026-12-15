@@ -1,0 +1,5 @@
+---
+const v = await Astro.session?.get('fromMw');
+const typ = typeof Astro.session;
+---
+<p id="v">{String(v)} {typ}</p>

@@ -1,0 +1,8 @@
+---
+import Hello from '../../components/Hello.astro';
+---
+<html><head><title>comment2</title></head><body>
+<div id="wrap3"><Hello server:defer>
+  <Fragment slot="fallback" set:html={'<span id="fd1">FALLBACK-BEFORE</span><!-- marker --><span id="fd2">FALLBACK-AFTER</span>'} />
+</Hello></div>
+</body></html>

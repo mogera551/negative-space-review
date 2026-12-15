@@ -1,0 +1,5 @@
+---
+import Types from '../../components/Types.astro';
+const n = +(Astro.url.searchParams.get('n') || 100);
+---
+<html><body><h1>LEN</h1><Types server:defer pad={'x'.repeat(n)} /></body></html>

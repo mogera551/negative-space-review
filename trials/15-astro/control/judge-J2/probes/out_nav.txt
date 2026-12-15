@@ -1,0 +1,93 @@
+=== K-02 fallback=none, no VT API, navigate()
+{"url":"/nonea","h":"nonea","title":"nonea","marker":1}
+REQ GET /nonea [document]
+supports=false
+rejected: Cannot read properties of undefined (reading 'pathname')
+=== K-02 control: link click under same conditions
+{"url":"/b","h":"B","title":"B","marker":null}
+REQ GET /nonea [document]
+REQ GET /b [document]
+h dataset after: replaced
+=== K-07 click href="#"
+{"url":"/a","h":"A","title":"A","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /a [fetch]
+h dataset after: replaced
+=== K-08 click svg <a> without href
+{"url":"/a","h":"A","title":"A","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /a [fetch]
+history.state={"0":"h","1":"e","2":"l","3":"l","4":"o","index":1,"sequence":"89pyj9squ86","scrollX":0,"scrollY":0} getState=undefined nav.getState=undefined
+=== K-11 navigate state
+{"url":"/b","h":"B","title":"B","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /forms [document]
+REQ GET /b [fetch]
+history.state={"index":1,"foo":1,"sequence":"avgroa0qmh","scrollX":0,"scrollY":0}
+=== K-11b navigate state with index key
+{"url":"/b","h":"B","title":"B","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /forms [document]
+REQ GET /b [fetch]
+dir: custom from=http://x/ attr=forward
+=== K-16 before-swap direction write
+{"url":"/b","h":"B","title":"B","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /b [fetch]
+=== K-17 same-page hash link
+{"url":"/a#x","h":"A","title":"A","marker":1}
+REQ GET /a [document]
+=== K-33 loader replaced without newDocument
+{"url":"/b","h":"A","title":"","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+=== K-33b loader throws
+{"url":"/a","h":"A","title":"A","marker":1,"ev":["before-preparation"]}
+REQ GET /a [document]
+PAGEERROR loader boom
+REQ GET /b [other] purpose=prefetch
+seen: ["after-swap sees A","page-load sees A","swapped:B"]
+=== K-34 async swap
+{"url":"/b","h":"B","title":"B","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /b [fetch]
+server hits: {"GET /plain":2}
+=== K-40 link to page without ClientRouter
+{"url":"/plain","h":"plain","title":"plain","marker":null}
+REQ GET /a [document]
+REQ GET /plain [fetch]
+REQ GET /plain [document]
+server hits: {"GET /plain":1}
+=== K-40 control: data-astro-reload-free plain->plain? (direct goto count)
+{"url":"/plain","h":"plain","title":"plain","marker":null}
+REQ GET /a [document]
+REQ GET /plain [document]
+state after push: {"index":null,"sequence":"nj50q7h6z5f","scrollX":0,"scrollY":0}
+navs: ["traverse:back -> /b","traverse:back -> /b?modal=1","push:forward -> /c","traverse:back -> /b?modal=1","traverse:back -> /c"]
+=== K-41 foreign pushState then traverse
+{"url":"/c","h":"C","title":"C","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /b [fetch]
+REQ GET /b [fetch]
+REQ GET /b?modal=1 [fetch]
+REQ GET /c [fetch]
+REQ GET /b?modal=1 [fetch]
+REQ GET /c [fetch]
+navs: ["push:forward -> /c","traverse:back -> /b","traverse:forward -> /c"]
+=== K-41 control no foreign pushState
+{"url":"/c","h":"C","title":"C","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load","before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /b [fetch]
+REQ GET /c [fetch]
+REQ GET /b [fetch]
+REQ GET /c [fetch]
+=== K-45a to changed + preventDefault
+{"url":"/b","h":"B","title":"B","marker":null}
+REQ GET /a [document]
+REQ GET /b [document]
+=== K-45b to changed to page without ClientRouter
+{"url":"/b","h":"B","title":"B","marker":null}
+REQ GET /a [document]
+REQ GET /plain [fetch]
+REQ GET /b [document]
+=== K-45c control to changed to ClientRouter page
+{"url":"/d","h":"D","title":"D","marker":1,"ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+REQ GET /a [document]
+REQ GET /d [fetch]

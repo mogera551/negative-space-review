@@ -1,0 +1,257 @@
+{
+ "F-86 missing key": {
+  "op": "get",
+  "hasSession": true
+ },
+ "F-92 Date/Map roundtrip": {
+  "op": "getdate",
+  "hasSession": true,
+  "d": "[object Date]",
+  "m": "[object Map]"
+ },
+ "F-87/F-88 regenerate": {
+  "regen": {
+   "op": "regenerate",
+   "hasSession": true,
+   "before": "7672bf7f-019e-4bbd-b4a9-80cc1785c578",
+   "after": "a00cb37b-acbc-4fd6-9415-b556a7511cee",
+   "a": "1"
+  },
+  "newCookie": true,
+  "dataUnderNewId": "1"
+ },
+ "F-89 destroy then set": {
+  "r": {
+   "op": "destroy-then-set",
+   "hasSession": true,
+   "sidAfter": "920e4f6f-2b97-4887-9a1c-816ea6fbb1a0"
+  },
+  "setCookie": [
+   "astro-session=920e4f6f-2b97-4887-9a1c-816ea6fbb1a0; Path=/; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "cookieAfter": "920e4f6f-2b97-4887-9a1c-816ea6fbb1a0",
+  "sameAsOld": false,
+  "nextReq": {
+   "op": "getall",
+   "hasSession": true,
+   "entries": [
+    [
+     "after",
+     "x"
+    ]
+   ],
+   "sid": "920e4f6f-2b97-4887-9a1c-816ea6fbb1a0"
+  }
+ },
+ "F-90 destroy then get": {
+  "op": "destroy-then-get",
+  "hasSession": true
+ },
+ "S-36 unknown session id cookie": {
+  "getSetCookie": [],
+  "set": {
+   "op": "set",
+   "hasSession": true,
+   "sid": "11111111-1111-4111-8111-111111111111"
+  },
+  "cookieNow": "7658c1dc-cec4-4493-af8e-166878c15a25"
+ },
+ "S-36b non-uuid cookie": {
+  "cookieNow": "5cd3b178-25e7-42c1-9eca-ace7220904f9"
+ },
+ "W-21 concurrent get-push-set": {
+  "op": "get",
+  "hasSession": true,
+  "v": [
+   "B"
+  ],
+  "sid": "7c17a8d4-d9e6-410c-afa3-79279fcfe78d"
+ },
+ "W-21 control: sequential": {
+  "op": "get",
+  "hasSession": true,
+  "v": [
+   "A",
+   "B"
+  ],
+  "sid": "ef03a1de-ee28-4eb4-b940-04d4311ee911"
+ },
+ "V-16 mutate without set": {
+  "mutateOnly": [
+   [
+    "obj",
+    {
+     "a": 1
+    }
+   ]
+  ],
+  "mutatePlusOtherSet": [
+   [
+    "obj",
+    {
+     "a": 1,
+     "mut": "changed"
+    }
+   ],
+   [
+    "other",
+    1
+   ]
+  ]
+ },
+ "V-17 get twice same ref": {
+  "op": "twice",
+  "hasSession": true,
+  "same": true
+ },
+ "V-18 middleware set, page get": {
+  "op": "mw",
+  "hasSession": true,
+  "v": "mw-value"
+ },
+ "S-33 __proto__ / empty key": {
+  "proto": {
+   "op": "proto",
+   "hasSession": true,
+   "after": "p",
+   "keys": [
+    "__proto__"
+   ]
+  },
+  "protoNextReq": {
+   "op": "getall",
+   "hasSession": true,
+   "entries": [
+    [
+     "__proto__",
+     "p"
+    ]
+   ],
+   "sid": "7d2f74d2-ffaf-4304-81a5-fe5968c3c75c"
+  },
+  "empty": {
+   "op": "emptykey",
+   "hasSession": true,
+   "set": "threw:The session key was not provided."
+  }
+ },
+ "S-34 fn/class/symbol": {
+  "fn": {
+   "op": "fn",
+   "hasSession": true,
+   "r": "threw:SessionStorageSaveError:The session data for f could not be serialized."
+  },
+  "cls": {
+   "op": "cls",
+   "hasSession": true,
+   "r": "threw:The session data for c could not be serialized."
+  },
+  "sym": {
+   "op": "sym",
+   "hasSession": true,
+   "r": "threw:The session data for y could not be serialized."
+  }
+ },
+ "S-35 circular": {
+  "a": {
+   "op": "cyc",
+   "hasSession": true,
+   "r": "ok"
+  },
+  "b": {
+   "op": "getcyc",
+   "hasSession": true,
+   "r": true
+  }
+ },
+ "F-91 ttl per key": {
+  "before": "v"
+ },
+ "F-95 cookies refused: new session per set": {
+  "distinctIds": 3,
+  "filesInStore": 19
+ },
+ "N-07 prefetch-like GET runs middleware writes": {
+  "setCookie": [
+   "astro-session"
+  ]
+ },
+ "F-82 prerendered page uses Astro.session": "session is object get-ok",
+ "N-15 node adapter default driver present": {
+  "op": "get",
+  "hasSession": true
+ },
+ "cookie attributes": [
+  "astro-session=b3a1ac27-53bb-46f1-b61a-ff8eb48c5205; Path=/; HttpOnly; Secure; SameSite=Lax"
+ ],
+ "F-83 session:false": {
+  "api": {
+   "op": "get",
+   "hasSession": false,
+   "error": "TypeError: Cannot read properties of undefined (reading 'get')"
+  },
+  "page": "<!DOCTYPE html><p id=\"v\">undefined undefined</p>"
+ },
+ "P-08 store down on get": {
+  "status": 200,
+  "j": {
+   "op": "get",
+   "hasSession": true,
+   "error": "Error: store down"
+  },
+  "setCookie": []
+ },
+ "P-08b store down on set (persist at end)": {
+  "status": 500,
+  "j": ""
+ },
+ "C-17 driver without setItem": {
+  "set": "200 {\"op\":\"set\",\"hasSession\":true,\"sid\":\"b3d252ae-ec68-4f00-ba97-69d4e6393559\"}",
+  "getNext": {
+   "op": "get",
+   "hasSession": true,
+   "sid": "c9ea7cdb-7a2b-4ae0-a3c5-cb7e194cffdd"
+  }
+ },
+ "W-22/C-19 driver never resolves": {
+  "result": "no response within 8s",
+  "ms": 8003
+ },
+ "W-22 set-only request with hanging setItem": {
+  "result": "no response within 6s"
+ },
+ "C-15 factory calls": {
+  "factoryCallLines": 1
+ },
+ "C-18 getItem returns null": {
+  "op": "get",
+  "hasSession": true,
+  "sid": "6b61226c-751f-4bb6-a114-ecc59f1edc04"
+ },
+ "C-18 getItem returns undefined": {
+  "op": "get",
+  "hasSession": true,
+  "sid": "7557510d-7c96-4cd9-bd57-55fc72d1bb97"
+ },
+ "C-16 factory throws": {
+  "serverUp": true,
+  "get": "200 {\"op\":\"get\",\"hasSession\":true}",
+  "set": "500 \"\"",
+  "pageNoSessionUse": 200
+ },
+ "P-09/W-20 setItem writes then fails": {
+  "status": 500,
+  "ms": 3014,
+  "body": "\"\"",
+  "setCookie": 0
+ },
+ "N-12 lruCache max exceeded": [
+  null,
+  "item1",
+  "item2"
+ ],
+ "S-38 lruCache max 0": {
+  "set": 500,
+  "get": "200 {\"op\":\"get\",\"hasSession\":true}"
+ }
+}

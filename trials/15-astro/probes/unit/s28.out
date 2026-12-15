@@ -1,0 +1,5 @@
+正しい鍵                 ok AES-GCM 256
+短い(3バイト)             threw DataError Invalid key length
+base64 でない           threw Error Invalid character
+空文字                  threw DataError Invalid key length
+正しい鍵+余分な1文字          threw Error Invalid character
