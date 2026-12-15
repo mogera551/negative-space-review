@@ -1,0 +1,1 @@
+F-08: dev start error: routes: 'api/both-head.ts' exports HEAD. HEAD requests are answered by the GET handler; remove the HEAD export.

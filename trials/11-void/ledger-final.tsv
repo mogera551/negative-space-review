@@ -1,0 +1,186 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	server-routing.md defineHandler	戻り値の変換	戻り値が Promise に包まれたオブジェクトのとき、同じように JSON になるか	黙っている				実装だけ	動かした	"開発/PV/ND で {""a"":1} の JSON"			
+F-02	自由	server-routing.md defineHandler	object は JSON	戻り値が JSON にできない値(BigInt、循環参照)のとき何が返るか	黙っている				未決	動かした	BigInt と循環参照は 500(本番は Internal Server Error)。変換の失敗がそのまま例外になる	A-13	低	変換の例外を確かめるテストがない
+F-03	自由	server-routing.md defineHandler	object は JSON	戻り値が Date や Map のとき、JSON の中身は何になるか	黙っている				未決	動かした	Date は ISO 文字列、Map は {} の 200	A-5	中	Map などを返す場合のテストがない
+F-04	自由	server-routing.md defineHandler	number/boolean は JSON	戻り値が 0 や false のとき、204 ではなく JSON になるか	根拠あり	server-routing.md defineHandler の一覧			文書どおり	動かした	0 と false は JSON			
+F-05	自由	server-routing.md defineHandler	string は text/html	戻り値が空文字列のとき、200 の text/html になるか	根拠あり	server-routing.md defineHandler の一覧			文書どおり	動かした	空文字列は 200 の text/html、本文なし			
+F-06	自由	server-routing.md defineHandler	戻り値の変換	戻り値が ReadableStream、ArrayBuffer、Blob のとき何が返るか	黙っている				未決	動かした	ReadableStream、ArrayBuffer、Blob はどれも 200 の application/json で本文 {}。3 環境で同じ	A-5	中	変換の一覧にない値のテストがない
+F-07	自由	server-routing.md 冒頭	GET は HEAD にも答える	HEAD の応答の本文は空になるか	黙っている				実装だけ	動かした	HEAD は本文なし。GET のハンドラーは走る(呼び出しの数が増える)			
+F-08	自由	server-routing.md 冒頭	GET は HEAD にも答える	HEAD を別に export したとき、GET と HEAD のどちらが使われるか	黙っている				実装だけ	動かした	HEAD を export すると開発の起動でエラー: HEAD requests are answered by the GET handler; remove the HEAD export			
+F-09	自由	server-routing.md 冒頭	メソッドごとに export	export していないメソッド(PUT)が来たとき、405 か 404 か	黙っている				実装だけ	動かした	404 Not Found。405 でも Allow もない(Hono の既定)			
+F-10	自由	server-routing.md Directory middleware	OPTIONS は OPTIONS か全メソッドのハンドラーが要る	OPTIONS も全メソッドのハンドラーもないとき、OPTIONS に何が返るか	黙っている				実装だけ	動かした	404			
+F-11	自由	server-routing.md Directory middleware	全メソッドのハンドラー	全メソッドのハンドラーは何という名前で export するか	黙っている				実装だけ	読んだだけ	メソッドの export がないファイルは app.all に登録され、default export が全メソッドのハンドラーになる(router/compile.ts)。rewrites.md の例が default export を使う			
+F-12	自由	server-routing.md 冒頭	メソッドごとに export	小文字の export(get)や default export はハンドラーとして扱われるか	黙っている				実装だけ	動かした	小文字の get は無視され、default export が GET に答えた			
+F-13	自由	server-routing.md Route Files	routes/ がエンドポイントを作る	routes/ と pages/ に同じ URL があるとき、どちらが答えるか	黙っている				見ていない	見ていない				
+F-14	自由	server-routing.md Environment-only routes	.dev と .prod	接尾辞のない api/debug.ts と api/debug.dev.ts が両方あるとき、開発ではどちらが答えるか	黙っている				実装だけ	動かした	開発では .dev が答え、本番のビルドでは接尾辞なしが答える			
+F-15	自由	server-routing.md Validation	withValidator が body を検証する	body が壊れた JSON のとき、文書の 400 の形で返るか	黙っている				実装だけ	動かした	"400 {""error"":""Invalid JSON body""}。issues のない別の形"			
+F-16	自由	server-routing.md Validation	withValidator が body を検証する	routes/ のハンドラーに multipart や urlencoded の body を送ったとき、body スロットで検証されるか	黙っている				実装だけ	動かした	routes/ でも multipart と urlencoded を受け、入れ子の名前をオブジェクトにする			
+F-17	自由	server-routing.md Validation errors	失敗は 400	params の検証が失敗したとき、400 になるか(404 ではなく)	根拠あり	server-routing.md Validation errors(slot に params を含む)			文書どおり	動かした	400、slot params			
+F-18	自由	server-routing.md Validation errors	issues は slot ごとの配列	body と query が両方失敗したとき、issues に 2 つの slot が入るか	黙っている				実装だけ	動かした	params と body の 2 つの slot が issues に入る			
+F-19	自由	server-routing.md Validation	Standard Schema の検証	非同期の検証(Promise を返すスキーマ)は待たれるか	黙っている				実装だけ	動かした	非同期の検証も待たれ、400			
+F-20	自由	server-routing.md Validation	query スロット	GET のハンドラーに body スロットを付けたとき何が起きるか	黙っている				実装だけ	動かした	GET では本文がないので常に 400 Invalid JSON body。ビルドも起動も通る			
+F-21	自由	api/handlers.md basicAuth	password が空なら 500	password が空のとき、通さずに 500 になるか	根拠あり	api/handlers.md basicAuth			文書どおり	読んだだけ	password が空なら Error を投げる(runtime/handler/index.ts)			
+F-22	自由	api/handlers.md basicAuth	password が空なら 500	username が空のとき、通すか、500 か	黙っている				実装だけ	動かした	username が空の設定で、空のユーザー名と正しいパスワードを送ると通る	A-8	低	
+F-23	自由	api/handlers.md basicAuth	資格情報を照合する	資格情報が違うとき 401 と WWW-Authenticate(realm 付き)が返るか	黙っている				実装だけ	動かした	"401、WWW-Authenticate: Basic realm=""Restricted"", charset=""UTF-8""、Cache-Control: no-store"			
+F-24	自由	server-routing.md Protecting / SSE Auth	requireAuth	requireAuth は同期か非同期か(middleware の例は await なし、SSE の例は await あり)	黙っている				ほかの文書だけ	読んだだけ	requireAuth は同期(reference/api/auth.md の例も await なし)。SSE の例の await は害がない			
+F-25	自由	server-routing.md Protecting a Pages section	未サインインは 401	requireAuth が投げる 401 は API ルートとページで同じ形か	黙っている				実装だけ	読んだだけ	HTTPException(401, 'Unauthorized')。API では本文 Unauthorized、ページでは _error			
+F-26	自由	server-routing.md Directory middleware	一致しないパスは飛ばす	一致しないパスで、ディレクトリ middleware が走らないか	根拠あり	server-routing.md Directory middleware			文書どおり	動かした	一致しないパスは 404。ディレクトリの guard は走らない			
+F-27	自由	server-routing.md Directory middleware	rewrite は祖先を 2 回訪れうる	祖先を 2 回訪れたとき、c.set の値は上書きか、2 回目に見えるか	黙っている				見ていない	見ていない	rewrite で 2 回訪れる場合は動かしていない(入れ子の順だけ確かめた)			
+F-28	自由	server-routing.md Directory middleware	HEAD は GET のハンドラー	HEAD で GET 側のディレクトリ middleware が走るか	根拠あり	server-routing.md Directory middleware			文書どおり	読んだだけ	directory middleware は選ばれたハンドラーで決まる(router/compile.ts)			
+F-29	自由	server-routing.md Directory middleware	return で早く止める	middleware が c.res を設定して next() を呼ばないとき、その応答が返るか	根拠あり	server-routing.md Directory middleware			文書どおり	動かした	guard が c.text(...,401) を返すと、その応答が返る			
+F-30	自由	server-routing.md Protecting	pages/ の _middleware は守らない、警告	pages/ の _middleware はビルドを止めるか、警告だけか	根拠あり	server-routing.md Protecting(警告)			見ていない	見ていない				
+F-31	自由	errors.md Missing pages	middleware の c.notFound は root _not-found	API の URL で middleware が c.notFound() を呼んだとき、pages の _not-found が出るか	黙っている				実装だけ	動かした	API の URL では text の 404、ページの URL では組み込みの 404 ページ			
+F-32	自由	actions-and-forms.md Defining an Action	戻り値の表は 2 つ	action が c.json() など redirect 以外の Response を返したとき何が起きるか	黙っている				実装だけ	動かした	c.json(...,201) はそのまま 201 で返る			
+F-33	自由	actions-and-forms.md Defining an Action	戻り値の表は 2 つ	definePageAction なしの action が値を返したとき、その値はどうなるか	黙っている				実装だけ	動かした	値は捨てられ、ページが再描画される(200 の HTML)			
+F-34	自由	actions-and-forms.md Named Actions	action と actions は一緒に使わない	両方を export したとき、エラーか、どちらかが勝つか	黙っている				実装だけ	動かした	"開発の起動でエラー: exports both ""action"" and ""actions"". Use one or the other."			
+F-35	自由	actions-and-forms.md Named Actions	default は名前なしの POST	actions に default がないとき、名前なしの POST に何が返るか	黙っている				実装だけ	動かした	404 Unknown action			
+F-36	自由	actions-and-forms.md Named Actions	?name で選ぶ	存在しない名前(?foo)に何が返るか	黙っている				実装だけ	動かした	404 Unknown action: foo			
+F-37	自由	actions-and-forms.md 冒頭	POST PUT PATCH DELETE を受ける	action のないページに POST したとき、405 か 404 か	黙っている				実装だけ	動かした	404 Not Found			
+F-38	自由	actions-and-forms.md 冒頭	POST PUT PATCH DELETE を受ける	action のあるページに PUT を送ると、同じ action が走るか	根拠あり	actions-and-forms.md 冒頭			文書どおり	動かした	PUT でも同じ action が走る			
+F-39	自由	actions-and-forms.md Query parameters	現在の query を保つ、明示で上書き	action と再実行の loader が、ページの query を受け取るか	根拠あり	actions-and-forms.md Query parameters			文書どおり	読んだだけ	クライアントが X-VoidPages-Preserved-Query で付け足した query を送る(pages/client.ts、action-key.ts)			
+F-40	自由	actions-and-forms.md action()	4xx は HTTPException の message か text 本文	4xx が JSON の本文のとき、error.message は状態の要約になるか	根拠あり	actions-and-forms.md action()			文書どおり	読んだだけ	readActionErrorBody と既定のメッセージ(pages/action-result.ts)			
+F-41	自由	actions-and-forms.md Validation Errors	401 403 500 502 は投げる	503、504、501 など列挙にない 5xx は投げるか、form に残るか	黙っている				実装だけ	読んだだけ	501、503、504 は投げる側(categorizeActionError)			
+F-42	自由	actions-and-forms.md Validation Errors	400 404 409 422 429 は残る	405、410、413、415 など列挙にない 4xx はどちらか	黙っている				実装だけ	読んだだけ	413、415 は form に残り、405 と 410 は投げる(categorizeActionError)			
+F-43	自由	actions-and-forms.md useForm API	wasSuccessful は次の送信まで true	次の送信が始まった時点で false になるか	根拠あり	actions-and-forms.md useForm API			見ていない	見ていない				
+F-44	自由	actions-and-forms.md useForm API	resetOnSuccess	失敗したとき、defaults もデータも変わらないか	黙っている				見ていない	見ていない				
+F-45	自由	actions-and-forms.md useForm API	clearErrors(...fields)	引数なしの clearErrors() はすべてを消すか	黙っている				見ていない	見ていない				
+F-46	自由	actions-and-forms.md useForm API	setError の後に編集すると消える	入れ子のフィールドを編集したとき、ほかのフィールドの誤りが残るか	根拠あり	actions-and-forms.md useForm API の下の段落			見ていない	見ていない				
+F-47	自由	actions-and-forms.md Validation Errors	取り消しは form.error にしない	何が送信を取り消すか(2 回目の送信、アンマウント)	黙っている				実装だけ	動かした	pending の間の 2 回目の送信は送られない。action() の重なりは前の呼び出しを取り消す(W-14)			
+F-48	自由	actions-and-forms.md File Uploads	booleans は '1'/'0'、null は ''	undefined の値は送られるか、''になるか	黙っている				見ていない	見ていない				
+F-49	自由	actions-and-forms.md File Uploads	multipart で送る	ファイルの大きさの上限はあるか、超えると何が返るか	黙っている				見ていない	見ていない				
+F-50	自由	errors.md Failed pages	本番は一般的なメッセージ	「本番」はどう決まるか(vite preview、ビルドした Worker のローカル実行)	黙っている				実装だけ	動かした	vp preview と Node 向けの本番ビルドで一般的なメッセージ。vp dev でメッセージ			
+F-51	自由	errors.md HTTP exceptions	4xx か 5xx を使う	200 や 3xx の HTTPException を投げたとき何が起きるか	黙っている				未決	動かした	200 の HTTPException は本文 two-hundred の 200、302 は Location のない 302	A-15	低	4xx と 5xx 以外のテストがない
+F-52	自由	errors.md HTTP exceptions	HTTPException の status と message	res を持つ HTTPException を loader で投げたとき、res と _error のどちらが使われるか	黙っている				実装だけ	動かした	res が使われ 418 custom-res-body			
+F-53	自由	errors.md Missing pages	404 は _not-found	_not-found がどこにもないとき、loader の 404 に何が出るか	黙っている				実装だけ	動かした	組み込みの 404 ページ			
+F-54	自由	errors.md Nested errors	_error が失敗したら外側、最後は組み込み	_error が投げたとき、外側の _error が使われるか	根拠あり	errors.md Nested errors			見ていない	見ていない				
+F-55	自由	errors.md Page titles	head が投げたら既定の title	_error.server.ts の head が投げたとき、Internal Server Error の title になるか	根拠あり	errors.md Page titles			見ていない	見ていない				
+F-56	自由	errors.md Nested errors	エラー部品は loader と actions を持たない	_error.server.ts が loader を export したとき、エラーか無視か	黙っている				見ていない	見ていない				
+F-57	自由	errors.md HTTP exceptions	status を決める検査は deferred の前に	deferred のデータが後で HTTPException で reject したとき、状態と表示はどうなるか	黙っている				見ていない	見ていない				
+F-58	自由	errors.md HTTP exceptions	エラー部品は GET と HEAD	ページの HEAD で loader が HTTPException を投げたとき、同じ状態コードになるか	根拠あり	errors.md HTTP exceptions			文書どおり	動かした	HEAD でも 500、本文なし			
+F-59	自由	errors.md Recovery	エラーの応答はクライアントのルーターにキャッシュされない	エラーの後に同じページへ戻ったとき、もう一度 loader を呼ぶか	根拠あり	errors.md Recovery			見ていない	見ていない				
+F-60	自由	actions-and-forms.md Defining an Action	action の後に loader を再実行	action は成功したが再実行の loader が投げたとき、クライアントは成功と見るか失敗と見るか	黙っている				未決	動かした	action は走ったが、再実行の loader が投げると 500 Internal Server Error(本文のみ)。対照(loader が投げない)は 200	A-6	中	action の後の loader の失敗を、成功した書き込みと分けて扱うテストがない
+F-61	自由	sse.md Last Event ID	getLastEventId	Last-Event-ID がないとき、何を返すか(null、undefined、空文字列)	黙っている				実装だけ	読んだだけ	request.headers.get('Last-Event-ID') なので null			
+F-62	自由	sse.md Server streams	既定の 3 つのヘッダー	利用者が Content-Type などのヘッダーを変えたり足したりできるか	黙っている				実装だけ	動かした	options.headers で変えられ、Content-Type を text/plain にもできる			
+F-63	自由	sse.md Client	JSON で解釈する	event のない(既定の message の)イベントはどの名前で on するか	黙っている				見ていない	見ていない				
+F-64	自由	sse.md Client	EventSource を包む	close() の後に on() を呼んだとき何が起きるか	黙っている				見ていない	見ていない				
+F-65	自由	sse.md Server streams	Response をすぐ返す	レスポンスの状態コードは 200 か、変えられるか	黙っている				実装だけ	読んだだけ	状態コードは 200 固定(new Response(readable, { headers }))			
+W-01	待ち	sse.md 冒頭	要求が終わればストリームを閉じる	signal を渡したとき、クライアントの切断で stream.closed は解決するか	根拠あり	sse.md 冒頭と Server streams			文書どおり	動かした	切断の後 stream.closed が解決し interval が止まる(3 環境)			
+W-02	待ち	sse.md Last Event ID	例は signal を渡さない	signal を渡さないとき、クライアントの切断で stream.closed は解決するか	黙っている				文書どおり	動かした	signal なしでも切断で閉じる(3 環境)。文書の冒頭の言い切りどおり			
+W-03	待ち	sse.md Keepalives	keepAlive: false	keepalive を止めると、黙って消えた相手を検出できるか(出口はあるか)	黙っている				実装だけ	動かした	keepAlive: false でも、きれいな切断では閉じる。黙って消えた相手は試していない			
+W-04	待ち	sse.md Server streams	stream.closed	サーバー側で stream.close() を呼んだとき、stream.closed は解決するか	黙っている				実装だけ	読んだだけ	close() は markClosed で closed を解決する			
+W-05	待ち	sse.md Server streams	start が返ると閉じる	start が送信を待たずに返したとき、途中の send は届くか	黙っている				実装だけ	動かした	待たずに返しても、送った 2 件は届く			
+W-06	待ち	sse.md Server streams	例の setInterval	切断の後、例の interval は止まるか(send の失敗から close へ)	黙っている				文書どおり	動かした	切断の後 interval は止まった			
+W-07	待ち	sse.md Sending events	await stream.send	相手が読まないとき、send の Promise はいつ解決するか(背圧)	黙っている				見ていない	見ていない				
+W-08	待ち	sse.md Keepalives	15 秒ごと	keepalive と送信中の send が重なったとき、フレームが混ざらないか	黙っている				見ていない	見ていない				
+W-09	待ち	sse.md Client	EventSource を包む	サーバーがすぐ閉じたとき、クライアントは再接続を繰り返すか(繰り返すか)	黙っている				実装だけ	動かした	start が返ると EventSource は約 3 秒ごとに再接続を繰り返す(7 秒で 3 回受信)			
+W-10	待ち	sse.md Client	EventSource を包む	401 や 500 の応答のとき、クライアントは再接続するか、エラーを知らせるか	黙っている				実装だけ	動かした	401 では error が 1 回で、再接続しない。onError は sse.md に書かれていない			
+W-11	待ち	sse.md Client	close()	close() の後に、届きかけていたイベントでハンドラーが呼ばれるか	黙っている				実装だけ	動かした	close の後は呼ばれない			
+W-12	待ち	sse.md Keepalives	keepalive のタイマー	閉じた後に keepalive のタイマーが残らないか	黙っている				実装だけ	読んだだけ	markClosed で clearInterval			
+W-13	待ち	actions-and-forms.md Returning a result	移動や再読込で AbortError	移動したとき、action() は AbortError で reject するか	根拠あり	actions-and-forms.md Returning a result			文書どおり	読んだだけ				
+W-14	待ち	actions-and-forms.md action()	action() は待てる	action() の実行中にもう 1 つ action() を呼んだとき、1 つ目は取り消されるか、並ぶか	黙っている				実装だけ	動かした	2 つ目の action() が 1 つ目を AbortError で reject させる。サーバーでは 1 つ目も最後まで走る。間を 1.5 秒あけた対照では両方 ok。テストあり(superseded form submission)	A-7	低	
+W-15	待ち	actions-and-forms.md useForm	pending	pending の間に Enter キーなどでもう一度送信したとき、二重に送るか	黙っている				実装だけ	動かした	pending の間の Enter と requestSubmit は送られない			
+W-16	待ち	actions-and-forms.md Defining an Action	action の後に loader	再実行の loader が遅いとき、pending はいつ false になるか	黙っている				見ていない	見ていない				
+W-17	待ち	actions-and-forms.md Usage limits	既知の期限まで待つ	Retry-After がない 429 のとき、Form は待つか	黙っている				実装だけ	読んだだけ	待つのは本文の retryAt がある usage_limit だけ。Retry-After の見出しは読まない			
+W-18	待ち	actions-and-forms.md React submission callbacks	callback の間は pending	async の callback が終わらないとき、pending は true のままか(出口はあるか)	黙っている				見ていない	見ていない				
+W-19	待ち	actions-and-forms.md React submission callbacks	resolveOn: 'data' を渡す	callback の中で resolveOn なしに router.refresh() を待つと何が起きるか	黙っている				見ていない	見ていない				
+W-20	待ち	actions-and-forms.md useForm API	recentlySuccessful は 2 秒	2 秒以内にもう一度成功したとき、2 秒は延びるか	黙っている				見ていない	見ていない				
+W-21	待ち	actions-and-forms.md useForm API	recentlySuccessful は 2 秒	2 秒の前にアンマウントしたとき、タイマーが残らないか	黙っている				見ていない	見ていない				
+W-22	待ち	actions-and-forms.md Validation Errors	plain form は待ちの間も送れる	plain form で待ちの間に送ったとき、サーバーは 429 を返すか	根拠あり	actions-and-forms.md Validation Errors(自分で止める)			文書どおり	読んだだけ				
+P-01	相手側	actions-and-forms.md Returning a result	サーバーは続けることがある	要求が届く前に移動したとき、サーバーは何もしないか	根拠あり	actions-and-forms.md Returning a result			見ていない	見ていない				
+P-02	相手側	actions-and-forms.md Returning a result	サーバーは続けることがある	処理の途中で移動したとき、サーバーの処理は続くか	根拠あり	actions-and-forms.md Returning a result			文書どおり	動かした	重ねた action() の取り消しでも、サーバーの処理は最後まで走った			
+P-03	相手側	actions-and-forms.md Validation Errors	ネットワークの誤りは投げる	処理は終えたが応答だけ失われたとき、再送の二重実行を防ぐ手当てはあるか	黙っている				未決	読んだだけ	二重実行を防ぐ仕組みは見当たらない			
+P-04	相手側	sse.md 冒頭	再送は自分で保存する	send の後に切れたとき、届いたかどうかを知る手段はあるか	根拠あり	sse.md 冒頭(Store events yourself)			文書どおり	読んだだけ				
+P-05	相手側	actions-and-forms.md Defining an Action	action が書いてから loader	action が書き込んだ後に接続が切れたとき、再実行の loader はどうなるか	黙っている				未決	動かした	F-60 と同じ。書き込みの後の失敗はクライアントに失敗として届く	A-6	中	
+V-01	値	actions-and-forms.md Defining an Action × SR Middleware	action の後に middleware は走らない	middleware が c.set した値を、action の後の loader が読めるか	黙っている				実装だけ	動かした	action の要求で middleware が c.set した値は、同じ要求の loader から読める(mwv=set-POST)			
+V-02	値	actions-and-forms.md Named Actions × Query parameters	名前を除いた query を保つ	名前付き action の後、loader が受け取る query から名前が除かれるか	根拠あり	actions-and-forms.md Named Actions			文書どおり	読んだだけ	searchWithoutActionKey			
+V-03	値	actions-and-forms.md useForm API	errors のキーと setError のパス	サーバーの issues の path(contacts.0.email)と setError のパスの書式は同じか	黙っている				見ていない	見ていない				
+V-04	値	actions-and-forms.md File Uploads × Validation	multipart では型が文字列になる	同じフォームでファイルの有無によって JSON と multipart が切り替わり、検証の結果が変わるか	根拠あり	actions-and-forms.md File Uploads(スキーマで変換する)			文書どおり	動かした	multipart では数値も文字列で届く			
+V-05	値	api/handlers.md basicAuth	資格情報は関数で包む	関数で包まずに env の値を直接渡したとき何が起きるか	黙っている				見ていない	見ていない				
+V-06	値	server-routing.md Validation	検証済みの入力	検証の後にハンドラーが c.req.json() をもう一度読めるか	黙っている				実装だけ	動かした	JSON の本文は検証の後にもう一度読める。form の本文は c.req.json() で読めない			
+V-07	値	actions-and-forms.md useForm API	defaults は送った値に更新	resetOnSuccess のとき、hasChanges は mount 時の値と比べるか	根拠あり	actions-and-forms.md useForm API			見ていない	見ていない				
+V-08	値	errors.md HTTP exceptions × Failed pages	安全なメッセージだけ	5xx の HTTPException の message は本番で visitor に出るか(一般的なメッセージになるか)	黙っている				文書どおり	動かした	本番でも 5xx の HTTPException の message が _error と本文に出る。HTTP exceptions の節が 5xx も含めて言っている			
+N-01	否定形の言い切り	actions-and-forms.md Authentication and origin checks	別の origin の page action は 403	routes/ の POST ハンドラーにも同じ origin の検査があるか	黙っている				ほかの文書だけ	読んだだけ	auth.md: 信頼しない origin の POST では session を使わない。自分で cookie を読むルートは csrf() を使う			
+N-02	否定形の言い切り	actions-and-forms.md Authentication and origin checks	別の origin の page action は 403	名前付き action と PUT、PATCH、DELETE も 403 になるか	根拠あり	actions-and-forms.md Authentication and origin checks			文書どおり	動かした	DELETE の名前付き action も 403			
+N-03	否定形の言い切り	actions-and-forms.md Authentication and origin checks	Origin のないサーバーは通す	Origin: null(sandbox の iframe など)は拒否されるか	黙っている				実装だけ	動かした	Origin: null は 403			
+N-04	否定形の言い切り	actions-and-forms.md Authentication and origin checks	Origin のないサーバーは通す	Origin がなく Sec-Fetch-Site: cross-site だけがあるとき、通すか	黙っている				実装だけ	動かした	Origin なしで Sec-Fetch-Site: cross-site は 403			
+N-05	否定形の言い切り	actions-and-forms.md Authentication and origin checks	scheme と port も比べる	ポートだけが違う Origin は 403 になるか	根拠あり	actions-and-forms.md Authentication and origin checks			文書どおり	動かした	ポート違いは 403			
+N-06	否定形の言い切り	actions-and-forms.md Authentication and origin checks	scheme も比べる	TLS を終端するプロキシの後ろ(内部は http)で、同じ origin の送信が拒否されないか	黙っている				見ていない	見ていない	プロキシの後ろの構成は作っていない。scheme 違いの Origin が 403 になることだけ確かめた			
+N-07	否定形の言い切り	errors.md Failed pages	本番は一般的なメッセージ	API ルートのハンドラーが一般の Error を投げたとき、本番で message や stack が出るか	黙っている				実装だけ	動かした	PV と ND で Internal Server Error。中身は出ない			
+N-08	否定形の言い切り	errors.md Failed pages	本番は一般的なメッセージ	action が一般の Error を投げたとき、本番で error.message に中身が出るか	黙っている				実装だけ	動かした	PV と ND で Internal Server Error			
+N-09	否定形の言い切り	errors.md Failed pages	本番は一般的なメッセージ	middleware がページの要求で一般の Error を投げたとき、本番で中身が出るか	黙っている				実装だけ	動かした	一般の Error は組み込みの 500 ページ(root の _error ではない)。HTTPException なら root の _error			
+N-10	否定形の言い切り	errors.md Failed pages	本番は一般的なメッセージ	クライアント側の移動(データの要求)で loader が投げたとき、本番の応答に中身が出るか	黙っている				文書どおり	動かした	データの要求でも message は Internal Server Error			
+N-11	否定形の言い切り	errors.md Failed pages	エラーはサーバーのログに残る	本番で一般的なメッセージにしたとき、ログに中身が出るか	根拠あり	errors.md Failed pages			文書どおり	動かした	サーバーのログに出る			
+N-12	否定形の言い切り	api/handlers.md basicAuth	/__void は除外	/__voidx のように区切りのないパスも除外されるか	黙っている				実装だけ	動かした	/__voidx は basicAuth の対象(401)			
+N-13	否定形の言い切り	api/handlers.md basicAuth	/__void は除外	大文字(/__VOID)や百分率で符号化したパスが除外されて、利用者のルートに届くか	黙っている				実装だけ	動かした	/__VOID と %5F%5Fvoid は除外されず、利用者のルートにも届かない			
+N-14	否定形の言い切り	api/handlers.md basicAuth	/__void は除外	利用者が routes/__void/ の下にルートを作ったとき、basicAuth を通らずに届くか	黙っている				実装だけ	動かした	routes/__void/ の下のルートは警告なしで 404。basicAuth を飛ばして届くことはない			
+N-15	否定形の言い切り	server-routing.md Environment-only routes	.dev は開発だけ	.dev のルートのコードが本番のビルド結果に入らないか	黙っている				実装だけ	動かした	本番のビルド結果に .dev のルートの文字列は入らない			
+N-16	否定形の言い切り	server-routing.md Environment-only routes	.dev は開発だけ	本番で .dev のルートの URL に要求すると 404 になるか	根拠あり	server-routing.md Environment-only routes			文書どおり	動かした	本番で 404			
+N-17	否定形の言い切り	server-routing.md Directory middleware	兄弟のファイルはディレクトリの外	routes/api/account.ts は account/_middleware を通らないか	根拠あり	server-routing.md Directory middleware			文書どおり	動かした	兄弟のファイルは guard を通らずに 200			
+N-18	否定形の言い切り	server-routing.md Directory middleware	_middleware という名前の補助は改名せよ	middleware でない default export を持つ _middleware.ts は middleware として呼ばれるか	黙っている				見ていない	見ていない				
+N-19	否定形の言い切り	errors.md Recovery	エラーはキャッシュされない	public ISR はエラーの応答をキャッシュしないか	黙っている				見ていない	見ていない				
+N-20	否定形の言い切り	sse.md Sending events	閉じた後の書き込みは投げる	閉じた後の comment() も SseStreamClosedError を投げるか	黙っている				実装だけ	動かした	SseStreamClosedError			
+N-21	否定形の言い切り	sse.md Sending events	閉じた後の書き込みは投げる	閉じた後に keepalive の書き込みが失敗したとき、処理されない reject が出ないか	黙っている				実装だけ	読んだだけ	keepalive の失敗は catch して close			
+N-22	否定形の言い切り	sse.md Sending events	SSE は text だけ	data に Uint8Array を渡したとき何が送られるか	黙っている				実装だけ	動かした	binary data is not supported を投げる			
+N-23	否定形の言い切り	actions-and-forms.md Usage limits	自動で再送しない	429 の後、Form は自動で再送しないか	根拠あり	actions-and-forms.md Usage limits			文書どおり	読んだだけ				
+N-24	否定形の言い切り	errors.md Recovery	refresh は送信を繰り返さない	失敗した action の後の refresh() は action を再送しないか	根拠あり	errors.md Recovery			見ていない	見ていない				
+N-25	否定形の言い切り	actions-and-forms.md Query parameters	URL と履歴は変わらない	query 付きの action の後、ページの URL は変わらないか	根拠あり	actions-and-forms.md Query parameters			見ていない	見ていない				
+N-26	否定形の言い切り	server-routing.md Protecting	_middleware は pages を守らない	pages/ の _middleware は API の要求(routes/)にも効かないか	黙っている				見ていない	見ていない				
+C-01	コールバック	server-routing.md defineHandler	ハンドラー	ハンドラーが同期で投げたとき、非同期の reject と同じ扱いか	黙っている				実装だけ	動かした	同期の throw も 500 Internal Server Error			
+C-02	コールバック	server-routing.md defineHandler	ハンドラー	Error でない値(文字列、null)を投げたとき何が返るか	黙っている				未決	動かした	文字列や null を投げると Hono の onError を通らず、ホストで違う: PV は本文に stack とファイルのパス、ND は空の 500、開発は Vite のエラーページ。対照の Error は 3 環境とも一般的なメッセージ	A-4	中	Error でない値を投げるテストがない
+C-03	コールバック	server-routing.md Middleware	(c, next)	middleware が next() を 2 回呼んだとき何が起きるか	黙っている				未決	動かした	per-route middleware が next() を 2 回呼ぶとハンドラーが 2 回走る。対照のグローバル middleware では 500 next() called multiple times	A-3	中	per-route の合成を Hono の合成と比べるテストがない
+C-04	コールバック	server-routing.md Middleware	(c, next)	middleware が next() を呼ばず、応答も返さないとき何が返るか	黙っている				実装だけ	動かした	next も応答もないと 200 の空。グローバル middleware でも同じ			
+C-05	コールバック	server-routing.md Per-route middleware	short-circuit は Response を返す	per-route middleware がオブジェクトを返したとき、JSON に変換されるか	黙っている				未決	動かした	per-route middleware がオブジェクトを返すと無視され 200 の空。対照のグローバル middleware では 500	A-3	中	
+C-06	コールバック	api/handlers.md basicAuth	資格情報の関数	username の関数が投げたとき何が返るか	黙っている				実装だけ	動かした	500 Internal Server Error			
+C-07	コールバック	api/handlers.md basicAuth	資格情報の関数	関数が Promise を返したとき、待たれるか	黙っている				未決	動かした	(詳細は記録に書かない)対照の同期の関数では起きない	A-9	高	型の外の値を渡すテストがない
+C-08	コールバック	server-routing.md Validation	スキーマの検証	スキーマの validate が投げたとき、400 か 500 か	黙っている				未決	動かした	スキーマの validate が投げると 500	A-13	低	
+C-09	コールバック	sse.md Server streams	start	start が同期で投げたとき、Response は返るか	黙っている				未決	動かした	(詳細は記録に書かない)開発と PV は 500、ND は別の形	A-1	高	本番の Node で start の失敗を見るテストがない
+C-10	コールバック	sse.md Server streams	start	start が送信の後に reject したとき、ストリームは閉じるか、クライアントに何か届くか	黙っている				未決	動かした	(詳細は記録に書かない)最初の書き込みが読まれる前なら C-09 と同じ。読まれた後なら途中で切れるだけ	A-1	高	
+C-11	コールバック	sse.md Server streams	start	start の中で閉じた後も send を続けたとき、投げるか	根拠あり	sse.md Sending events			文書どおり	動かした	SseStreamClosedError			
+C-12	コールバック	sse.md Client	独自の parser	parser が投げたとき、ほかのハンドラーとストリームはどうなるか	黙っている				見ていない	見ていない				
+C-13	コールバック	sse.md Client	stream.on	ハンドラーが投げたとき、同じイベントのほかのハンドラーは呼ばれるか	黙っている				実装だけ	動かした	ほかのハンドラーは呼ばれ、例外はページのエラーになる			
+C-14	コールバック	sse.md Client	on の戻り値で外す	ハンドラーの中で自分を外したとき(再入)、ほかのハンドラーは呼ばれるか	黙っている				実装だけ	動かした	ほかのハンドラーは呼ばれる			
+C-15	コールバック	sse.md Client	JSON で解釈する	JSON でない data が来たとき、ハンドラーは呼ばれるか、エラーか	黙っている				未決	動かした	JSON でない data はページのエラーになり、そのイベントのハンドラーは呼ばれない。次のイベントは届く	A-12	低	
+C-16	コールバック	actions-and-forms.md React submission callbacks	callback の throw は error boundary	onError が投げたとき、error boundary に届くか	根拠あり	actions-and-forms.md React submission callbacks			見ていない	見ていない				
+C-17	コールバック	actions-and-forms.md Returning a result	直列化できる値	reload: false の action が関数やクラスのインスタンスを返したとき何が届くか	黙っている				見ていない	見ていない				
+C-18	コールバック	api/handlers.md defineHead	head の戻り値	ふつうのページの head が投げたとき何が起きるか	黙っている				見ていない	見ていない				
+S-01	入力の構造	server-routing.md Overlapping routes	[id] と [slug] は同じ	[id].ts と [slug].ts が両方あるとき、エラーか、どちらが答えるか	黙っている				検査なし	動かした	ビルドは通り、[id] が答える	A-11	低	
+S-02	入力の構造	server-routing.md Route Files	(group) は URL を変えない	(a)/x.ts と (b)/x.ts が同じ URL を作るとき何が起きるか	黙っている				検査なし	動かした	ビルドは通り、(a) が答える	A-11	低	
+S-03	入力の構造	server-routing.md Route Files	ファイルが URL になる	users.ts と users/index.ts が両方あるとき何が起きるか	黙っている				検査なし	動かした	ビルドは通り、users/index.ts が答える	A-11	低	
+S-04	入力の構造	server-routing.md Text around a parameter	1 つの区切りに 1 つの引数	[a]-[b].ts のように 2 つの引数があるとき、エラーか、黙って別に扱うか	黙っている				実装だけ	動かした	ビルドがエラー: is not a valid path segment			
+S-05	入力の構造	server-routing.md Text around a parameter	catch-all は区切り全体	a[...slug].ts のとき、エラーか	黙っている				実装だけ	動かした	ビルドがエラー			
+S-06	入力の構造	server-routing.md Route Files	[id] が引数	[].ts のように名前が空のとき何が起きるか	黙っている				検査なし	動かした	ビルドは通り、どの URL にも答えない	A-11	低	
+S-07	入力の構造	server-routing.md Environment-only routes	.dev と .prod	x.dev.prod.ts のように両方を付けたとき何が起きるか	黙っている				検査なし	動かした	本番のビルドで答えない。エラーも警告もない	A-11	低	
+S-08	入力の構造	server-routing.md Route Files	.well-known は残る	.well-known の下の _x.ts は除外されるか	黙っている				実装だけ	動かした	_x は除外、ok は答える			
+S-09	入力の構造	server-routing.md Route Files	. で始まるものは除外	.hidden/ の下のファイルは除外されるか	根拠あり	server-routing.md Route Files			文書どおり	動かした	除外			
+S-10	入力の構造	server-routing.md Text around a parameter	/~ は一致しない	/~ に ~[username] が一致しないか	根拠あり	server-routing.md Text around a parameter			文書どおり	動かした	/~ は 404			
+S-11	入力の構造	server-routing.md Text around a parameter	引数は / 以外	%2F を含むパスで、引数に / が入るか	黙っている				未決	動かした	%2F は解かれて、引数に a/b が入る(~[username] も [id] も)。文書の「/ 以外の文字」は生のパスの話で、解いた値には / が入る	A-10	低	
+S-12	入力の構造	server-routing.md Route Files	[...slug] は catch-all	docs/[...slug].ts は /docs(空)に一致するか	黙っている				実装だけ	動かした	/docs と /docs/ は 404、/docs/a/b は slug=a/b			
+S-13	入力の構造	server-routing.md Overlapping routes	固定の文字が多い方が勝つ	[id].tar.gz が /backup.tar.gz で [id].gz に勝つか	根拠あり	server-routing.md Overlapping routes			文書どおり	動かした	[id].tar.gz が勝つ			
+S-14	入力の構造	server-routing.md Route Files	ファイルが URL になる	末尾のスラッシュ(/api/hello/)は同じルートに届くか	黙っている				実装だけ	動かした	末尾のスラッシュは 404			
+S-15	入力の構造	server-routing.md Route Files	ファイルが URL になる	大文字小文字が違うパス(/API/hello)は届くか	黙っている				実装だけ	動かした	/API/... は 404(大文字小文字を区別)			
+S-16	入力の構造	server-routing.md Global middleware	数字の接頭辞で順番	2.x と 10.x、番号のないファイルはどの順か	黙っている				実装だけ	動かした	2 → 10 → 番号なし の順			
+S-17	入力の構造	server-routing.md Directory middleware	1 つのディレクトリに 1 つ	_middleware.ts と _middleware.js が両方あるとき何が起きるか	黙っている				実装だけ	動かした	ビルドがエラー: multiple directory middleware files			
+S-18	入力の構造	actions-and-forms.md Named Actions	?name	?update&delete のように 2 つの名前があるとき、どちらが走るか	黙っている				実装だけ	動かした	最初のキー update が走る			
+S-19	入力の構造	actions-and-forms.md Named Actions	?name	?constructor や ?__proto__ のように Object の名前を指定したとき何が起きるか	黙っている				実装だけ	動かした	404 Unknown action: constructor / __proto__			
+S-20	入力の構造	actions-and-forms.md Named Actions	?name	?tab=x&update のように名前が途中にあるとき、名前として扱われるか	黙っている				実装だけ	動かした	最初のキー tab が名前になり 404			
+S-21	入力の構造	actions-and-forms.md Named Actions	?name	?update=1 のように値が付いたとき、名前として扱われるか	黙っている				実装だけ	動かした	update が走る			
+S-22	入力の構造	actions-and-forms.md File Uploads	入れ子の名前はオブジェクトになる	__proto__[x] のような名前で、プロトタイプに書き込まれないか	黙っている				実装だけ	動かした	プロトタイプに書き込まれない(defineProperty)			
+S-23	入力の構造	actions-and-forms.md File Uploads	tags[0] と tags[] は配列	tags[0] と tags[] が混ざったとき、どうなるか	黙っている				実装だけ	読んだだけ	[] は末尾に足す。混ざっても配列			
+S-24	入力の構造	actions-and-forms.md File Uploads	tags[0] は配列	tags[100000000] のような大きな添字で、大きな配列を作るか	黙っている				実装だけ	動かした	上限 10,000 を超える添字は 400 Invalid form body			
+S-25	入力の構造	actions-and-forms.md File Uploads	入れ子の名前	a[b][c]... の深い入れ子(数千段)で何が起きるか	黙っている				実装だけ	動かした	深さ 32 を超えると 400 Invalid form body			
+S-26	入力の構造	actions-and-forms.md File Uploads	入れ子の名前	profile と profile[name] が両方あるとき、どちらが残るか	黙っている				未決	動かした	送る順で結果が変わる。profile が先なら {name}、後なら 's'	A-14	低	
+S-27	入力の構造	sse.md Sending events	event	event に改行を含めたとき、別のフィールドを差し込めるか	黙っている				実装だけ	動かした	改行を含む event は投げる(500)			
+S-28	入力の構造	sse.md Sending events	id	id に改行を含めたとき、別のフィールドを差し込めるか	黙っている				実装だけ	読んだだけ	id も同じ検査			
+S-29	入力の構造	sse.md Sending events	data の文字列	data の文字列に改行や CR を含めたとき、正しく複数行になるか	黙っている				実装だけ	動かした	\n、\r\n、\r で分けて data 行にする			
+S-30	入力の構造	sse.md Sending events	retry	retry が負、小数、文字列のとき何が送られるか	黙っている				実装だけ	動かした	負の retry は投げる			
+S-31	入力の構造	sse.md Keepalives	intervalMs	intervalMs が 0、負、NaN、2^31 以上のとき何が起きるか	黙っている				未決	動かした	0 と負は投げる。2^31 以上は通り、ND では約 1 ms ごとに keepalive(2 秒で 1,740 回、TimeoutOverflowWarning)。開発と PV では 7 秒の間ヘッダーも keepalive も届かない	A-2	中	上限の値のテストがない
+S-32	入力の構造	sse.md Keepalives	comment	keepalive の comment に改行を含めたとき、データを差し込めるか	黙っている				実装だけ	読んだだけ	comment も行ごとに : を付ける			
+S-33	入力の構造	sse.md Sending events	comment()	comment() に改行を含めたとき、データを差し込めるか	黙っている				実装だけ	動かした	c1\ndata: inj は 2 行のコメントになり、データは差し込めない			
+S-34	入力の構造	sse.md Sending events	data	data が undefined のとき何が送られるか	黙っている				実装だけ	動かした	undefined は投げる			
+S-35	入力の構造	sse.md Sending events	data は JSON にできる値	data が循環参照や BigInt のとき、send は投げるか	黙っている				実装だけ	読んだだけ	JSON.stringify の失敗を包んで投げる			
+S-36	入力の構造	server-routing.md Validation	query スロット	?a=1&a=2 のように同じ名前が複数あるとき、配列か最初か最後か	黙っている				実装だけ	動かした	複数あれば配列、1 つなら文字列			
+S-37	入力の構造	server-routing.md Per-route middleware	5 つまで	6 つ以上の middleware を渡したとき、実行時に拒否するか、すべて走るか	黙っている				実装だけ	動かした	7 つでもすべて走る。上限は型だけ			
+S-38	入力の構造	actions-and-forms.md Usage limits	既知の期限まで待つ	Retry-After がとても大きい、負、日付の書式のとき、Form はどう待つか	黙っている				実装だけ	読んだだけ	不正な retryAt は捨て、大きな値は 2^31-1 で区切って待つ			
+S-39	入力の構造	server-routing.md Validation	params スロット	params は百分率の符号を解いた値で検証されるか	黙っている				実装だけ	読んだだけ	Hono の c.req.param() は解いた値			
+S-40	入力の構造	sse.md Last Event ID	getLastEventId	Last-Event-ID が長い、改行を含むとき、何を返すか	黙っている				実装だけ	読んだだけ	見出しの値をそのまま返す			
+R-01	実装から	sse.md Server streams	Response をすぐ返す	開発と preview(workerd)で、最初の書き込みまで応答のヘッダーが届かないか	黙っている		照合	2^31 の keepalive を動かしたとき、ヘッダーが来ないことに気付いた	未決	動かした	開発と PV では最初の keepalive(3 秒)まで 200 も届かない。ND は 1 ms で届く	A-16	低	

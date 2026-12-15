@@ -1,0 +1,8 @@
+# 中以上の項目の対照(条件を 1 つだけ変えた)。開発サーバー(vp dev)で 2026-12-15 09:2x JST に実行
+A-3 対照: 同じ「next() を 2 回呼ぶ」をグローバル middleware(Hono の合成)で行うと 500(ログ: Error: next() called multiple times)。ハンドラーは 1 回だけ走った(counter が 1 増えた)
+A-3 対照: 「オブジェクトを返す」をグローバル middleware で行うと 500。per-route では無視されて 200 の空
+A-3 参考: 「next も応答もない」はグローバルでも per-route でも 200 の空(差がないので項目に入れない)
+A-6 対照: 同じ action で、loader が投げない(lfail なし)と 200
+A-4 対照: 同じルートで new Error を投げると、開発、preview、Node のどれでも一般的な Internal Server Error(http-*-1.txt の N-07、C-01)
+A-7 対照: 2 つ目の action() を 1.5 秒あけて呼ぶと両方 ok(client-dev-W14-control.json)
+A-2 対照: intervalMs 3000 では Node で 1 ms、workerd で 3 秒後にヘッダーと keepalive が届く(sse-keepalive.txt)
