@@ -1,0 +1,7 @@
+既存の単体テスト(next-full で pnpm test-unit、Node 22.23.5)
+初回: Test Suites: 28 failed, 301 passed, 329 total / Tests: 5 failed, 2 skipped, 4003 passed, 4010 total
+落ちたものの内訳と動かし直し:
+- ESLint の 26 スイート: @next/eslint-plugin-next と eslint-config-next をビルドしていなかった。turbo でビルドした後: Test Suites: 26 passed / Tests: 290 passed, 290 total
+- packages/next/src/lib/worker.test.ts: 外から受け継いだ NODE_OPTIONS による。NODE_OPTIONS を外すと: Tests: 58 passed, 58 total
+- test/unit/web-runtime/next-response.test.ts の "can be cloned": example.vercel.sh に届かない(ENOTFOUND、ネットワーク)。Tests: 1 failed, 2 passed, 3 total
+依存の入れ方の変更: packages/next/package.json の ci-info を git で取った同じコミット(f43f6a1)の file: に書き換え、--no-frozen-lockfile で入れた(codeload.github.com に届かないため)。

@@ -1,0 +1,33 @@
+▲ Next.js 16.5.1 (Turbopack)
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.mjs took 13ms
+- Cache Components enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1837ms
+  Running TypeScript ...
+  Finished TypeScript in 1245ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/3) ...
+Error: Route "/": A `"use cache"` function took too long during prerendering. The most common cause is passing unresolved request-specific arguments, such as `params` or `searchParams`, into the cached function. Resolve the data before calling the function and pass only the values you need.
+Learn more: https://nextjs.org/docs/messages/next-request-in-use-cache
+    at <unknown> (app/page.tsx:3:1)
+  1 | import { Suspense } from 'react'
+  2 | import { cookies } from 'next/headers'
+> 3 | async function Cached({ promise }: { promise: Promise<unknown> }) { 'use cache'; await promise; return <p>c</p> }
+    | ^
+  4 | async function Dyn() { const c = cookies(); return <Cached promise={c} /> }
+  5 | export default function P() { return <Suspense fallback={<p>l</p>}><Dyn /></Suspense> }
+  6 |
+To get a more detailed stack trace and pinpoint the issue, try one of the following:
+  - Start the app in development mode by running `next dev`, then open "/" in your browser to investigate the error.
+  - Rerun the production build with `next build --debug-prerender` to generate better stack traces.
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+Export encountered an error on /page: /, exiting the build.
+exit=1
