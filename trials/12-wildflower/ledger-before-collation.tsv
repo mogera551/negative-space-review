@@ -1,0 +1,332 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	d.ts L67/L1670	autoInit(既定 true)	autoInit: false のとき、init() を呼ぶまでコンポーネントは初期化されないか	根拠あり	d.ts L1670(autoInit が true なら自動で呼ぶ)								
+F-02	自由	d.ts L70	errorHandling 'throw'	'throw' のとき、クリックで呼ばれたメソッドの例外はどこへ投げられるか(呼び出し元がない)	黙っている									
+F-03	自由	d.ts L70	errorHandling 'silent'	'silent' のとき、コンポーネントの onError は呼ばれるか	黙っている									
+F-04	自由	d.ts L73	useWfPrefixOnly	true のとき、接頭辞のない data-component は無視されるか	根拠あり	d.ts L73								
+F-05	自由	d.ts L73	useWfPrefixOnly(既定)	false のとき、同じ要素に data-bind と data-wf-bind が両方あると、どちらが使われるか	黙っている									
+F-06	自由	d.ts L76	strictProps	strictProps が false の本番で prop の検証に失敗すると、値はそのまま入るか	黙っている									
+F-07	自由	d.ts L76	strictProps	開発版で strictProps が false のとき、検証の失敗は警告か例外か	黙っている									
+F-08	自由	d.ts L85	forceCSPMode(既定 false)	false のとき、式は new Function で評価されるか	黙っている									
+F-09	自由	d.ts L88	htmlSanitizer(既定 none)	既定のとき、data-bind-html の値は消毒されずにそのまま入るか	根拠あり	d.ts L88(default: none)								
+F-10	自由	d.ts L91-96	headers の origin キー	'self' と、文書の origin を書いたキーが両方あるとき、どちらが使われるか	黙っている									
+F-11	自由	d.ts L94	クエリの headers が勝つ	クエリの headers は全体を置き換えるか、キーごとに上書きするか	黙っている									
+F-12	自由	d.ts L98	queryCacheEntries(既定 15)	15 を超えたとき、どの URL の行が追い出されるか	黙っている									
+F-13	自由	d.ts L101	queryCacheRows(既定 5000)	行の合計が上限を超えたとき、今表示している URL の行も落ちるか	黙っている									
+F-14	自由	d.ts L104	queryCacheMinDwell	留まった時間が足りない URL に戻ったとき、行はすぐ出ず読み込み中になるか	黙っている									
+F-15	自由	d.ts L118	WatchHandler の path	'*' の watch で、入れ子の値を変えたとき path は変えた先の完全なパスか	根拠あり	d.ts L118								
+F-16	自由	d.ts L125	:immediate は setup で 1 回	':immediate' の handler は init() の前に走るか後か	黙っている									
+F-17	自由	d.ts L131-136	subscribe の once と immediate	once と immediate を両方付けると、immediate の呼び出しで解除されるか	黙っている									
+F-18	自由	d.ts L149	beforeInit	beforeInit の中で state を変えると、最初の描画に反映されるか	黙っている									
+F-19	自由	d.ts L163	beforeDestroy(バインドはまだ有効)	beforeDestroy の中で state を変えると DOM が更新されるか	根拠あり	d.ts L163								
+F-20	自由	d.ts L169-170	types(実行時の検証)	types と違う型の値を代入したとき、本番で代入は通るか	黙っている									
+F-21	自由	d.ts L169-170	types(実行時の検証)	開発版で types と違う値を代入したとき、代入は拒まれるか、警告だけか	黙っている									
+F-22	自由	d.ts L395	required の prop	required の prop がないとき(本番、strictProps なし)何が起きるか	黙っている									
+F-23	自由	d.ts L175-176	stores(使うストアの名前)	stores に書いた名前のストアがまだ登録されていないとき、何が起きるか	黙っている									
+F-24	自由	d.ts L195,L302-313	rules の when	when が偽の間、check は評価されないか	根拠あり	d.ts L307								
+F-25	自由	d.ts L311	rules の fields	fields を省いたとき、メッセージはどのフィールドに付くか	黙っている									
+F-26	自由	d.ts L195,L309	rules のキーと message	キー(利用者向けのメッセージ)と message が両方あるとき、どちらを見せるか	黙っている									
+F-27	自由	d.ts L201-207	root と tag で同じ属性	同じ属性を root と tag の両方で設定したとき、tag の値になるか	根拠あり	d.ts L206								
+F-28	自由	d.ts L201-207	root と tag の表示	root の show が偽で tag 側は表示のとき、隠れるか	根拠あり	d.ts L205								
+F-29	自由	d.ts L201-207	root と tag のクラス	同じクラスを tag 側が外し root 側が付けるとき、付くか(和)	根拠あり	d.ts L205								
+F-30	自由	d.ts L213	onError はメソッドとライフサイクルの例外	computed や watch の handler の例外は onError に届くか	黙っている									
+F-31	自由	d.ts L213,L548	onError とエラー境界	onError が呼ばれた後、コンポーネントはエラー境界の状態(resetError が要る状態)になるか	黙っている									
+F-32	自由	d.ts L216	tick の dt は 250 まで	タブが裏で止まった後の最初の tick の dt は 250 になるか	根拠あり	d.ts L216								
+F-33	自由	d.ts L219-220	onStoreUpdate は subscribe したストア	subscribe でなく stores に書いただけのストアの変更でも呼ばれるか	黙っている									
+F-34	自由	d.ts L225-226	onRouteChange	最初のルート(ページを開いたとき)でも呼ばれるか	黙っている									
+F-35	自由	d.ts L256-257	onClear は onRemove を飛ばす	clear() で onRemove は呼ばれないか	根拠あり	d.ts L256								
+F-36	自由	d.ts L264-269	プールの key と data-key	key と data-key が両方あるとき、data-key が勝つか	根拠あり	d.ts L266								
+F-37	自由	d.ts L288-291	spawn の値が state の既定に勝つ	add に渡した値が entity.state の既定より優先されるか	根拠あり	d.ts L290								
+F-38	自由	d.ts L327	length は computed で反応する	computed で pool.length を読むと、add で計算し直されるか	根拠あり	d.ts L327								
+F-39	自由	d.ts L327	items.length は反応しない	computed で items.length を読むと、add で計算し直されないか	根拠あり	d.ts L327								
+F-40	自由	d.ts L347	at はDOM の順	swap の後の at(0) は入れ替えた後の先頭か	根拠あり	d.ts L347								
+F-41	自由	d.ts L350	update は静的プールで同期	静的でないプールでの update は、いつ DOM に出るか	黙っている									
+F-42	自由	d.ts L356-363	version はその場の変更を数えない	エンティティをその場で書き換えただけでは version は変わらないか	根拠あり	d.ts L361								
+F-43	自由	d.ts L372	items は生の配列	items 配列そのものに push したとき、描画とプールの数に出るか	黙っている									
+F-44	自由	d.ts L384	onChange は add/remove/clear	update や swap で onChange は呼ばれないか	根拠あり	d.ts L384								
+F-45	自由	d.ts L401	validator	validator が false を返したとき、値は入るか、何が起きるか	黙っている									
+F-46	自由	d.ts L407	$el のハンドラーは破棄で外れる	$el().on で付けたハンドラーは、コンポーネントの破棄で外れるか	根拠あり	d.ts L407								
+F-47	自由	d.ts L422	html() は中身を走査する	html() で入れた中の data-action は、rebindActions なしで動くか	黙っている									
+F-48	自由	d.ts L424	val() は input を送る	change イベントを見るアダプターを付けた部品で、val() の値は data-model に届くか	黙っている									
+F-49	自由	d.ts L460	props は読み取り専用	子が this.props.x に代入すると、何が起きるか	黙っている									
+F-50	自由	d.ts L476	stores は init から使える	beforeInit の中で this.stores を読むと何が見えるか	黙っている									
+F-51	自由	d.ts L479-482	getStore(name?)	名前なしで getStore() を呼ぶと何が返るか	黙っている									
+F-52	自由	d.ts L484-490	external(名前か id)	同じ名前のコンポーネントとストアがあるとき、external はどちらを読むか	黙っている									
+F-53	自由	d.ts L492-498	emit の戻り値 boolean	親に onX がないとき、emit は false を返すか	黙っている									
+F-54	自由	d.ts L492-498	emit は親へ	親がない最上位のコンポーネントで emit すると何が起きるか	黙っている									
+F-55	自由	d.ts L518-522	isReady	async な init() の途中で isReady() は false か	黙っている									
+F-56	自由	d.ts L539-540	rebindActions	rebindActions を呼ばずに markup を差し替えると、新しい data-action は動かないか	黙っている									
+F-57	自由	d.ts L548	resetError	原因が残ったまま resetError すると、もう一度エラー境界に入るか	黙っている									
+F-58	自由	d.ts L554-558	formValid と validationErrors	data-validate-on のないフォームで、formValid は何の値か	黙っている									
+F-59	自由	d.ts L605	base	base の外の URL へ navigate すると何が起きるか	黙っている									
+F-60	自由	d.ts L611	scrollBehavior	scrollBehavior がないとき、ナビゲーションでスクロールはどうなるか	黙っている									
+F-61	自由	d.ts L1405-1411	routes があれば自動で init	routes を渡した後で init() を呼ぶと、二重に初期化されるか	黙っている									
+F-62	自由	d.ts L661	defaults	既定値のある param が URL にもあるとき、URL の値が勝つか	黙っている									
+F-63	自由	d.ts L664	children	子ルートの path は親に対する相対か、絶対か	黙っている									
+F-64	自由	d.ts L649,L684	meta	子ルートの meta は親の meta と合わさるか	黙っている									
+F-65	自由	d.ts L755	beforeEach を複数	1 つ目のガードが false を返したとき、2 つ目は呼ばれないか	黙っている									
+F-66	自由	d.ts L653,L755	beforeEnter と beforeEach	beforeEnter と beforeEach はどちらが先に呼ばれるか	黙っている									
+F-67	自由	d.ts L761	afterEach	ガードで取り消されたナビゲーションでも afterEach は呼ばれるか	黙っている									
+F-68	自由	d.ts L800	navigate は Promise	ガードで取り消されたとき、navigate の Promise は解決か拒否か	黙っている									
+F-69	自由	d.ts L800	navigate	今と同じ URL へ navigate すると、ガードと afterEach は走るか	黙っている									
+F-70	自由	d.ts L773,L800	init 前の navigate	init() の前に navigate を呼ぶと何が起きるか	黙っている									
+F-71	自由	d.ts L815	destroy	destroy() の後に navigate を呼ぶと何が起きるか	黙っている									
+F-72	自由	d.ts L805	back	履歴の最初で back() を呼ぶと何が起きるか(ページを出るか)	黙っている									
+F-73	自由	d.ts L835	ストアの init は async でよい	async な init() の間に、メソッドを呼べるか	黙っている									
+F-74	自由	d.ts L841-846	ストアの onError	computed が投げ、onError がないとき、例外はどこへ行くか	黙っている									
+F-75	自由	d.ts L846	onError の戻り値 boolean	ストアの onError が true か false を返すと、何が変わるか	黙っている									
+F-76	自由	d.ts L851-853	storageKey と autoSave	autoSave なしで storageKey だけのとき、読み込み時に復元されるか	黙っている									
+F-77	自由	d.ts L888-891	reset()	reset() は computed のキャッシュやプールも初期に戻すか	黙っている									
+F-78	自由	d.ts L888-891,L851	reset() と autoSave	autoSave の下で reset() すると、保存も初期値に書き換わるか	黙っている									
+F-79	自由	d.ts L1420-1428	store() 同じ名前で 2 回	同じ名前で store() を 2 回呼ぶと、2 回目はどうなるか	黙っている									
+F-80	自由	d.ts L1395-1399	unregister	unregister した名前の、生きているインスタンスはどうなるか	黙っている									
+F-81	自由	d.ts L963-967	同じ名前のプラグインを置き換える	同じ名前で登録し直すと、前のプラグインの beforeDestroy と destroy が呼ばれるか	根拠あり	d.ts L963-967								
+F-82	自由	d.ts L946	プラグインの uses	uses に書いたプラグインが後から登録されるとき、何が起きるか	黙っている									
+F-83	自由	d.ts L995-1002	'fresh:N' はイベントによる取り直しを飛ばす	'fresh:N' は、数値のポーリングにも効くか	黙っている									
+F-84	自由	d.ts L1001	'once'	'once' と数値を一緒に書いたとき、ポーリングするか	黙っている									
+F-85	自由	d.ts L1008	url の :token は item と params から	同じ名前が item と params の両方にあるとき、どちらが入るか	黙っている									
+F-86	自由	d.ts L1014	body がないと何も送らない	body がないとき、要求を送らないのか、本文のない要求を送るのか	黙っている									
+F-87	自由	d.ts L1017-1023	confirmation の戻り値	confirmation が null か undefined を返したとき、何が起きるか	黙っている									
+F-88	自由	d.ts L1030	from 関数は引数なしで呼ぶ	from が関数で params があるとき、params はどう使われるか	黙っている									
+F-89	自由	d.ts L1045	initial	initial があるとき、最初の取得の間 isLoading は false か	黙っている									
+F-90	自由	d.ts L1053	retry のバックオフ	バックオフの間隔と上限は何か	黙っている									
+F-91	自由	d.ts L1053	retry は失敗した読み取り	4xx の応答も再試行するか	黙っている									
+F-92	自由	d.ts L1056	persist	persist で復元した行は、isStale が true か	黙っている									
+F-93	自由	d.ts L1059	deleted(墓標)	削除の要求が失敗したとき、行は戻るか	黙っている									
+F-94	自由	d.ts L1073	create の失敗は行を消す	create の要求が失敗したとき、行は消えるか	根拠あり	d.ts L1073								
+F-95	自由	d.ts L1126	create の仮の key	サーバーが本当の key を返したとき、仮の key の行はどう置き換わるか	黙っている									
+F-96	自由	d.ts L1077-1085	append と clear	append と clear を両方付けたとき、どうなるか	黙っている									
+F-97	自由	d.ts L1078	refresh の params	refresh に渡した params は、その後のポーリングでも使われるか	黙っている									
+F-98	自由	d.ts L1083,L1094	clear と isLoading	clear で行を落とした後の取得の間、isLoading は true か	黙っている									
+F-99	自由	d.ts L1100	error は最初の読み込みの失敗	その後の取得が成功すると、error は消えるか	黙っている									
+F-100	自由	d.ts L1103	syncError	次の取得が成功すると、syncError は消えるか	黙っている									
+F-101	自由	d.ts L1106	lastSync は確かめた同期の時刻	書き込みの確認(confirmation)で lastSync は更新されるか	黙っている									
+F-102	自由	d.ts L1117	patch は通信しない	patch した行は、次の取得で上書きされるか	黙っている									
+F-103	自由	d.ts L1120	write は key と変わったフィールドを送る	「変わった」は何と比べるのか(今の rows か、渡した item 全部か)	黙っている									
+F-104	自由	d.ts L1120	write は失敗で拒否	confirmation が投げたとき、write の Promise は拒否されるか	根拠あり	d.ts L1020-1021,L1120								
+F-105	自由	d.ts L1114	invalidate は条件付きの取り直し	etag の段がないクエリで、invalidate は何を条件にするか	黙っている									
+F-106	自由	d.ts L1448	同じ名前の query は今の handle を返す	2 回目の config は捨てられるか	根拠あり	d.ts L1448								
+F-107	自由	d.ts L1449-1452	ストアと同じ名前の query は null	ストアと同じ名前の query() は null を返すか	根拠あり	d.ts L1449-1451								
+F-108	自由	d.ts L1456-1460	getQuery	宣言していない名前で undefined を返すか	根拠あり	d.ts L1460								
+F-109	自由	d.ts L1464	inactive は飛ばす	inactive とは何か(data-query の要素がない、か)	黙っている									
+F-110	自由	d.ts L1462-1466	invalidateQueries	取り直しが失敗したとき、Promise は拒否されるか	黙っている									
+F-111	自由	d.ts L1462-1466	invalidateQueries	名前なしで呼ぶと、全部か何もしないか	黙っている									
+F-112	自由	d.ts L1468-1472	clearPersisted は消した数を返す	知らない名前を渡すと 0 を返すか	根拠あり	d.ts L1471								
+F-113	自由	d.ts L1468-1472	clearPersisted	生きているクエリの保存を消した後、次の変更でまた保存されるか	黙っている									
+F-114	自由	d.ts L1187-1193	directive の destroy は要素が DOM から外れたとき	コンポーネントが破棄されて要素が残るとき、destroy は呼ばれるか	黙っている									
+F-115	自由	d.ts L1225-1232	debounce と throttle	on() に debounce と throttle を両方付けると、どうなるか	黙っている									
+F-116	自由	d.ts L1225	exact	exact のとき、子孫の要素からの event では呼ばれないか	根拠あり	d.ts L1225								
+F-117	自由	d.ts L1570-1574	startBatch	startBatch を 2 回続けて呼ぶ(入れ子)と、どうなるか	黙っている									
+F-118	自由	d.ts L1581-1584	cancelBatch	cancelBatch は state の変更も取り消すか、DOM の更新だけを捨てるか	黙っている									
+F-119	自由	d.ts L1596-1600,L213	全体の onError とコンポーネントの onError	両方あるとき、両方呼ばれるか、順番は	黙っている									
+F-120	自由	d.ts L1618-1623	config で forceCSPMode を変える	初期化の後で forceCSPMode を true にすると、既にある式も CSP の解析器で評価されるか	黙っている									
+F-121	自由	d.ts L1632-1636	setHtmlSanitizer	描画した後で消毒を入れたとき、既に出ている中身は消毒し直されるか	黙っている									
+F-122	自由	d.ts L1638-1643	registerAdapter	走査の後で登録したアダプターは、既にある要素に効くか	黙っている									
+F-123	自由	d.ts L1659-1662	garbageCollect	孤立したコンポーネントとは何か(要素が文書から外れた、か)	黙っている									
+F-124	自由	d.ts L1664-1667	destroy	destroy() の後に wildflower.component() を呼ぶと何が起きるか	黙っている									
+F-125	自由	d.ts L1669-1672	init	init() を 2 回呼ぶと、コンポーネントが二重にできるか	黙っている									
+F-126	自由	d.ts L1674-1681	scan	初期化済みのコンポーネントを含む範囲を scan すると、二重に初期化されるか	黙っている									
+F-127	自由	d.ts L1682-1688	whenIdle	何も待っていなければすぐ解決するか	根拠あり	d.ts L1685								
+F-128	自由	d.ts L1704-1709	whenSettled	クエリの取得が飛んでいる間、whenSettled はそれを待つか	黙っている									
+F-129	自由	d.ts L1711-1715	setWfPrefixMode	初期化の後で true にすると、既にある data-* のバインドは外れるか	黙っている									
+F-130	自由	d.ts L1312-1318	diagnostics は新しい 200	201 件目で一番古いものが落ちるか	根拠あり	d.ts L1315								
+F-131	自由	d.ts L1388-1393	destroyComponent	要素を残すと、次の scan で作り直されるか	根拠あり	d.ts L1389-1390								
+F-132	自由	d.ts L1357-1362	getComponent は最初の一致	「最初」は文書の順か、登録の順か	黙っている									
+F-133	自由	README How It Works	dev は WF- のコードで知らせ、本番は含まない	本番版で同じ書き間違いをすると、何も言わずに動くか	黙っている									
+F-134	自由	README Features by Tier	小さい層は機能を外すだけ	nano で data-list を書くと、黙って無視されるか	黙っている									
+W-01	待ち	d.ts L82,L189	subscribe のストアを最大 5000 ms 待つ	5000 ms 内にストアが来ないとき、init() は走るか(出口)	黙っている									
+W-02	待ち	d.ts L82,L189	subscribe の待ち	タイムアウトの後でストアが登録されたとき、this.stores に入るか	黙っている									
+W-03	待ち	d.ts L521-522	waitForReady	init() が例外で終わったとき、waitForReady は解決か拒否か、待ち続けるか	黙っている									
+W-04	待ち	d.ts L521-522	waitForReady	init() が終わる前に破棄されたとき、waitForReady は解決するか	黙っている									
+W-05	待ち	d.ts L912-914	ストアの waitForReady	async な init() が拒否したとき、waitForReady はどうなるか	黙っている									
+W-06	待ち	d.ts L912-914	ストアの waitForReady	async な init() が終わらないとき、出口はあるか	黙っている									
+W-07	待ち	d.ts L1689-1696	whenInitialized は async init の待ちも含む	async な init() が終わらないとき、whenInitialized に出口はあるか	黙っている									
+W-08	待ち	d.ts L1704-1709	whenSettled	watch が自分の値を書き続けるとき、whenSettled は解決するか(繰り返し)	黙っている									
+W-09	待ち	d.ts L614,L626	loadingTimeout	component() が終わらないとき、onLoadingTimeout の後でナビゲーションはどうなるか	黙っている									
+W-10	待ち	d.ts L614	loadingTimeout	タイムアウトの後で component() が解決したとき、描画されるか	黙っている									
+W-11	待ち	d.ts L800	navigate	遅延読み込みの途中で別の navigate が来たとき、どちらが勝つか	黙っている									
+W-12	待ち	d.ts L623,L800	onLoadingError	遅延読み込みが失敗したとき、navigate の Promise は拒否されるか	黙っている									
+W-13	待ち	d.ts L996	数値の段はポーリング	取得が間隔より長くかかるとき、次の取得は重なって出るか	黙っている									
+W-14	待ち	d.ts L1088	クエリの取得	クエリの要素(コンポーネント)が消えた後に応答が届いたとき、何が起きるか	黙っている									
+W-15	待ち	d.ts L1112	refresh(params)	params の違う refresh を 2 回続けて呼び、応答が逆順に届いたとき、どちらの行が残るか	黙っている									
+W-16	待ち	d.ts L1094	isLoading	取得が終わらないとき(応答がない)、isLoading は true のままか。期限はあるか	黙っている									
+W-17	待ち	d.ts L1053	retry	再試行を使い切った後も、ポーリングは続くか	黙っている									
+W-18	待ち	d.ts L1001	'focus' の段	フォーカスの出入りが速く続いたとき、取得は重なって出るか	黙っている									
+W-19	待ち	d.ts L1001	'reconnect' の段	オフラインの間に呼んだ write はどうなるか(待つか、失敗するか)	黙っている									
+W-20	待ち	d.ts L1001,L1050	'sse' の段	SSE の接続が切れたとき、つなぎ直すか	黙っている									
+W-21	待ち	d.ts L1001,L1050	'sse' の段	SSE のメッセージは何を運ぶのか(行か、取り直しの合図か)	黙っている									
+W-22	待ち	d.ts L1120	write	取得が飛んでいる間に write したとき、取得の応答が楽観的な行を上書きするか	黙っている									
+W-23	待ち	d.ts L1120	write	同じ行に 2 つの write を続けて出し、1 つ目が失敗したとき、何に戻るか	黙っている									
+W-24	待ち	d.ts L1056	persist は確かめた行だけ	確かめる前の書き込みの途中で再読み込みしたとき、保存されているのは書く前の行か	根拠あり	d.ts L1056(last confirmed rows)								
+W-25	待ち	d.ts L1002	'etag:N' は N 秒に 1 回まで	N 秒の窓の中でイベントが来たとき、窓の終わりに取り直すか、捨てるか	黙っている									
+W-26	待ち	d.ts L998	'fresh:N'	write の直後(lastSync が新しい)のフォーカスで、取り直しは飛ばされるか	黙っている									
+W-27	待ち	d.ts L1228	debounce	debounce の待ちの間に要素が消えたとき、handler は呼ばれるか	黙っている									
+W-28	待ち	d.ts L1570-1574	startBatch	apply も cancel も呼ばれないとき、DOM はずっと更新されないか(出口)	黙っている									
+W-29	待ち	d.ts L851-853	autoSave は変更のたびに書く	tick で毎フレーム変わる state に autoSave があるとき、毎フレーム書くか	黙っている									
+W-30	待ち	d.ts L1462-1466	invalidateQueries	読み込み中のクエリに invalidateQueries を呼ぶと、2 つ目の取得が出るか	黙っている									
+W-31	待ち	d.ts L1126	create の途中	create の応答の前に取得が返り、仮の行がない一覧だったとき、仮の行は消えるか	黙っている									
+W-32	待ち	d.ts L1126	create の途中	仮の key の行に、create の応答の前に write したとき、どの URL に送るか	黙っている									
+P-01	相手側	d.ts L1120	write(要求が届いていない)	ネットワークの失敗で要求が届かないとき、write は拒否され、行は戻るか	根拠あり	d.ts L1120(rejects on failure)								
+P-02	相手側	d.ts L1120	write(処理は終えて応答だけ失われた)	サーバーは保存したが応答が失われたとき、行は戻され、画面とサーバーが食い違うか	黙っている									
+P-03	相手側	d.ts L1120	write(処理の途中で失敗)	サーバーが 4xx や 5xx を返したとき、失敗として扱うか。本文は使うか	黙っている									
+P-04	相手側	d.ts L1017-1023	confirmation と空の応答	204 や JSON でない本文のとき、confirmation に何が渡るか	黙っている									
+P-05	相手側	d.ts L1042	select がない読み取り	サーバーが配列でなくオブジェクトを返したとき、rows は何になるか	黙っている									
+P-06	相手側	d.ts L1002	'etag:N'	サーバーが ETag を返さないとき、何が起きるか	黙っている									
+P-07	相手側	d.ts L1073	create(処理は終えて応答だけ失われた)	サーバーは作ったが応答が失われたとき、行は消え、次の取得でまた現れるか	黙っている									
+P-08	相手側	d.ts L1029-1031	読み取り	2xx で本文が壊れた JSON のとき、error と syncError のどちらになるか	黙っている									
+P-09	相手側	d.ts L1050	'sse'	最初の取得の前に SSE のメッセージが届いたとき、何が起きるか	黙っている									
+P-10	相手側	d.ts L1059	削除	サーバーが 404(もう消えている)を返したとき、失敗として行を戻すか	黙っている									
+P-11	相手側	d.ts L647	遅延読み込みの component()	読み込んだモジュールに期待した export がないとき、何が起きるか	黙っている									
+P-12	相手側	d.ts L1002	'etag:N'	304 が返ったとき、lastSync と isStale は更新されるか	黙っている									
+V-01	値	d.ts L1097,L1120	isStale を書く条項: 楽観的な書き込み、persist の復元、同期	write が成功し、取り直しの前の間、isStale は true か	黙っている									
+V-02	値	d.ts L542-546,L1273	state を書く条項: loadFromStorage と SSR の state	SSR の state と localStorage の保存が両方あるとき、どちらが勝つか	黙っている									
+V-03	値	d.ts L542,L851	localStorage の鍵: data-storage-key と storageKey	コンポーネントとストアが同じ鍵を使うと、互いに上書きするか	黙っている									
+V-04	値	d.ts L1056	persist の鍵	2 つのクエリが同じ persist の鍵を使うと、互いに上書きするか	黙っている									
+V-05	値	d.ts L398	props の default	default がオブジェクトのとき、インスタンスの間で共有されるか	黙っている									
+V-06	値	d.ts L293	entity.state の既定	既定が入れ子のオブジェクトのとき、エンティティの間で共有されるか	黙っている									
+V-07	値	d.ts L888-891	reset と最初の state	state の入れ子を書き換えた後の reset() は、本当に最初の値に戻すか(深い写しか)	黙っている									
+V-08	値	d.ts L490,L839	external で書くストアの値	external で書いたストアの値で、ストアの watch と onStoreUpdate は呼ばれるか	黙っている									
+V-09	値	d.ts L1625-1630	toRaw	Date や Map を含む state の toRaw は何を返すか	黙っている									
+V-10	値	d.ts L1091	rows は読み取り専用	rows[i] のフィールドに直接代入すると、何が起きるか	黙っている									
+V-11	値	d.ts L1045,L1056	rows を書く条項: initial と persist	initial と persist の両方があるとき、最初にどちらの行が出るか	黙っている									
+S-01	入力の構造	d.ts L1346-1355	component の名前	同じ名前で component() を 2 回呼ぶと、どうなるか	黙っている									
+S-02	入力の構造	d.ts L1346-1355	component の名前	大文字や空白を含む名前は使えるか	黙っている									
+S-03	入力の構造	README Quick Start	data-component	登録されていない名前の data-component は、どうなるか	黙っている									
+S-04	入力の構造	d.ts L458	子コンポーネント	コンポーネントが自分自身を中に含む(輪)とき、止まるか	黙っている									
+S-05	入力の構造	d.ts L441-559,L1354	state のフィールドと this の API	state に id、name、element、emit、update という名前のフィールドがあるとき、どちらが見えるか	黙っている									
+S-06	入力の構造	d.ts L115	state のキー	state のキーが __proto__ や constructor のとき、何が起きるか	黙っている									
+S-07	入力の構造	d.ts L508-509	update(path)	'items.0.name' のような配列の添字を含むパスは使えるか	黙っている									
+S-08	入力の構造	d.ts L508-509	update(path)	途中が null のパスに書くと、何が起きるか	黙っている									
+S-09	入力の構造	d.ts L125	watch の 'store:name.path'	登録されていないストアの名前を書くと、何が起きるか	黙っている									
+S-10	入力の構造	d.ts L198	uses	登録されていないサービス名を書くと、何が起きるか	黙っている									
+S-11	入力の構造	d.ts L70	errorHandling	3 つ以外の値('warn' など)を渡すと、どう扱うか	黙っている									
+S-12	入力の構造	d.ts L82	subscribeTimeout	負の数や NaN を渡すと、どうなるか	黙っている									
+S-13	入力の構造	d.ts L82	subscribeTimeout	2^31 ms を超える値を渡すと、すぐにタイムアウトするか	黙っている									
+S-14	入力の構造	d.ts L98	queryCacheEntries	負の数を渡すと、どうなるか	黙っている									
+S-15	入力の構造	d.ts L996	数値の段	0 を書くと、何が起きるか(連打するか)	黙っている									
+S-16	入力の構造	d.ts L996	数値の段	負の数や NaN を書くと、何が起きるか	黙っている									
+S-17	入力の構造	d.ts L996	数値の段(秒)	2^31 ms を超える秒数(2,147,484 秒以上)を書くと、すぐ次の取得が出続けるか	黙っている									
+S-18	入力の構造	d.ts L1002	'etag:N' の書式	'etag:abc' や 'etag:' のような書き間違いは、どう扱うか	黙っている									
+S-19	入力の構造	d.ts L1002	'fresh:N'	'fresh:0' は何を意味するか	黙っている									
+S-20	入力の構造	d.ts L1001	段の名前	'focuss' のような綴りの間違いは、どう扱うか	黙っている									
+S-21	入力の構造	d.ts L1053	retry	負の数を渡すと、どうなるか	黙っている									
+S-22	入力の構造	d.ts L1053	retry	Infinity を渡すと、再試行は終わるか(出口)	黙っている									
+S-23	入力の構造	d.ts L1033	key(既定 id)	行に key のフィールドがないとき、どうなるか	黙っている									
+S-24	入力の構造	d.ts L1033	key	同じ key の行が 2 つ返ったとき、どうなるか	黙っている									
+S-25	入力の構造	d.ts L1008	url の :token	埋める値がない :token は、そのまま送るか、止めるか	黙っている									
+S-26	入力の構造	d.ts L1008	url の :token	値に / や ? を含むとき、エンコードされるか	黙っている									
+S-27	入力の構造	d.ts L1036	params の残りは問い合わせ文字列	値が配列やオブジェクトのとき、どう書かれるか	黙っている									
+S-28	入力の構造	d.ts L92-93	headers の origin キー	キーの末尾に / があるとき('https://api.example.com/')、一致するか	黙っている									
+S-29	入力の構造	d.ts L1030	from の URL	from が別の origin の URL で headers のキーがないとき、文書の origin の 'self' の headers が付くか	黙っている									
+S-30	入力の構造	d.ts L1443-1446	query の名前と $name	クエリの名前がストアの名前と同じとき、$name はどちらを指すか(ストアを後から登録した場合)	黙っている									
+S-31	入力の構造	d.ts L1443-1446	query の名前	'-' を含む名前のとき、markup の $name で読めるか	黙っている									
+S-32	入力の構造	d.ts L1120	write の item	key のフィールドがない item を write すると、どうなるか	黙っている									
+S-33	入力の構造	d.ts L1059,L1126	deleted と create	deleted のフィールドが真の item を create すると、どうなるか	黙っている									
+S-34	入力の構造	d.ts L1123-1124	write(operation)	to の地図にない操作名を渡すと、どうなるか	黙っている									
+S-35	入力の構造	d.ts L1011,L1063	to の地図	'update' の入口がない地図で write(item) を呼ぶと、どうなるか	黙っている									
+S-36	入力の構造	d.ts L636-638	ルートの path	同じ path を 2 回登録すると、どちらが使われるか	黙っている									
+S-37	入力の構造	d.ts L655	redirect	リダイレクトが輪になるとき、止まるか	黙っている									
+S-38	入力の構造	d.ts L608	defaultRoute	defaultRoute がどのルートにも当たらないとき、止まるか	黙っている									
+S-39	入力の構造	d.ts L658,L768	alias	alias の先がまた alias のとき、たどるか	黙っている									
+S-40	入力の構造	d.ts L679	params	param に %2F のようなエンコードされた文字があるとき、デコードされるか	黙っている									
+S-41	入力の構造	d.ts L681	query は Record<string,string>	?a=1&a=2 のように同じキーが 2 回あるとき、どちらになるか	黙っている									
+S-42	入力の構造	d.ts L788	isActive	exact でないとき、'/users' は '/users-admin' でも active になるか	黙っている									
+S-43	入力の構造	d.ts L781	getRouteUrl	要る param が足りないとき、null を返すか	黙っている									
+S-44	入力の構造	d.ts L715-718	ガードの戻り値	null や数を返すと、どう扱うか	黙っている									
+S-45	入力の構造	d.ts L606	base	先頭の / がない、または末尾に / がある base は、どう扱うか	黙っている									
+S-46	入力の構造	d.ts L321-322	add	既にある key の entity を add すると、どうなるか	黙っている									
+S-47	入力の構造	d.ts L341-342	remove	ない key を remove すると、何も起きないか	黙っている									
+S-48	入力の構造	d.ts L350-351	update	ない key を update すると、何も起きないか	黙っている									
+S-49	入力の構造	d.ts L366-367	swap は boolean を返す	どちらかの key がないとき、false を返すか	黙っている									
+S-50	入力の構造	d.ts L347-348	at	範囲外や負の添字のとき、undefined を返すか	根拠あり	d.ts L348(T | undefined)								
+S-51	入力の構造	d.ts L264-266	プールの key	key のフィールドが undefined の entity を add すると、どうなるか	黙っている									
+S-52	入力の構造	d.ts L1506-1511	directive の名前	bind のような組み込みの名前で登録すると、どうなるか	黙っている									
+S-53	入力の構造	d.ts L1506-1511	directive の名前	大文字を含む名前(myDir)は、data-my-dir と data-mydir のどちらで使うか	黙っている									
+S-54	入力の構造	d.ts L1551-1564	on の selector	正しくない CSS セレクターを渡すと、いつ失敗するか	黙っている									
+S-55	入力の構造	d.ts L1228-1232	debounce と throttle の値	負の数や文字列('300ms')を渡すと、どうなるか	黙っている									
+S-56	入力の構造	d.ts L542-543	saveToStorage	data-storage-key がないとき、どうなるか	黙っている									
+S-57	入力の構造	d.ts L545-546	loadFromStorage	保存された JSON が壊れているとき、どうなるか	黙っている									
+S-58	入力の構造	d.ts L851	ストアの storageKey	保存された JSON が壊れているとき、ストアは作られるか	黙っている									
+S-59	入力の構造	d.ts L1675-1681	scan の selector	当たらない selector を渡すと、どうなるか	黙っている									
+S-60	入力の構造	d.ts L1284-1289	constructor の root	当たらない selector を渡すと、どうなるか	黙っている									
+S-61	入力の構造	d.ts L1517-1522	hook の名前	一覧にない hook の名前を渡すと、どうなるか	黙っている									
+S-62	入力の構造	d.ts L1638-1643	registerAdapter の tagName	大文字で登録したタグ名('SL-INPUT')は一致するか	黙っている									
+S-63	入力の構造	d.ts L1528-1533	provide	同じ key で 2 回 provide すると、どちらになるか	黙っている									
+S-64	入力の構造	d.ts L946	プラグインの uses	uses が輪になっているとき、止まるか	黙っている									
+S-65	入力の構造	d.ts L849	ストアの subscribe	2 つのストアが互いを subscribe するとき、止まるか	黙っている									
+S-66	入力の構造	d.ts L147	computed	computed が自分自身を(間接に)読むとき、止まるか	黙っている									
+S-67	入力の構造	d.ts L186-187	watch	watch の handler が見ている値を書くとき、止まるか	黙っている									
+S-68	入力の構造	d.ts L169-170	types	types にあって state にないフィールドは、どう扱うか	黙っている									
+S-69	入力の構造	d.ts L393	prop の type 'number'	属性の値が 'abc' のとき、何が入るか	黙っている									
+N-01	否定形の言い切り	d.ts L85	forceCSPMode は new Function を使わない	data-bind の式で new Function を使わないか	根拠あり	d.ts L85								
+N-02	否定形の言い切り	d.ts L85,L303-307	同上 × rules	rules の check と when の文字列でも new Function を使わないか	根拠あり	d.ts L85(Always)								
+N-03	否定形の言い切り	d.ts L85,L201-207	同上 × root	root の式でも new Function を使わないか	根拠あり	d.ts L85(Always)								
+N-04	否定形の言い切り	d.ts L85,README Larger Example	同上 × data-list と data-bind-class	data-list と data-bind-class の式でも new Function を使わないか	根拠あり	d.ts L85(Always)								
+N-05	否定形の言い切り	d.ts L85	同上 × data-action の引数	data-action の引数の式でも new Function を使わないか	根拠あり	d.ts L85(Always)								
+N-06	否定形の言い切り	d.ts L85	forceCSPMode が false のとき	CSP が unsafe-eval を禁じるページで、自動で CSP の解析器に切り替わるか	黙っている									
+N-07	否定形の言い切り	README How It Works,d.ts L70	本番版は診断を含まない × errorHandling 'log'	本番版でも errorHandling 'log' はエラーを console に出すか	黙っている									
+N-08	否定形の言い切り	README Features by Tier	小さい層は機能を外すだけ × data-query	core 層で wildflower.query を呼ぶと、何が起きるか	黙っている									
+N-09	否定形の言い切り	d.ts L1039,L91-96	sse には headers を送らない × 全体の headers	options.headers(origin ごと)も SSE には送らないか	黙っている									
+N-10	否定形の言い切り	d.ts L1014,L1067	body がないと送らない × クエリの body	操作に body がなくクエリに body があるとき、クエリの body を使うか	黙っている									
+N-11	否定形の言い切り	d.ts L1023,L1071	confirmation × クエリの confirmation	操作の confirmation とクエリの confirmation が両方あるとき、どちらを使うか	黙っている									
+N-12	否定形の言い切り	d.ts L1464,L1056	inactive は飛ばす × persist	飛ばされた inactive のクエリが後で active になったとき、保存された古い行を確かめずに出すか	黙っている									
+N-13	否定形の言い切り	d.ts L361-363	version は反応しない × computed	computed で version を読んでも、計算し直されないか	根拠あり	d.ts L362								
+N-14	否定形の言い切り	d.ts L359	version は増えるだけ × clear	clear() の後も version は小さくならないか	根拠あり	d.ts L359								
+N-15	否定形の言い切り	d.ts L407,L432-433	破棄でハンドラーを外す × parent() と closest()	$el().parent() でコンポーネントの外の要素に付けたハンドラーも外れるか	黙っている									
+N-16	否定形の言い切り	d.ts L1117,L1056	patch は通信しない × persist	patch した行は persist で保存されるか	黙っている									
+N-17	否定形の言い切り	d.ts L1117,L1097	patch は通信しない × isStale	patch した行は isStale になるか	黙っている									
+N-18	否定形の言い切り	d.ts L460	props は読み取り専用 × 入れ子	子が this.props.obj.x に代入すると、親の state が変わるか	黙っている									
+N-19	否定形の言い切り	d.ts L73	data-wf-* だけを扱う × data-query と adapter	useWfPrefixOnly のとき、data-query と data-model も data-wf-* でだけ動くか	黙っている									
+N-20	否定形の言い切り	d.ts L1103,L1073	既存の行は残す × 失敗で戻す	write の失敗で、楽観的に変えた行は戻るか(syncError の説明は「既存の行は残した」)	黙っている									
+N-21	否定形の言い切り	d.ts L88	消毒は data-bind-html に効く × $el().html()	$el().html() にも消毒は効くか	黙っている									
+N-22	否定形の言い切り	d.ts L88	消毒は data-bind-html だけ × data-bind-attr	data-bind-attr で href に javascript: の URL が入るとき、止めるか	黙っている									
+N-23	否定形の言い切り	d.ts L88,L1258-1261	消毒 × SSR の取り込み	SSR で描かれた markup を取り込むとき、消毒は効くか	黙っている									
+N-24	否定形の言い切り	d.ts L248-249	プールは反応のプロキシを使わない × state	プールのエンティティを state にも入れたとき、プロキシで包まれるか	黙っている									
+N-25	否定形の言い切り	README Web Components	Web Components はそのまま動く × data-model	アダプターのない部品で、data-model は何のイベントと値を使うか	黙っている									
+N-26	否定形の言い切り	d.ts L1451-1452	型は null を外す、正しい宣言は確かめなくてよい × 後からのストア	query の後で同じ名前のストアを登録すると、何が起きるか	黙っている									
+N-27	否定形の言い切り	d.ts L1045,L1056	initial は最初の取得の前 × persist	initial と persist の両方があるとき、どちらを出すか(V-11 と同じ値を否定形から)	黙っている									
+N-28	否定形の言い切り	d.ts L1039,L1053	headers 関数は試すたびに 1 回 × retry	再試行のたびに headers 関数を呼び直すか	根拠あり	d.ts L1039								
+N-29	否定形の言い切り	d.ts L1013-1014	body がないと何も送らない × 削除	削除(DELETE)にも body が要るか	黙っている									
+N-30	否定形の言い切り	d.ts L1018-1021	item を返すと取り直さない × ポーリング	confirmation が item を返した直後のポーリングでは、取り直すか	黙っている									
+N-31	否定形の言い切り	README Performance	CSP-safe でも性能の罰はない	(読んだだけ)CSP の解析器と new Function で、同じ式の結果は同じか	黙っている									
+N-32	否定形の言い切り	d.ts L590,L1336	内部のメンバーは公開の API でない × inspect	inspect() の返す値は内部の形を含むか	黙っている									
+C-01	コールバック	d.ts L213	onError はメソッドの例外を受ける	data-action で呼んだメソッドが投げると、onError が呼ばれるか	根拠あり	d.ts L213								
+C-02	コールバック	d.ts L213	onError	onError 自身が投げると、どうなるか	黙っている									
+C-03	コールバック	d.ts L152-153	init	init() が投げると、コンポーネントは描画されるか、isReady はどうなるか	黙っている									
+C-04	コールバック	d.ts L152-153	init	async な init() が拒否すると、onError に届くか	黙っている									
+C-05	コールバック	d.ts L147	computed	computed が投げると、バインドには何が出るか	黙っている									
+C-06	コールバック	d.ts L186-187	watch	watch の handler が投げると、ほかの watch と DOM の更新は続くか	黙っている									
+C-07	コールバック	d.ts L216-217	tick	tick が投げると、次のフレームでも呼ばれるか(毎フレーム例外が出続けるか)	黙っている									
+C-08	コールバック	d.ts L841-846	ストアの onError があれば undefined	onError のあるストアのメソッドが投げると、undefined を返すか	根拠あり	d.ts L843-844								
+C-09	コールバック	d.ts L841-846	ストアの onError がなければ呼び出し元へ	onError のないストアのメソッドが投げると、呼び出し元に投げられるか	根拠あり	d.ts L844-845								
+C-10	コールバック	d.ts L862	ストアの tick	onError のないストアの tick が投げると、フレームの繰り返しは止まるか	黙っている									
+C-11	コールバック	d.ts L930	install	プラグインの install が投げると、登録は残るか	黙っている									
+C-12	コールバック	d.ts L1042-1043	select	select が投げると、error になるか	黙っている									
+C-13	コールバック	d.ts L1030	from 関数	from の関数が同期で投げると、error になるか	黙っている									
+C-14	コールバック	d.ts L1030	from 関数	from の関数が配列でない値を返すと、rows は何になるか	黙っている									
+C-15	コールバック	d.ts L1017-1023	confirmation	confirmation が Promise を返すと、待つか	黙っている									
+C-16	コールバック	d.ts L1015	body	body の関数が投げると、write は拒否されるか、行は戻るか	黙っている									
+C-17	コールバック	d.ts L1062-1065	to 関数	to の関数が返す値は何に使われるか。拒否する Promise を返すと失敗になるか	黙っている									
+C-18	コールバック	d.ts L1039	headers 関数	headers の関数が投げると、要求は出るか	黙っている									
+C-19	コールバック	d.ts L715	ガード	ガードが投げると、ナビゲーションは取り消されるか	黙っている									
+C-20	コールバック	d.ts L715-718	ガードの戻り値は同期	ガードが Promise を返すと、待つか、真として進むか	黙っている									
+C-21	コールバック	d.ts L644	ルートの handler	handler が投げると、currentRoute は変わるか	黙っている									
+C-22	コールバック	d.ts L723	afterEach	afterEach が投げると、ほかの afterEach は呼ばれるか	黙っている									
+C-23	コールバック	d.ts L402	validator	validator が投げると、どうなるか	黙っている									
+C-24	コールバック	d.ts L275-276	onAdd	配列でまとめて add し、途中の onAdd が投げると、一部だけ入るか	黙っている									
+C-25	コールバック	d.ts L278-279	onRemove(取り除く前)	onRemove の中で同じプールの remove を呼ぶ(再入)と、どうなるか	黙っている									
+C-26	コールバック	d.ts L384-385	onChange	onChange が投げると、プールの変更は残るか	黙っている									
+C-27	コールバック	d.ts L511-516	subscribe の callback	callback の中で自分を解除すると、同じ変更でほかの callback は呼ばれるか	黙っている									
+C-28	コールバック	d.ts L511-516	subscribe の callback	callback の中で同じパスに書くと、止まるか	黙っている									
+C-29	コールバック	d.ts L1176	directive の init	directive の init が投げると、コンポーネントの初期化は続くか	黙っている									
+C-30	コールバック	d.ts L1215	hook の handler	hook の handler が投げると、コンポーネントの初期化は続くか	黙っている									
+C-31	コールバック	d.ts L1247	委譲の handler	on() の handler が投げると、同じ event のほかの handler は呼ばれるか	黙っている									
+C-32	コールバック	d.ts L1586-1590	batch(fn)	fn が投げると、それまでの変更は DOM に出るか、batch は閉じるか	黙っている									
+C-33	コールバック	d.ts L1586-1590	batch(fn)	fn が async のとき、await の後の変更は batch に入るか	黙っている									
+C-34	コールバック	d.ts L88	htmlSanitizer	消毒の関数が投げる、または文字列でない値を返すと、何が入るか	黙っている									
+C-35	コールバック	d.ts L1717-1721	addBeforeContentUpdateHook	hook が投げると、更新は止まるか	黙っている									
+C-36	コールバック	d.ts L492-498	emit の親の handler	親の onX が投げると、emit は何を返すか	黙っている									
+C-37	コールバック	d.ts L1596-1600	全体の onError	全体の onError の handler が投げると、どうなるか	黙っている									
+C-38	コールバック	d.ts L303-304	rules の check	check が投げると、フォームは有効か無効か	黙っている									
+C-39	コールバック	d.ts L219-220	onStoreUpdate	onStoreUpdate の中で同じストアの同じパスに書くと、止まるか	黙っている									
+C-40	コールバック	d.ts L294	エンティティの computed	エンティティの computed が投げると、ほかのエンティティの描画は続くか	黙っている									
+C-41	コールバック	d.ts L163-167	beforeDestroy	beforeDestroy が投げると、destroy と後片付けは続くか	黙っている									

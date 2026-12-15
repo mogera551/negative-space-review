@@ -1,0 +1,1157 @@
+[
+ {
+  "id": "F-59",
+  "build": "spa.dev",
+  "value": {
+   "res": "ok",
+   "loc": "/app/",
+   "cur": "/"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /page",
+   "[warning] [WF] No route matched for path: /other/place"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-59",
+  "build": "spa.min",
+  "value": {
+   "res": "ok",
+   "loc": "/app/",
+   "cur": "/"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /page",
+   "[warning] [WF] No route matched for path: /other/place"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-60",
+  "build": "spa.dev",
+  "value": 0,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-60",
+  "build": "spa.min",
+  "value": 0,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-61",
+  "build": "spa.dev",
+  "value": {
+   "handlerCalls": 1
+  },
+  "logs": [
+   "[warning] [WF] Router already initialized"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-61",
+  "build": "spa.min",
+  "value": {
+   "handlerCalls": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-62",
+  "build": "spa.dev",
+  "value": {
+   "withUrl": "URL",
+   "without": "D"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-62",
+  "build": "spa.min",
+  "value": {
+   "withUrl": "URL",
+   "without": "D"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-63",
+  "build": "spa.dev",
+  "value": {
+   "hit": [
+    "p",
+    "rel"
+   ],
+   "a": "/p/c",
+   "b": "/"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /abs"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-63",
+  "build": "spa.min",
+  "value": {
+   "hit": [
+    "p",
+    "rel"
+   ],
+   "a": "/p/c",
+   "b": "/"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /abs"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-64",
+  "build": "spa.dev",
+  "value": {
+   "a": 1,
+   "b": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-64",
+  "build": "spa.min",
+  "value": {
+   "a": 1,
+   "b": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-65",
+  "build": "spa.dev",
+  "value": {
+   "calls": [
+    "g1"
+   ],
+   "res": "resolved",
+   "cur": "/"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-65",
+  "build": "spa.min",
+  "value": {
+   "calls": [
+    "g1"
+   ],
+   "res": "resolved",
+   "cur": "/"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-66",
+  "build": "spa.dev",
+  "value": [
+   "each",
+   "enter"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-66",
+  "build": "spa.min",
+  "value": [
+   "each",
+   "enter"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-67",
+  "build": "spa.dev",
+  "value": [
+   null
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-67",
+  "build": "spa.min",
+  "value": [
+   null
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-69",
+  "build": "spa.dev",
+  "value": [
+   "a",
+   "g",
+   "h",
+   "a",
+   "|"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-69",
+  "build": "spa.min",
+  "value": [
+   "a",
+   "g",
+   "h",
+   "a",
+   "|"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-70",
+  "build": "spa.dev",
+  "value": {
+   "res": "resolved",
+   "hash": "#/x",
+   "cur": "/x",
+   "init": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-70",
+  "build": "spa.min",
+  "value": {
+   "res": "resolved",
+   "hash": "#/x",
+   "cur": "/x",
+   "init": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-71",
+  "build": "spa.dev",
+  "value": {
+   "res": "resolved",
+   "hash": "",
+   "cur": "/"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /x",
+   "[warning] [WF] Default route not registered, cannot redirect"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-71",
+  "build": "spa.min",
+  "value": {
+   "res": "resolved",
+   "hash": "",
+   "cur": "/"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /x"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-72",
+  "build": "spa.dev",
+  "err": "page.evaluate: TypeError: r.back is not a function",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-72",
+  "build": "spa.min",
+  "err": "page.evaluate: TypeError: r.back is not a function",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-68",
+  "build": "spa.dev",
+  "value": "resolved:undefined",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-68",
+  "build": "spa.min",
+  "value": "resolved:undefined",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-09",
+  "build": "spa.dev",
+  "value": {
+   "ev": [
+    "timeout"
+   ],
+   "res": "pending",
+   "cur": "/lazy",
+   "hash": "#/lazy"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-09",
+  "build": "spa.min",
+  "value": {
+   "ev": [
+    "timeout"
+   ],
+   "res": "pending",
+   "cur": "/lazy",
+   "hash": "#/lazy"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-10",
+  "build": "spa.dev",
+  "value": {
+   "ev": [
+    "timeout",
+    "loaded"
+   ],
+   "cur": "/lazy"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-10",
+  "build": "spa.min",
+  "value": {
+   "ev": [
+    "timeout",
+    "loaded"
+   ],
+   "cur": "/lazy"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-11",
+  "build": "spa.dev",
+  "value": {
+   "ev": [
+    "slowloaded",
+    "fast"
+   ],
+   "cur": "/fast",
+   "hash": "#/fast"
+  },
+  "logs": [
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing...",
+   "[warning] [WF] Navigation already in progress, queuing..."
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-11",
+  "build": "spa.min",
+  "value": {
+   "ev": [
+    "slowloaded",
+    "fast"
+   ],
+   "cur": "/fast",
+   "hash": "#/fast"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-12",
+  "build": "spa.dev",
+  "value": {
+   "ev": [
+    "onErr"
+   ],
+   "res": "rejected:LOADFAIL",
+   "cur": "/bad"
+  },
+  "logs": [
+   "[error] [WF-710] Error loading route component: Loading component for \"/bad\"",
+   "[warning]   ↳ Caused by: LOADFAIL",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-710"
+  ],
+  "diag": [
+   "WF-710 Error loading route component"
+  ]
+ },
+ {
+  "id": "W-12",
+  "build": "spa.min",
+  "value": {
+   "ev": [
+    "onErr"
+   ],
+   "res": "rejected:LOADFAIL",
+   "cur": "/bad"
+  },
+  "logs": [
+   "[error] [WF-710] https://www.wildflowerjs.com/docs/error-codes?code=WF-710",
+   "[error] Error: LOADFAIL\n    at Object.component (eval at evaluate (:311:30), <anonymous>:8:256)\n    at RouteManager.Wp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:349297)\n    at RouteManager.Lp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:348851)\n    at _p.from (http://127.0.0.1:41517/w"
+  ],
+  "diag": []
+ },
+ {
+  "id": "P-11",
+  "build": "spa.dev",
+  "value": {
+   "ev": [],
+   "res": "resolved",
+   "cur": "/odd"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "P-11",
+  "build": "spa.min",
+  "value": {
+   "ev": [],
+   "res": "resolved",
+   "cur": "/odd"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-36",
+  "build": "spa.dev",
+  "value": [
+   "first"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-36",
+  "build": "spa.min",
+  "value": [
+   "first"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-37",
+  "build": "spa.dev",
+  "value": {
+   "res": "rejected:Circular redirect detected: /a → /b → /a",
+   "ms": 2,
+   "cur": "/",
+   "hash": ""
+  },
+  "logs": [
+   "[error] [WF-202] Circular dependency detected: Route redirect chain: /a → /b → /a",
+   "[warning]   ↳ Suggestion: Check route redirects and beforeEnter guards for circular references",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-202"
+  ],
+  "diag": [
+   "WF-202 Circular dependency detected"
+  ]
+ },
+ {
+  "id": "S-37",
+  "build": "spa.min",
+  "value": {
+   "res": "rejected:Circular redirect detected: /a → /b → /a",
+   "ms": 1,
+   "cur": "/",
+   "hash": ""
+  },
+  "logs": [
+   "[error] [WF-202] https://www.wildflowerjs.com/docs/error-codes?code=WF-202"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-38",
+  "build": "spa.dev",
+  "value": {
+   "cur": null,
+   "hash": "#/nowhere"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /nowhere",
+   "[warning] [WF] Default route not registered, cannot redirect",
+   "[warning] [WF] No route matched for path: /nowhere",
+   "[warning] [WF] Default route not registered, cannot redirect"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-38",
+  "build": "spa.min",
+  "value": {
+   "cur": null,
+   "hash": "#/nowhere"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /nowhere",
+   "[warning] [WF] No route matched for path: /nowhere"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-39",
+  "build": "spa.dev",
+  "value": {
+   "hit": [],
+   "cur": "/"
+  },
+  "logs": [
+   "[error] [WF-702] Target route not found for alias: /a1 -> /a2",
+   "[warning]   ↳ Suggestion: Register the target route before creating the alias",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-702",
+   "[warning] [WF] No route matched for path: /a1"
+  ],
+  "diag": [
+   "WF-702 Target route not found for alias"
+  ]
+ },
+ {
+  "id": "S-39",
+  "build": "spa.min",
+  "value": {
+   "hit": [],
+   "cur": "/"
+  },
+  "logs": [
+   "[error] [WF-702] https://www.wildflowerjs.com/docs/error-codes?code=WF-702",
+   "[warning] [WF] No route matched for path: /a1"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-40",
+  "build": "spa.dev",
+  "value": "a/b c",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-40",
+  "build": "spa.min",
+  "value": "a/b c",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-41",
+  "build": "spa.dev",
+  "value": {
+   "a": [
+    "1",
+    "2"
+   ],
+   "b": "x"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-41",
+  "build": "spa.min",
+  "value": {
+   "a": [
+    "1",
+    "2"
+   ],
+   "b": "x"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-42",
+  "build": "spa.dev",
+  "value": {
+   "users": false,
+   "exact": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-42",
+  "build": "spa.min",
+  "value": {
+   "users": false,
+   "exact": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-43",
+  "build": "spa.dev",
+  "value": {
+   "missing": null,
+   "encoded": "/u/a%2Fb/x%20y",
+   "unknown": "/"
+  },
+  "logs": [
+   "[warning] [WF-713] A route param holds a value no URL can carry; no URL was built: Route \"u\": param \"tab\" is missing; no URL was built",
+   "[warning]   ↳ Suggestion: A required param needs a value a path segment can hold: text or a number, and not \".\" or \"..\"",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-713",
+   "[error] [WF-705] Named route not found: nope",
+   "[warning]   ↳ Suggestion: Check route name spelling or register the route",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-705"
+  ],
+  "diag": [
+   "WF-713 A route param holds a value no URL can carry; no URL was built",
+   "WF-705 Named route not found"
+  ]
+ },
+ {
+  "id": "S-43",
+  "build": "spa.min",
+  "value": {
+   "missing": null,
+   "encoded": "/u/a%2Fb/x%20y",
+   "unknown": "/"
+  },
+  "logs": [
+   "[warning] [WF-713] https://www.wildflowerjs.com/docs/error-codes?code=WF-713",
+   "[error] [WF-705] https://www.wildflowerjs.com/docs/error-codes?code=WF-705"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-44",
+  "build": "spa.dev",
+  "value": {
+   "0": "/x1",
+   "42": "/x2",
+   "null": "/x4",
+   "{}": "/x15"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /x4",
+   "[warning] [WF] No route matched for path: /x1",
+   "[warning] [WF] No route matched for path: /x2"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-44",
+  "build": "spa.min",
+  "value": {
+   "0": "/x1",
+   "42": "/x2",
+   "null": "/x4",
+   "{}": "/x15"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /x4",
+   "[warning] [WF] No route matched for path: /x1",
+   "[warning] [WF] No route matched for path: /x2"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-45",
+  "build": "spa.dev",
+  "value": {
+   "loc": "/app//app//x",
+   "url": "n/a"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /page"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-45",
+  "build": "spa.min",
+  "value": {
+   "loc": "/app//app//x",
+   "url": "n/a"
+  },
+  "logs": [
+   "[warning] [WF] No route matched for path: /page"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-19",
+  "build": "spa.dev",
+  "value": {
+   "res": "rejected:G",
+   "cur": "/"
+  },
+  "logs": [
+   "[error] [WF-703] Error in route guard: beforeEach guard",
+   "[warning]   ↳ Caused by: G",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-703",
+   "[error] [WF-703] Error in route guard: beforeEach guard",
+   "[warning]   ↳ Caused by: G",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-703"
+  ],
+  "diag": [
+   "WF-703 Error in route guard",
+   "WF-703 Error in route guard"
+  ]
+ },
+ {
+  "id": "C-19",
+  "build": "spa.min",
+  "value": {
+   "res": "rejected:G",
+   "cur": "/"
+  },
+  "logs": [
+   "[error] [WF-703] https://www.wildflowerjs.com/docs/error-codes?code=WF-703",
+   "[error] Error: G\n    at eval (eval at evaluate (:311:30), <anonymous>:8:213)\n    at RouteManager.Tp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347563)\n    at RouteManager.__mx (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:346530)\n    at RouteManager.navigate (http://127.0.0.1:41517/wf/w",
+   "[error] [WF-703] https://www.wildflowerjs.com/docs/error-codes?code=WF-703",
+   "[error] Error: G\n    at eval (eval at evaluate (:311:30), <anonymous>:8:213)\n    at RouteManager.Tp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347563)\n    at RouteManager.__mx (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:346530)\n    at RouteManager.navigate (http://127.0.0.1:41517/wf/w"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-20",
+  "build": "spa.dev",
+  "value": {
+   "res": "resolved",
+   "cur": "/"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-20",
+  "build": "spa.min",
+  "value": {
+   "res": "resolved",
+   "cur": "/"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-21",
+  "build": "spa.dev",
+  "value": {
+   "res": "resolved",
+   "cur": "/x"
+  },
+  "logs": [
+   "[error] [WF-709] Error in route handler: Route handler for \"/x\"",
+   "[warning]   ↳ Caused by: H",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-709"
+  ],
+  "diag": [
+   "WF-709 Error in route handler"
+  ]
+ },
+ {
+  "id": "C-21",
+  "build": "spa.min",
+  "value": {
+   "res": "resolved",
+   "cur": "/x"
+  },
+  "logs": [
+   "[error] [WF-709] https://www.wildflowerjs.com/docs/error-codes?code=WF-709",
+   "[error] Error: H\n    at Object.handler (eval at evaluate (:311:30), <anonymous>:8:186)\n    at RouteManager.Lp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:348671)\n    at _p.from (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347376)\n    at RouteManager._p (http://127.0.0.1:41517/wf/wildflo"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-22",
+  "build": "spa.dev",
+  "value": {
+   "calls": [
+    "second",
+    "second"
+   ],
+   "res": "resolved"
+  },
+  "logs": [
+   "[error] [WF-712] Error in route lifecycle hook: afterEach hook",
+   "[warning]   ↳ Caused by: A",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-712",
+   "[error] [WF-712] Error in route lifecycle hook: afterEach hook",
+   "[warning]   ↳ Caused by: A",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-712"
+  ],
+  "diag": [
+   "WF-712 Error in route lifecycle hook",
+   "WF-712 Error in route lifecycle hook"
+  ]
+ },
+ {
+  "id": "C-22",
+  "build": "spa.min",
+  "value": {
+   "calls": [
+    "second",
+    "second"
+   ],
+   "res": "resolved"
+  },
+  "logs": [
+   "[error] [WF-712] https://www.wildflowerjs.com/docs/error-codes?code=WF-712",
+   "[error] Error: A\n    at eval (eval at evaluate (:311:30), <anonymous>:8:228)\n    at http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347928\n    at Array.forEach (<anonymous>)\n    at RouteManager.Dp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347912)\n    at RouteManager.__mx (http://127.0.0.1",
+   "[error] [WF-712] https://www.wildflowerjs.com/docs/error-codes?code=WF-712",
+   "[error] Error: A\n    at eval (eval at evaluate (:311:30), <anonymous>:8:228)\n    at http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347928\n    at Array.forEach (<anonymous>)\n    at RouteManager.Dp (http://127.0.0.1:41517/wf/wildflower.spa.min.js:9:347912)\n    at RouteManager.__mx (http://127.0.0.1"
+  ],
+  "diag": []
+ },
+ {
+  "id": "POOL-1",
+  "build": "spa.dev",
+  "value": {
+   "text": "",
+   "len": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "POOL-1",
+  "build": "spa.min",
+  "value": {
+   "text": "",
+   "len": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "V-06c",
+  "build": "spa.dev",
+  "value": {
+   "controlTags2": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "V-06c",
+  "build": "spa.min",
+  "value": {
+   "controlTags2": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-116",
+  "build": "spa.dev",
+  "value": {
+   "afterInner": 1,
+   "total": 2,
+   "retType": "object",
+   "retIsWf": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-116",
+  "build": "spa.min",
+  "value": {
+   "afterInner": 1,
+   "total": 2,
+   "retType": "object",
+   "retIsWf": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "R-03",
+  "build": "spa.dev",
+  "value": {
+   "r": "throw:off is not a function",
+   "n": 1,
+   "type": "object"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "R-03",
+  "build": "spa.min",
+  "value": {
+   "r": "throw:off is not a function",
+   "n": 1,
+   "type": "object"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "R-04",
+  "build": "spa.dev",
+  "value": 0,
+  "logs": [
+   "[warning] [WF]  No elements found for selector: .later"
+  ],
+  "diag": []
+ },
+ {
+  "id": "R-04",
+  "build": "spa.min",
+  "value": 0,
+  "logs": [
+   "[warning] [WF]  No elements found for selector: .later"
+  ],
+  "diag": []
+ },
+ {
+  "id": "R-04b",
+  "build": "spa.dev",
+  "value": {
+   "ret": "wf instance"
+  },
+  "logs": [
+   "[warning] [WF]  No elements found for selector: .none-yet"
+  ],
+  "diag": []
+ },
+ {
+  "id": "R-04b",
+  "build": "spa.min",
+  "value": {
+   "ret": "wf instance"
+  },
+  "logs": [
+   "[warning] [WF]  No elements found for selector: .none-yet"
+  ],
+  "diag": []
+ },
+ {
+  "id": "R-02",
+  "build": "spa.dev",
+  "value": [
+   "object:2"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "R-02",
+  "build": "spa.min",
+  "value": [
+   "object:2"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-46m",
+  "build": "spa.dev",
+  "value": "a",
+  "logs": [
+   "[warning] [WF-415] Pool entity key missing or duplicate: Pool \"ps\": duplicate key \"1\", ignoring",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-415"
+  ],
+  "diag": [
+   "WF-415 Pool entity key missing or duplicate"
+  ]
+ },
+ {
+  "id": "S-46m",
+  "build": "spa.min",
+  "value": "a",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-26",
+  "build": "full.dev",
+  "value": {
+   "before": 2,
+   "after": 2
+  },
+  "logs": [
+   "[log] [WF] query \"q1\" writes to:\n  update      PATCH /api/items/:id"
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-26",
+  "build": "full.min",
+  "value": {
+   "before": 2,
+   "after": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-19",
+  "build": "full.dev",
+  "value": {
+   "r": "ok",
+   "gets": [
+    "GET",
+    "PATCH",
+    "GET",
+    "GET"
+   ]
+  },
+  "logs": [
+   "[log] [WF] query \"q1\" writes to:\n  update      PATCH /api/items/:id"
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-19",
+  "build": "full.min",
+  "value": {
+   "r": "ok",
+   "gets": [
+    "GET",
+    "PATCH",
+    "GET",
+    "GET"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-24",
+  "build": "full.dev",
+  "value": false,
+  "logs": [
+   "[log] [WF] query \"qp\" writes to:\n  update      PATCH /api/slow"
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-24",
+  "build": "full.min",
+  "value": false,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "P-09",
+  "build": "full.dev",
+  "value": {
+   "gets": 2,
+   "rows": 1,
+   "err": null
+  },
+  "logs": [
+   "[warning] [WF-958] SSE message was not valid JSON; treated as an invalidation signal: Query \"q1\": SSE message was not valid JSON; treating it as an invalidation signal (warned once; later non-JSON messages invalidate silently)",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-958"
+  ],
+  "diag": [
+   "WF-958 SSE message was not valid JSON; treated as an invalidation signal"
+  ]
+ },
+ {
+  "id": "P-09",
+  "build": "full.min",
+  "value": {
+   "gets": 2,
+   "rows": 1,
+   "err": null
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-27",
+  "build": "full.dev",
+  "value": {
+   "saved": [
+    "wf:query:qp"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-27",
+  "build": "full.min",
+  "value": {
+   "saved": [
+    "wf:query:qp"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-30",
+  "build": "full.dev",
+  "value": [
+   "GET",
+   "PATCH",
+   "GET"
+  ],
+  "logs": [
+   "[log] [WF] query \"q1\" writes to:\n  update      PATCH /api/items/:id"
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-30",
+  "build": "full.min",
+  "value": [
+   "GET",
+   "PATCH",
+   "GET"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-11",
+  "build": "full.dev",
+  "value": "OPLEVEL",
+  "logs": [
+   "[log] [WF] query \"q1\" writes to:\n  update      PATCH /api/items/:id"
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-11",
+  "build": "full.min",
+  "value": "OPLEVEL",
+  "logs": [],
+  "diag": []
+ }
+]

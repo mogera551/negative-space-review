@@ -1,0 +1,530 @@
+[
+ {
+  "id": "F-24",
+  "build": "full.dev",
+  "value": {
+   "whileFalse": 0,
+   "afterTrue": 1,
+   "errs": "{\"need\":\"need\"}",
+   "valid": "false"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-24",
+  "build": "full.min",
+  "value": {
+   "whileFalse": 0,
+   "afterTrue": 1,
+   "errs": "{\"need\":\"need\"}",
+   "valid": "false"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-25",
+  "build": "full.dev",
+  "value": {
+   "errs": "{\"A must equal B\":\"A must equal B\"}",
+   "valid": "false",
+   "ea": "",
+   "eb": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-25",
+  "build": "full.min",
+  "value": {
+   "errs": "{\"A must equal B\":\"A must equal B\"}",
+   "valid": "false",
+   "ea": "",
+   "eb": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-26",
+  "build": "full.dev",
+  "value": {
+   "errs": "{\"KEYMSG\":\"MSGFIELD\",\"a\":\"MSGFIELD\"}",
+   "valid": "false",
+   "ea": "MSGFIELD"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-26",
+  "build": "full.min",
+  "value": {
+   "errs": "{\"KEYMSG\":\"MSGFIELD\",\"a\":\"MSGFIELD\"}",
+   "valid": "false",
+   "ea": "MSGFIELD"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-38",
+  "build": "full.dev",
+  "value": {
+   "valid": "true",
+   "errs": "{}"
+  },
+  "logs": [
+   "[warning] [WF-229] Validation rule check threw; rule skipped for this pass: rule \"R\" in component \"c\" threw (RC); skipped for this pass",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-229"
+  ],
+  "diag": [
+   "WF-229 Validation rule check threw; rule skipped for this pass"
+  ]
+ },
+ {
+  "id": "C-38",
+  "build": "full.min",
+  "value": {
+   "valid": "true",
+   "errs": "{}"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-58",
+  "build": "full.dev",
+  "value": {
+   "formValid": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-58",
+  "build": "full.min",
+  "value": {
+   "formValid": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-27",
+  "build": "full.dev",
+  "value": "TAG",
+  "logs": [
+   "[warning] [WF-520] A component's tag and its root: block set the same attribute, style property or directive; the tag's value is used: Component 'inner': the attribute \"title\" is set both on its tag and in its root: block; the tag's value is used",
+   "[warning]   ↳ Suggestion: Set it in one place: on the tag for the markup around the component to control it, or in root: for the component itself",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-520"
+  ],
+  "diag": [
+   "WF-520 A component's tag and its root: block set the same attribute, style property or directive; the tag's value is used"
+  ]
+ },
+ {
+  "id": "F-27",
+  "build": "full.min",
+  "value": "TAG",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-30",
+  "build": "full.dev",
+  "value": {
+   "got": [
+    "WERR|message,component,action,methodName,lifecycle",
+    "CERR|message,component,action,methodName,lifecycle,computedName"
+   ],
+   "text": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-30",
+  "build": "full.min",
+  "value": {
+   "got": [
+    "WERR|message,component,action,methodName,lifecycle",
+    "CERR|message,component,action,methodName,lifecycle,computedName"
+   ],
+   "text": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-02",
+  "build": "full.dev",
+  "value": {
+   "text": "b2Error in c.onError: ONERR"
+  },
+  "logs": [
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:496477)\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:496477)\n    at WildflowerJS._handleError (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:20560)\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:496477)\n    at Wildf",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:20560)\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:496477)\n    at Wildf",
+   "[error] [WildflowerJS] Error in c.onError: Error: ONERR\n    at Proxy.onError (eval at evaluate (:311:30), <anonymous>:6:425)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:181680)\n    at WildflowerJS._propagateErrorToBoundary (http://127.0.0.1:43279/wf/wildflower.full.dev.js:9:49"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-02",
+  "build": "full.min",
+  "value": {
+   "text": "b2"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.onError: Error: ONERR\n    at Proxy.onError (eval at evaluate (:311:30), <anonymous>:6:425)\n    at Proxy.n (http://127.0.0.1:43279/wf/wildflower.full.min.js:9:116482)\n    at WildflowerJS.mp (http://127.0.0.1:43279/wf/wildflower.full.min.js:9:332585)\n    at Wildflower"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-41",
+  "build": "full.dev",
+  "value": {
+   "t0": "",
+   "immediate": "",
+   "later": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-41",
+  "build": "full.min",
+  "value": {
+   "t0": "",
+   "immediate": "",
+   "later": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-43",
+  "build": "full.dev",
+  "value": {
+   "text": "",
+   "length": 0,
+   "size": 0,
+   "get2": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-43",
+  "build": "full.min",
+  "value": {
+   "text": "",
+   "length": 0,
+   "size": 0,
+   "get2": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-05",
+  "build": "full.dev",
+  "value": {
+   "gid": "MYID",
+   "gname": "MYNAME",
+   "realId": "c-1",
+   "stillExistsAfterDestroyById": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-05",
+  "build": "full.min",
+  "value": {
+   "gid": "MYID",
+   "gname": "MYNAME",
+   "realId": "c-1",
+   "stillExistsAfterDestroyById": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-12",
+  "build": "full.dev",
+  "value": {
+   "300": 306,
+   "2147483658": 1,
+   "-1": 1195,
+   "NaN": 1
+  },
+  "logs": [
+   "[warning] [WF-910] Timed out waiting for a subscribed store to become ready: Component 'c300' timed out waiting for store 'slow' (300ms)",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-910"
+  ],
+  "diag": [
+   "WF-910 Timed out waiting for a subscribed store to become ready"
+  ]
+ },
+ {
+  "id": "S-12",
+  "build": "full.min",
+  "value": {
+   "300": 304,
+   "2147483658": 1,
+   "-1": 1197,
+   "NaN": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-69",
+  "build": "full.dev",
+  "value": {
+   "n": "undefined",
+   "t": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-69",
+  "build": "full.min",
+  "value": {
+   "n": "undefined",
+   "t": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "R-01",
+  "build": "full.dev",
+  "value": {
+   "n": "undefined",
+   "s": "undefined",
+   "text": ""
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"n\"",
+   "[warning] [WF]  Invalid prop definition for \"s\"",
+   "[warning] [WF-508] A data-prop-*/data-props value names a prop the component never declared, so it is ignored: prop 'n' passed to component 'ch' matches no declared prop (declared: )",
+   "[warning]   ↳ Suggestion: Only declared props are read. Fix the attribute name or add 'n' to the component's props block.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-508",
+   "[warning] [WF-508] A data-prop-*/data-props value names a prop the component never declared, so it is ignored: prop 's' passed to component 'ch' matches no declared prop (declared: )",
+   "[warning]   ↳ Suggestion: Only declared props are read. Fix the attribute name or add 's' to the component's props block.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-508"
+  ],
+  "diag": [
+   "WF-508 A data-prop-*/data-props value names a prop the component never declared, so it is ignored",
+   "WF-508 A data-prop-*/data-props value names a prop the component never declared, so it is ignored"
+  ]
+ },
+ {
+  "id": "R-01",
+  "build": "full.min",
+  "value": {
+   "n": "undefined",
+   "s": "undefined",
+   "text": ""
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"n\"",
+   "[warning] [WF]  Invalid prop definition for \"s\""
+  ],
+  "diag": []
+ },
+ {
+  "id": "R-01b",
+  "build": "full.dev",
+  "value": {
+   "n": "5",
+   "t": "number",
+   "s": "undefined",
+   "text": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "R-01b",
+  "build": "full.min",
+  "value": {
+   "n": "5",
+   "t": "number",
+   "s": "undefined",
+   "text": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-28",
+  "build": "full.dev",
+  "value": {
+   "sync": "1",
+   "micro": "2",
+   "later": "2",
+   "afterApply": "2"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-28",
+  "build": "full.min",
+  "value": {
+   "sync": "1",
+   "micro": "2",
+   "later": "2",
+   "afterApply": "2"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-117",
+  "build": "full.dev",
+  "value": {
+   "t1": "2",
+   "afterInnerApply": "2",
+   "afterOuter": "2"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-117",
+  "build": "full.min",
+  "value": {
+   "t1": "2",
+   "afterInnerApply": "2",
+   "afterOuter": "2"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-118",
+  "build": "full.dev",
+  "value": {
+   "textAfterCancel": "1",
+   "state": "2",
+   "later": "1"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-118",
+  "build": "full.min",
+  "value": {
+   "textAfterCancel": "1",
+   "state": "2",
+   "later": "1"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-55",
+  "build": "full.dev",
+  "value": {
+   "during": {
+    "isReady": true,
+    "waitForReady": true,
+    "whenInitialized": false
+   },
+   "after": {
+    "isReady": true,
+    "waitForReady": true,
+    "whenInitialized": true
+   }
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-55",
+  "build": "full.min",
+  "value": {
+   "during": {
+    "isReady": true,
+    "waitForReady": true,
+    "whenInitialized": false
+   },
+   "after": {
+    "isReady": true,
+    "waitForReady": true,
+    "whenInitialized": true
+   }
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-48",
+  "build": "full.dev",
+  "value": {
+   "viaAdapter": "MANUAL",
+   "afterVal": "MANUAL",
+   "elCurrent": "MANUAL",
+   "elValue": "VAL"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-48",
+  "build": "full.min",
+  "value": {
+   "viaAdapter": "MANUAL",
+   "afterVal": "MANUAL",
+   "elCurrent": "MANUAL",
+   "elValue": "VAL"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-34",
+  "build": "full.dev",
+  "value": {
+   "first": [
+    "/"
+   ],
+   "after": [
+    "/",
+    "/x"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-34",
+  "build": "full.min",
+  "value": {
+   "first": [
+    "/"
+   ],
+   "after": [
+    "/",
+    "/x"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ }
+]
