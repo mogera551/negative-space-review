@@ -1,0 +1,349 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	Loader.html.md .load	読み込みが終わると onLoad が実行される	onLoad は load() が戻る前に同期で呼ばれることがあるか(Cache に当たった場合など)	黙っている				実装だけ	動かした	onLoad は常に非同期。Cache 命中も setTimeout 経由で、load の戻りより後			
+F-02	自由	Loader.html.md .load	load は抽象メソッドで、具体的なローダーが実装する	load() の戻り値は何か(文書に Returns の記載がない)	黙っている				実装だけ	動かした	基底の load も FileLoader.load も undefined を返す			
+F-03	自由	Loader.html.md .loadAsync	loadAsync は読み込み完了で resolve する Promise を返す	読み込みに失敗したとき、Promise は reject されるか	黙っている				実装だけ	動かした	404 で loadAsync は reject(load の onError に reject を渡すだけ)			
+F-04	自由	Loader.html.md .loadAsync	同上	reject されるなら、その理由の値の型は何か(Error、ProgressEvent、HTTP 応答など)	黙っている				実装だけ	動かした	HttpError(.response 付き)/SyntaxError/TypeError/AbortError のどれか			
+F-05	自由	Loader.html.md .loadAsync / LoadingManager.html.md .abort	abort で進行中の要求を中断できる	loadAsync の途中で abort されたとき、Promise は reject されるか、未決のまま残るか	黙っている				実装だけ	動かした	loadAsync 中に loader.abort で AbortError として reject			
+F-06	自由	FileLoader.html.md .load	url には data URI も渡せる	data URI の書式が壊れているとき(base64 の誤りなど)、onError が呼ばれるか、例外が出るか	黙っている				実装だけ	動かした	壊れた base64 の data URI は onError(TypeError fetch failed)。同期の例外なし			
+F-07	自由	FileLoader.html.md .responseType	既定の responseType は ''	responseType が '' のとき、onLoad に渡る値の型は文字列か	黙っている				実装だけ	動かした	'' で mimeType 未設定なら string			
+F-08	自由	FileLoader.html.md .responseType	responseType に 'json' を指定できる	'json' で本文が JSON として解析できないとき、onError が呼ばれるか、例外が投げられるか	黙っている				実装だけ	動かした	不正な JSON は onError(SyntaxError)、manager.onError も呼ばれる			
+F-09	自由	FileLoader.html.md .mimeType / .responseType	responseType 'document' と mimeType	'document' を指定し mimeType を設定しないとき、どの MIME で解析されるか	黙っている				未決	読んだだけ	mimeType 既定 '' のまま DOMParser.parseFromString(text,'') を呼ぶ。ブラウザーでは失敗するはず(未確認)	I-18	中	Node の試験環境に DOMParser がなく document の経路を試していない
+F-10	自由	FileLoader.html.md .load	onError は「エラーが起きたとき」に実行される	HTTP 404 や 500 の応答はエラーとして onError に回るか、本文が onLoad に渡るか	黙っている				実装だけ	動かした	404 は onError(HttpError)、本文は onLoad に渡らない			
+F-11	自由	FileLoader.html.md .load	同上	file:// などで HTTP ステータスが 0 のとき、成功と失敗のどちらとして扱われるか	黙っている				実装だけ	読んだだけ	status 0 は警告を出して成功扱い			
+F-12	自由	FileLoader.html.md .abort	abort は進行中の fetch を中断する	abort された要求について onError は呼ばれるか、どのコールバックも呼ばれないか	黙っている				実装だけ	動かした	abort 後は onError(AbortError)。manager は itemError→itemEnd			
+F-13	自由	FileLoader.html.md .abort / LoadingManager.html.md	abort と manager の項目数	abort された項目について manager の itemError または itemEnd が呼ばれ、manager.onLoad に至るか	黙っている				実装だけ	動かした	中止された項目も itemError と itemEnd を経て manager.onLoad に至る			
+F-14	自由	FileLoader.html.md .abort	同上	abort した後、同じローダーで新しく load を始められるか	黙っている				実装だけ	動かした	abort で新しい AbortController に替わり、次の load は成功			
+F-15	自由	LoadingManager.html.md .abort	abort はローダーが abort を実装し、AbortSignal.any() が使えるときだけ働く	AbortSignal.any() がない環境で manager.abort() を呼ぶと、例外になるか、何もせずに戻るか	黙っている				文書どおり	動かした	AbortSignal.any がないと manager.abort は例外なしで何もせず、読み込みは完了			
+F-16	自由	LoadingManager.html.md .abortController / .abort	abortController で進行中の要求を中断する	abort した後、abortController は新しいものに置き換わるか(後から始める load も中断されたままになるか)	黙っている				実装だけ	動かした	abort 後に _abortController を null にし、次の load は新しい controller で成功			
+F-17	自由	Loader.html.md .cache / .setCache	HTTP キャッシュのモードは Cache に影響しない	setCache('reload') や 'no-store' を指定しても、Cache.enabled が true なら Cache の内容が返るか	根拠あり	Loader.html.md .cache と .setCache(This does not affect Cache)			文書どおり	動かした	setCache('reload') でも Cache が有効なら Cache の値。サーバーへの要求は 1 回のまま			
+F-18	自由	Loader.html.md .setWithCredentials	ローカルや同じドメインからの読み込みでは効果がない	同じドメインで setWithCredentials(true) にしても動作が変わらないか	根拠あり	Loader.html.md .setWithCredentials の Note			文書どおり	読んだだけ	false は credentials 'same-origin'、true は 'include'。同じ origin では差がない			
+F-19	自由	Loader.html.md .withCredentials	XMLHttpRequest が資格情報を使うかどうか	fetch を使う FileLoader で、withCredentials は fetch の credentials にどう対応づけられるか	黙っている				実装だけ	読んだだけ	文書は XMLHttpRequest と書くが実装は fetch で、credentials に include か same-origin を渡す			
+F-20	自由	Loader.html.md .crossOrigin	既定は 'anonymous'	crossOrigin を '' や 'use-credentials' にしたとき、fetch ベースのローダーではどう扱われるか	黙っている				実装だけ	動かした	FileLoader は crossOrigin を使わない。不正な値でも成功			
+F-21	自由	Loader.html.md .setPath	資産の基準パスを設定する	url が絶対 URL や data URI のときも path が前に付けられるか	黙っている				実装だけ	動かした	path は絶対 URL にも data URI にも前に付く('modelshttp://h/x.bin')			
+F-22	自由	Loader.html.md .setPath	同上	path の末尾にスラッシュがないとき、区切りを補うか、そのまま連結するか	黙っている				実装だけ	動かした	区切りを補わずにそのまま連結('modelsa.bin')			
+F-23	自由	Loader.html.md .resourcePath	依存リソースの基準パス	resourcePath が未設定のとき、依存リソースは path から読まれるか、メイン資産の場所から読まれるか	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+F-24	自由	Loader.html.md .setPriority	ブラウザはこのヒントを無視してよい。内部で作るローダーは継承し、アプリが渡したローダーは自分の設定を保つ	addHandler で登録したローダーやデコーダー用のローダーは、親の priority を引き継がないか	根拠あり	Loader.html.md .setPriority			文書どおり	読んだだけ	core の内部ローダーは 9 本とも setPriority を引き継ぐ。handler は引き継がない			
+F-25	自由	Loader.html.md .setPriority	内部で作られたローダーは priority を継承する	priority 以外の設定(requestHeader、withCredentials、cache、crossOrigin)も内部ローダーに引き継がれるか	黙っている				実装だけ	読んだだけ	cache、path、requestHeader、withCredentials も引き継ぐ。crossOrigin は引き継がない			
+F-26	自由	Loader.html.md .setPriority	同上	読み込みの開始後に setPriority を呼んだとき、進行中の要求や作成済みの内部ローダーに反映されるか	黙っている				実装だけ	読んだだけ	priority は Request を作るときに読むので、進行中の要求には効かない			
+F-27	自由	Loader.html.md .DEFAULT_MATERIAL_NAME	すべてのローダーがこの設定に従うとは限らない	どのローダーが従い、どれが従わないか	黙っている				見ていない	見ていない	src の中に DEFAULT_MATERIAL_NAME を参照する所がない。examples は見ていない			
+F-28	自由	Loader.html.md .manager	manager の既定は DefaultLoadingManager	コンストラクタに manager を渡さないとき、DefaultLoadingManager が使われるか	根拠あり	Loader.html.md .manager(Default is DefaultLoadingManager)、LoadingManager.html.md 冒頭			文書どおり	動かした	既定は DefaultLoadingManager			
+F-29	自由	LoadingManager.html.md 冒頭	既定のグローバルな manager が作られ、指定しなければローダーが使う	既定の manager の onLoad などを複数のライブラリやモジュールが代入したとき、どれが呼ばれるか	黙っている				実装だけ	読んだだけ	ただのプロパティなので最後に代入したものだけが呼ばれる			
+F-30	自由	LoadingManager.html.md .onLoad	すべての項目が読み込まれたら onLoad が実行される	項目が 1 つもないまま待っているとき、onLoad は呼ばれるか	黙っている				実装だけ	読んだだけ	項目が 0 なら onLoad は呼ばれない			
+F-31	自由	LoadingManager.html.md .onLoad	同上	一部の項目が失敗したとき、onLoad は呼ばれるか	黙っている				実装だけ	動かした	失敗した項目があっても manager.onLoad が呼ばれる			
+F-32	自由	LoadingManager.html.md .onLoad	同上	onLoad が呼ばれた後に新しい項目が始まって終わったとき、onLoad はもう一度呼ばれるか	黙っている				実装だけ	動かした	新しい一連の読み込みでも onStart と onLoad がもう一度呼ばれる			
+F-33	自由	LoadingManager.html.md .onProgress	項目が 1 つ読み込まれるたびに実行される	onProgress に渡る引数は何か(URL、読み込み済み数、総数など)	黙っている				ほかの文書だけ	動かした	(url,itemsLoaded,itemsTotal)。manual の textures と game に書いてある			
+F-34	自由	LoadingManager.html.md .onStart	項目の読み込みが始まると実行される	onStart に渡る引数は何か。項目ごとに呼ばれるか、一連の読み込みの最初に 1 回だけか	黙っている				食い違い	動かした	3 件を同時に読むと onStart は 1 回だけ。文書は「項目が始まると」と書く	I-7	中	LoadingManager.tests.js は onStart の回数を見ていない
+F-35	自由	LoadingManager.html.md .onError	エラーが起きると実行される	onError に渡る引数は何か(URL だけか、エラーの中身を含むか)	黙っている				実装だけ	動かした	manager.onError には url だけが渡り、エラーの中身は渡らない			
+F-36	自由	LoadingManager.html.md .itemStart / .itemEnd / .itemError	これらは manager を使うローダーが呼ぶべきもの	自作のローダーが itemStart や itemEnd を呼ばないとき、manager の数え方と onLoad はどうなるか	黙っている				未決	動かした	itemStart と itemEnd の数がずれると、manager.onLoad は二度と呼ばれない	I-8	中	呼び出しの数がずれる場合の試験がない
+F-37	自由	LoadingManager.html.md .getHandler	登録されたローダーがなければ null を返す	一致するハンドラーがない file について getHandler は null を返すか	根拠あり	LoadingManager.html.md .getHandler(Returns null if no loader was found)			文書どおり	動かした	一致がなければ null			
+F-38	自由	LoadingManager.html.md .removeHandler	指定した正規表現のローダーを外す	登録していない正規表現を渡したとき、何もしないか、例外か	黙っている				実装だけ	動かした	登録していないものを渡しても何もしない			
+F-39	自由	LoadingManager.html.md .resolveURL	URL 変更関数がなければ元の URL を返す	setURLModifier を一度も呼んでいないとき、resolveURL は元の URL をそのまま返すか	根拠あり	LoadingManager.html.md .resolveURL			食い違い	動かした	URL 変更関数がなくても NFC に正規化する('café' は長さ 9 から 8 へ)	I-15	低	resolveURL の試験がない
+F-40	自由	Cache.html.md .add	同じキーに既にファイルがあれば上書きされる	同じキーで add したとき、古い値は上書きされるか	根拠あり	Cache.html.md .add			文書どおり	動かした	同じキーで上書きされる			
+F-41	自由	Cache.html.md .get	キーがなければ undefined を返す	存在しないキーで get したとき undefined が返るか	根拠あり	Cache.html.md .get			文書どおり	動かした	普通の存在しないキーは undefined(プロトタイプのキーは S-16)			
+F-42	自由	Cache.html.md .enabled	既定は false	Cache.enabled が false のときに Cache.add を直接呼ぶと、値は保存されるか	黙っている				実装だけ	動かした	無効の間の Cache.add は保存されない			
+F-43	自由	Cache.html.md / FileLoader.html.md	FileLoader が Cache を使う	Cache のキーは渡した url か、path を付けた URL か、URL 変更関数を通した後の URL か	黙っている				実装だけ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)			
+F-44	自由	Cache.html.md / FileLoader.html.md	同上	Cache に当たったとき、onProgress は呼ばれるか、onLoad は同期で呼ばれるか	黙っている				実装だけ	動かした	命中時は onProgress なし。onLoad は setTimeout で非同期			
+F-45	自由	Cache.html.md	単純なキャッシュの仕組み	保存できる件数や容量に上限はあるか。古いものから消えるか	黙っている				実装だけ	読んだだけ	上限も追い出しもない。URL 変更関数が毎回違う URL を返すとキーが増え続ける			
+F-46	自由	Cache.html.md .remove	キーに対応するファイルを消す	存在しないキーで remove したとき、何もしないか、例外か	黙っている				実装だけ	動かした	存在しないキーの remove は何もしない			
+F-47	自由	Cache.html.md / FileLoader.html.md	Cache の値は FileLoader が渡す	onLoad で受けた値(ArrayBuffer など)を利用者が書き換えると、Cache の中身も変わるか	黙っている				実装だけ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)			
+F-48	自由	Cache.html.md / FileLoader.html.md	同上	失敗した応答(404 の本文など)も Cache に入るか	黙っている				実装だけ	読んだだけ	HTTP の失敗は Cache に入れない			
+F-49	自由	FileLoader.html.md 冒頭	アプリで一度 Cache.enabled = true とする	読み込みの途中で enabled を true にしたとき、それより前に始まった読み込みの結果は Cache に入るか	黙っている				実装だけ	動かした	読み込みの途中で有効にすると、その結果は保存される			
+F-50	自由	FileLoader.html.md 冒頭	FileLoader はほとんどのローダーが内部で使う	外側のローダーに設定した requestHeader や withCredentials は、内部の FileLoader に引き継がれるか	黙っている				実装だけ	読んだだけ	AnimationLoader などは requestHeader と withCredentials を内部の FileLoader に渡す			
+F-51	自由	Loader.html.md .abort	ローダーは abort を実装してもよい	abort を実装していないローダーで abort() を呼ぶと、何もせず this を返すか	黙っている				文書どおり	動かした	基底の abort は this を返す			
+F-52	自由	Loader.html.md .parse	parse は具体的なローダーが実装する	parse に想定外の型のデータを渡したとき、例外か、空の結果か	黙っている				実装だけ	動かした	基底の parse は undefined。具体的なローダーごとに違う			
+F-53	自由	AnimationMixer.html.md 冒頭	オブジェクトごとに 1 つの mixer を使えばよい	同じ root に 2 つの mixer を作り、同じプロパティを動かしたとき、どちらの値が残るか	黙っている				実装だけ	動かした	2 つの mixer が同じプロパティを動かすと、後で update した方が残る			
+F-54	自由	AnimationMixer.html.md .update	経過時間を進めてアニメーションを更新する	deltaTime が負のとき、時間は戻るか	黙っている				実装だけ	動かした	負の deltaTime では時刻が戻る(0.5 から 0.25)			
+F-55	自由	AnimationMixer.html.md .update	同上	update(0) を呼んだとき、時間を進めずにプロパティだけ書き直すか	黙っている				実装だけ	動かした	update(0) でも値を書く(ただし前回と同じ値なら書かない。X-06)			
+F-56	自由	AnimationMixer.html.md .setTime	指定した時刻にし、入力は timeScale で拡大縮小される	mixer.timeScale が 0 のとき setTime(t) を呼ぶと、時刻は 0 として扱われるか	黙っている				文書どおり	動かした	mixer.timeScale が 0 なら setTime(0.5) でも時刻は 0			
+F-57	自由	AnimationMixer.html.md .setTime	同上	setTime を呼んだとき、各 action の time はいったん 0 に戻されてから進められるか	黙っている				実装だけ	動かした	action.time を 0 に戻してから進める。LoopOnce で終わった action は戻らない			
+F-58	自由	AnimationMixer.html.md .clipAction	clip の名前を渡してもよい	名前に一致する clip が root にないとき、null を返すか、例外か	黙っている				実装だけ	動かした	名前に一致する clip がなければ null			
+F-59	自由	AnimationMixer.html.md .clipAction	同じ clip と root で何度呼んでも同じ action を返す	同じ clip と root で何度呼んだとき、同じ action が返るか	根拠あり	AnimationMixer.html.md .clipAction			文書どおり	動かした	同じ clip と root なら同じ action			
+F-60	自由	AnimationMixer.html.md .clipAction	同上	clip と root が同じで blendMode だけ違うとき、同じ action が返るか、別の action が作られるか	黙っている				食い違い	動かした	blendMode を交互に指定すると毎回新しい action。2001 個に増え、元の action も返らない	I-11	中	blendMode を変えた clipAction の試験がない
+F-61	自由	AnimationMixer.html.md .clipAction	同上	clip オブジェクトで呼んだときとその名前の文字列で呼んだとき、同じ action が返るか	黙っている				実装だけ	動かした	clip でも名前でも同じ action			
+F-62	自由	AnimationMixer.html.md .clipAction	同上	optionalRoot を省いたときと mixer の root を明示して渡したとき、同じ action が返るか	黙っている				実装だけ	動かした	root を明示しても省いても同じ action			
+F-63	自由	AnimationMixer.html.md .clipAction	名前で clip を指定できる	同じ名前の clip が 2 つあるとき、名前で指定するとどちらが選ばれるか	黙っている				実装だけ	動かした	同じ名前なら root.animations の先頭			
+F-64	自由	AnimationMixer.html.md .existingAction	action がなければ null を返す	作られていない clip について existingAction が null を返すか	根拠あり	AnimationMixer.html.md .existingAction			文書どおり	動かした	作っていない clip なら null			
+F-65	自由	AnimationMixer.html.md .stopAllAction	予定されたすべての action を止める	stopAllAction の後も action はキャッシュに残り、clipAction で同じものが返るか	黙っている				実装だけ	動かした	stopAllAction の後もキャッシュに残る			
+F-66	自由	AnimationMixer.html.md .uncacheAction	使う前に stop を呼んでおくこと	stop せずに uncacheAction を呼んだとき、何が起きるか(例外、再生が続く、何もしない)	黙っている				実装だけ	読んだだけ	uncacheAction は内部で停止させてから外す			
+F-67	自由	AnimationMixer.html.md .uncacheClip	使う前に関係するすべての action で stop を呼ぶこと	stop していない action が残ったまま uncacheClip を呼ぶと何が起きるか	黙っている				実装だけ	動かした	stop していなくても全部停止させて外す(stats は 0)			
+F-68	自由	AnimationMixer.html.md .uncacheRoot	root が 1 つなら stopAllAction で代えてよい	root が複数ある mixer で stopAllAction の後に uncacheRoot を呼ぶと何が起きるか	黙っている				実装だけ	動かした	複数の root でも動く			
+F-69	自由	AnimationMixer.html.md .uncacheAction	action のメモリーを解放する	uncacheAction の後、手元に残った古い action の参照で play() を呼ぶとどうなるか	黙っている				実装だけ	動かした	外した後の古い action で play() を呼ぶと TypeError。mixer は壊れない			
+F-70	自由	AnimationMixer.html.md .uncacheClip	clip のメモリーを解放する	uncacheClip の後に同じ clip で clipAction を呼ぶと、新しい action が作られるか	黙っている				実装だけ	動かした	uncacheClip の後は新しい action ができる			
+F-71	自由	AnimationMixer.html.md .getRoot	mixer の root を返す	uncacheRoot(root) の後に getRoot() は何を返すか	黙っている				実装だけ	動かした	uncacheRoot の後も getRoot は同じ root を返す			
+F-72	自由	AnimationAction.html.md コンストラクタ	コンストラクタで action を作れる	clipAction を使わずに直接作った action は、mixer の管理下に入り update で再生されるか	黙っている				実装だけ	動かした	直接作った action も play で mixer の管理下に入り、existingAction で返る			
+F-73	自由	AnimationAction.html.md コンストラクタ / .getRoot	localRoot の既定は null	localRoot が null のとき、getRoot() は mixer の root を返すか、null を返すか	黙っている				実装だけ	動かした	localRoot が null なら mixer の root			
+F-74	自由	AnimationAction.html.md .play	再生を始める	再生中に play() をもう一度呼んだとき、何も変わらないか、最初から再生し直すか	黙っている				実装だけ	動かした	再生中に play() を呼んでも何も変わらない			
+F-75	自由	AnimationAction.html.md .play	同上	LoopOnce で終わった action に play() を呼んだとき、reset しなくても再生し直すか	黙っている				実装だけ	動かした	LoopOnce で終わった後の play() では再生し直さない(enabled は false のまま)			
+F-76	自由	AnimationAction.html.md .stop	再生を止める	stop() の後に play() を呼ぶと、time は 0 から始まるか、止めた位置から続くか	黙っている				実装だけ	動かした	stop で reset されるので、play すると 0 から始まる			
+F-77	自由	AnimationAction.html.md .stop	同上	stop() は進行中のフェードやワープも止めるか	黙っている				実装だけ	読んだだけ	stop は reset を通じてフェードとワープも止める			
+F-78	自由	AnimationAction.html.md .reset	再生を初期状態に戻す	reset() は time のほか enabled、paused、weight、フェード、ワープ、繰り返しの回数も戻すか	黙っている				実装だけ	動かした	reset は weight と timeScale を戻さない			
+F-79	自由	AnimationAction.html.md .enabled	enabled を false にしても action はリセットされず、戻すと現在の time から続く	enabled を false から true に戻すと、止めた位置から続くか	根拠あり	AnimationAction.html.md .enabled			文書どおり	動かした	enabled を戻すと止めた位置(0.3)から続く			
+F-80	自由	AnimationAction.html.md .paused / .setEffectiveTimeScale	一時停止中の action の実効 timeScale は 0	paused が true のとき、実効 timeScale は 0 になるか	根拠あり	AnimationAction.html.md .setEffectiveTimeScale			文書どおり	動かした	paused なら update 後の実効 timeScale は 0(update 前は古い値)			
+F-81	自由	AnimationAction.html.md .timeScale	0 で一時停止、負の値で逆再生	timeScale が負のとき逆向きに再生されるか	根拠あり	AnimationAction.html.md .timeScale			文書どおり	動かした	負の timeScale で逆に進む			
+F-82	自由	AnimationAction.html.md .timeScale	同上	LoopOnce で timeScale が負、time が 0 のとき、すぐに終わったと扱われるか	黙っている				実装だけ	動かした	LoopOnce、timeScale 負、time 0 なら最初の update で終わる			
+F-83	自由	AnimationAction.html.md .clampWhenFinished	true なら最後のフレームで自動的に一時停止する	clampWhenFinished が true で終わったとき、paused プロパティは true になるか	黙っている				文書どおり	動かした	終わると paused が true になる			
+F-84	自由	AnimationAction.html.md .clampWhenFinished	false なら最後のループが終わると enabled が false になる	clampWhenFinished が false で終わった後、play() を呼ぶと enabled は true に戻るか	黙っている				実装だけ	動かした	終わった後に play() を呼んでも enabled は false のまま			
+F-85	自由	AnimationAction.html.md .clampWhenFinished	action が中断されたときは影響しない	stop() で中断したとき、clampWhenFinished は効かないか	根拠あり	AnimationAction.html.md .clampWhenFinished の Note			文書どおり	動かした	stop で中断したときは clampWhenFinished が効かない			
+F-86	自由	AnimationAction.html.md .repetitions	LoopOnce では効果がない	setLoop(LoopOnce, 3) としても 1 回だけ再生されるか	根拠あり	AnimationAction.html.md .repetitions			文書どおり	動かした	setLoop(LoopOnce,3) でも 1 回で終わる			
+F-87	自由	AnimationAction.html.md .setLoop	LoopPingPong を指定できる	LoopPingPong で repetitions を 1 にしたとき、行きだけで 1 回か、往復で 1 回か	黙っている				実装だけ	動かした	LoopPingPong で repetitions 1 なら行きだけで終わる			
+F-88	自由	AnimationAction.html.md .time	time はループの状態に応じて [0, clip.duration] に制限されるか折り返される	time が範囲内に制限・折り返しされるか	根拠あり	AnimationAction.html.md .time			文書どおり	動かした	Repeat では折り返し、Once では duration で止まる			
+F-89	自由	AnimationAction.html.md .time	同上	利用者が duration より大きい time を直接書き込んだとき、すぐに制限されるか、次の update で制限されるか	黙っている				実装だけ	動かした	duration を超える値を書いてもすぐには直らず、次の update で剰余になる			
+F-90	自由	AnimationAction.html.md .setEffectiveWeight	無効な action の実効 weight は 0	enabled が false のとき、getEffectiveWeight は 0 を返すか	根拠あり	AnimationAction.html.md .setEffectiveWeight			食い違い	動かした	enabled=false にした直後の getEffectiveWeight は 1。update の後に 0	I-16	低	試験は setEffectiveWeight を呼んだ後しか見ていない
+F-91	自由	AnimationAction.html.md .fadeIn	weight を 0 から 1 へ少しずつ上げる	現在の weight が 0.5 のとき fadeIn を呼ぶと、0 から始まるか、0.5 から始まるか	黙っている				実装だけ	動かした	fadeIn は 0 から始まり、weight を掛けた値で進む			
+F-92	自由	AnimationAction.html.md .fadeIn	同上	play() していない action に fadeIn を呼んだとき、フェードの時間は進むか	黙っている				実装だけ	動かした	play の前に呼んだ fadeIn も mixer の時刻で進み、play した時には終わっている			
+F-93	自由	AnimationAction.html.md .fadeOut	weight を 1 から 0 へ下げる	fadeOut が終わった後、action は止まるか、enabled が false になるか、weight が 0 のまま再生が続くか	黙っている				実装だけ	動かした	fadeOut が終わると enabled は false。isScheduled は true のまま			
+F-94	自由	AnimationAction.html.md .crossFadeTo	自分をフェードアウトし、相手をフェードインする	相手の action が play() されていないとき、crossFadeTo は相手を再生し始めるか	黙っている				実装だけ	動かした	crossFadeTo は相手を再生し始めない			
+F-95	自由	AnimationAction.html.md .crossFadeFrom / .crossFadeTo	warp を指定できる	warp が true のとき、どちらの action の timeScale がどう変わるか	黙っている				実装だけ	読んだだけ	warp が true なら、clip の長さの比で両方の timeScale をワープする			
+F-96	自由	AnimationAction.html.md .crossFadeTo	同上	別々の mixer に属する 2 つの action の間で crossFade したとき、どうなるか	黙っている				実装だけ	読んだだけ	それぞれ自分の mixer の時刻でフェードする			
+F-97	自由	AnimationAction.html.md .halt	速度を指定時間で 0 にする	halt が終わった後、action は paused になるか、timeScale 0 のまま予定に残るか	黙っている				実装だけ	動かした	halt が終わると paused が true。予定には残る			
+F-98	自由	AnimationAction.html.md .warp	timeScale を startTimeScale から endTimeScale へ少しずつ変える	warp を呼んだ瞬間に、現在の timeScale は startTimeScale に置き換わるか	黙っている				未決	動かした	timeScale が 0 の action に warp や halt を呼ぶと time が NaN になったまま	I-12	中	timeScale 0 や長さ 0 のような境界値の試験がない
+F-99	自由	AnimationAction.html.md .stopWarping	予定されたワープを止める	ワープの途中で止めたとき、timeScale は途中の値のままか、元の値に戻るか	黙っている				実装だけ	読んだだけ	stopWarping で timeScale はワープ前の値に戻る(途中の値は残らない)			
+F-100	自由	AnimationAction.html.md .stopFading	フェードを止める	フェードの途中で止めたとき、weight は途中の値のままか	黙っている				実装だけ	動かした	フェードの途中で止めると weight の値(1)に戻る			
+F-101	自由	AnimationAction.html.md .startAt	再生を始める時刻を決める	startAt の時刻は mixer の全体時刻か、action の時刻か、play() からの相対時刻か	黙っている				実装だけ	動かした	startAt は mixer の全体の時刻			
+F-102	自由	AnimationAction.html.md .startAt	同上	すでに過ぎた時刻を startAt に渡したとき、すぐに始まるか、途中から始まるか	黙っている				実装だけ	動かした	過ぎた時刻なら次の update で 0 から始まる			
+F-103	自由	AnimationAction.html.md .setDuration	1 ループの長さを設定する	setDuration は timeScale を書き換えるのか、clip.duration を書き換えるのか	黙っている				実装だけ	動かした	timeScale を clip.duration/duration に書き換える。clip は変えない			
+F-104	自由	AnimationAction.html.md .syncWith	相手の action に同期させる	同期は 1 回きりか、その後も相手に追従し続けるか	黙っている				実装だけ	動かした	同期は 1 回きりで、その後は追わない			
+F-105	自由	AnimationAction.html.md .syncWith	同上	再生されていない action と syncWith したとき、どうなるか	黙っている				実装だけ	読んだだけ	相手が再生中かを見ずに time と timeScale を写す			
+F-106	自由	AnimationAction.html.md .isRunning / .isScheduled	isRunning は再生中なら true、isScheduled は play() 済みなら true	paused、enabled が false、weight 0、startAt 待ちのとき、isRunning はそれぞれ何を返すか	黙っている				実装だけ	動かした	weight 0 なら true。paused、enabled false、startAt 待ちなら false			
+F-107	自由	AnimationAction.html.md .isScheduled	play() を呼ぶと true	stop() の後や、LoopOnce で終わった後に isScheduled は false に戻るか	黙っている				実装だけ	動かした	stop の後は false。LoopOnce で終わった後は true のまま			
+F-108	自由	AnimationAction.html.md .zeroSlopeAtStart / .zeroSlopeAtEnd	開始・ループ・終了用の clip を分けずに滑らかに補間できる	これらを false にしたとき、補間はどう変わるか	黙っている				実装だけ	読んだだけ	ZeroSlope と ZeroCurvature の端の扱いを切り替える			
+F-109	自由	AnimationAction.html.md .blendMode / AnimationClip.html.md .blendMode	blendMode で合成方法を決める	clip の blendMode と action の blendMode が違うとき、どちらが使われるか	黙っている				実装だけ	動かした	action の blendMode を使う。省けば clip の blendMode			
+F-110	自由	AnimationAction.html.md .loop	loop は setLoop で設定する	loop プロパティに直接代入しても setLoop と同じように働くか	黙っている				実装だけ	動かした	loop に直接代入しても効く			
+F-111	自由	AnimationClip.html.md コンストラクタ	duration が負なら keyframe から計算される	duration が負のとき、keyframe から長さが計算されるか	根拠あり	AnimationClip.html.md コンストラクタ duration			文書どおり	動かした	-1 なら keyframe から 3.5 と計算される			
+F-112	自由	AnimationClip.html.md コンストラクタ	同上	duration が負で tracks が空のとき、duration は 0 になるか、負のままか	黙っている				実装だけ	動かした	tracks が空なら duration は 0			
+F-113	自由	AnimationClip.html.md .duration	clip の長さ(秒)	duration がトラックの長さより短いとき、それより後の keyframe は再生されるか	黙っている				実装だけ	読んだだけ	duration より後の keyframe は再生されない(LoopOnce で確認)			
+F-114	自由	AnimationClip.html.md .clone	値をコピーした新しい clip を返す	clone は tracks を深くコピーするか(元と times 配列を共有しないか)。uuid は新しくなるか	黙っている				実装だけ	動かした	tracks も配列も複製され、uuid は新しい			
+F-115	自由	AnimationClip.html.md .userData	関数への参照は複製されない	userData の中の関数は clone で失われるか	根拠あり	AnimationClip.html.md .userData			文書どおり	動かした	userData の関数は clone で失われる			
+F-116	自由	AnimationClip.html.md .optimize	各トラックから同じ値が続くキーを取り除く	optimize は clip 自体を書き換えるか(新しいものを作らないか)	根拠あり	AnimationClip.html.md .optimize(Returns: A reference to this animation clip)			文書どおり	動かした	clip 自体を書き換えて this を返す			
+F-117	自由	AnimationClip.html.md .resetDuration	最も長いトラックの長さに合わせる	tracks が空のとき resetDuration は duration を何にするか	黙っている				実装だけ	動かした	tracks が空なら 0			
+F-118	自由	AnimationClip.html.md .validate	各トラックを最小限だけ検証する	どの条件を確かめるのか(時刻の順、NaN、values の長さなど)	黙っている				実装だけ	動かした	値の大きさ、NaN、時刻の順、values の NaN を確かめる			
+F-119	自由	AnimationClip.html.md .validate	すべてのトラックが妥当なら true	validate が false を返す clip を clipAction で再生すると、どうなるか	黙っている				実装だけ	読んだだけ	clipAction は validate を呼ばない			
+F-120	自由	AnimationClip.html.md .toJSON / .parse	JSON に書き出し、JSON から作る	toJSON から parse に戻したとき、uuid と userData は保たれるか	黙っている				実装だけ	動かした	uuid と userData は保たれる			
+F-121	自由	AnimationClip.html.md .toJSON(インスタンス) / .toJSON(静的)	2 つの toJSON がある	インスタンスの toJSON と静的な toJSON は同じ結果を返すか	黙っている				実装だけ	動かした	インスタンスの toJSON と静的な toJSON は同じ結果			
+F-122	自由	AnimationClip.html.md .findByName	配列か、animations を持つ mesh や geometry から探す。なければ null	該当する名前がなければ null が返るか	根拠あり	AnimationClip.html.md .findByName			文書どおり	動かした	見つかれば返し、なければ null			
+F-123	自由	AnimationClip.html.md .findByName	同上	animations プロパティを持たない Object3D を渡したとき、null か、例外か	黙っている				実装だけ	動かした	Object3D なら null(animations=[])。animations のない普通のオブジェクトは TypeError			
+F-124	自由	AnimationClip.html.md .findByName	同上	同じ名前の clip が複数あるとき、どれが返るか	黙っている				実装だけ	動かした	同じ名前なら先頭			
+F-125	自由	AnimationClip.html.md .CreateClipsFromMorphTargetSequences	"Walk_001" のような名前の型に分けようとする	名前がこの型に合わないモーフターゲットはどう扱われるか(捨てる、1 つの clip にまとめるなど)	黙っている				実装だけ	動かした	数字で終わらない名前(Idle)は捨てる。'Walk_001' の clip 名は 'Walk_'			
+F-126	自由	AnimationClip.html.md .CreateFromMorphTargetSequence	fps は必須だが、速さは setDuration で変えられる	fps を省いたとき、どうなるか	黙っている				検査なし	動かした	fps を省くと times と duration が NaN			
+F-127	自由	AnimationClip.html.md .CreateFromMorphTargetSequence	同上	setDuration で再生速度を上書きできるか	根拠あり	AnimationClip.html.md .CreateFromMorphTargetSequence の Note			文書どおり	動かした	setDuration で timeScale が 0.5 になる			
+F-128	自由	KeyframeTrack.html.md コンストラクタ	times と values と interpolation を受け取る	interpolation を省いたとき、DefaultInterpolation が使われるか	黙っている				実装だけ	動かした	interpolation を省くと InterpolateLinear			
+F-129	自由	KeyframeTrack.html.md コンストラクタ	同上	times が昇順でない、または values の数が合わないとき、コンストラクタは例外を投げるか、そのまま受け入れるか	黙っている				実装だけ	動かした	コンストラクタは受け入れ、validate は false			
+F-130	自由	KeyframeTrack.html.md コンストラクタ / .ValueBufferType	values には文字列や真偽値も入り、ValueBufferType の既定は Float32Array	文字列や真偽値の values を基底の KeyframeTrack に渡すと、Float32Array に変換されて壊れるか	黙っている				検査なし	動かした	基底のトラックに文字列を渡すと Float32Array の NaN			
+F-131	自由	KeyframeTrack.html.md .setInterpolation	補間の方法を決める	その種類のトラックが対応しない補間(真偽値のトラックに Smooth など)を指定すると、どうなるか	黙っている				実装だけ	動かした	警告を出して既定の補間(2300)に戻す			
+F-132	自由	KeyframeTrack.html.md .InterpolantFactoryMethodBezier	interpolant を作る前に settings に inTangents と outTangents を入れておく必要がある	settings がないまま Bezier を使ったとき、例外か、別の補間に落ちるか、NaN が出るか	黙っている				実装だけ	動かした	settings がなくても例外なし。0.5 で 5(線形相当)			
+F-133	自由	KeyframeTrack.html.md .shift	keyframe を前後にずらす	shift で時刻が負になったとき、そのまま残るか	黙っている				実装だけ	動かした	負の時刻のまま残る			
+F-134	自由	KeyframeTrack.html.md .trim	範囲の外の keyframe を取り除き、キーを先頭へずらさない	trim はキーを 0 秒へずらさないか	根拠あり	KeyframeTrack.html.md .trim の Note			文書どおり	動かした	trim(1,2) の後は [1,2]。0 へずらさない			
+F-135	自由	KeyframeTrack.html.md .trim	同上	範囲内に keyframe が 1 つもなくなったとき、空のトラックになるか、境界のキーを残すか	黙っている				実装だけ	動かした	範囲内に keyframe がなければ境界のキーを 1 つ残す			
+F-136	自由	KeyframeTrack.html.md .optimize	同じ値が続くキーを取り除く	離散補間や真偽値のトラックでも同じ規則で取り除くか	黙っている				実装だけ	動かした	真偽値のトラックも同じ規則で取り除く			
+F-137	自由	KeyframeTrack.html.md .getValueSize	値の大きさを返す	values の長さが times の長さで割り切れないとき、何を返すか	黙っている				実装だけ	動かした	割り切れなければ 1.5 のような小数を返す			
+F-138	自由	KeyframeTrack.html.md .clone	値をコピーした新しいトラックを返す	clone は times と values の配列を新しく作るか、共有するか	黙っている				実装だけ	動かした	clone は新しい配列を作る			
+F-139	自由	KeyframeTrack.html.md .ValueTypeName / .toJSON	基底クラスの ValueTypeName は ''	基底の KeyframeTrack を toJSON したものは、読み戻せるか	黙っている				実装だけ	動かした	type は ''。読み戻すと Unsupported typeName の例外			
+F-140	自由	PropertyBinding.html.md .findNode	見つからなければ null	見つからない名前で findNode を呼ぶと null が返るか	根拠あり	PropertyBinding.html.md .findNode			文書どおり	動かした	見つからなければ null			
+F-141	自由	PropertyBinding.html.md .bind	プロパティの getter と setter を作る	トラックの指す node が root にないとき、bind は警告を出すか、例外か、黙って何もしないか	黙っている				実装だけ	動かした	警告を 1 回出し、例外にはしない。setValue は何もしない			
+F-142	自由	PropertyBinding.html.md .create	PropertyBinding か Composite を返す	どの条件で Composite が返るか	黙っている				実装だけ	動かした	root が AnimationObjectGroup なら Composite			
+F-143	自由	PropertyBinding.html.md .bind / .unbind	内部で使う	bind を 2 回続けて呼ぶ、または unbind の後に値を書き込むと、どうなるか	黙っている				見ていない	見ていない				
+F-144	自由	PropertyBinding.html.md .rootNode	root は Object3D か Skeleton	Skeleton を root にしたとき、どのパスの形が使えるか	黙っている				見ていない	見ていない				
+F-145	自由	EventDispatcher.html.md .addEventListener	listener を加える	同じ type に同じ listener を 2 回加えると、2 回呼ばれるか、1 回だけか	黙っている				実装だけ	動かした	同じ listener は 1 回だけ登録される			
+F-146	自由	EventDispatcher.html.md .removeEventListener	listener を外す	登録していない listener を外そうとしたとき、何もしないか、例外か	黙っている				実装だけ	動かした	登録していない listener を外しても何もしない			
+F-147	自由	EventDispatcher.html.md .dispatchEvent	イベントを送る	type を持たないイベントを送ると、どうなるか	黙っている				実装だけ	動かした	type が undefined のキーとして配られる			
+F-148	自由	EventDispatcher.html.md .dispatchEvent	同上	dispatchEvent は渡したイベントに target などのプロパティを書き加えるか。送った後もそれが残るか	黙っている				実装だけ	動かした	target を書き込み、送り終えると null に戻す			
+F-149	自由	AnimationMixer.html.md / EventDispatcher.html.md	mixer の文書はイベントについて書いていない	action が終わったときやループしたときに、mixer はイベントを送るか	黙っている				実装だけ	動かした	'finished' と 'loop' を送る。範囲とほかの文書に記載なし			
+F-150	自由	manual-animation-system.txt Example	findByName で clip を探して clipAction に渡す	findByName が null を返したとき clipAction(null) を呼ぶと、どうなるか	黙っている				実装だけ	動かした	clipAction(null) は null を返し、続く .play() で TypeError			
+F-151	自由	manual-animation-system.txt Example	let mesh; のまま new AnimationMixer( mesh ) を呼んでいる	mesh が undefined のまま mixer を作ると、どうなるか	黙っている				実装だけ	動かした	コンストラクタは通り、clipAction で TypeError。manual の例は mesh.animations で例外になる			
+F-152	自由	manual-animation-system.txt Example	clips.forEach ですべての clip を同じ mixer で play する	weight 1 の action を同時に複数再生したとき、合成された値はどうなるか(平均、和、正規化)	黙っている				実装だけ	動かした	weight 1 の action が 2 つなら平均(10 と 20 で 15)			
+F-153	自由	manual-animation-system.txt Example	mesh.animations から clip の一覧を得る	animations を持たないモデル(OBJ など)では、animations は空の配列か、undefined か	黙っている				実装だけ	読んだだけ	Object3D の animations の既定は []			
+F-154	自由	manual-animation-system.txt Animation Clips	GLTFLoader の結果のフィールドに animations の配列がある	例は mesh.animations を使っているが、GLTFLoader では結果の gltf.animations と mesh.animations のどちらに入るか	黙っている				見ていない	見ていない	GLTFLoader の実装(examples)は範囲外で見ていない			
+F-155	自由	manual-animation-system.txt Overview	材料のプロパティ(色、不透明度、真偽値)や可視性も動かせる	真偽値のプロパティを weight 0.5 で 2 つの action から合成したとき、値はどう決まるか	黙っている				実装だけ	動かした	weight 0.5 ずつなら後の action の値(true)			
+F-156	自由	manual-animation-system.txt Animation Object Groups	AnimationObjectGroup で共有のアニメーション状態を持たせられる	AnimationObjectGroup の使い方と、mixer の root に渡したときの動き(この 11 本に文書がない)	黙っている				ほかの文書だけ	読んだだけ	alldocs/api/AnimationObjectGroup.html.md がある			
+F-157	自由	manual-animation-system.txt Overview	同じオブジェクトや別のオブジェクトのアニメーションを同期できる	別の mixer に属する action と syncWith できるか	黙っている				実装だけ	動かした	別の mixer の action とも syncWith できる(時刻を写すだけ)			
+F-158	自由	AnimationAction.html.md .getEffectiveTimeScale	実効の timeScale を返す	実効の値には mixer.timeScale、ワープ、setDuration の効果が含まれるか	黙っている				実装だけ	動かした	mixer.timeScale は含まない。ワープは含む			
+W-01	待ち	Loader.html.md .load	期待した出来事: onLoad が呼ばれる	何も起きない(onLoad も onError も呼ばれない)とき、待ちを終える出口(タイムアウト)はあるか	黙っている				実装だけ	動かした	タイムアウトはない。1.5 秒待っても何も起きず、abort で抜けた			
+W-02	待ち	Loader.html.md .load	期待外の出来事: onError が呼ばれる	onError の後に onLoad も呼ばれる、または onLoad の後に onError が呼ばれることはあるか	黙っている				未決	動かした	AnimationLoader は利用者の onLoad が例外を投げると、その後に onError を呼ぶ	I-6	中	コールバックが例外を投げる場合の試験がない
+W-03	待ち	Loader.html.md .load	onProgress は読み込み中に呼ばれる	サーバーが Content-Length を返さないとき、onProgress は呼ばれるか、total に何が入るか	黙っている				実装だけ	動かした	Content-Length がなければ lengthComputable は false、total は 0			
+W-04	待ち	Loader.html.md .loadAsync	Promise が resolve するまで待つ	Promise がいつまでも決まらないとき、出口はあるか	黙っている				未決	動かした	Request の作成で同期の例外が出た URL は、その後の loadAsync が決まらない	I-5	中	通信の試験がなく、Request の作成時の例外を想定していない
+W-05	待ち	Loader.html.md .load / .loadAsync	読み込みが失敗する	失敗したとき、ローダーは自動で再試行するか。するなら何回までか	黙っている				実装だけ	読んだだけ	再試行はしない			
+W-06	待ち	FileLoader.html.md .load	fetch で読み込む	fetch が応答を返さず止まったとき、FileLoader 側にタイムアウトはあるか	黙っている				実装だけ	動かした	FileLoader にタイムアウトはない			
+W-07	待ち	LoadingManager.html.md .onLoad	すべての項目が終わるまで onLoad を待つ	1 つの項目が終わらないとき onLoad は永久に呼ばれないか。abort はこの待ちを終わらせるか	黙っている				実装だけ	動かした	1 つの項目が終わらなければ onLoad は来ない。abort で終わる			
+W-08	待ち	LoadingManager.html.md .itemError / .itemEnd	失敗したときは itemError を呼ぶ	失敗した項目について itemError の後に itemEnd も呼ぶ必要があるか(呼ばないと onLoad に至らないか)	黙っている				未決	動かした	itemError だけで itemEnd を呼ばないと、後の項目が終わっても onLoad は来ない	I-8	中	呼び出しの数がずれる場合の試験がない
+W-09	待ち	LoadingManager.html.md .onLoad	最後の項目が終わると onLoad	最後の項目について、ローダーの onLoad と manager.onLoad のどちらが先に呼ばれるか	黙っている				実装だけ	動かした	ローダーの onLoad が先、manager.onLoad が後			
+W-10	待ち	LoadingManager.html.md .onProgress	項目ごとに onProgress	項目が始めた順と違う順で終わったとき、onProgress の数(読み込み済み数)は単調に増えるか	黙っている				実装だけ	動かした	読み込み済みの数は単調に増える			
+W-11	待ち	LoadingManager.html.md .itemStart	項目の開始を数える	ある項目が終わり、総数が一度そろって onLoad が呼ばれた直後に、依存リソースの itemStart が来ることはあるか(onLoad が早すぎないか)	黙っている				実装だけ	読んだだけ	itemEnd の後に非同期で依存リソースを始めるローダーなら、onLoad が早すぎることがある			
+W-12	待ち	Cache.html.md / FileLoader.html.md	Cache が有効なら FileLoader が結果を保存する	同じ URL を同時に 2 回読み込んだとき、2 本目は 1 本目の結果を待つか、2 回 fetch するか	黙っている				ほかの文書だけ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	
+W-13	待ち	LoadingManager.html.md .setURLModifier のコード例	メインの資産の onLoad の中で blob URL を revoke する	onLoad の時点でテクスチャなど依存リソースの読み込みがまだ続いているとき、revoke によって依存リソースの読み込みが失敗しないか	黙っている				見ていない	見ていない	GLTFLoader は範囲外			
+W-14	待ち	LoadingManager.html.md .abort	abort の前に onLoad が終わっている	読み込みが終わった後に abort を呼んだとき、onError などが遅れて呼ばれることはないか	黙っている				実装だけ	動かした	終わった後に abort しても、遅れて onError が来ることはない			
+W-15	待ち	Loader.html.md .load	onProgress は読み込み中に呼ばれる	onLoad の後に onProgress が届くことはあるか	黙っている				実装だけ	読んだだけ	onProgress は読み込み中の読み取りループでしか呼ばれない			
+W-16	待ち	AnimationMixer.html.md .update / manual Example	毎フレーム update を呼ぶ	update が呼ばれない間、フェードやワープの時間も止まるか	黙っている				実装だけ	動かした	フェードとワープは mixer の時刻で測り、update がなければ止まる			
+W-17	待ち	AnimationAction.html.md .fadeIn / .crossFadeTo	指定した時間でフェードする	フェードの時間は mixer の時刻、action の時刻(timeScale の効果を受ける)、実時間のどれで測るか	黙っている				実装だけ	動かした	mixer の時刻で測る(mixer.timeScale は効き、action.timeScale は効かない)			
+W-18	待ち	AnimationAction.html.md .startAt	指定した時刻まで開始を待つ	mixer.timeScale が 0 で、その時刻にいつまでも届かないとき、出口はあるか	黙っている				実装だけ	動かした	mixer.timeScale 0 では startAt にいつまでも届かない。出口は stop と timeScale			
+W-19	待ち	AnimationAction.html.md .repetitions	既定の repetitions は Infinity	既定のまま LoopRepeat で再生したとき、action はいつまでも終わらないか(終わりの通知は来ないか)	黙っている				実装だけ	読んだだけ	終わらず、ループごとに 'loop' イベントが来る			
+W-20	待ち	AnimationAction.html.md .halt	速度を 0 にする	halt で止まった action は予定に残ったまま update のたびに処理され続けるか	黙っている				実装だけ	読んだだけ	止まった action も予定に残り、update のたびに評価される			
+W-21	待ち	AnimationAction.html.md .clampWhenFinished	最後のループが終わったら止まる、または無効になる	1 回の update で大きな deltaTime を渡し、複数のループの境界を越えたとき、終わりやループの扱いは 1 回か、越えた回数だけか	黙っている				実装だけ	動かした	一度に 3 ループ越えても 'loop' イベントは 1 回(loopDelta=3)			
+P-01	相手側	FileLoader.html.md .load	要求がサーバーに届かない(DNS の失敗、CORS の事前要求の拒否、オフライン)	届かなかった失敗を、onError の引数で他の失敗と区別できるか	黙っている				実装だけ	動かした	届かなかったときは TypeError、HTTP の失敗は HttpError で区別できる			
+P-02	相手側	FileLoader.html.md .abort	サーバーが処理の途中で abort された	abort の後、ローダーは途中まで受け取った本文を onLoad に渡すことはないか	黙っている				実装だけ	動かした	abort の後は AbortError だけで、onLoad は来ない			
+P-03	相手側	FileLoader.html.md .load	応答の本文を受け取る途中で接続が切れた	途中で切れたとき onError が呼ばれるか、途中までの本文が onLoad に渡るか	黙っている				実装だけ	動かした	本文の途中で切れたら onError(TypeError terminated)			
+P-04	相手側	FileLoader.html.md .load	サーバーは処理を終えたが応答が失われた	応答が失われたとき、ローダーは再送するか、onError だけで終わるか	黙っている				実装だけ	読んだだけ	再送しない			
+P-05	相手側	Loader.html.md .crossOrigin	相手のドメインが CORS を許すこと	相手が CORS を許さないとき、onError に何が渡るか	黙っている				見ていない	見ていない	CORS はブラウザーだけなので動かせない			
+P-06	相手側	Loader.html.md .setCache	no-cache は再検証し、no-store は HTTP キャッシュを通さない	no-cache で再検証し、no-store で HTTP キャッシュを通さないか	根拠あり	Loader.html.md .setCache			文書どおり	読んだだけ	cache を fetch の Request に渡す。Node には HTTP キャッシュがなく動かせない			
+P-07	相手側	Loader.html.md .setCache	force-cache などのモードを fetch に渡す	force-cache のとき、サーバー側で更新された資産の代わりに古い応答が使われ続けるか	黙っている				実装だけ	読んだだけ	force-cache はブラウザーの HTTP キャッシュに任せる			
+P-08	相手側	Cache.html.md	Cache に入った値を使う	Cache に入れた後でサーバー側の資産が更新されたとき、Cache の値を捨てる仕組みはあるか	黙っている				実装だけ	読んだだけ	Cache の値を捨てる仕組みは remove と clear だけ			
+P-09	相手側	FileLoader.html.md .load	data URI では相手のサーバーがない	data URI を読むとき、onProgress や manager の onStart は呼ばれるか	黙っている				実装だけ	動かした	data URI も URL 変更関数を通り、onStart も呼ばれる			
+P-10	相手側	FileLoader.html.md .load	サーバーがリダイレクトを返す	リダイレクトの後の URL は Cache のキーや依存リソースの基準パスに使われるか	黙っている				実装だけ	動かした	Cache のキーはリダイレクトの前の URL			
+P-11	相手側	LoadingManager.html.md .addHandler	登録したローダーが特定のファイルを読む	ハンドラーのローダーが失敗したとき、呼び出し元のローダーの onError に伝わるか	黙っている				見ていない	見ていない				
+P-12	相手側	LoadingManager.html.md .setURLModifier	URL 変更関数が返した blob URL を読む	返した blob URL がすでに revoke されているとき、onError に何が渡るか	黙っている				見ていない	見ていない	blob の revoke はブラウザーの動き			
+P-13	相手側	LoadingManager.html.md .addHandler	ハンドラーのローダーは自分の manager を持つ	ハンドラーのローダーが別の manager を持つとき、その項目は呼び出し元の manager の onLoad の数に入るか	黙っている				実装だけ	読んだだけ	handler のローダーは自分の manager で数える			
+V-01	値	Loader.html.md .path / .resourcePath	path を書くのは setPath、読むのは load。resourcePath を書くのは setResourcePath、読むのは依存リソースの読み込み	path と resourcePath を両方設定したとき、依存リソースはどちらを基準にするか	黙っている				実装だけ	読んだだけ	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)			
+V-02	値	LoadingManager.html.md .abortController / .abort	abortController を共有するのは同じ manager を使うすべてのローダー	ある manager に abort を呼ぶと、その manager を使うすべてのローダーの要求が中断されるか	根拠あり	LoadingManager.html.md .abortController と .abort(in loaders using this manager)			文書どおり	動かした	1 つの manager の abort で FileLoader と AnimationLoader の両方が AbortError			
+V-03	値	LoadingManager.html.md .abortController	abortController はプロパティとして公開されている	利用者が abortController を別のものに差し替えたとき、ローダーはそれを使うか	黙っている				実装だけ	動かした	abortController は getter だけで、代入すると TypeError			
+V-04	値	Cache.html.md .enabled	enabled を書くのは利用者、読むのは FileLoader	読み込みの途中で enabled を false にしたとき、その結果は Cache に入るか	黙っている				実装だけ	動かした	途中で無効にすると保存されない			
+V-05	値	Cache.html.md .files / .add	files を書くのは FileLoader と Cache.add と利用者、読むのは FileLoader	利用者が FileLoader と同じキーで別の型の値を add したとき、FileLoader はそれをそのまま onLoad に渡すか	黙っている				実装だけ	動かした	add した値の型を問わず、そのまま onLoad に渡す			
+V-06	値	FileLoader.html.md .responseType / Cache.html.md	responseType を書くのは setResponseType、Cache のキーは同じ URL	同じ URL を text と arraybuffer で続けて読んだとき、Cache は responseType を区別するか	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+V-07	値	FileLoader.html.md .mimeType / Cache.html.md	mimeType を書くのは setMimeType	mimeType だけ違う同じ URL の読み込みを、Cache は区別するか	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+V-08	値	Loader.html.md .requestHeader / Cache.html.md	requestHeader を書くのは setRequestHeader	requestHeader だけ違う同じ URL の読み込みを、Cache は区別するか	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+V-09	値	LoadingManager.html.md .resolveURL / Cache.html.md	URL を書き換えるのは URL 変更関数、Cache のキーを作るのは FileLoader	Cache のキーは書き換える前の URL か、書き換えた後の URL か(blob URL が毎回変わると Cache に当たらないか)	黙っている				実装だけ	動かした	キーは書き換えた後の URL。毎回 URL が変わると Cache に当たらない			
+V-10	値	Loader.html.md .crossOrigin / .withCredentials	crossOrigin と withCredentials の両方が資格情報の送り方に関わる	crossOrigin が 'anonymous' で withCredentials が true のとき、資格情報は送られるか	黙っている				実装だけ	読んだだけ	FileLoader は crossOrigin を使わず、withCredentials だけで決まる			
+V-11	値	LoadingManager.html.md .onLoad / コンストラクタ	onLoad を書くのはコンストラクタとプロパティへの代入	読み込みが始まった後に onLoad を代入したとき、新しい関数が呼ばれるか	黙っている				実装だけ	動かした	呼ぶときに読むので、後から代入した関数が呼ばれる			
+V-12	値	LoadingManager.html.md .addHandler / .getHandler	ハンドラーを書くのは addHandler、読むのは getHandler	1 つのファイルに複数の正規表現が一致するとき、どのローダーが選ばれるか(先に登録したもの、後に登録したもの)	黙っている				実装だけ	動かした	先に登録したものが選ばれる			
+V-13	値	AnimationAction.html.md .weight	weight を書くのは利用者、setEffectiveWeight、fadeIn、fadeOut、crossFade	フェードの途中で利用者が weight を直接書き換えたとき、フェードが上書きするか、止まるか	黙っている				実装だけ	動かした	フェードは weight に掛けて効く。weight を書くと倍率が変わる			
+V-14	値	AnimationAction.html.md .timeScale	timeScale を書くのは利用者、setEffectiveTimeScale、warp、halt、setDuration、syncWith、crossFade の warp	ワープの途中で setEffectiveTimeScale を呼んだとき、ワープは続くか	黙っている				実装だけ	動かした	setEffectiveTimeScale でワープが止まる			
+V-15	値	AnimationAction.html.md .timeScale	同上	halt の途中で play() や reset() を呼んだとき、timeScale はどうなるか	黙っている				実装だけ	動かした	halt の後に reset すると、timeScale は元の値(halt は値を書き換えない)			
+V-16	値	AnimationAction.html.md .enabled	enabled を書くのは利用者と、clampWhenFinished が false のときの自動処理	フェードの途中で enabled を false にし、後で true に戻したとき、フェードも続きから再開するか	黙っている				食い違い	動かした	フェード中に無効にし、終わる時刻の後に有効へ戻すと、次の update で false に戻る	I-17	低	フェード中に enabled を切り替える試験がない
+V-17	値	AnimationAction.html.md .paused	paused を書くのは利用者と、clampWhenFinished が true のときの自動処理	利用者が paused を false にしたとき、最後のフレームで止まった action は再び進むか	黙っている				実装だけ	動かした	paused を false にすると、次の update で 'finished' がもう一度来て、また止まる			
+V-18	値	AnimationAction.html.md .time / AnimationMixer.html.md .setTime	action.time を書くのは利用者、update、reset、mixer.setTime	mixer.setTime の後、各 action.time は mixer の時刻と同じになるか(startAt や timeScale が違う action はどうなるか)	黙っている				実装だけ	動かした	setTime(1) の後、timeScale 2 の action の time は 2			
+V-19	値	AnimationMixer.html.md .timeScale / AnimationAction.html.md .timeScale	mixer.timeScale と action.timeScale を掛け合わせる	getEffectiveTimeScale は mixer.timeScale を含めた値を返すか	黙っている				実装だけ	動かした	getEffectiveTimeScale は mixer.timeScale を含まない			
+V-20	値	AnimationMixer.html.md .timeScale	0 にして後で 1 に戻すと、すべての action を一時停止・再開できる	mixer.timeScale を 0 にすると、すべての action が止まるか	根拠あり	AnimationMixer.html.md .timeScale の Note			文書どおり	動かした	mixer.timeScale 0 で止まり、1 に戻すと続く			
+V-21	値	AnimationMixer.html.md .timeScale	同上	mixer.timeScale を負にすると、すべての action が逆再生されるか	黙っている				実装だけ	動かした	mixer.timeScale を負にすると逆に進む			
+V-22	値	AnimationClip.html.md .duration / AnimationAction.html.md .time	duration を書くのはコンストラクタ、resetDuration、利用者。読むのは action.time の制限	再生中に clip.duration を変えたとき、action の制限や折り返しはすぐ新しい長さに従うか	黙っている				実装だけ	読んだだけ	update のたびに clip.duration を読むので、すぐ新しい長さになる			
+V-23	値	AnimationClip.html.md .tracks	tracks を書くのは利用者、trim、optimize	clipAction で action を作った後に tracks を追加・削除したとき、再生に反映されるか	黙っている				実装だけ	動かした	action を作った後に足したトラックは効かない			
+V-24	値	KeyframeTrack.html.md .times / .values	times を書くのは scale、shift、trim、optimize	再生中のトラックに scale や shift を呼んだとき、補間はすぐに新しい時刻を使うか	黙っている				実装だけ	動かした	shift と scale はその場で書き換えるのですぐ効く。trim と optimize は配列を替えるので効かない			
+V-25	値	AnimationClip.html.md .clone / KeyframeTrack.html.md	同じ clip を複数の mixer が使う	ある mixer で使う clip に optimize や trim を呼ぶと、同じ clip を使う別の mixer の再生も変わるか	黙っている				実装だけ	動かした	trim の後に作った mixer だけが新しいキーを使う(mixer ごとに姿勢が違う)			
+V-26	値	AnimationAction.html.md .blendMode / AnimationMixer.html.md .clipAction / AnimationClip.html.md .blendMode	blendMode を書くのは clip のコンストラクタ、clipAction の引数、action のプロパティ	clipAction で blendMode を省いたとき、clip の blendMode が使われるか	黙っている				実装だけ	動かした	省くと clip の blendMode			
+V-27	値	KeyframeTrack.html.md .name / PropertyBinding.html.md	name を書くのは利用者、読むのは PropertyBinding	bind した後で track.name を書き換えたとき、新しい名前で bind し直されるか	黙っている				実装だけ	動かした	bind の後に名前を変えても、前の対象に書き続ける			
+V-28	値	PropertyBinding.html.md .findNode	node は名前で探す	bind した後で node の name を書き換えたとき、binding は元の node を指したままか	黙っている				実装だけ	動かした	名前を変えて外した node にも書き続ける			
+V-29	値	Loader.html.md .DEFAULT_MATERIAL_NAME	静的プロパティなので、すべてのローダーが読む	読み込みの途中で DEFAULT_MATERIAL_NAME を書き換えたとき、途中の読み込みはどちらの名前を使うか	黙っている				見ていない	見ていない				
+V-30	値	KeyframeTrack.html.md .TimeBufferType / .ValueBufferType	既定は Float32Array	TimeBufferType を Array に変えたとき、scale や trim や validate も同じように働くか	黙っている				見ていない	見ていない				
+V-31	値	Cache.html.md .clear / FileLoader.html.md	clear はすべての値を消す	読み込みの途中で clear したとき、その読み込みの結果は後から Cache に入るか	黙っている				実装だけ	動かした	途中で clear しても、後から結果が入る			
+V-32	値	FileLoader.html.md / Cache.html.md	Cache に当たったとき、同じ値を返す	responseType が 'blob' や 'arraybuffer' のとき、2 回目の onLoad には 1 回目と同じオブジェクトが渡るか(片方の変更が他方に見えるか)	黙っている				実装だけ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)			
+V-33	値	AnimationAction.html.md .weight / .fadeIn / .enabled	weight を 0 にすると影響がなく、enabled が false でも影響がない	無効な action に fadeIn を呼んだとき、フェードは進むか、実効 weight は 0 のままか	黙っている				実装だけ	動かした	無効の間の実効 weight は 0。フェードの時間は進む			
+S-01	入力の構造	Loader.html.md .load	url は文字列	url が空文字列、undefined、null のとき、どうなるか	黙っている				未決	動かした	undefined は ''、null は 'null'。Node では '' で同期の例外が出て、その URL が詰まる	I-5	中	通信の試験がない
+S-02	入力の構造	Loader.html.md .setPath	基準パスを連結する	url に '../' が含まれる、またはクエリー文字列やフラグメントが付くとき、正しく連結されるか	黙っている				実装だけ	読んだだけ	ただの連結で、'../' やクエリーは URL の解決に任せる			
+S-03	入力の構造	LoadingManager.html.md .addHandler	regex の型は string と書かれているが、例では RegExp を渡している	文字列を渡したとき、正規表現として解釈されるか、そのまま比較されるか	黙っている				文書内の食い違い	動かした	型は string と書くが例は RegExp。文字列を登録すると、どのファイルの getHandler も TypeError	I-9	中	試験は RegExp しか渡していない
+S-04	入力の構造	LoadingManager.html.md .addHandler	正規表現とローダーを登録する	同じ正規表現を 2 回登録したとき、上書きされるか、2 つとも残るか	黙っている				実装だけ	動かした	2 つとも残り、先に登録したものが勝つ			
+S-05	入力の構造	LoadingManager.html.md .removeHandler	正規表現を指定して外す	登録したときとは別の RegExp オブジェクトで、中身が同じものを渡したとき、外れるか	黙っている				実装だけ	動かした	同じ中身の別の RegExp では外れない			
+S-06	入力の構造	LoadingManager.html.md .addHandler	正規表現でファイルを照合する	g フラグ付きの正規表現(lastIndex を持つ)を登録したとき、照合の結果が呼ぶたびに変わらないか	黙っている				実装だけ	動かした	lastIndex を 0 に戻すので結果は変わらない			
+S-07	入力の構造	LoadingManager.html.md .getHandler	ファイルのパスで照合する	パスにクエリー文字列が付くとき('a.tga?v=1')、例の /\.tga$/i に一致しなくなるか	黙っている				実装だけ	動かした	'?v=1' が付くと一致しない			
+S-08	入力の構造	LoadingManager.html.md .addHandler	ハンドラーのローダーも manager を使う	ハンドラーのローダーが同じ manager を使い、自分自身をまたハンドラーとして選ぶような輪ができたとき、どうなるか	黙っている				見ていない	見ていない				
+S-09	入力の構造	LoadingManager.html.md .setURLModifier	関数は解決した URL を返さなければならない	関数が undefined、空文字列、文字列でない値を返したとき、どうなるか	黙っている				未決	動かした	関数が undefined を返すと 'undefined' に要求し、Node では同期の例外で詰まる	I-5	中	通信の試験がない
+S-10	入力の構造	LoadingManager.html.md .setURLModifier のコード例	blobs[ url ] を createObjectURL に渡す	blobs に url がないとき createObjectURL が例外を投げるが、その例外はどこへ届くか	黙っている				実装だけ	動かした	関数の例外は load を呼んだ側へ同期で出る(loadAsync は reject)			
+S-11	入力の構造	LoadingManager.html.md .setURLModifier のコード例	url は 'fish.gltf' のような素の名前として届く前提	関数に渡る url は path や基準パスを付けた後の完全な URL か、素の名前か	黙っている				実装だけ	動かした	関数には path を付けた後の URL が渡る			
+S-12	入力の構造	LoadingManager.html.md .itemStart / .itemEnd	url ごとに開始と終了を知らせる	同じ url で itemStart が 2 回呼ばれたとき、2 件として数えるか	黙っている				実装だけ	読んだだけ	同じ url でも 2 件と数える			
+S-13	入力の構造	LoadingManager.html.md .itemEnd	同上	itemStart していない url で itemEnd を呼んだとき、数が負になるか、onLoad が早く呼ばれるか	黙っている				未決	動かした	開始していない項目で itemEnd を呼ぶと、数が合わなくなり onLoad も onStart も止まる	I-8	中	呼び出しの数がずれる場合の試験がない
+S-14	入力の構造	Cache.html.md .add / .get	key は文字列	key が文字列でないとき、どう扱われるか	黙っている				実装だけ	読んだだけ	文字列でないキーもプロパティ名として使う			
+S-15	入力の構造	Cache.html.md .add / .get	キーがなければ get は undefined	undefined を値として add したとき、キーがない場合と区別できるか	黙っている				実装だけ	動かした	undefined を add するとキーはあるが、get はないときと同じ undefined			
+S-16	入力の構造	Cache.html.md .files	files は辞書のオブジェクト	'__proto__' や 'constructor' のようなキーを add したとき、正しく保存・取得できるか	黙っている				食い違い	動かした	get('constructor') が関数を返す。add('__proto__',o) で見たことのない URL に値を差し込める	I-14	高	Cache.tests.js は特別なキーを試していない
+S-17	入力の構造	FileLoader.html.md .setResponseType	値は 'arraybuffer'、'blob'、'document'、'json'、'' のどれか	一覧にない値を渡したとき、例外か、無視か、'' として扱われるか	黙っている				検査なし	動かした	一覧にない responseType は '' と同じ text			
+S-18	入力の構造	FileLoader.html.md .setMimeType	正しい値の一覧は MDN にある	一覧にない MIME の文字列を渡したとき、どうなるか	黙っている				実装だけ	動かした	不正な charset は onError(RangeError)。おかしな MIME は text			
+S-19	入力の構造	Loader.html.md .setCache	値は 5 種類のどれか	一覧にない値(綴りの誤りなど)を渡したとき、どうなるか	黙っている				未決	動かした	setCache('relaod') で同期の TypeError。その URL は正しいローダーからも永久に返らない	I-5	中	通信の試験がなく、Request の作成時の例外を想定していない
+S-20	入力の構造	Loader.html.md .setRequestHeader	ヘッダーのオブジェクトを渡す	null を渡したとき、または前の値と一部だけ違うものを渡したとき、置き換えか、併合か	黙っている				未決	動かした	setRequestHeader(null) で同期の例外が出て詰まる。値は併合せず置き換え	I-5	中	通信の試験がない
+S-21	入力の構造	Loader.html.md .setCrossOrigin	crossOrigin の文字列	'anonymous' と 'use-credentials' 以外の文字列を渡したとき、どうなるか	黙っている				検査なし	動かした	一覧にない crossOrigin も黙って通る(FileLoader は使わない)			
+S-22	入力の構造	AnimationMixer.html.md コンストラクタ	root は Object3D	root が null や undefined のとき、コンストラクタは例外を投げるか、clipAction の時点で失敗するか	黙っている				実装だけ	動かした	null でもコンストラクタは通り、clipAction で TypeError			
+S-23	入力の構造	AnimationMixer.html.md .clipAction	optionalRoot は別の root	optionalRoot が mixer の root の子孫でないとき、どうなるか	黙っている				実装だけ	読んだだけ	optionalRoot の下で bind する			
+S-24	入力の構造	AnimationMixer.html.md .clipAction	clip のトラック名が node を指す	トラック名の node が root の下にないとき、その action はどうなるか(他のトラックは動くか)	黙っている				実装だけ	動かした	警告を出し、ほかのトラックは動く			
+S-25	入力の構造	AnimationMixer.html.md .uncacheClip / .uncacheRoot / .uncacheAction	指定したものを解放する	一度も使っていない clip や root を渡したとき、何もしないか、例外か	黙っている				実装だけ	動かした	使っていないものを渡しても何もしない			
+S-26	入力の構造	AnimationMixer.html.md .update	deltaTime は秒	deltaTime が NaN、Infinity、非常に大きい値のとき、どうなるか	黙っている				未決	動かした	update(NaN) で mixer.time が NaN のまま。Infinity では action.time が NaN	I-12	中	timeScale 0 や長さ 0 のような境界値の試験がない
+S-27	入力の構造	AnimationMixer.html.md .setTime	time は秒	負の値や非常に大きい値を渡したとき、どうなるか	黙っている				実装だけ	動かした	負の値は折り返す(-0.25 で 0.75)			
+S-28	入力の構造	AnimationAction.html.md .setLoop	repetitions は回数	repetitions が 0、負、NaN、小数のとき、どうなるか	黙っている				検査なし	動かした	0 と -1 は 1 回で終わり、NaN はずっと終わらない			
+S-29	入力の構造	AnimationAction.html.md .setLoop	mode は 3 つのどれか	一覧にない mode を渡したとき、どうなるか	黙っている				検査なし	動かした	一覧にない mode は LoopRepeat と同じ			
+S-30	入力の構造	AnimationAction.html.md .fadeIn / .fadeOut / .crossFadeTo / .crossFadeFrom	duration はフェードの時間	duration が 0 や負のとき、すぐに切り替わるか、何も起きないか	黙っている				実装だけ	動かした	0 や負ならすぐに切り替わる			
+S-31	入力の構造	AnimationAction.html.md .warp / .halt	duration はワープの時間	duration が 0 や負のとき、どうなるか	黙っている				未決	動かした	時間 0 や負ならすぐに終わる。timeScale 0 からのワープは NaN	I-12	中	timeScale 0 や長さ 0 のような境界値の試験がない
+S-32	入力の構造	AnimationAction.html.md .setDuration	1 ループの長さ	setDuration(0) や負の値を渡したとき、timeScale が Infinity になるか、逆再生になるか	黙っている				未決	動かした	setDuration(0) で timeScale が Infinity、time が NaN	I-12	中	timeScale 0 や長さ 0 のような境界値の試験がない
+S-33	入力の構造	AnimationAction.html.md .crossFadeTo / .crossFadeFrom	相手の action を渡す	相手に自分自身や null を渡したとき、どうなるか	黙っている				実装だけ	動かした	自分自身なら fadeIn が勝つ。null ならすぐに TypeError			
+S-34	入力の構造	AnimationAction.html.md .syncWith	相手の action に同期する	自分自身に同期したとき、または A を B に、B を A に同期させる輪を作ったとき、どうなるか	黙っている				実装だけ	動かした	自分自身や互いへの同期も、値を写すだけで問題なし			
+S-35	入力の構造	AnimationAction.html.md .weight	weight は [0, 1]	weight が 1 より大きい、負、NaN のとき、そのまま使われるか、範囲に収められるか	黙っている				検査なし	動かした	NaN と負は効かず、元の値のまま。1 を超えても単独なら 1 と同じ			
+S-36	入力の構造	AnimationClip.html.md コンストラクタ	tracks は KeyframeTrack の配列	tracks が undefined、または null を含むとき、どうなるか	黙っている				実装だけ	動かした	undefined は []。null を含むとすぐに TypeError			
+S-37	入力の構造	AnimationClip.html.md コンストラクタ	duration は秒	duration が NaN や Infinity のとき、どうなるか	黙っている				検査なし	動かした	duration が NaN だと折り返さずに進み続ける			
+S-38	入力の構造	AnimationClip.html.md .tracks	トラックはそれぞれ別のプロパティを動かす	同じ名前のトラックが 1 つの clip に 2 本あるとき、どちらが効くか	黙っている				実装だけ	動かした	同じ名前のトラックは両方が合成される(平均)			
+S-39	入力の構造	AnimationClip.html.md .parse	JSON から clip を作る	JSON に tracks がない、未知のトラックの種類がある、数値が文字列になっているとき、どうなるか	黙っている				実装だけ	動かした	tracks がなければ TypeError、未知の type は Error、数でない文字列は NaN			
+S-40	入力の構造	AnimationClip.html.md .toJSON / .userData	userData を JSON に書き出す	userData に循環参照があるとき、toJSON は例外を投げるか	黙っている				実装だけ	動かした	循環参照は TypeError			
+S-41	入力の構造	AnimationClip.html.md .CreateClipsFromMorphTargetSequences	morphTargets の列から clip を作る	morphTargets が空の配列のとき、空の配列を返すか	黙っている				実装だけ	動かした	空の配列なら []			
+S-42	入力の構造	AnimationClip.html.md .CreateClipsFromMorphTargetSequences / .CreateFromMorphTargetSequence	fps は 1 秒あたりのフレーム数	fps が 0、負、NaN のとき、どうなるか	黙っている				検査なし	動かした	fps 0 で times が Infinity、validate は false			
+S-43	入力の構造	KeyframeTrack.html.md コンストラクタ	times は時刻の列	times が空の配列のとき、どうなるか	黙っている				実装だけ	動かした	すぐに Error			
+S-44	入力の構造	KeyframeTrack.html.md .validate	最小限の検証をする	times に NaN が入る、昇順でない、values の長さが合わないとき、validate は false を返すか	黙っている				実装だけ	動かした	NaN、順序、値の NaN のどれでも false			
+S-45	入力の構造	KeyframeTrack.html.md .times	times は Float32Array	非常に大きな時刻(長時間の録画など)で Float32 の精度が足りないとき、どうなるか	黙っている				実装だけ	動かした	Float32 で丸められる(100000.01 が 100000.0078)			
+S-46	入力の構造	KeyframeTrack.html.md .scale	時刻をすべて定数倍する	scale(0) や負の値を渡したとき、時刻の順が壊れるか	黙っている				検査なし	動かした	scale(0) で全部 0 になるが validate は true。負なら逆順。止まりはしない			
+S-47	入力の構造	KeyframeTrack.html.md .trim	startTime と endTime の範囲	startTime が endTime より大きいとき、どうなるか	黙っている				実装だけ	動かした	キーを 1 つだけ残す			
+S-48	入力の構造	PropertyBinding.html.md .parseTrackName	9 つの書式に一致する	一覧の書式に合わない文字列を渡したとき、例外を投げるか、null を返すか	黙っている				実装だけ	動かした	解析できなければ Error。'x..y' のような形は通る			
+S-49	入力の構造	PropertyBinding.html.md .parseTrackName	nodeName.property の書式	node の名前に '.'、':'、'/'、'['、']' が含まれるとき、正しく解析されるか	黙っている				実装だけ	動かした	'.' を含む名前は誤って解析される			
+S-50	入力の構造	PropertyBinding.html.md .parseTrackName	property[accessor] の書式	accessor の添字が範囲外のとき(morphTargetInfluences[99] など)、どうなるか	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+S-51	入力の構造	PropertyBinding.html.md .parseTrackName	uuid.property の書式	その uuid のオブジェクトが root の下にないとき、どうなるか	黙っている				実装だけ	読んだだけ	警告を出して何もしない			
+S-52	入力の構造	PropertyBinding.html.md .parseTrackName	.bone[Armature.DEF_cog].position の書式	root に骨格がないとき、どうなるか	黙っている				実装だけ	動かした	error を記録し、例外にはしない			
+S-53	入力の構造	PropertyBinding.html.md .findNode	nodeName は文字列か数値	数値の nodeName は何を意味するか(添字か、id か)	黙っている				実装だけ	動かした	数の 0 では名前 '0' の node に一致しない			
+S-54	入力の構造	PropertyBinding.html.md .sanitizeNodeName	空白を下線にし、対応しない文字を取り除く	別々の名前が同じ名前に変わったとき、どちらの node に結びつくか	黙っている				実装だけ	動かした	'a.b' が 'ab' になるなど、名前がぶつかりうる			
+S-55	入力の構造	PropertyBinding.html.md .sanitizeNodeName	同上	すべての文字が取り除かれて空文字列になったとき、どうなるか	黙っている				実装だけ	動かした	空文字列になる			
+S-56	入力の構造	PropertyBinding.html.md .bind	node へのプロパティの参照を持つ	bind した後で node がシーンから取り除かれたとき、binding は取り除かれた node を書き続けるか	黙っている				実装だけ	動かした	取り除いた node にも書き続ける			
+S-57	入力の構造	EventDispatcher.html.md .addEventListener	type は文字列、listener は関数	type が空文字列、listener が関数でないとき、どうなるか	黙っている				実装だけ	動かした	関数でない listener も登録でき、送るときに TypeError。後の listener は呼ばれない			
+N-01	否定形の言い切り	Loader.html.md .cache / .setCache	HTTP キャッシュのモードは Cache に影響しない	setCache('reload') を指定しても、Cache.enabled が true なら古い値が Cache から返り続けるか	根拠あり	Loader.html.md .cache と .setCache			文書どおり	動かした	reload でも Cache の値が返る			
+N-02	否定形の言い切り	Loader.html.md .cache / .setCache	HTMLImageElement を使うローダーや画像要素の要求には影響しない	fetch で画像を読むローダー(ImageBitmap 系など)には効くか	黙っている				実装だけ	読んだだけ	ImageBitmapLoader は fetch に cache を渡す			
+N-03	否定形の言い切り	Loader.html.md .cache / Cache.html.md	HTMLImageElement を使うローダーには影響しない	HTMLImageElement を使うローダーは THREE.Cache を使うか	黙っている				実装だけ	読んだだけ	ImageLoader も 'image:' のキーで Cache を使う(Cache の文書は FileLoader だけと書く)			
+N-04	否定形の言い切り	Loader.html.md .setWithCredentials	同じドメインやローカルのファイルでは効果がない	crossOrigin の設定と組み合わせたとき、別のドメインでの資格情報の扱いはどちらが優先されるか	黙っている				実装だけ	読んだだけ	FileLoader は withCredentials だけ、ImageLoader は crossOrigin だけを使う			
+N-05	否定形の言い切り	Loader.html.md .setPriority	ブラウザはこのヒントを無視してよい	ブラウザの外(Node など)で setPriority を呼んだとき、無視されるか、例外か	黙っている				実装だけ	動かした	Node では priority の不正な値も無視され、例外なし			
+N-06	否定形の言い切り	Loader.html.md .setPriority	アプリが渡したローダーは自分の設定を保つ	アプリが渡したローダーと内部で作ったローダーを、利用者はどう区別できるか(URL 変更関数を通して読まれる依存リソースはどちらか)	黙っている				実装だけ	読んだだけ	見分ける API はない			
+N-07	否定形の言い切り	LoadingManager.html.md .abort	ローダーが abort を実装し、AbortSignal.any() が使えるときだけ働く	abort が働かなかったとき、項目は待ちのまま残り、onLoad が呼ばれなくなるか	黙っている				実装だけ	動かした	abort が効かないと、要求はそのまま完了して onLoad が来る			
+N-08	否定形の言い切り	AnimationAction.html.md .clampWhenFinished	action が中断されたときは影響しない	fadeOut の完了、halt、enabled を false にすることは「中断」に当たるか	黙っている				実装だけ	読んだだけ	fadeOut が終わると enabled false で、'finished' は来ない			
+N-09	否定形の言い切り	AnimationAction.html.md .enabled	enabled を false にしても action はリセットされない	enabled が false の間、フェードやワープの時間は止まるか、進むか	黙っている				実装だけ	動かした	無効の間もフェードの時間は進む			
+N-10	否定形の言い切り	AnimationAction.html.md .repetitions	LoopOnce では repetitions に効果がない	LoopOnce で repetitions を変えても、終わる時点は変わらないか	根拠あり	AnimationAction.html.md .repetitions			文書どおり	動かした	LoopOnce では repetitions を変えても終わりは同じ			
+N-11	否定形の言い切り	AnimationClip.html.md .userData	関数は複製されないので入れるべきでない	toJSON で書き出すとき、関数や Map、クラスのインスタンスなど他の複製できない値はどう扱われるか	黙っている				実装だけ	動かした	Map は {}、Date は文字列、undefined は落ち、Vector3 はオブジェクトになる			
+N-12	否定形の言い切り	KeyframeTrack.html.md .trim	キーをトラックの先頭へずらさない	AnimationClip.trim の後も clip の最初のキーは 0 秒より後に残るか(clip の先頭に空きができるか)	黙っている				実装だけ	動かした	trim してもキーは 0 へずれない			
+N-13	否定形の言い切り	KeyframeTrack.html.md .trim	範囲内の値を変えない	範囲の境界にキーがないとき、境界での補間値は trim の前後で変わるか	黙っている				実装だけ	読んだだけ	境界にキーを足さないので、補間の値が変わりうる			
+N-14	否定形の言い切り	AnimationClip.html.md .uuid	uuid は読み取り専用	clone や parse で作った clip の uuid は元と同じか、新しいか	黙っている				実装だけ	動かした	clone は新しい uuid、parse は元の uuid			
+N-15	否定形の言い切り	AnimationMixer.html.md .clipAction	同じ clip と root なら「いつも」同じ action を返す	uncacheAction や uncacheClip の後に呼んだときも、同じ action が返るか	黙っている				実装だけ	動かした	uncache の後は新しい action			
+N-16	否定形の言い切り	AnimationMixer.html.md .clipAction	同上	stopAllAction の後に呼んでも、同じ action が返るか	根拠あり	AnimationMixer.html.md .clipAction(always returns the same action)			文書どおり	動かした	stopAllAction の後も同じ action			
+N-17	否定形の言い切り	Cache.html.md .add	同じキーなら上書きされる	同じキーで読み込みが 2 本同時に走ったとき、後から終わった方の値が残るか	黙っている				ほかの文書だけ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	
+N-18	否定形の言い切り	PropertyBinding.html.md .sanitizeNodeName	parseTrackName と合うように名前を整える	ローダーが作った node の名前は自動で整えられるか(整えていない名前を持つトラックはどうなるか)	黙っている				見ていない	見ていない				
+N-19	否定形の言い切り	AnimationAction.html.md .weight	weight は [0, 1] の範囲	範囲の外の値は書き込みのときに拒まれるか、範囲に収められるか、そのまま使われるか	黙っている				検査なし	動かした	拒まず、範囲にも収めない			
+N-20	否定形の言い切り	AnimationAction.html.md .time	time は [0, clip.duration] に制限か折り返し	負の timeScale と LoopRepeat の組で 0 を下回ったとき、duration 側へ折り返されるか	黙っている				実装だけ	動かした	0 を下回ると duration 側へ折り返す(0.75)			
+N-21	否定形の言い切り	FileLoader.html.md 冒頭 / Cache.html.md	アプリで「一度」Cache.enabled = true とする	enabled を何度も切り替えたとき、それまでに入った値は残るか	黙っている				実装だけ	動かした	無効にしても値は残り、有効に戻すとまた返る			
+N-22	否定形の言い切り	Loader.html.md .DEFAULT_MATERIAL_NAME	すべてのローダーが従うとは限らない	従わないローダーで作られた材料の名前は何になるか	黙っている				見ていない	見ていない				
+N-23	否定形の言い切り	manual-animation-system.txt Supported Formats	OBJ はアニメーションを含まず、一部のローダーだけが AnimationClip に対応する	対応しないローダーの結果に AnimationClip.findByName を使ったとき、null が返るか、例外か	黙っている				実装だけ	動かした	Object3D なら null、animations のないオブジェクトなら TypeError			
+C-01	コールバック	Loader.html.md .load	onLoad は利用者の関数	onLoad が例外を投げたとき、ローダーはそれを捕まえて onError を呼ぶか、そのまま外へ出すか	黙っている				未決	動かした	onLoad の例外は onError に回らない。未処理の reject になり、manager.onError が呼ばれる	I-6	中	コールバックが例外を投げる場合の試験がない
+C-02	コールバック	Loader.html.md .load / LoadingManager.html.md .itemEnd	onLoad の後に manager へ終了を知らせる	onLoad が例外を投げたとき、manager の itemEnd はそれでも呼ばれるか(manager の onLoad が止まらないか)	黙っている				未決	動かした	fetch の経路では itemEnd が呼ばれるが、Cache 命中の経路では呼ばれず manager が止まる	I-6	中	コールバックが例外を投げる場合の試験がない
+C-03	コールバック	Loader.html.md .load	onError は利用者の関数	onError が例外を投げたとき、どうなるか	黙っている				未決	動かした	onError の例外は未処理の reject になる(manager は終わる)	I-6	中	コールバックが例外を投げる場合の試験がない
+C-04	コールバック	Loader.html.md .load	onProgress は利用者の関数	onProgress が例外を投げたとき、読み込みは中断されるか	黙っている				未決	動かした	onProgress が例外を投げると読み込みが終わらず、どのコールバックも manager も止まる	I-6	中	コールバックが例外を投げる場合の試験がない
+C-05	コールバック	Loader.html.md .load	onLoad は読み込み完了で呼ばれる	1 回の load で onLoad が 2 回呼ばれることはあるか	黙っている				実装だけ	読んだだけ	FileLoader が 1 回の load で onLoad を 2 回呼ぶことはない			
+C-06	コールバック	Loader.html.md .load / Cache.html.md	onLoad の中で同じ URL を load し直す	onLoad の中から同じ URL を再び load したとき(Cache に当たって同期で返る場合も含む)、再入しても正しく動くか	黙っている				実装だけ	読んだだけ	Cache 命中も非同期なので、onLoad の中からの再入は安全			
+C-07	コールバック	Loader.html.md .load	onError を渡さない	onError を省いて失敗したとき、エラーは捨てられるか、コンソールに出るか、例外になるか	黙っている				未決	動かした	FileLoader に onError がないと、エラーは黙って捨てられる(AnimationLoader はコンソールに出す)	I-13	中	エラーの通知を見る試験がない
+C-08	コールバック	Loader.html.md .load	onLoad を渡さない	onLoad を省いて load したとき、例外にならずに読み込みだけ行われるか	黙っている				実装だけ	動かした	onLoad を省いても動く			
+C-09	コールバック	Loader.html.md .load	onProgress に進み具合を渡す	onProgress に渡る値は何か(ProgressEvent か)。全体の大きさが分からないときは何が入るか	黙っている				実装だけ	動かした	ProgressEvent(lengthComputable,loaded,total)。大きさが分からないと total は 0			
+C-10	コールバック	Loader.html.md .loadAsync	loadAsync にも onProgress を渡せる	Promise が resolve した後に onProgress が呼ばれることはあるか	黙っている				実装だけ	読んだだけ	resolve の後に onProgress は来ない			
+C-11	コールバック	LoadingManager.html.md .onLoad	manager の onLoad は利用者の関数	manager の onLoad が例外を投げたとき、どこへ届くか。manager の状態は壊れないか	黙っている				実装だけ	動かした	manager の onLoad の例外は未処理の reject になる。状態は壊れない			
+C-12	コールバック	LoadingManager.html.md .onLoad	同上	manager の onLoad の中で新しい読み込みを始めたとき、onStart と onLoad はもう一度呼ばれるか	黙っている				実装だけ	動かした	onStart も onLoad ももう一度呼ばれる			
+C-13	コールバック	LoadingManager.html.md .onProgress	manager の onProgress	失敗した項目についても onProgress は呼ばれるか	黙っている				実装だけ	動かした	失敗した項目にも onProgress が来る			
+C-14	コールバック	LoadingManager.html.md .onStart	manager の onStart	onStart はローダーが要求を出す前に呼ばれるか、後か	黙っている				実装だけ	読んだだけ	itemStart は fetch を呼んだ直後に同期で呼ぶ			
+C-15	コールバック	LoadingManager.html.md .setURLModifier	URL 変更関数は利用者の関数	URL 変更関数が例外を投げたとき、onError に回るか、load の呼び出し元へ例外が出るか	黙っている				実装だけ	動かした	呼び出し元へ同期で例外が出る(loadAsync は reject)			
+C-16	コールバック	LoadingManager.html.md .setURLModifier	要求を送る前に、各資源の URL を関数に渡す	同じ URL について関数は何回呼ばれるか(コード例のように呼ぶたびに blob URL を作ると、使われない URL がたまらないか)	黙っている				実装だけ	動かした	load のたびに 1 回呼ぶ。例のように毎回 blob URL を作ると増え続ける			
+C-17	コールバック	LoadingManager.html.md .setURLModifier	関数は解決した URL を返す	関数が Promise を返したとき(非同期の関数)、どうなるか	黙っている				実装だけ	動かした	Promise を返すと TypeError			
+C-18	コールバック	LoadingManager.html.md .setURLModifier	関数は元の URL を返してもよい	元の URL を返したとき、通常どおり読み込まれるか	根拠あり	LoadingManager.html.md .setURLModifier(may return the original URL)			文書どおり	動かした	元の URL を返せば普通に読み込む			
+C-19	コールバック	LoadingManager.html.md .setURLModifier	関数を設定する	一度設定した関数を外すには、setURLModifier に null や undefined を渡せばよいか	黙っている				実装だけ	動かした	null を渡すと外れる			
+C-20	コールバック	LoadingManager.html.md .setURLModifier	各資源の URL を関数に渡す	data URI や blob URL も関数に渡されるか	黙っている				実装だけ	動かした	data URI も関数に渡る			
+C-21	コールバック	EventDispatcher.html.md .dispatchEvent	listener は利用者の関数	ある listener が例外を投げたとき、残りの listener は呼ばれるか	黙っている				実装だけ	動かした	残りの listener は呼ばれず、event.target は残ったまま			
+C-22	コールバック	EventDispatcher.html.md .dispatchEvent / .removeEventListener	送っている途中で listener を外す	listener が送っている途中で自分自身や他の listener を外したとき、その回の送り先は変わるか	黙っている				実装だけ	動かした	送る途中で外しても、その回の送り先は変わらない(複製を使う)			
+C-23	コールバック	EventDispatcher.html.md .dispatchEvent / .addEventListener	送っている途中で listener を加える	送っている途中で加えた listener は、その回に呼ばれるか	黙っている				実装だけ	動かした	送る途中で加えた listener は、その回には呼ばれない			
+C-24	コールバック	EventDispatcher.html.md .dispatchEvent	listener の中で同じ type を送る	listener の中から同じ type を dispatchEvent すると、無限に再入するか。止める仕組みはあるか	黙っている				実装だけ	動かした	止める仕組みはなく、RangeError(スタックのあふれ)			
+C-25	コールバック	EventDispatcher.html.md .addEventListener	listener を加える	複数の listener はどの順で呼ばれるか(加えた順か)	黙っている				実装だけ	動かした	加えた順に呼ばれる			
+C-26	コールバック	EventDispatcher.html.md .dispatchEvent	listener を呼ぶ	listener の戻り値は使われるか(false で止まるなど)	黙っている				実装だけ	動かした	戻り値は使わない			
+C-27	コールバック	EventDispatcher.html.md .dispatchEvent	listener を呼ぶ	listener の中の this は何を指すか	黙っている				実装だけ	動かした	this は dispatcher			
+C-28	コールバック	EventDispatcher.html.md .dispatchEvent	イベントを送る	listener は dispatchEvent の中で同期に呼ばれるか、後で呼ばれるか	黙っている				実装だけ	動かした	同期に呼ばれる			
+C-29	コールバック	AnimationMixer.html.md .update / EventDispatcher.html.md	mixer がイベントを送るなら、その listener は利用者の関数	listener の中から mixer.update や action.play、uncacheAction を呼んだとき、再入しても正しく動くか	黙っている				未決	動かした	'finished' のリスナーで stop と uncacheAction を呼ぶと update が TypeError で途中で止まる	I-10	中	イベントのリスナーから mixer を操作する試験がない
+X-01	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている	ImageBitmapLoader.html.md 冒頭(FileLoader は重複要求を避ける)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-02	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-03	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている	Loader.html.md .abort	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-04	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-05	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-06	実装から	src/animation/PropertyMixer.js apply	前回と同じ値なら scene graph に書かない	利用者が外から書き換えた値は、一定の値のアニメーションで戻るか	黙っている		照合	値を比べて書くのを省いている	実装だけ	動かした	一定値のアニメーションでは外から書いた 99 が残る。値が変わるアニメーションでは戻る			
+X-07	実装から	src/animation/AnimationMixer.js update と _deactivateAction	'finished' のリスナーから action を止められる	update の途中で stop すると、ほかの action の更新が飛ばされないか	黙っている		照合	稼働中の配列を入れ替えながら、その配列を回している	未決	動かした	stop しただけでも、ほかの action の time がその回は進まない(0.30 のまま)	I-10	中	イベントのリスナーから mixer を操作する試験がない
+X-08	実装から	src/loaders/LoadingManager.js itemStart と itemEnd	onProgress に読み込み済みの数と総数を渡す	一連の読み込みが終わった後、数は 0 に戻るか	黙っている	manual の textures と game(進捗=読み込み済み/総数)	照合	数を戻す処理がない	実装だけ	動かした	2 回目の onStart に (1,2) が渡る。数は累積する			
+X-09	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-10	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	読んだだけ	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-11	実装から	src/animation/AnimationAction.js crossFadeFrom、_updateTimeScale、warp	warp が true の crossFade は、終わると timeScale を元に戻す	crossFade のワープの途中で利用者が warp を呼んだとき、終わりの timeScale はどちらになるか	黙っている		照合	warp() が _restoreTimeScale を消さない	未決	動かした	warp(1,3) の後も timeScale が 1 に戻される。対照(crossFade なし)では 3	I-19	中	crossFadeFrom の試験は warp=false だけ
+X-12	実装から	src/animation/AnimationAction.js _updateTime(Repeat)	time を duration で割って折り返す	duration が 0 の clip(キーが 0 秒に 1 つだけ)を LoopRepeat で再生するとどうなるか	黙っている		照合	0 で割るのを防いでいない	未決	動かした	time が NaN、'loop' イベントが loopDelta Infinity で来る。LoopOnce の対照では 0	I-12	中	timeScale 0 や長さ 0 のような境界値の試験がない
+X-13	実装から	src/loaders/FileLoader.js load(Cache 命中で setTimeout)	abort は進行中の要求を止める	Cache 命中の配送は loader.abort や manager.abort で止まるか	黙っている	LoadingManager.html.md .abort	照合	setTimeout の配送に signal がつながっていない	未決	動かした	両方の abort の後でも onLoad が呼ばれる	I-20	低	Cache 命中と abort を組み合わせた試験がない
+X-14	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている	Loader.html.md .resourcePath	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
