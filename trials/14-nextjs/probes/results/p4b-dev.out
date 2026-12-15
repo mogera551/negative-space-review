@@ -1,0 +1,7 @@
+F-100 runtime ["afterstatic after pid=14455 argv=/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/start-server.js","afterstatic after pid=14455 argv=/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/start-server.js"]
+F-100 static route runtime ["afterduration start"]
+F-123 {"status":200,"logs":[]}
+F-126 control {"resp":"resp-hdr","page":"{&quot;xfp&quot;:null,&quot;xresp&quot;:&quot;resp-hdr&quot;,&quot;a&quot;:null,&quot;b&quot;:null,&quot;rawCookie&quot;:null}"}
+V-03/V-04 no header copy {"setcookie":"b=set-by-proxy; Path=/","page":"{&quot;xfp&quot;:null,&quot;xresp&quot;:null,&quot;a&quot;:&quot;1&quot;,&quot;b&quot;:&quot;set-by-proxy&quot;,&quot;rawCookie&quot;:&quot;a=1; c=3; b=set-by-proxy&quot;}"}
+F-52 effect {"a":{"n":1,"t":1797321529438},"b":{"n":1,"t":1797321529438},"c":{"n":1,"t":1797321529438}}
+F-86 effect {"a":"1797321529841","b":"1797321529841","c":"1797321529841"}

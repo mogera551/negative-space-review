@@ -1,0 +1,26 @@
+{
+ "F-47-dropped-129th": {
+  "before": 1,
+  "after": 2
+ },
+ "F-47-unrelated": {
+  "before": 1,
+  "after": 1
+ },
+ "F-47-130th": {
+  "before": 1,
+  "after": 1
+ },
+ "F-47-128-control": {
+  "before": 1,
+  "after": 2
+ },
+ "F-46-257-control": {
+  "before": 1,
+  "after": 1
+ },
+ "F-47-130-idx128": {
+  "before": 1,
+  "after": 2
+ }
+}

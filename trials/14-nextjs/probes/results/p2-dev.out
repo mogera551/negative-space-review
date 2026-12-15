@@ -1,0 +1,47 @@
+F-53/F-54 {"a":1,"b":1,"c":2}
+F-55 {"a":1,"b":2}
+F-56 {"r":{"ok":true},"a":1,"b":2}
+F-31 {"a":{"ok":true,"v":{"n":1}},"b":{"ok":true,"v":{"n":2}}}
+F-51 {"a":1,"b":1}
+F-49 {"a":{"ok":true,"v":{"n":1}},"b":{"ok":true,"v":{"n":2}}}
+C-16b {"b":{"ok":true,"v":{"n":1}}}
+S-02 {"a":1,"b":2}
+F-46 {"a":1,"r":{"ok":true},"b":1}
+N-26 {"a":1,"b":1}
+S-05 {"a":{"ok":true,"v":{"n":1,"t":1797321429754}},"b":2}
+S-06 {"a":1,"a2":1,"b":1,"b2":1,"ab":1,"ab2":2}
+S-01 {"a":{"ok":true,"v":{"n":1,"t":1797321429860}},"r":{"ok":true},"b":2}
+F-47 {"after128":{"ok":true,"v":{"n":2}},"after127":{"ok":true,"v":{"n":3}}}
+F-48 {"b":{"ok":true,"v":{"n":2}}}
+S-07a {"r":{"ok":true},"a":1,"b":1,"c":2}
+S-07b {"r":{"ok":false,"name":"Error","message":"The expire option must be a number of seconds.","isMyErr":false,"ctor":"Error"},"a":1,"b":1,"c":1}
+S-08 {"r":{"ok":true},"a":1,"b":1,"c":2}
+S-09 {"r":{"ok":true},"a":1,"b":1,"c":2}
+S-10 {"r":{"ok":true},"a":1,"b":1,"c":1}
+W-06 {"a":1,"b":{"ok":true,"v":{"n":1,"t":1797321431957}},"c":{"ok":true,"v":{"n":1,"t":1797321431957}},"d":{"ok":true,"v":{"n":1,"t":1797321431957}},"e":1,"f":2}
+W-07 {"a":1,"b":1,"c":1,"d":1,"e":1,"counts":1}
+W-08 {"x":1,"y":1,"z":2,"counts":2}
+W-29 {"x":1,"y":2,"z":3,"counts":3}
+W-09 {"a":1,"b":1,"c":2}
+W-10 {"a":1,"b":1}
+F-64 {"ok":false,"name":"Error","message":"updateTag can only be called from within a Server Action. To invalidate cache tags in Route Handlers or other contexts, use revalidateTag instead. See more info here: https://nextjs.org/docs/app/api-reference/functions/updateTag","isMyErr":false,"ctor":"Error"}
+F-87 {"ok":false,"name":"Error","message":"refresh can only be called from within a Server Action. See more info here: https://nextjs.org/docs/app/api-reference/functions/refresh","isMyErr":false,"ctor":"Error"}
+F-67 {"a":1,"r":{"status":200,"hasPage":true},"b":2}
+F-68 {"status":200,"hasPage":true,"len":5835}
+F-68-control {"status":200,"hasPage":false,"len":68}
+F-60 {"status":200,"hasPage":false,"len":65}
+F-60-control {"status":200,"hasPage":true}
+N-08 {"status":200,"hasPage":true}
+F-88 {"a":1,"b":1,"status":200,"hasPage":true}
+F-90 {"status":200,"hasPage":true,"text":"3:\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\"\n4:\"/_next/static/chunks/node_modules_next_dist_11z0esw1whiw4._.js\"\n5:\"/_next/static/"}
+F-72 {"a":1,"b":2,"status":500,"hasPage":true,"text":"3:\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\"\n4:\"/_next/static/chunks/node_modules_next_dist_11z0esw1whiw4._.js\"\n5:\"/_next/static/chunks/_1t8c94nk7eb51._.js\"\n6:I[\"$3\",[\"$4\",\"$5\"],\"SegmentViewNode\"]\n8:\"$Sreact.fragment\"\n19:\"[projec"}
+F-66 {"a":1,"b":2,"status":200,"logs":["actAfterUpdateTag ok"]}
+N-06 {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n1:D\"$2\"\n1:\"err:Route \\\"/act\\\": `updateTag(\\\"u06\\\")` can't be called inside a cached function. Call it from a Server Action or Route Handler instead.\\nLearn more: https://nextjs.org/docs/messages/revalidate-in-use-cache\"\n"}
+V-01 {"status":200,"hasPage":true,"setCookie":"vc=v1797321442247; Path=/"}
+C-19 {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n1:D\"$2\"\n1:\"caught:NEXT_REDIRECT;push;/;307;\"\n"}
+F-95 {"status":500,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n1:D\"$2\"\n1:E{\"digest\":\"3897496974\",\"name\":\"Error\",\"message\":\"Unauthorized\",\"stack\":[[\"actThrow\",\"/home/user/negative-space-review/work/nextjs/appA/.next/dev/server/chunks/ssr/[root-of-the-server]__11m4drvnjchk8._.js\",315,11,0,0,false]],\"env\":\"Server\",\"owner\":null}\n"}
+F-96a {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n1:D\"$2\"\n1:E{\"digest\":\"4034896590\",\"name\":\"Error\",\"message\":\"Only plain objects, and a few built-ins, can be passed to Client Components from Server Components. Classes or null prototypes are not supported.\\n  {}\",\"stack\":[],\"env\":\"Server\",\"owner\":null}\n"}
+F-96b {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n1:D\"$2\"\n1:E{\"digest\":\"2415710959\",\"name\":\"Error\",\"message\":\"Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with \\\"use server\\\". Or maybe you meant to call this function rather than return it.\\n  {}\",\"stack\":[],\"env\":\"Server\",\"owner\":null}\n"}
+C-12 {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n2:[[\"a\",1]]\n1:D\"$3\"\n1:\"$Q2\"\n"}
+F-93 {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"development\"}\n1:D\"$2\"\n1:\"arrow-ok\"\n"}
+W-26 {"status":200,"respDone":1797321442376,"logs":[["proxy POST /act raw=http://localhost:3102/act",-9],["actAfter body",-3],["actAfter after",-1]]}

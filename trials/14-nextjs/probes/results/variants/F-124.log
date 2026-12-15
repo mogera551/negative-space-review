@@ -1,0 +1,25 @@
+▲ Next.js 16.5.1 (Turbopack)
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.mjs took 20ms
+- Cache Components enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1869ms
+  Running TypeScript ...
+  Finished TypeScript in 1450ms ...
+  Collecting page data using 3 workers ...
+
+> Build error occurred
+Error: Route segment config is not allowed in Proxy file at "./proxy.ts". Proxy always runs on Node.js runtime. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+    at getPagesPageStaticInfo (/home/user/negative-space-review/work/nextjs/variants/F-124/node_modules/next/dist/build/analysis/get-page-static-info.js:635:19)
+    at async getStaticInfoIncludingLayouts (/home/user/negative-space-review/work/nextjs/variants/F-124/node_modules/next/dist/build/get-static-info-including-layouts.js:26:28)
+    at async /home/user/negative-space-review/work/nextjs/variants/F-124/node_modules/next/dist/build/index.js:1709:36
+    at async Span.traceAsyncFn (/home/user/negative-space-review/work/nextjs/variants/F-124/node_modules/next/dist/trace/trace.js:168:20)
+    at async build (/home/user/negative-space-review/work/nextjs/variants/F-124/node_modules/next/dist/build/index.js:491:16)
+exit=1

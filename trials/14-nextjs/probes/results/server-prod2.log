@@ -1,0 +1,23 @@
+▲ Next.js 16.5.1
+- Local:         http://localhost:3101
+- Network:       http://192.0.2.2:3101
+✓ Ready in 101ms
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.ts took 32ms
+Error: Invalid profile provided "mx" must be configured under cacheLife in next.config or be "max"
+    at tF (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:133977)
+    at tH (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:134417)
+    at tV.executeRevalidations (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:135937)
+    at r5.resolvePendingRevalidations (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:10377)
+    at r5.finalizeResponse (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:11603)
+    at r5.renderToResponse (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17175)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async r5.executeRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+    at async _ (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/node_modules_next_dist_esm_build_templates_app-route_0aifscsyumu18.js:1:3089)
+    at async r5.handleResponse (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130300)

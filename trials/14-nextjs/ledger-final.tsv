@@ -1,0 +1,230 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	UC 冒頭	use cache の関数は async でなければならない	async でない関数に 'use cache' を書くと、何が起きるか(ビルドのエラー、実行時の例外、黙ってキャッシュされない)	黙っている				実装だけ	動かした	ビルドが明快なエラーで止まる(variants/F-01.log)			
+F-02	自由	UC 冒頭(ファイル)	ファイルの先頭の use cache では、export する関数はすべて async	ファイルの先頭に 'use cache' を書き、async でない関数を export すると、何が起きるか	黙っている				実装だけ	動かした	ビルドが明快なエラーで止まる(variants/F-02.log)			
+F-03	自由	UC Usage	use cache は cacheComponents を有効にして使う	cacheComponents を有効にせずに 'use cache' を書くと、何が起きるか(エラー、黙って無視)	黙っている				実装だけ	動かした	ビルドが明快なエラーで止まる(variants/F-03.log)			
+F-04	自由	UC Cache keys	鍵は引数を直列化したもの	プロパティの順番だけが違うオブジェクト({a:1,b:2} と {b:2,a:1})を渡すと、同じ項目になるか	黙っている				実装だけ	動かした	鍵の順番が違うと別の項目になる(2 回とも本体が走る)			
+F-05	自由	UC Cache keys	外のスコープの変数は引数として取り込まれる	取り込まれる外の変数が直列化できない値(クラスのインスタンス)のとき、何が起きるか	黙っている				実装だけ	動かした	取り込んだクラスのインスタンスのフィールドを読めて 7 が返る。エラーなし			
+F-07	自由	UC Cache output	最初の呼び出しの出力を保存し、後の呼び出しで使う	関数の本体が例外を投げたとき、その失敗は保存されるか(次の同じ引数の呼び出しで本体はもう一度走るか)	黙っている				実装だけ	動かした	例外は保存されない。2 回とも本体が走る(calls 2)			
+F-08	自由	UC Thrown errors	本番では元の name と message を汎用のエラーに置き換え、digest を付ける	本番で、キャッシュした関数の例外を呼び出し側で捕まえると、message は汎用のもので digest が付くか	根拠あり	UC Thrown errors(In production, ... replaced with a generic error)			文書どおり	動かした	本番は一般の文と digest に置き換わる			
+F-09	自由	UC Thrown errors	開発では name、message、stack を残す	開発で、呼び出し側の捕まえた例外の message は元のままか	根拠あり	UC Thrown errors(In development, the error retains ...)			文書どおり	動かした	開発では元の message のまま届く			
+F-10	自由	UC Thrown errors	独自のエラーのクラスとプロパティは残らない	独自のエラークラスを投げると、呼び出し側で instanceof が false になり、code が消えるか	根拠あり	UC Thrown errors(Custom error classes and properties ... are not preserved)			文書どおり	動かした	本番では自分のエラーの型でなくなる(instanceof が false)			
+F-12	自由	UC Supported types	引数に Date を使える	Date を引数に渡すと、関数の中で Date として受け取れるか	根拠あり	UC Supported types(Dates)			文書どおり	動かした	Date は Date のまま届く			
+F-13	自由	UC Unsupported types	URL のインスタンスは使えない	URL のインスタンスを引数に渡すと、何が起きるか(エラー、文字列に化けて黙って通る)	黙っている				未決	動かした	URL のインスタンスが黙って文字列になる。エラーも警告もない。開発と本番で同じ	U-12	中	直列化の単体テストは許す型の往復を見ており、許さない型を渡す場面がない
+F-14	自由	UC Unsupported types	クラスのインスタンスは引数にできない	クラスのインスタンスを引数に渡すと、エラーになるか	根拠あり	UC Serialization の例(Error: Cannot serialize class instance)			食い違い	動かした	エラーにならない。受け手では typeof が 'function' の不透明な参照になり、u.name は undefined。名前の違う 2 つのインスタンス(alice、bob)が同じ項目に当たり、2 回目は本体が走らない(n=1 のまま)。普通のオブジェクトの対照では別の項目になり名前も読める。文書の例は Error: Cannot serialize class instance。開発と本番で同じ。p1、p9	U-4	中	許さない型を渡したときにエラーになるかを、use cache の端から見るテストがない(探した範囲)
+F-15	自由	UC Unsupported types	返り値にクラスのインスタンスは使えない	クラスのインスタンスを返すと、何が起きるか(エラー、普通のオブジェクトに化ける)	黙っている				実装だけ	動かした	クラスのインスタンスを返すとエラー(開発は Only plain objects…、本番は一般の文)			
+F-16	自由	UC Supported types	返り値に Map を使える	Map を返すと、呼び出し側は Map として受け取るか	根拠あり	UC Supported types(Maps)			文書どおり	動かした	Map を返すと Map で届く			
+F-19	自由	UC Request-time APIs	キャッシュした関数の中で cookies() は使えない	キャッシュした関数の中で cookies() を呼ぶと、next-request-in-use-cache のエラーになるか	根拠あり	UC Request-time APIs			文書どおり	動かした	cookies() はエラー(開発では理由の文、本番は一般の文)			
+F-20	自由	UC Request-time APIs	制限は呼び出しの連なりに従う	キャッシュした関数が呼ぶ補助関数の中で headers() を読むと、同じエラーになるか	根拠あり	UC Request-time APIs(the restriction follows the call stack)			文書どおり	動かした	headers() はエラー			
+F-21	自由	UC Request-time APIs	searchParams は使えない	ファイルの先頭に 'use cache' を書いた page が searchParams を await すると、エラーになるか	根拠あり	UC Request-time APIs(cannot access ... searchParams)			文書どおり	動かした	ビルドが明快なエラーで止まる(variants/F-21.log)			
+F-22	自由	UC Draft Mode	Draft Mode では毎回実行し、保存しない	Draft Mode を有効にした要求では、キャッシュした関数が毎回走るか	根拠あり	UC Draft Mode			文書どおり	動かした	Draft Mode の要求ではキャッシュした関数が毎回走る			
+F-23	自由	UC Draft Mode	use cache の中で enable() と disable() は例外	キャッシュした関数の中で draftMode().enable() を呼ぶと、例外になるか	根拠あり	UC Draft Mode(will also throw an error)			文書どおり	動かした	draftMode().enable() はエラー			
+F-24	自由	UC React.cache isolation	外で React.cache に入れた値は中から見えない	外で React.cache の値を書き、キャッシュした関数の中で読むと、初期値が見えるか	根拠あり	UC React.cache isolation			文書どおり	動かした	外で書いた React.cache の値は中から見えない(初期値)			
+F-25	自由	UC use cache at runtime	クライアントの stale は最低 30 秒	cacheLife で stale を 0 にしても、x-nextjs-stale-time などの値は 30 秒以上になるか	根拠あり	UC use cache at runtime(minimum 30-second stale time)			見ていない	見ていない	動かしていない			
+F-26	自由	UC use cache at runtime	x-nextjs-stale-time ヘッダーで寿命を伝える	キャッシュを使う経路の応答(RSC の要求)に x-nextjs-stale-time ヘッダーが付くか	根拠あり	UC use cache at runtime			文書どおり	動かした	既定の profile で x-nextjs-stale-time は 300(Playwright で確認)			
+F-27	自由	UC Time-based revalidation	cacheLife を省くと default(revalidate 15 分、expire なし)	cacheLife を省いた関数の項目は、15 分たたないうちは再実行されないか	根拠あり	UC Time-based revalidation			文書どおり	動かした	cacheLife を省いた関数は数秒の間は再実行されない(15 分までは見ていない)			
+F-28	自由	UC Time-based revalidation	短命のキャッシュを cacheLife のない外のキャッシュに入れるとビルドが失敗	cacheLife を書かない外の 'use cache' の中に cacheLife('seconds') の内の 'use cache' を入れると、ビルドが失敗するか	根拠あり	UC Time-based revalidation(fails the build during prerendering)			文書どおり	動かした	ビルドが明快なエラーで止まる(variants/F-28.log)			
+F-29	自由	UC Cache output	入れ子の寿命は外に影響する	外が cacheLife('hours') を明示し、内が cacheLife('seconds') のとき、外の項目の寿命はどちらになるか	黙っている				ほかの文書だけ	動かした	外の明示した寿命が勝つ。cacheLife.mdx(範囲外)が決めている			
+F-30	自由	UC Time-based revalidation	すべてのスコープで cacheLife を明示する	同じスコープで cacheLife を 2 回呼ぶと(hours と seconds)、どちらが効くか	黙っている				実装だけ	動かした	後に呼んだ cacheLife が効く。本番は 2.5 秒で再実行、開発は再実行しない。dev≠prod	U-2	中	
+F-31	自由	CT Good to know	同じタグを何度付けても効果は同じ	同じタグを 2 回付けた項目を revalidateTag すると、1 回付けた項目と同じく無効になるか	根拠あり	CT Good to know(Idempotent Tags)			文書どおり	動かした	2 回付けたタグも 1 回と同じく無効になる			
+F-32	自由	CT 冒頭	cacheTag はキャッシュした関数の中で呼ぶ	'use cache' の外(普通の Server Component)で cacheTag を呼ぶと、何が起きるか	黙っている				見ていない	見ていない	動かしていない			
+F-33	自由	UC Caching function output	Proxy の中の cacheLife と cacheTag は例外	Proxy から読み込んだ関数の中で cacheTag を呼ぶと、例外になるか	根拠あり	UC Caching function output(Calling cacheLife or cacheTag in that function throws)			文書どおり	動かした	例外になる			
+F-34	自由	UC Caching function output	Proxy では use cache は効かず、普通の関数として走る	'use cache' の関数を Proxy から呼ぶと、毎回本体が走るか	根拠あり	UC Caching function output(runs as an ordinary function)			文書どおり	動かした	Proxy から呼ぶと毎回本体が走る			
+F-35	自由	UC Caching a module's exports	ファイルの先頭の use cache の関数は Client Component から呼べる	Client Component から呼ぶと、サーバーで走って結果が返るか	根拠あり	UC Good to know(they run on the server and return the result)			文書どおり	動かした	Client Component から呼ぶとサーバーで走り、結果が返る(2 回目は同じ値)			
+F-36	自由	UC Caching a module's exports	関数でない export を Client Component が読むとビルドが失敗	ファイルの先頭に 'use cache' のあるファイルから定数を Client Component が import すると、ビルドが 'export doesn't exist' で失敗するか	根拠あり	UC Good to know(fails the build)			文書どおり	動かした	ビルドが明快なエラーで止まる(variants/F-36.log)			
+F-38	自由	UC Caching a route segment's output	キャッシュした layout は children をキャッシュしない	'use cache' の layout の下の page が毎回違う値を出すとき、page の値は毎回変わるか	根拠あり	UC Caching a route segment's output			文書どおり	動かした	layout はキャッシュされ、page の値は毎回変わる			
+F-39	自由	UC Build Hangs	既定では 54 秒で timeout	ビルドの時の 54 秒を変える設定はあるか	黙っている				見ていない	見ていない	動かしていない			
+F-44	自由	CT Usage	cacheTag は 1 つ以上の文字列を取る	引数なしで cacheTag() を呼ぶと、何が起きるか	黙っている				検査なし	動かした	cacheTag() を引数なしで呼んでもエラーも警告もなく、何も付かない	U-23	低	
+F-46	自由	CT Good to know	256 文字を超えるタグは飛ばし、警告	257 文字のタグを付けると、警告が出てタグは付かないか	根拠あり	CT Good to know(Limits)			文書どおり	動かした	257 文字のタグは警告を出して落とす			
+F-47	自由	CT Good to know	1 回の呼び出しで 128 個まで、超えた分は捨てて警告	129 個のタグを 1 回で付けると、129 個目が付かず警告が出るか	根拠あり	CT Good to know(Limits)			食い違い	動かした	129 個目のタグも付いて無効化に効く。130 個では 129 番目(添字 128)まで効き、130 個目が落ちる。警告は 129 個目以降を落としたと書く。patch-fetch.ts の validateTags が上限との比較の前に push している。p2b	U-9	低	上限ちょうどと 1 つ超えの境目を、警告の文と実際の数で突き合わせるテストがない
+F-48	自由	CT Good to know	128 個の上限は 1 回の呼び出しごと	cacheTag を 2 回呼んで合わせて 200 個のタグを付けると、200 個とも付くか	黙っている				実装だけ	動かした	2 回の cacheTag の合計で 128 個を超えた分は警告して落とす			
+F-49	自由	CT Creating tags from external data	await の後に得た値でタグを付けられる	fetch の後(await の後)に cacheTag を呼んだタグで、revalidateTag が効くか	根拠あり	CT Creating tags from external data			文書どおり	動かした	await の後に呼んだ cacheTag も効く			
+F-51	自由	RT Parameters	タグは大文字と小文字を区別する	revalidateTag('Posts') は 'posts' の項目を無効にしないか	根拠あり	RT Parameters(Tags are case-sensitive)			文書どおり	動かした	大文字と小文字は区別される			
+F-52	自由	RT Usage	revalidateTag は Client Component と Proxy では呼べない	Proxy の中で revalidateTag を呼ぶと、何が起きるか(例外、黙って何もしない、効く)	黙っている				未決	動かした	例外も警告もなく呼び出しは通るが、何も無効にならない(3 回とも同じ値)。p4b	U-13	中	Proxy の中から呼ぶ場面のテストがない(探した範囲)
+F-53	自由	RT Revalidation Behavior	'max' では次の要求に古い値を返し、裏で再検証する	revalidateTag(tag, 'max') の直後の最初の要求は古い値を返すか	根拠あり	RT Revalidation Behavior			文書どおり	動かした	'max' の直後の最初の要求は古い値			
+F-54	自由	RT Revalidation Behavior	裏の再検証が終われば新しい値	'max' の後、裏の再検証が終わった後の要求は新しい値を返すか	根拠あり	RT Revalidation Behavior			文書どおり	動かした	裏の再検証の後は新しい値			
+F-55	自由	RT Revalidation Behavior	{ expire: 0 } では次の要求が待って新しい値	revalidateTag(tag, { expire: 0 }) の直後の要求は、新しい値を返すか	根拠あり	RT Revalidation Behavior			文書どおり	動かした	{ expire: 0 } の直後の要求は新しい値			
+F-56	自由	RT Good to know	引数 1 つの形は非推奨	引数 1 つで revalidateTag を呼ぶと、実行時に警告が出るか	黙っている				実装だけ	動かした	引数 1 つでは非推奨の警告が出る			
+F-59	自由	RT Usage	revalidateTag は Server Function と Route Handler で呼べる	Server Component の描画の途中で revalidateTag を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	描画の途中の revalidateTag はエラー			
+F-60	自由	RT Client cache behavior	Server Action で 'max' ならクライアントは描き直さない	Server Action の中で revalidateTag(tag, 'max') だけを呼ぶと、応答に描き直した画面が入らないか	根拠あり	RT Client cache behavior			文書どおり	動かした	'max' だけでは応答に描き直した画面が入らない			
+F-61	自由	RT Client cache behavior	Route Handler の呼び出しは開いている画面のクライアントのキャッシュを更新しない	Route Handler で revalidateTag した後、開いている画面は前の内容のままか	根拠あり	RT Client cache behavior			見ていない	見ていない	動かしていない			
+F-62	自由	RT Parameters	fetch の next.tags で付けたタグも使える	fetch(url, { next: { tags } }) で付けたタグを revalidateTag すると、その fetch の値が新しくなるか	根拠あり	RT Parameters			文書どおり	動かした	fetch の next.tags のタグで値が新しくなる			
+F-64	自由	UT Error when used outside Server Actions	Route Handler で updateTag を呼ぶと例外	Route Handler で updateTag を呼ぶと例外になるか	根拠あり	UT Error when used outside Server Actions			文書どおり	動かした	Route Handler の updateTag は例外			
+F-65	自由	UT Usage	updateTag は Server Action の外では使えない	Server Component の描画の途中で updateTag を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	描画の途中の updateTag はエラー			
+F-66	自由	UT Usage	updateTag は Server Action の中でだけ	Server Action の中で after() に渡した関数から updateTag を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	action の after の中の updateTag は効く			
+F-67	自由	UT Good to know	updateTag の後の次の要求は待って新しい値	updateTag の後の次の要求は、新しい値を返すか	根拠あり	UT Good to know			文書どおり	動かした	updateTag の後の次の要求は新しい値			
+F-68	自由	UT Client cache behavior	updateTag は今の経路をタグに関係なく描き直して応答に入れる	今の経路がそのタグを使わなくても、Server Action の応答に描き直した画面が入るか	根拠あり	UT Client cache behavior			文書どおり	動かした	今の経路がタグを使わなくても応答に描き直した画面が入る			
+F-70	自由	UT Server Action with Read-Your-Own-Writes	updateTag の後の redirect 先は新しい値	updateTag の後に redirect した先の画面は、新しい値を見せるか	根拠あり	UT Server Action with Read-Your-Own-Writes			見ていない	見ていない	動かしていない			
+F-72	自由	UT Good to know	updateTag はすぐに期限を切る	updateTag を呼んだ後に Server Action が例外を投げると、無効化は残るか(次の要求は新しい値か)	黙っている				実装だけ	動かした	updateTag の後に action が例外を投げても、無効化は残る。応答は 500			
+F-73	自由	RP Parameters	動的な部分を含む path では type が必須	'/product/[slug]' を type なしで渡すと、何が起きるか(例外、警告、黙って何もしない)	黙っている				実装だけ	動かした	type なしのパターンは警告を出して何もしない			
+F-74	自由	RP Parameters	実際の path では type を省く	'/product/1' に type 'page' を付けると、何が起きるか	黙っている				検査なし	動かした	'/blog/x' と 'page' のように実際の path に type を付けると、黙って何もしない	U-23	低	
+F-75	自由	RP Revalidating a Page path	page の型は下の page を無効にしない	revalidatePath('/blog/[slug]', 'page') は '/blog/[slug]/[author]' の値を残すか	根拠あり	RP Revalidating a Page path			文書どおり	動かした	動的な経路のパターンと 'page' で page が新しくなる			
+F-76	自由	RP Revalidating a Layout path	layout の型は下の page も無効にする	revalidatePath('/blog/[slug]', 'layout') は '/blog/[slug]/[author]' も無効にするか	根拠あり	RP Revalidating a Layout path			文書どおり	動かした	'layout' で下の page も新しくなる			
+F-78	自由	RP Using revalidatePath with rewrites	rewrite の元の path では一致しない	rewrite の元('/blog')を渡すと、先('/news')の値は残るか	根拠あり	RP Using revalidatePath with rewrites			文書どおり	動かした	revalidatePath('/news') で page が新しくなる			
+F-79	自由	RP Relationship	revalidatePath はほかの経路のタグを無効にしない	revalidatePath('/blog') の後、同じタグの fetch を使う '/dashboard' は古い値のままか	根拠あり	RP Relationship with revalidateTag and updateTag			見ていない	見ていない	動かしていない			
+F-80	自由	RP Revalidating all data	'/' と 'layout' ですべてを無効にする	revalidatePath('/', 'layout') の後、すべての経路が新しい値になるか	根拠あり	RP Revalidating all data			文書どおり	動かした	revalidatePath('/', 'layout') ですべてが新しくなる			
+F-81	自由	RP What can be invalidated	Route Handler の path も無効にできる	revalidatePath('/api/data') で、GET の Route Handler の force-cache の fetch が新しくなるか	根拠あり	RP What can be invalidated			文書どおり	動かした	文書の例と同じ形の Route Handler(force-cache の fetch)は、revalidatePath の後の要求で新しくなる(cacheComponents あり、なしの両方)。ただし同じ app の別の Route Handler(/api/data、自分自身へ fetch)は新しくならなかった。原因は確かめていない。p9、手作業の対照			
+F-82	自由	RP Parameters	path は経路のファイルの構造	存在しない path を渡すと、何が起きるか(例外、黙って何もしない)	黙っている				実装だけ	動かした	存在しない path は黙って何もしない			
+F-84	自由	RP Good to know	Server Function では見ている経路をすぐ描き直す	Server Action で今見ている path を revalidatePath すると、応答に描き直した画面が入るか	根拠あり	RP Good to know(Updates the UI immediately)			文書どおり	動かした	今見ている path の revalidatePath で応答に描き直した画面が入る			
+F-86	自由	RP Usage	revalidatePath は Proxy では呼べない	Proxy の中で revalidatePath を呼ぶと、何が起きるか	黙っている				未決	動かした	例外も警告もなく通るが、何も無効にならない。p4b	U-13	中	同上(F-52)
+F-87	自由	RF Error when used outside Server Actions	Route Handler の refresh は例外	Route Handler で refresh() を呼ぶと例外になるか	根拠あり	RF Error when used outside Server Actions			文書どおり	動かした	Route Handler の refresh() は例外			
+F-88	自由	RF 冒頭	refresh はサーバーのキャッシュを無効にしない	refresh() の後、'use cache' の値は古いままか	根拠あり	RF 冒頭(without invalidating server-side cached data)			文書どおり	動かした	refresh() の後も 'use cache' の値は古いまま			
+F-89	自由	RF Usage	refresh は Server Action の中でだけ	Server Component の描画の途中で refresh() を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	描画の途中の refresh() はエラー			
+F-90	自由	RF Usage	refresh は Server Action の中でだけ	Server Action で refresh() を 2 回呼ぶと、何が起きるか	黙っている				実装だけ	動かした	refresh() を 2 回呼んでもエラーなく 1 回分の画面が返る			
+F-91	自由	US Using use server at the top of a file	先頭に use server のあるファイルは async 関数だけを export できる	"定数を export すると Invalid ""use server"" Value のエラーになるか"	根拠あり	US Good to know			文書どおり	動かした	ビルドが明快なエラーで止まる(variants/F-91.log)			
+F-92	自由	US Using use server at the top of a file	export type は消えるので許される	export type だけを足しても、エラーにならないか	根拠あり	US Good to know			文書どおり	動かした	ビルドは通る(variants/F-92.log)			
+F-93	自由	US Using use server at the top of a file	async 関数だけを export できる	async の矢印関数を const で export すると、Server Function として使えるか	黙っている				実装だけ	動かした	async の矢印関数の const の export は使える			
+F-94	自由	US Using Server Functions in a Client Component	Client Component で使うには専用のファイルが要る	Client Component のファイルの中で関数に 'use server' を書くと、何が起きるか	黙っている				実装だけ	動かした	ビルドが明快なエラーで止まる(variants/F-94.log)			
+F-95	自由	US Authentication and authorization	Server Function は throw new Error('Unauthorized') で拒む	本番で Server Function が Error('Unauthorized') を投げると、クライアントの呼び出し側には何が届くか(元の message、汎用の message)	黙っている				ほかの文書だけ	動かした	本番は Error('Unauthorized') の message がクライアントに届かず、Minified React error #441 と digest になる。開発では届く。本番で message を伏せることはエラー処理の文書(範囲外)が書いている			
+F-96	自由	US Return values	返り値は直列化してクライアントへ送る	Server Function が直列化できない値(クラスのインスタンス、関数)を返すと、何が起きるか	黙っている				実装だけ	動かした	クラスのインスタンスや関数を返すとエラー(本番は一般の文)			
+F-98	自由	US Using use server inline	inline の Server Function は外の変数(id)を使う	外から取り込んだ値(id)を、クライアントが書き換えて送り直せるか	黙っている				実装だけ	読んだだけ	取り込んだ値は暗号化してクライアントに渡る(encryption.ts を読んだ)			
+F-99	自由	AF 冒頭	after の関数は応答が終わった後に走る	after の関数は、応答の本文を送り終えた後に走るか	根拠あり	AF 冒頭			文書どおり	動かした	after は本文を送り終えた後に走る			
+F-100	自由	AF Good to know(冒頭)	静的なページでは build の時に走る	静的なページの after は、next build の時に走り、next start の要求では走らないか	根拠あり	AF Good to know(the callback will execute at build time)			文書どおり	動かした	静的なページと Route Handler の after はビルドの時に走り、最初の next start の要求では走らない。再検証で描き直すときには走る。ビルドの時に 2 回走る件は X-01			
+F-101	自由	AF Good to know	例外や notFound や redirect でも走る	page が例外を投げたとき、after の関数は走るか	根拠あり	AF Good to know(executed even if the response didn't complete successfully)			文書どおり	動かした	page が例外を投げても after は走る			
+F-104	自由	AF In Server Components	Server Component の after の中の cookies() は例外	page の after の関数の中で cookies() を呼ぶと、例外になるか	根拠あり	AF In Server Components			文書どおり	動かした	after の中の cookies() は例外(記録に出る)			
+F-105	自由	AF In Route Handlers and Server Functions	Route Handler の after の中では cookies() と headers() を使える	Route Handler の after の中で headers() を読めるか	根拠あり	AF In Route Handlers and Server Functions			文書どおり	動かした	Route Handler の after の中で headers() を読める			
+F-106	自由	AF 冒頭	after は要求の中で使う	要求の外(モジュールの先頭、setTimeout の中)で after を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	setTimeout の中の after はエラー			
+F-108	自由	AF 冒頭	after は Proxy でも使える	Proxy の中で after を呼ぶと、関数は応答の後に走るか	根拠あり	AF 冒頭(and Proxy)			文書どおり	動かした	Proxy の after は応答の後に走る			
+F-109	自由	AF 冒頭	after は Server Component で使える	'use cache' の関数の中で after を呼ぶと、何が起きるか(例外、1 回目だけ走る、毎回走る)	黙っている				未決	動かした	'use cache' の中の after は、項目がないとき(本体が走ったとき)だけ走り、項目に当たったときは黙って走らない。Route Handler と page の両方で同じ	U-20	中	after とキャッシュの組み合わせのテストがない(探した範囲)
+F-110	自由	AF Good to know	after の中で React.cache の値を使い回せる	page で React.cache の関数を呼び、after の中でもう一度呼ぶと、本体は 1 回だけか	根拠あり	AF Good to know(The callback reuses values already computed during the render)			文書どおり	動かした	React.cache の本体は 1 回			
+F-111	自由	AF Durability	maxDuration に達すると止まる	手元の next start で maxDuration を超えて after が走ると、止まるか	黙っている				実装だけ	動かした	手元の next start では maxDuration を超えても after は止まらない(3 秒走る)			
+F-112	自由	AF 冒頭	after は関数を予定に入れる	after を 2 回呼ぶと、2 つの関数は順に走るか、同時に走るか	黙っている				実装だけ	動かした	2 つの after は同時に走る			
+F-113	自由	PX Proxy function	default か名前 proxy の 1 つの関数を export する	default と proxy の両方を export すると、どちらが使われるか(エラー)	黙っている				見ていない	見ていない	default と proxy の両方を export してもビルドは通る。どちらが使われるかは見ていない			
+F-114	自由	PX Proxy function	proxy.ts は関数を export しなければならない	関数を export しない proxy.ts は、何が起きるか(ビルドのエラー、黙って無視)	黙っている				実装だけ	動かした	ビルドが明快なエラーで止まる(variants/F-114.log)			
+F-115	自由	PX Migration to Proxy	middleware は proxy に改名された	middleware.ts と proxy.ts が両方あると、何が起きるか	黙っている				実装だけ	動かした	ビルドが明快なエラーで止まる(variants/F-115.log)			
+F-116	自由	PX Migration to Proxy	middleware は非推奨	middleware.ts だけがあると、動くか、警告が出るか	黙っている				実装だけ	動かした	ビルドは通り、非推奨の警告が出る			
+F-117	自由	PX Matcher Good to know	matcher の値は定数。変数は無視される	matcher に変数を使うと、Proxy はどの path で走るか(全部、どこでも走らない、エラー)	黙っている				食い違い	動かした	matcher に変数を使うとビルドが止まる(need to be static strings)。文書は「変数は無視される」と書く。止まる側なので害は小さい。初期分類は黙っているだったが、Good to know に根拠があった	U-11	低	文書の Good to know と実際のビルドの挙動を突き合わせるテストがない
+F-119	自由	PX Matcher	'/about/:path' は /about/a に一致し /about/a/c に一致しない	'/about/:path' のとき、/about/a/c で Proxy は走らないか	根拠あり	PX Matcher(source の 2)			文書どおり	動かした	'/m/:path' は /m/a に当たり、/m/a/c に当たらない			
+F-120	自由	PX Matcher	パターンは path の先頭に固定され、'/about' は /about/team に一致する	matcher '/about' のとき、/about/team で Proxy は走るか	根拠あり	PX Matcher(source の 5)			食い違い	動かした	伏せた項目(リポジトリの持ち主と相談中)。観測と対照は書かない	U-5	高	
+F-121	自由	PX Matcher Good to know	/public を /public/index とみなす	matcher '/public/:path' のとき、/public で Proxy は走るか	根拠あり	PX Matcher Good to know			食い違い	動かした	伏せた項目(リポジトリの持ち主と相談中)。観測と対照は書かない	U-5	高	
+F-123	自由	PX Execution order Good to know	matcher で外した path では Server Function の呼び出しにも Proxy が走らない	matcher で外した page から呼ぶ Server Action に、Proxy は走らないか	根拠あり	PX Execution order Good to know			文書どおり	動かした	Server Action の POST でも matcher の外の経路では Proxy は走らない			
+F-124	自由	PX Runtime	Proxy で runtime を設定すると例外	proxy.ts で export const runtime = 'edge' と書くと、エラーになるか	根拠あり	PX Runtime			文書どおり	動かした	Proxy に route segment config を書くとビルドが止まる			
+F-125	自由	PX RSC requests and rewrites	RSC の要求では rsc などのヘッダーを request から外す	RSC の要求で、Proxy の request.headers に rsc と next-router-state-tree がないか	根拠あり	PX RSC requests and rewrites			文書どおり	動かした	RSC の要求でも request.headers に rsc などは出ない			
+F-126	自由	PX Setting Headers	NextResponse.next({ headers }) はクライアントに見せる	NextResponse.next({ headers }) で付けたヘッダーは応答に出て、page の headers() には出ないか	根拠あり	PX Setting Headers			未決	動かした	NextResponse.next({ headers }) で付けたヘッダーは応答に出て、page の headers() にも出る。文書は request: { headers } と対比して書くが、上流に出ないとは言っていない	U-17	低	応答のヘッダーが上流の要求のヘッダーにも入るかを見るテストがない(探した範囲)
+F-129	自由	PX Producing a response	何も返さなければ続く	Proxy が undefined を返すと、要求は経路まで進むか	根拠あり	PX Producing a response の例			文書どおり	動かした	undefined を返すと経路まで進む			
+F-131	自由	PX Producing a response	Response か NextResponse を返す	Proxy が Response でない値(文字列、普通のオブジェクト)を返すと、何が起きるか	黙っている				実装だけ	動かした	文字列や普通のオブジェクトを返すと 500(記録に Expected an instance of Response)			
+F-132	自由	PX NextResponse	rewrite は与えた URL を表示する	外の origin の URL に rewrite すると、何が起きるか(外へ取りに行く、エラー)	黙っている				実装だけ	動かした	外の origin への rewrite は外へ取りに行く			
+F-133	自由	PX Version history	絶対 URL を求める(v12.0.9)	NextResponse.redirect に相対の URL の文字列を渡すと、何が起きるか	黙っている				実装だけ	動かした	相対の URL の redirect は 500(記録に URL is malformed)			
+F-134	自由	PX Matcher	matcher がないと _next/static や public にも走る	matcher のない Proxy が 401 を返すと、_next/static の JS も 401 になるか	根拠あり	PX Matcher			見ていない	見ていない	matcher のない Proxy が 401 を返す版はビルドが通った。_next/static への要求は見ていない			
+F-135	自由	PX Execution order	next.config の headers は Proxy より先	Proxy が自分で応答を返したとき、next.config の headers のヘッダーは付くか	黙っている				実装だけ	動かした	Proxy が自分で返した応答にも next.config の headers が付く			
+F-136	自由	PX Execution order	next.config の redirects は Proxy より先	next.config の redirects に一致した要求で、Proxy は走らないか	根拠あり	PX Execution order			文書どおり	動かした	redirects に一致すると Proxy は走らない			
+F-137	自由	PX Execution order	beforeFiles の rewrite は Proxy の後	Proxy が rewrite した先の path に、beforeFiles の rewrite は当たるか	黙っている				実装だけ	動かした	Proxy が rewrite した先に beforeFiles の rewrite は当たらない			
+F-140	自由	PX waitUntil and NextFetchEvent	waitUntil は best-effort	waitUntil の promise は、応答の後も走り続けるか	根拠あり	PX event(so background work ... can finish after the response is sent)			文書どおり	動かした	waitUntil の promise は応答の後も走る			
+F-144	自由	PX Runtime	Proxy の既定は Node.js	Proxy の中で node:fs を使えるか	根拠あり	PX Runtime			文書どおり	動かした	Proxy で node:fs を使える			
+F-145	自由	PX 冒頭 Good to know	共有のモジュールやグローバルに頼るべきでない	Proxy のモジュールの変数は、要求をまたいで残るか	黙っている				実装だけ	動かした	Proxy のモジュールの変数は要求をまたいで残る			
+F-147	自由	LD Instant Loading States	loading は同じ部分の layout を包まない	layout が遅いデータを待つと、loading は出ずに全体が待つか	根拠あり	LD Instant Loading States(Good to know)			文書どおり	動かした	layout が遅いと loading は出ず全体が待つ			
+F-148	自由	LD Instant Loading States	loading は同じ部分の error を包まない	page が例外を投げると、同じ部分の error.js が出るか	根拠あり	LD Instant Loading States(component hierarchy)			文書どおり	動かした	page の例外で同じ部分の error.js が出る			
+F-149	自由	LD Status codes	流し始めた後の notFound は 200 と noindex	loading を流した後で page が notFound() を呼ぶと、状態は 200 で noindex の meta が入るか	根拠あり	LD Status codes			文書どおり	動かした	流した後の notFound は 200 と noindex			
+F-150	自由	LD When does streaming start	流し始める前なら 404 を返せる	loading も Suspense もない page が notFound() を呼ぶと、状態は 404 か	根拠あり	LD When does streaming start			文書どおり	動かした	loading がなければ 404			
+F-151	自由	LD Status codes	流し始めた後でも redirect を流せる	loading を流した後で page が redirect() を呼ぶと、ブラウザーは移るか(どんな形で届くか)	根拠あり	LD Status codes			文書どおり	動かした	流した後の redirect は 200 と meta refresh(1 秒)			
+F-152	自由	LD When does streaming start	Cache Components では殻を送った後の検査は 200	cacheComponents のとき、要求時の notFound() は 200 のままか	根拠あり	LD When does streaming start			文書どおり	動かした	noindex の meta が入る			
+F-154	自由	LD 冒頭	loading.js は軽い UI	loading.js 自身が例外を投げると、何が起きるか	黙っている				未決	動かした	loading.js が例外を投げると状態は 500 になるが、本文には page の中身も入る	U-18	低	loading 自身が失敗する場面のテストがない(探した範囲)
+F-155	自由	LD Reference	loading は引数を取らない	loading.js を async にしてデータを待つと、何が起きるか	黙っている				未決	動かした	async の loading は page の中身より後に届き、待ちの表示として働かない。エラーも警告もない	U-18	低	同上
+F-156	自由	LD SEO	HTML だけを読む bot には metadata を先に解決する	Twitterbot の UA の要求では、generateMetadata の結果が最初の head に入るか	根拠あり	LD SEO			文書どおり	動かした	Twitterbot の UA では最初の head に metadata が入る			
+F-157	自由	LD 冒頭	loading.js は use client でもよい	'use client' の loading.js は表示されるか	根拠あり	LD 冒頭			文書どおり	動かした	'use client' の loading も表示される			
+W-01	待ち	UC Build Hangs	キャッシュした関数が終わらない値を待つ	要求の時(next start)に、キャッシュした関数が終わらない promise を待つと、要求に出口はあるか(期限、エラー)	黙っている				実装だけ	動かした	要求の時に終わらないキャッシュした関数は、要求を開いたままにする(130 秒で確認用のコードが止めた)。use-cache-wrapper.ts の canCacheFillTimeOut が、本番の要求の描画では期限を置かないと決めている			
+W-02	待ち	UC Build Hangs	ビルドの時は 54 秒で timeout	ビルドの時に終わらない promise を待つと、54 秒ほどでエラーになるか	根拠あり	UC Build Hangs			文書どおり	動かした	ビルドの時は期限のエラーでビルドが止まる(variants/W-02.log)			
+W-03	待ち	UC Build Hangs	timeout するとエラーの文を出す	ビルドの時の timeout の後、ビルドは失敗して止まるか、その経路を動的にして続くか	黙っている				実装だけ	動かした	期限の後、ビルドは失敗して止まる(W-02 と同じ記録)			
+W-04	待ち	UC Cache output	同じ入力の後の呼び出しは出力を使う	同じ引数の呼び出しが、1 回目の本体が終わる前に重なると、本体は 1 回だけ走るか	黙っている				実装だけ	動かした	同じ引数の重なった呼び出しでは本体は 1 回			
+W-05	待ち	UC Cache output	同じ入力の後の呼び出しは出力を使う	重なった呼び出しの 1 回目が例外で終わると、待っていた 2 回目にも例外が届くか、本体が走り直すか	黙っている				実装だけ	動かした	重なった呼び出しは 1 回目の例外を共有し、例外は保存されない(3 回目で本体が再び走る)			
+W-06	待ち	RT Revalidation Behavior	裏の再検証の間は古い値	裏の再検証が例外で終わると、古い値を返し続けるか、例外が要求に出るか	黙っている				実装だけ	動かした	裏の再検証が例外で終わると、古い値を返し続け、成功すると新しくなる			
+W-07	待ち	RT Revalidation Behavior	裏の再検証の間は古い値	裏の再検証が終わらないと、次の要求はどうなるか(古い値を返し続ける、再検証を始め直す)	黙っている				未決	動かした	裏の再検証が終わらないと、その項目の後の再検証はすべて始まらず、古い値を返し続ける(70 秒、4 回の要求で n=1 のまま)。use-cache-wrapper.ts の backgroundRevalidations は鍵が残っている間は新しい再検証を始めず、期限がない。p7	U-1	中	裏の再検証が終わらない場面のテストがない(探した範囲)
+W-08	待ち	RT Revalidation Behavior	次の要求が再検証を始める	'max' の後に要求が同時に 2 つ来ると、再検証は 1 回か 2 回か	黙っている				実装だけ	動かした	'max' の後の同時の 2 つの要求で再検証は 1 回			
+W-09	待ち	UC use cache at runtime	サーバーは revalidate の時間を守る	revalidate の時間を過ぎた最初の要求は、古い値を返して裏で再検証するか、待って新しい値を返すか	黙っている				食い違い	動かした	本番は revalidate を過ぎた最初の要求が待って新しい値を返す(b=2、約 2.6 秒)。開発は古い値を返して裏で再検証する(b=1)。cacheLife.mdx(範囲外)は古い値をすぐ返して裏で作り直すと書く。本番のメモリーの cache handler(default.ts)はrevalidate を過ぎた項目を「ない」として扱い、冒頭の注で SWR を使わないと書いている。dev≠prod。p2c	U-2	中	開発と本番で cache handler の時間の扱いが違い、文書の SWR を本番で確かめるテストがない(探した範囲)
+W-10	待ち	UC use cache at runtime	サーバーは expire の時間を守る	expire を過ぎた後の要求は、待って新しい値を返すか	黙っている				実装だけ	動かした	expire を過ぎた後、本番は待って新しい値。開発は古い値を返す(開発は expire に下限を置く)。dev≠prod	U-2	中	
+W-12	待ち	US 冒頭	Server Function をクライアントから呼ぶ	Server Action の途中で利用者が別の経路へ移ると、クライアントの画面と返り値はどうなるか	黙っている				実装だけ	動かした	action の途中で別の経路へ移ると、移った先が表示され、返り値は捨てられる			
+W-13	待ち	US 冒頭	Server Function をクライアントから呼ぶ	同じクライアントが 2 つの Server Action を続けて呼ぶと、順に走るか、同時に走るか	黙っている				実装だけ	動かした	同じクライアントの 2 つの action は順に走る			
+W-14	待ち	US 冒頭	Server Function をクライアントから呼ぶ	Server Action が終わらないと、クライアントの呼び出しに出口はあるか(期限)	黙っている				未決	動かした	終わらない action の後に別の action を押すと、後の action も始まらない(10 秒後も出力なし)。クライアントの action は順に並び、期限がない(W-13 で順番を確認)。p5	U-3	中	action が終わらない場面のテストがない(探した範囲)
+W-15	待ち	AF Durability	after は要求と同じプロセスで走る	after の関数が終わらない promise を返すと、何が起きるか(期限、残り続ける、ほかの要求への影響)	黙っている				実装だけ	動かした	終わらない after の promise は応答を止めず、残り続ける			
+W-16	待ち	AF 冒頭	after は応答が終わった後	Suspense で遅れて流れる部分がある page で、after は流し終えた後に走るか	根拠あり	AF 冒頭(after a response is finished)			文書どおり	動かした	after は流し終えた後に走る			
+W-17	待ち	AF Good to know	応答が成功しなくても走る	利用者が流している途中で接続を切ると、after は走るか	黙っている				実装だけ	動かした	流している途中で切っても after は走る			
+W-18	待ち	PX waitUntil and NextFetchEvent	waitUntil は Proxy の寿命を延ばす	waitUntil に終わらない promise を渡しても、応答は返るか	根拠あり	PX event(after the response is sent)			文書どおり	動かした	終わらない waitUntil でも応答は返る			
+W-19	待ち	PX 冒頭	Proxy は経路の前に走る	Proxy が終わらない fetch を await すると、要求に出口はあるか(期限)	黙っている				未決	動かした	Proxy が終わらない fetch を待つと、要求は 130 秒を過ぎても返らない。期限の決定は見つけていない	U-19	中	終わらない Proxy のテストがない(探した範囲)
+W-20	待ち	LD Streaming with Suspense	Suspense は終われば中身に入れ替える	Suspense の中身が終わらないと、応答の流れはいつまでも開いたままか	黙っている				未決	動かした	Suspense の中身が終わらないと、流れは 130 秒を過ぎても開いたまま。期限の決定は見つけていない	U-19	中	同上
+W-21	待ち	LD Navigation	移動は途中で止められる	loading の途中で別の経路へ移り、また戻ると、前の読み込みを使うか、読み直すか	黙っている				見ていない	見ていない	動かしていない			
+W-22	待ち	LD Navigation	fallback は prefetch される	prefetch が終わる前に移動すると、loading は出るか	根拠あり	LD Navigation(unless prefetching hasn't completed)			見ていない	見ていない	動かしていない			
+W-26	待ち	AF In Route Handlers and Server Functions	Server Function でも after を使える	Server Action の after は、action の応答の後に走るか	根拠あり	AF In Route Handlers and Server Functions			文書どおり	動かした	action の after は action の応答の後に走る			
+W-29	待ち	RT Revalidation Behavior	再検証は要求がきっかけ	同じタグの再検証が裏で走っている間に、もう一度 revalidateTag を呼ぶと、走っている再検証の結果は使われるか	黙っている				実装だけ	動かした	走っている再検証があると、もう一度の revalidateTag で 2 つ目の再検証は始まらない			
+P-01	相手側	US 冒頭	Server Action はクライアントから呼ぶ	サーバーが書き込みを終えた後で応答だけが失われると、クライアントは何を見るか。自動で送り直して書き込みが 2 回にならないか	黙っている				実装だけ	動かした	応答だけが失われると、書き込みは 1 回、クライアントは Failed to fetch。自動の再試行はない			
+P-02	相手側	US 冒頭	Server Action はクライアントから呼ぶ	要求がサーバーに届かない(サーバーが止まっている)と、呼び出し側の promise は reject するか	黙っている				実装だけ	動かした	サーバーに届かないと Failed to fetch			
+P-03	相手側	US 冒頭	Server Action はクライアントから呼ぶ	処理の途中でクライアントが切れると、サーバーの action は最後まで走り、updateTag は効くか	黙っている				見ていない	見ていない	動かしていない			
+V-01	値	UT Client cache behavior と cookies	updateTag の後に今の経路を描き直す	Server Action で cookies().set した後に updateTag すると、描き直した画面は新しい cookie を見るか	黙っている				実装だけ	動かした	cookies().set の後の updateTag で、描き直しに新しい cookie が見える			
+V-02	値	PX Setting Headers	request ヘッダーを上流に渡す	Proxy で付けた request ヘッダーは、Server Action の中の headers() にも見えるか	黙っている				実装だけ	動かした	Proxy で付けた request ヘッダーは action の中の headers() に見える			
+V-03	値	PX Using Cookies	request.cookies を消せる	Proxy で request.cookies.delete した cookie は、page の cookies() から消えているか	黙っている				実装だけ	動かした	request ヘッダーを渡さないと request.cookies.delete は page に届かない(a=1 のまま)			
+V-04	値	PX Using Cookies	response.cookies を付けられる	Proxy で response.cookies.set した cookie は、同じ要求の page の cookies() に見えるか	黙っている				実装だけ	動かした	Proxy の response.cookies.set は同じ要求の page の cookies() に見える			
+V-05	値	RP 冒頭 と UC Cache output	revalidatePath は path の値を無効にする。キャッシュした関数の項目は経路をまたいで使う	2 つの経路が同じ 'use cache' の関数を使うとき、片方を revalidatePath すると、もう片方の値も新しくなるか	黙っている				文書どおり	動かした	片方の経路の revalidatePath で、もう片方の経路の値は古いまま。初期分類は黙っているだったが、RP の Relationship が答えていた			
+V-06	値	CT 冒頭 と RT Parameters	1 つのタグは、それを使うすべての経路で無効になる	2 つの経路が同じタグの 'use cache' を使うとき、revalidateTag で両方が新しくなるか	根拠あり	RT Relationship with revalidatePath			見ていない	見ていない	動かしていない			
+V-07	値	RT Parameters と UC Cache output	fetch の next.tags と use cache の出力	'use cache' の関数の中の fetch に next.tags を付けたとき、そのタグの revalidateTag で外の 'use cache' の項目も新しくなるか	黙っている				実装だけ	動かした	内の fetch の next.tags で外の 'use cache' の項目も新しくなる			
+V-08	値	CT 冒頭 と UC Cache output	内の項目は外の出力の一部になる	内の 'use cache' で付けたタグを revalidateTag すると、外の 'use cache' の項目も新しくなるか	黙っている				実装だけ	動かした	内で付けたタグで外の項目も無効になる			
+V-09	値	UC Draft Mode	Draft Mode の結果は保存しない	Draft Mode を切った後の最初の要求は、Draft Mode の間の値でなく保存済みの値か新しい値か	根拠あり	UC Draft Mode(results are not saved to the cache)			文書どおり	動かした	Draft Mode を切った後の最初の要求はキャッシュの値			
+V-10	値	UT Parameters	fetch の next.tags のタグも updateTag できる	updateTag で fetch(next.tags) の値が新しくなるか	根拠あり	UT Parameters			見ていない	見ていない	動かしていない			
+S-01	入力の構造	CT Usage	タグは文字列	空の文字列 '' のタグを付けて revalidateTag('') すると、何が起きるか	黙っている				実装だけ	動かした	空の文字列のタグも付き、revalidateTag('') が効く			
+S-02	入力の構造	CT Good to know	256 文字までは付く	ちょうど 256 文字のタグは付き、revalidateTag が効くか	根拠あり	CT Good to know(longer than 256 characters are skipped)			文書どおり	動かした	256 文字のタグは付き、効く			
+S-05	入力の構造	CT Good to know	256 文字の上限	多バイトの文字(日本語)のタグで、上限は文字の数か、バイトの数か	黙っている				実装だけ	動かした	上限は文字の数で数える			
+S-06	入力の構造	CT Usage	タグは文字列	',' を含むタグ('a,b')を revalidateTag すると、'a' や 'b' のタグの項目にも効くか	黙っている				実装だけ	動かした	',' を含むタグは 1 つのタグとして扱う			
+S-07	入力の構造	RT Parameters	expire は秒の数	revalidateTag(tag, { expire: -1 }) や NaN を渡すと、何が起きるか	黙っている				未決	動かした	{ expire: -1 } は通り、古い値を 1 回返す(stale の窓のように働く)。{ expire: 0 } は待って新しい値。NaN(JSON では null)は The expire option must be a number of seconds で止まる	U-15	低	profile の値の端のテストがない(探した範囲)
+S-08	入力の構造	RT Parameters	expire は秒の数	revalidateTag(tag, { expire: 2**31 }) を渡すと、'max' と同じく古い値を返すか	黙っている				未決	動かした	{ expire: 2**31 } は通り、'max' と同じく古い値を 1 回返す	U-15	低	同上
+S-09	入力の構造	RT Parameters	{ expire?: number }	revalidateTag(tag, {}) と expire を省くと、何が起きるか	黙っている				未決	動かした	{} は通り、古い値を 1 回返す	U-15	低	同上
+S-10	入力の構造	RT Parameters	cacheLife の名前を渡せる	定義していない名前('mx')を渡すと、何が起きるか(エラー、既定、無視)	黙っている				未決	動かした	定義していない 'mx' は呼び出しの時は通り、何も無効にならない。応答の後に Invalid profile provided の例外が記録に出る。同じ要求で 'mx' の後に呼んだ正しい revalidateTag(tag, 'max') も効かなくなる(単独の 'max' の対照では効く)。前に呼んだ { expire: 0 } は効く。開発と本番で同じ。p2、p9	U-6	中	1 つの要求で複数の profile をまとめて実行する場面に、失敗する profile を混ぜるテストがない(探した範囲)
+S-11	入力の構造	RP Parameters	path は経路の構造	問い合わせ文字列の付いた path('/blog?x=1')を渡すと、'/blog' が無効になるか	黙っている				検査なし	動かした	問い合わせ文字列の付いた path は黙って何もしない	U-23	低	
+S-12	入力の構造	RP Parameters	末尾の / は要らない	末尾に / を付けた '/blog/' を渡すと、'/blog' が無効になるか	黙っている				実装だけ	動かした	末尾の / は取り除かれ、'/blog' と同じく効く			
+S-13	入力の構造	RP Parameters	1024 文字まで	1025 文字の path を渡すと、何が起きるか(警告、例外、黙って無視)	黙っている				実装だけ	動かした	1025 文字の path は警告を出して何もしない			
+S-14	入力の構造	RP Parameters	path は経路の構造	'/' で始まらない 'blog' を渡すと、何が起きるか	黙っている				検査なし	動かした	'/' で始まらない path は黙って何もしない	U-23	低	
+S-15	入力の構造	RP Parameters	path は大文字と小文字を区別する	日本語の path('/ブログ')を、そのままと % で符号化した形で渡すと、それぞれ無効になるか	黙っている				見ていない	見ていない	日本語の経路はビルドが止まるため(X-02)、確かめられなかった			
+S-16	入力の構造	RP Revalidating a Page path	route group を含めて書ける	'/(main)/blog/[slug]' と 'page' で、group の中の page が無効になるか	根拠あり	RP Revalidating a Page path			文書どおり	動かした	group の中の page も無効になる			
+S-17	入力の構造	RP Parameters	type は 'page' か 'layout'	type に 'Page'(大文字)を渡すと、何が起きるか	黙っている				検査なし	動かした	type の 'Page'(大文字)は黙って何もしない	U-23	低	
+S-19	入力の構造	PX Matcher	matcher は正規表現を使える	閉じていない括弧の matcher('/(abc')は、ビルドのエラーになるか	黙っている				実装だけ	動かした	閉じていない括弧はビルドのエラー			
+S-21	入力の構造	PX Matcher	matcher がないと全部	matcher: [] のとき、Proxy はどこで走るか	黙っている				見ていない	見ていない	matcher: [] でもビルドは通り、Proxy として登録される。どこで走るかは見ていない			
+S-22	入力の構造	PX Matcher	source は / で始まらなければならない	'about' のように / で始まらない matcher は、何が起きるか	黙っている				実装だけ	動かした	/ で始まらない matcher はビルドのエラー			
+S-23	入力の構造	PX Matcher	matcher は path に一致する	matcher '/about' のとき、/%61bout(a を % で符号化)の要求で Proxy は走るか。page は表示されるか	黙っている				実装だけ	動かした	/%61bout では Proxy が走り、その後 page は 404			
+S-24	入力の構造	PX Matcher	matcher は path に一致する	matcher '/about' のとき、/ABOUT の要求で Proxy は走るか。page は表示されるか	黙っている				実装だけ	動かした	/ABOUT では Proxy は走らない(404)			
+S-26	入力の構造	UC Time-based revalidation	cacheLife で寿命を決める	cacheLife({ revalidate: 2**31 }) を渡すと、何が起きるか(すぐ再検証、エラー)	黙っている				実装だけ	動かした	revalidate: 2**31 は通り、キャッシュに残る			
+S-27	入力の構造	UC Time-based revalidation	cacheLife で寿命を決める	cacheLife({ revalidate: 0 }) を渡すと、何が起きるか	黙っている				実装だけ	動かした	revalidate: 0 は本番では毎回再実行、開発ではキャッシュに残る。dev≠prod	U-2	中	
+S-28	入力の構造	UC Time-based revalidation	cacheLife で寿命を決める	cacheLife({ revalidate: -1 }) を渡すと、何が起きるか	黙っている				実装だけ	動かした	revalidate: -1 は本番では毎回再実行、開発ではキャッシュに残る。dev≠prod	U-2	中	
+S-30	入力の構造	UC Cache keys	鍵は引数を直列化したもの	{ a: undefined } と {} を渡すと、同じ項目になるか	黙っている				実装だけ	動かした	{ a: undefined } と {} は別の項目			
+S-31	入力の構造	UC Cache keys	鍵は引数を直列化したもの	0 と -0 を渡すと、同じ項目になるか	黙っている				実装だけ	動かした	0 と -0 は別の項目			
+S-33	入力の構造	UC Supported types	普通のオブジェクトを引数にできる	自分を指す(輪のある)オブジェクトを渡すと、何が起きるか	黙っている				実装だけ	動かした	輪のあるオブジェクトも渡せて、中では輪のまま			
+S-35	入力の構造	UC 冒頭	'use cache' の書き方	'use cache: foo' と知らない種類を書くと、何が起きるか	黙っている				実装だけ	動かした	知らない種類はビルドのエラー			
+S-36	入力の構造	UC 冒頭	'use cache' の書き方	"'use  cache'(空白 2 つ)や ""use-cache"" と書き間違えると、何が起きるか"	黙っている				実装だけ	動かした	書き間違いはビルドのエラー(Did you mean)			
+S-37	入力の構造	US 冒頭	'use server' の書き方	'use  server' と書き間違えた関数を Client Component に渡すと、何が起きるか	黙っている				実装だけ	動かした	ビルドのエラー			
+S-38	入力の構造	UC 冒頭	'use cache' は関数の先頭	'use cache' を関数の 2 文目に書くと、何が起きるか	黙っている				実装だけ	動かした	ビルドのエラー			
+S-39	入力の構造	PX 冒頭	proxy.ts は app と同じ階層に置く	proxy.ts を app/ の中に置くと、何が起きるか(警告、黙って無視)	黙っている				未決	動かした	app/ の中の proxy.ts はビルドが通り、警告もなく、Proxy として登録されない(ビルドの出力に Proxy の行がない)。variants/S-39.log	U-21	中	置き場所を間違えた場面のテストがない(探した範囲)
+S-44	入力の構造	AF Parameters	after は関数を取る	after に関数でなく promise を渡すと、何が起きるか	黙っている				実装だけ	動かした	after に promise を渡すと、その promise を待つ			
+S-45	入力の構造	RP Revalidating a Page path	動的な部分を含むパターン	catch-all の '/docs/[...slug]' と 'page' で、'/docs/a/b' が無効になるか	黙っている				文書どおり	動かした	catch-all の page も無効になる			
+N-01	否定形の言い切り	UC Request-time APIs	cookies() はキャッシュした関数の中で使えない(呼び出しの連なりに従う)	キャッシュした関数の中で connection() を呼ぶと、同じくエラーになるか	黙っている				実装だけ	動かした	connection() はエラー			
+N-02	否定形の言い切り	UC React.cache isolation	外の React.cache の値は中から見えない	キャッシュした関数の中で React.cache に書いた値は、外から見えないか	黙っている				実装だけ	動かした	中で書いた React.cache の値は外から見えない			
+N-03	否定形の言い切り	UC Caching a route segment's output	キャッシュした layout は children をキャッシュしない	'use cache' の layout が params を読むと、params ごとに別の項目になるか	黙っている				実装だけ	動かした	layout は params ごとに別の項目			
+N-04	否定形の言い切り	UC Caching function output	Proxy では use cache は効かない	同じ 'use cache' の関数を Proxy と page の両方から使うと、page の側ではキャッシュが効くか	黙っている				実装だけ	動かした	Proxy から使っても、page の側ではキャッシュが効く			
+N-05	否定形の言い切り	US Good to know	Proxy では use server は効かない	Server Function を Proxy から呼ぶと、普通の関数として同じプロセスで走るか	根拠あり	US Good to know(runs as an ordinary function)			文書どおり	動かした	Proxy から呼ぶ Server Function は普通の関数として走る			
+N-06	否定形の言い切り	UT Usage	updateTag は Server Action の外で使えない	Server Action の中から呼んだ 'use cache' の関数の中で updateTag を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	action から呼んだ 'use cache' の中の updateTag はエラー			
+N-08	否定形の言い切り	UT Client cache behavior	'max' の revalidateTag は描き直さないが、refresh は描き直せる	Server Action で revalidateTag(tag, 'max') と refresh() を両方呼ぶと、応答に描き直した画面が入るか	根拠あり	UT Client cache behavior(Other calls ... such as refresh, can still trigger a re-render)			文書どおり	動かした	'max' と refresh() を両方呼ぶと画面は描き直すが、'use cache' の値は古いまま			
+N-09	否定形の言い切り	PX Execution order Good to know	Server Function は使われる経路への POST	page /a で定義した Server Action を page /b のクライアントから呼ぶと、Proxy の matcher は /b で判定されるか	根拠あり	PX Execution order Good to know(POST requests to the route where they are used)			文書どおり	動かした	Server Action の POST の matcher は呼んだ経路で判定する			
+N-10	否定形の言い切り	PX RSC requests and rewrites と Negative matching	RSC の要求では next-router-prefetch を request から外す	matcher の has/missing で next-router-prefetch ヘッダーを見る文書の例は、ヘッダーを外した後でも効くか	黙っている				実装だけ	動かした	has の next-router-prefetch で prefetch だけに当たる			
+N-11	否定形の言い切り	AF Good to know(冒頭)	after は経路を動的にしない	after だけを使う page は、ビルドで静的になるか	根拠あり	AF Good to know(does not cause a route to become dynamic)			文書どおり	動かした	after だけの page は静的になる			
+N-12	否定形の言い切り	AF In Server Components	Server Component の after の中で headers() は例外	page の after の中で headers() を呼んだ例外は、応答や次の要求に影響するか	黙っている				実装だけ	動かした	after の中の headers() の例外は記録に出るだけで、応答と次の要求に影響しない			
+N-13	否定形の言い切り	UC Draft Mode	Draft Mode ではすべてのキャッシュした関数が走り直す	Draft Mode で、キャッシュした関数の中の入れ子のキャッシュした関数も走り直すか	根拠あり	UC Draft Mode(all cached functions and components re-execute)			文書どおり	動かした	Draft Mode では入れ子のキャッシュも走る			
+N-14	否定形の言い切り	UC Build Hangs Good to know	cookies() を直接呼ぶと timeout でなくすぐエラー	ビルドの時に 'use cache' の中で cookies() を直接呼ぶと、54 秒待たずにエラーになるか	根拠あり	UC Build Hangs(fails immediately)			文書どおり	動かした	ビルドの時の cookies() はすぐにエラー			
+N-16	否定形の言い切り	UC Thrown errors	独自のエラーは残らない	キャッシュした関数の中で notFound() や redirect() を呼ぶと、呼び出し側で 404 や移動になるか	黙っている				実装だけ	動かした	notFound と redirect はキャッシュした関数の中でもそのまま伝わる			
+N-17	否定形の言い切り	UC Pass-through	中を調べない限り、直列化できない値を受け取れる	キャッシュした component が children を調べる(React.Children.count)と、何が起きるか(エラー、黙って古い値)	黙っている				未決	動かした	キャッシュした component の中で React.Children.count(children) は黙って 0 を返す。エラーも警告もない	U-16	中	通すだけの値を調べる場面のテストがない(探した範囲)
+N-18	否定形の言い切り	UC Pass-through	Server Action を通すだけなら受け取れる	キャッシュした関数の中で、通すだけのはずの Server Action を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	通すだけの Server Function を中で呼ぶとエラー(temporary Client Reference)			
+N-20	否定形の言い切り	AF Durability	after は送り直さない	after の関数が例外を投げても、もう一度は走らないか	根拠あり	AF Durability(isn't retried)			文書どおり	動かした	after の例外の後、もう一度は走らない			
+N-22	否定形の言い切り	RF Client cache behavior	refresh はほかの prefetch した経路を無効にしない	refresh の後、prefetch 済みの別の経路へ移ると、古い値が出るか	根拠あり	RF Client cache behavior			見ていない	見ていない	動かしていない			
+N-25	否定形の言い切り	UT Client cache behavior	タグのないサーバーのキャッシュは使い回す	updateTag の描き直しで、ほかのタグの 'use cache' の値は古いまま使われるか	根拠あり	UT Client cache behavior(server-side cached data without the tag is reused)			見ていない	見ていない	動かしていない			
+N-26	否定形の言い切り	RT Parameters	256 文字を超えるタグは付かず、revalidateTag は何もしない	257 文字のタグを revalidateTag すると、ほかのタグ(先頭の 256 文字が同じタグ)に効かないか	黙っている				実装だけ	動かした	257 文字のタグは警告して落とし、ほかのタグは効く			
+C-01	コールバック	AF Parameters	after は関数を応答の後に走らせる	after の関数が同期の例外を投げると、何が起きるか(記録、ほかの after の関数、プロセス)	黙っている				実装だけ	動かした	after の同期の例外は記録に出るだけ			
+C-02	コールバック	AF Parameters	after は関数を応答の後に走らせる	after の関数が reject する promise を返すと、何が起きるか(記録、unhandledRejection)	黙っている				実装だけ	動かした	after の reject は記録に出るだけ			
+C-03	コールバック	AF Good to know	after は入れ子にできる	after の関数の中で after を呼ぶと、内の関数も走るか	根拠あり	AF Good to know(can be nested)			文書どおり	動かした	after の中の after も走る			
+C-04	コールバック	AF Parameters	after は応答の後	Route Handler の after の中で revalidateTag を呼ぶと、効くか	黙っている				実装だけ	動かした	Route Handler の after の中の revalidateTag は効く			
+C-06	コールバック	PX Proxy function	Proxy は関数	Proxy が同期の例外を投げると、利用者にどんな応答が返るか	黙っている				実装だけ	動かした	Proxy の同期の例外は 500(本番は Internal Server Error、開発はエラーの画面)			
+C-07	コールバック	PX Proxy function	Proxy は async でもよい	async の Proxy が reject すると、利用者にどんな応答が返るか	黙っている				実装だけ	動かした	Proxy の reject は 500			
+C-09	コールバック	PX waitUntil and NextFetchEvent	waitUntil は promise を取る	waitUntil に reject する promise を渡すと、何が起きるか(応答、記録、プロセス)	黙っている				実装だけ	動かした	waitUntil の reject は記録に出るだけ			
+C-10	コールバック	PX waitUntil and NextFetchEvent	waitUntil で寿命を延ばす	Proxy が返った後(setTimeout の中)で waitUntil を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	Proxy が返った後の waitUntil はエラー			
+C-11	コールバック	US Authentication and authorization	Server Function は例外で拒む	開発で Server Function が投げた Error の message は、クライアントに届くか	黙っている				実装だけ	動かした	開発では action の Error の message がクライアントに届く			
+C-12	コールバック	US Return values	返り値は直列化する	Server Function が Map を返すと、クライアントは Map として受け取るか	黙っている				実装だけ	動かした	Map は Map で届く			
+C-13	コールバック	US 冒頭	Server Function	Server Component から Server Function を直接 await すると、普通の関数として走るか	黙っている				実装だけ	動かした	Server Component から直接 await すると普通の関数として走る			
+C-16	コールバック	UC Time-based revalidation	cacheLife と cacheTag はスコープの中で呼ぶ	キャッシュした関数が返った後(setTimeout の中)で cacheTag を呼ぶと、何が起きるか	黙っている				未決	動かした	返った後(setTimeout の中)の cacheTag はエラーも警告もなく、タグは付かない	U-14	中	スコープの外で呼ぶ場面のテストがない(探した範囲)
+C-17	コールバック	RT Usage	revalidateTag は Server Function と Route Handler で呼べる	'use cache' の関数の中で revalidateTag を呼ぶと、何が起きるか	黙っている				実装だけ	動かした	'use cache' の中の revalidateTag はエラー			
+C-19	コールバック	UT Server Action with Read-Your-Own-Writes	redirect は action の最後に呼ぶ	Server Action の try の中で redirect() を呼び、catch で全部を捕まえると、移動は起きるか	黙っている				ほかの文書だけ	動かした	try の中の redirect は catch に捕まり、移らない。redirect を try の外で呼ぶことは redirect の文書(範囲外)が書いている			
+C-21	コールバック	UC Serialization	返り値は直列化する	'use cache' の関数が、promise を中に持つオブジェクトを返すと、何が起きるか	黙っている				実装だけ	動かした	promise を中に持つオブジェクトも返せて、then を持ったまま届く			
+X-01	実装から	AF Good to know(冒頭)	静的なページでは build の時に走る	cacheComponents の静的な page と Route Handler で、after はビルドの時に何回走るか	黙っている		照合(手順 5)	F-100 を動かしたとき、ビルドの記録に同じ pid と時刻の行が 2 つあった	未決	動かした	cacheComponents ありの静的な page と Route Handler では、after がビルドの時に 2 回走る。再検証で描き直すときも 2 回走る(本番の /afterduration)。cacheComponents なしの force-static の Route Handler の対照では 1 回。variants/F-100-nocc.log	U-8	中	after が何回走るかを数えるテストがない(探した範囲)
+X-02	実装から	RP Parameters	path は文字列で渡す	日本語などの非 ASCII の名前のフォルダの経路は、ビルドできるか	黙っている		照合(手順 5)	S-15 を動かすために /ブログ を作ったら、next build が止まった	未決	動かした	app/ブログ/page.tsx があると、next build が prerender の段で InvalidCharacterError: Invalid character を出して止まる。'use cache' なし、cacheComponents なしでも同じ。名前を blog にした対照では通る。segment-value-encoding.ts の encodeToFilesystemAndURLSafeString が Latin-1 の外の文字を btoa に渡している(読んだ)。variants/JA-*.log	U-7	中	既存のテストの非 ASCII の経路名は Latin-1 の範囲(café、é の並び)だけで、btoa が通る
+X-03	実装から	US 冒頭、PX Matcher	Server Action は使われる経路への POST	Server Action を使わない経路に action の POST を送ると、Proxy はどの path で何回走るか	黙っている		照合(手順 5)	V-02 で action を使わない経路に POST したら、内部で /act に回された	未決	動かした	その経路で使われていない action を /px/hdr に POST すると、内部で action を使う経路(/act)に回され、1 つの要求で Proxy が /px/hdr と /act の 2 回走る(記録に proxy POST /px/hdr と proxy POST /act)。回した先の経路の page や Proxy から見た path が、利用者が送った path と違う	U-22	低	action の転送と Proxy の組み合わせのテストがない(探した範囲)

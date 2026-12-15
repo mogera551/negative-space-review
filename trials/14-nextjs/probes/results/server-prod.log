@@ -1,0 +1,370 @@
+▲ Next.js 16.5.1
+- Local:         http://localhost:3101
+- Network:       http://192.0.2.2:3101
+✓ Ready in 130ms
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.ts took 39ms
+⨯ Error: boom 1
+    at u (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:2306)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '3217298960'
+}
+⨯ Error: boom 2
+    at u (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:2306)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '3807565296'
+}
+⨯ w [Error]: custom-msg
+    at x (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:2690)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  code: 'E42',
+  digest: '191637239'
+}
+⨯ Error: Only plain objects, and a few built-ins, can be passed to Client Components from Server Components. Classes or null prototypes are not supported.
+  {}
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:57198)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:46292
+    at node:internal/process/task_queues:149:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:146:8) {
+  digest: '379385704'
+}
+⨯ Error: slowThrow 1
+    at M (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:5211) {
+  digest: '2260787583'
+}
+⨯ Error: slowThrow 2
+    at M (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:5211) {
+  digest: '852530431'
+}
+⨯ Error: Route "/api/p/[name]": `cookies()` can't be read inside `"use cache"`. Read it outside the cached function and pass what you need as an argument.
+Learn more: https://nextjs.org/docs/messages/next-request-in-use-cache
+    at Q (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:5922)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '4037645183'
+}
+⨯ Error: Route "/api/p/[name]": `headers()` can't be read inside `"use cache"`. Read it outside the cached function and pass what you need as an argument.
+Learn more: https://nextjs.org/docs/messages/next-request-in-use-cache
+    at S (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:6244)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '2440497269'
+}
+⨯ Error: Route "/api/p/[name]": `connection()` can't be called inside `"use cache"` because cached functions may run during prerendering, without an incoming request. Call it outside the cached function.
+Learn more: https://nextjs.org/docs/messages/next-request-in-use-cache
+    at U (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:6574)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '2807197431'
+}
+⨯ Error: Route "/api/p/[name]": `draftMode().enable()` can't be called inside `"use cache"`. Draft mode can be read inside a cached function, but enabling or disabling it must happen outside.
+Learn more: https://nextjs.org/docs/messages/next-request-in-use-cache
+    at W (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:6884)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  digest: '4097178504'
+}
+"revalidateTag" without the second argument is now deprecated, add second argument of "max" or use "updateTag". See more info here: https://nextjs.org/docs/messages/revalidate-tag-single-arg
+Warning: invalid tags passed to `cacheTag()`: 
+tag: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" exceeded max length of 256
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: t47-128
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: t47-128
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: t47-128
+Error: Invalid profile provided "mx" must be configured under cacheLife in next.config or be "max"
+    at tF (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:133977)
+    at tH (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:134417)
+    at tV.executeRevalidations (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:135937)
+    at r5.resolvePendingRevalidations (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:10377)
+    at r5.finalizeResponse (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:11603)
+    at r5.renderToResponse (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17175)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async r5.executeRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+    at async _ (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/node_modules_next_dist_esm_build_templates_app-route_0aifscsyumu18.js:1:3089)
+    at async r5.handleResponse (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130300)
+⨯ Error: flag throw w6
+    at k (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:280)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '1460588851'
+}
+⨯ Error: flag throw w6
+    at k (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:280)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '1460588851'
+}
+⨯ Error: flag throw w6
+    at k (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:280)
+    at Object.then (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:5:13042)
+    at eT (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:44491)
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:52512)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14) {
+  digest: '1460588851'
+}
+⨯ Error: after-update-throw
+    at r (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/_1bpqvvvd_d0en._.js:1:675)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:18:3496
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at t1 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:18:3484)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:18:1874
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async t0 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:17:12275)
+    at async sy (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:282:2231)
+    at async l (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js:1:11403)
+    at async n (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js:2:4913) {
+  digest: '1136344138'
+}
+⨯ Error: Unauthorized
+    at t (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/_1bpqvvvd_d0en._.js:1:889)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:18:3496
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at t1 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:18:3484)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:18:1874
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async t0 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:17:12275)
+    at async sy (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:282:2231)
+    at async l (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js:1:11403)
+    at async n (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js:2:4913) {
+  digest: '4088232897'
+}
+⨯ Error: Only plain objects, and a few built-ins, can be passed to Client Components from Server Components. Classes or null prototypes are not supported.
+  {}
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:57198)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:46292
+    at node:internal/process/task_queues:149:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:146:8) {
+  digest: '379385704'
+}
+⨯ Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {}
+    at eK (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:58463)
+    at e9 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:62486)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at te (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63240)
+    at eE (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:43938)
+    at e7 (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:63115)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:15:46292
+    at node:internal/process/task_queues:149:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:146:8) {
+  digest: '1819319974'
+}
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: c1-128
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: c1-128
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: c2-128
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: c3-128, c3-129
+Warning: invalid tags passed to `cacheTag()`: 
+tag: "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" exceeded max length of 256
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: c6-128, c6-129
+Warning: exceeded max tag count for `cacheTag()`, dropped tags: c6-128, c6-129
+Warning: a dynamic page path "/blog/[slug]" was passed to "revalidatePath", but the "type" parameter is missing. This has no effect by default, see more info here https://nextjs.org/docs/app/api-reference/functions/revalidatePath
+Warning: revalidatePath received "/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" which exceeded max length of 1024. See more info here https://nextjs.org/docs/app/api-reference/functions/revalidatePath
+⨯ Error: page-throws
+    at children (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/[root-of-the-server]__1cjip7ea-oyah._.js:1:226)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/[root-of-the-server]__1zcpr_39mnndh._.js:1:514
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at listOnTimeout (node:internal/timers:547:9)
+    at process.processTimers (node:internal/timers:521:7) {
+  digest: '3197070694'
+}
+An error occurred in a function passed to `after()`: Error: Route /aftercookies used `headers()` inside `after()` while rendering. This is not supported. If you need this data inside an `after()` callback, use `headers()` outside of the callback. See more info here: https://nextjs.org/docs/app/api-reference/functions/after
+    at n (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/node_modules_next_03st6m6f5wle9._.js:1:7785)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/[root-of-the-server]__1_jena8cjltzu._.js:1:384
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:284584
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:284553
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at bound (node:async_hooks:245:16)
+    at s (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:26263)
+    at u.default._tryToStartAnother (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:25331)
+    at u.default._processQueue (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:25847)
+An error occurred in a function passed to `after()`: Error: Route /aftercookies used `headers()` inside `after()` while rendering. This is not supported. If you need this data inside an `after()` callback, use `headers()` outside of the callback. See more info here: https://nextjs.org/docs/app/api-reference/functions/after
+    at n (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/node_modules_next_03st6m6f5wle9._.js:1:7785)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/ssr/[root-of-the-server]__1_jena8cjltzu._.js:1:384
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:284584
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:284553
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at bound (node:async_hooks:245:16)
+    at s (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:26263)
+    at u.default._tryToStartAnother (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:25331)
+    at u.default._processQueue (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js:2:25847)
+An error occurred in a function passed to `after()`: Error: after-sync-throw
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:18796
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:136875
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:136844
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at bound (node:async_hooks:245:16)
+    at a (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:14400)
+    at c.default._tryToStartAnother (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:13468)
+    at c.default._processQueue (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:13984)
+    at c.default.start (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:14788)
+An error occurred in a function passed to `after()`: Error: after-reject
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/_0kftez_psmsw_._.js:1:18944
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:136875
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:136844
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at bound (node:async_hooks:245:16)
+    at a (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:14400)
+    at c.default._tryToStartAnother (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:13468)
+    at c.default._processQueue (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:13984)
+    at c.default.start (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:14788)
+Error: proxy-sync-throw
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:66140
+    at handler (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:79750)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76923
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76889
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:72090
+    at async cL (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:69497)
+    at async NextNodeServer.runMiddleware (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:1236:26)
+Error: proxy-async-reject
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:66198
+    at async handler (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:79744)
+    at async /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76863
+    at async /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:72090
+    at async cL (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:69497)
+    at async NextNodeServer.runMiddleware (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:1236:26)
+    at async NextNodeServer.handleCatchallMiddlewareRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:426:26)
+    at async NextNodeServer.handleRequestImpl (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/base-server.js:1042:28)
+    at async handleRoute (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:387:33)
+    at async resolveRoutes (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:665:28)
+TypeError: Expected an instance of Response to be returned
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:77272
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async cL (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:69497)
+    at async NextNodeServer.runMiddleware (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:1236:26)
+    at async NextNodeServer.handleCatchallMiddlewareRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:426:26)
+    at async NextNodeServer.handleRequestImpl (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/base-server.js:1042:28)
+    at async handleRoute (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:387:33)
+    at async resolveRoutes (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:665:28)
+    at async handleRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-server.js:423:96)
+    at async requestHandlerInner (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-server.js:660:13)
+TypeError: Expected an instance of Response to be returned
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:77272
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async cL (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:69497)
+    at async NextNodeServer.runMiddleware (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:1236:26)
+    at async NextNodeServer.handleCatchallMiddlewareRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:426:26)
+    at async NextNodeServer.handleRequestImpl (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/base-server.js:1042:28)
+    at async handleRoute (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:387:33)
+    at async resolveRoutes (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:665:28)
+    at async handleRequest (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-server.js:423:96)
+    at async requestHandlerInner (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/router-server.js:660:13)
+Error: URL is malformed "/about". Please use only absolute URLs - https://nextjs.org/docs/messages/middleware-relative-urls
+    at j (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:79:26179)
+    at l.redirect (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:79:15029)
+    ... 6 lines matching cause stack trace ...
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:72090 {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:818:25)
+      at j (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:79:26144)
+      at l.redirect (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:79:15029)
+      at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:66474
+      at handler (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:79750)
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76923
+      at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+      at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76889
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+    code: 'ERR_INVALID_URL',
+    input: '/about'
+  }
+}
+Error: waituntil-reject
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:67081
+    at handler (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:79750)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76923
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:76889
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:72090
+    at async cL (/home/user/negative-space-review/work/nextjs/appA/.next/server/chunks/[root-of-the-server]__16vr7ocvftv0e._.js:8:69497)
+    at async NextNodeServer.runMiddleware (/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/next-server.js:1236:26)

@@ -1,0 +1,636 @@
+{
+ "F-99": {
+  "status": 200,
+  "ms": 813,
+  "logs": [
+   [
+    "afterStream body end",
+    -2
+   ],
+   [
+    "afterStream after",
+    -2
+   ]
+  ]
+ },
+ "W-16": {
+  "status": 200,
+  "ms": 1029,
+  "logs": [
+   [
+    "afterpage slow done",
+    -4
+   ],
+   [
+    "afterpage after",
+    -1
+   ]
+  ]
+ },
+ "F-101": {
+  "status": 200,
+  "ms": 42,
+  "logs": [
+   [
+    "afterthrow after",
+    -1
+   ]
+  ]
+ },
+ "F-104/N-12": {
+  "status": 200,
+  "ms": 30,
+  "logs": [
+   [
+    "aftercookies cookies err Route /aftercookies used `cookies()` inside `after()` while rendering. This is not supported. If you need this data insi",
+    0
+   ]
+  ]
+ },
+ "N-12 next request": 200,
+ "F-105": {
+  "status": 200,
+  "ms": 4,
+  "logs": [
+   [
+    "afterHeaders ua=probe-ua",
+    0
+   ]
+  ]
+ },
+ "F-110": {
+  "status": 200,
+  "ms": 26,
+  "logs": [
+   [
+    "afterrc v=1 w=1",
+    0
+   ]
+  ]
+ },
+ "F-112": {
+  "status": 200,
+  "ms": 7,
+  "logs": [
+   [
+    "afterOrder second",
+    0
+   ],
+   [
+    "afterOrder first",
+    301
+   ]
+  ]
+ },
+ "C-01": {
+  "status": 200,
+  "ms": 6,
+  "logs": [
+   [
+    "afterSyncThrow a",
+    -2
+   ],
+   [
+    "afterSyncThrow b",
+    -2
+   ]
+  ]
+ },
+ "C-02": {
+  "status": 200,
+  "ms": 6,
+  "logs": [
+   [
+    "afterReject a",
+    -2
+   ],
+   [
+    "afterReject b",
+    -2
+   ]
+  ]
+ },
+ "C-03": {
+  "status": 200,
+  "ms": 5,
+  "logs": [
+   [
+    "afterNested outer",
+    -1
+   ],
+   [
+    "afterNested inner",
+    0
+   ]
+  ]
+ },
+ "C-04": {
+  "a": 1,
+  "t": {
+   "status": 200,
+   "ms": 3,
+   "logs": [
+    [
+     "afterRevalidate ok",
+     -1
+    ]
+   ]
+  },
+  "b": 2
+ },
+ "S-44": {
+  "status": 200,
+  "ms": 3,
+  "logs": [
+   [
+    "afterPromise resolved",
+    100
+   ]
+  ]
+ },
+ "F-106": {
+  "status": 200,
+  "ms": 4,
+  "logs": [
+   [
+    "afterTimeout call ok",
+    49
+   ],
+   [
+    "afterTimeout inner ran",
+    49
+   ]
+  ]
+ },
+ "F-111": {
+  "status": 200,
+  "ms": 10,
+  "logs": [
+   [
+    "afterduration start",
+    0
+   ],
+   [
+    "afterduration start",
+    0
+   ],
+   [
+    "afterduration end",
+    3001
+   ],
+   [
+    "afterduration end",
+    3002
+   ]
+  ]
+ },
+ "F-111b dynamic": {
+  "status": 200,
+  "ms": 8,
+  "logs": [
+   [
+    "afterDuration start",
+    -1
+   ],
+   [
+    "afterDuration end",
+    2999
+   ]
+  ]
+ },
+ "W-15": {
+  "t": {
+   "status": 200,
+   "ms": 8,
+   "logs": [
+    [
+     "afterNever started",
+     -3
+    ]
+   ]
+  },
+  "next": 200
+ },
+ "F-109 page": {
+  "status": 200,
+  "ms": 31,
+  "logs": [
+   [
+    "afterInside ran page",
+    -1
+   ]
+  ]
+ },
+ "F-109 page again": {
+  "status": 200,
+  "ms": 15,
+  "logs": []
+ },
+ "W-17": [
+  "afterSlowStream after"
+ ],
+ "C-06": {
+  "status": 500,
+  "body": "Internal Server Error",
+  "hdr": {},
+  "ms": 7,
+  "logs": [
+   "proxy GET /px/throw raw=http://localhost:3101/px/throw"
+  ]
+ },
+ "C-07": {
+  "status": 500,
+  "body": "Internal Server Error",
+  "hdr": {},
+  "ms": 16,
+  "logs": [
+   "proxy GET /px/reject raw=http://localhost:3101/px/reject"
+  ]
+ },
+ "F-131a": {
+  "status": 500,
+  "body": "Internal Server Error",
+  "hdr": {},
+  "ms": 4,
+  "logs": [
+   "proxy GET /px/string raw=http://localhost:3101/px/string"
+  ]
+ },
+ "F-131b": {
+  "status": 500,
+  "body": "Internal Server Error",
+  "hdr": {},
+  "ms": 6,
+  "logs": [
+   "proxy GET /px/object raw=http://localhost:3101/px/object"
+  ]
+ },
+ "F-135": {
+  "status": 201,
+  "body": "from-proxy",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/response raw=http://localhost:3101/px/response"
+  ]
+ },
+ "F-132": {
+  "status": 200,
+  "body": "UPSTREAM GET /upstream",
+  "hdr": {
+   "cfg": "1",
+   "up": "1"
+  },
+  "ms": 13,
+  "logs": [
+   "proxy GET /px/rewrite-ext raw=http://localhost:3101/px/rewrite-ext"
+  ]
+ },
+ "F-133": {
+  "status": 500,
+  "body": "Internal Server Error",
+  "hdr": {},
+  "ms": 6,
+  "logs": [
+   "proxy GET /px/redirect-rel raw=http://localhost:3101/px/redirect-rel"
+  ]
+ },
+ "F-126/V-02/V-03/V-04": {
+  "status": 200,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "cfg": "1",
+   "resp": "resp-hdr",
+   "setcookie": "b=set-by-proxy; Path=/"
+  },
+  "ms": 32,
+  "logs": [
+   "proxy GET /px/hdr raw=http://localhost:3101/px/hdr"
+  ]
+ },
+ "V-03/V-04 no header copy": {
+  "status": 200,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "cfg": "1",
+   "setcookie": "b=set-by-proxy; Path=/"
+  },
+  "ms": 33,
+  "logs": [
+   "proxy GET /px/hdr-nodelete raw=http://localhost:3101/px/hdr-nodelete"
+  ]
+ },
+ "W-18": {
+  "status": 200,
+  "body": "{\"ok\":1}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/wait-never raw=http://localhost:3101/px/wait-never"
+  ]
+ },
+ "C-09": {
+  "status": 200,
+  "body": "{\"ok\":1}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 8,
+  "logs": [
+   "proxy GET /px/wait-reject raw=http://localhost:3101/px/wait-reject"
+  ]
+ },
+ "C-10": {
+  "status": 200,
+  "body": "{\"ok\":1}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 6,
+  "logs": [
+   "proxy GET /px/wait-late raw=http://localhost:3101/px/wait-late",
+   "wait-late call ok",
+   "wait-late inner done"
+  ]
+ },
+ "F-140": {
+  "status": 200,
+  "body": "{\"ok\":1}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 4,
+  "logs": [
+   "proxy GET /px/wait-log raw=http://localhost:3101/px/wait-log",
+   "wait-log done"
+  ]
+ },
+ "W-19": {
+  "status": "ERR",
+  "hdr": {},
+  "error": "AbortError",
+  "ms": 20002,
+  "logs": [
+   "proxy GET /px/hang raw=http://localhost:3101/px/hang"
+  ]
+ },
+ "F-108": {
+  "status": 200,
+  "body": "{\"ok\":1}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 7,
+  "logs": [
+   "proxy GET /px/after raw=http://localhost:3101/px/after",
+   "proxy after ran"
+  ]
+ },
+ "F-52": {
+  "status": 200,
+  "body": "{\"ok\":\"revalidateTag ok\"}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 6,
+  "logs": [
+   "proxy GET /px/revalidate raw=http://localhost:3101/px/revalidate"
+  ]
+ },
+ "F-86": {
+  "status": 200,
+  "body": "{\"ok\":\"revalidatePath ok\"}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/revalidatePath raw=http://localhost:3101/px/revalidatePath"
+  ]
+ },
+ "F-34 a": {
+  "status": 200,
+  "body": "{\"n\":1}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/cachefn raw=http://localhost:3101/px/cachefn"
+  ]
+ },
+ "F-34 b": {
+  "status": 200,
+  "body": "{\"n\":2}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/cachefn raw=http://localhost:3101/px/cachefn"
+  ]
+ },
+ "N-04": {
+  "status": 200,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "pxran": "1",
+   "cfg": "1"
+  },
+  "ms": 36,
+  "logs": [
+   "proxy GET /cachepx raw=http://localhost:3101/cachepx"
+  ]
+ },
+ "F-33": {
+  "status": 200,
+  "body": "{\"err\":\"Route \\\"/\\\": `cacheLife()` can only be called inside a `\\\"use cache\\\"` or `\\\"use cache: private\\\"` function.\\nLearn more: https://nextjs.org/docs/messages/cache-life-outside-use-cache\"}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/cachetag raw=http://localhost:3101/px/cachetag"
+  ]
+ },
+ "N-05": {
+  "status": 200,
+  "body": "{\"n\":1,\"pid\":14277}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 7,
+  "logs": [
+   "proxy GET /px/serverfn raw=http://localhost:3101/px/serverfn"
+  ]
+ },
+ "F-145": [
+  {
+   "status": 200,
+   "body": "{\"globalCount\":1,\"pid\":14277}",
+   "hdr": {
+    "cfg": "1"
+   },
+   "ms": 6,
+   "logs": [
+    "proxy GET /px/global raw=http://localhost:3101/px/global"
+   ]
+  },
+  {
+   "status": 200,
+   "body": "{\"globalCount\":2,\"pid\":14277}",
+   "hdr": {
+    "cfg": "1"
+   },
+   "ms": 4,
+   "logs": [
+    "proxy GET /px/global raw=http://localhost:3101/px/global"
+   ]
+  }
+ ],
+ "F-144": {
+  "status": 200,
+  "body": "{\"len\":192}",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": [
+   "proxy GET /px/fs raw=http://localhost:3101/px/fs"
+  ]
+ },
+ "F-125": {
+  "status": 200,
+  "body": "{\"accept\":\"*/*\",\"accept-encoding\":\"gzip, deflate\",\"accept-language\":\"*\",\"connection\":\"keep-alive\",\"host\":\"127.0.0.1:3101\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"x-custom\":\"c\",\"x-forwarded-for\":\"",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 4,
+  "logs": [
+   "proxy GET /px/headers-seen raw=http://localhost:3101/px/headers-seen"
+  ]
+ },
+ "F-129": {
+  "status": 404,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 28,
+  "logs": [
+   "proxy GET /px/undefined raw=http://localhost:3101/px/undefined"
+  ]
+ },
+ "F-137": {
+  "status": 200,
+  "body": "\"bf-dst\"",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 7,
+  "logs": [
+   "proxy GET /px/rw-to-bf raw=http://localhost:3101/px/rw-to-bf"
+  ]
+ },
+ "F-136": {
+  "status": 307,
+  "body": "/",
+  "hdr": {
+   "loc": "/"
+  },
+  "ms": 2,
+  "logs": []
+ },
+ "F-119": {
+  "a": {
+   "status": 200,
+   "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+   "hdr": {
+    "pxran": "1",
+    "cfg": "1"
+   },
+   "ms": 23,
+   "logs": [
+    "proxy GET /m/a raw=http://localhost:3101/m/a"
+   ]
+  },
+  "ac": {
+   "status": 200,
+   "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+   "hdr": {
+    "cfg": "1"
+   },
+   "ms": 25,
+   "logs": []
+  }
+ },
+ "S-23": {
+  "status": 404,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "pxran": "1",
+   "cfg": "1"
+  },
+  "ms": 8,
+  "logs": [
+   "proxy GET /%61bout raw=http://localhost:3101/%61bout"
+  ]
+ },
+ "S-24": {
+  "status": 404,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 5,
+  "logs": []
+ },
+ "S-23b": {
+  "status": 404,
+  "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+  "hdr": {
+   "cfg": "1"
+  },
+  "ms": 4,
+  "logs": []
+ },
+ "N-10": {
+  "with": {
+   "status": 200,
+   "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+   "hdr": {
+    "pxran": "1",
+    "cfg": "1"
+   },
+   "ms": 27,
+   "logs": [
+    "proxy GET /pf/x raw=http://localhost:3101/pf/x"
+   ]
+  },
+  "without": {
+   "status": 200,
+   "body": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u",
+   "hdr": {
+    "cfg": "1"
+   },
+   "ms": 5,
+   "logs": []
+  }
+ },
+ "F-123/N-09": {
+  "status": 200,
+  "logs": []
+ },
+ "V-02 action": {
+  "status": 200,
+  "text": "0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:\"req-hdr\"\n",
+  "logs": [
+   "proxy POST /px/hdr raw=http://localhost:3101/px/hdr",
+   "proxy POST /act raw=http://localhost:3101/act"
+  ]
+ }
+}

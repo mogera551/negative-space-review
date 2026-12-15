@@ -1,0 +1,78 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3102
+- Network:       http://192.0.2.2:3102
+✓ Ready in 265ms
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.ts took 29ms
+- Cache Components enabled
+
+ GET /api/p/classA 200 in 725ms (next.js: 595ms, application-code: 129ms)
+ GET /api/p/classB 200 in 12ms (next.js: 6ms, application-code: 6ms)
+ GET /api/p/classA 200 in 7ms (next.js: 1.1ms, application-code: 6ms)
+ GET /api/p/plainA 200 in 10ms (next.js: 0.9ms, application-code: 9ms)
+ GET /api/p/plainB 200 in 8ms (next.js: 1.3ms, application-code: 7ms)
+ GET /api/p/classA 200 in 23ms (next.js: 10ms, application-code: 13ms)
+ GET /api/p/classB 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /api/p/plainA 200 in 9ms (next.js: 0.6ms, application-code: 8ms)
+ GET /api/p/plainB 200 in 13ms (next.js: 1.1ms, application-code: 12ms)
+ GET /api/p/tagged?tag=s10-good 200 in 11ms (next.js: 1.1ms, application-code: 9ms)
+ GET /api/p/tagged?tag=s10-bad 200 in 11ms (next.js: 1.9ms, application-code: 9ms)
+ GET /api/p/tagged?tag=s10-max 200 in 7ms (next.js: 0.9ms, application-code: 6ms)
+Error: Invalid profile provided "mx" must be configured under cacheLife in next.config or be "max"
+    at ignore-listed frames
+ GET /api/p/revalidatePair?good=s10-good&bad=s10-bad&max=s10-max 200 in 180ms (next.js: 0.8ms, application-code: 180ms)
+ GET /api/p/tagged?tag=s10-good 200 in 8ms (next.js: 0.8ms, application-code: 7ms)
+ GET /api/p/tagged?tag=s10-bad 200 in 7ms (next.js: 1.0ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-max 200 in 6ms (next.js: 1.5ms, application-code: 5ms)
+ GET /api/p/tagged?tag=s10-good 200 in 13ms (next.js: 7ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-bad 200 in 7ms (next.js: 0.8ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-max 200 in 7ms (next.js: 0.7ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-alone 200 in 23ms (next.js: 0.9ms, application-code: 22ms)
+ GET /api/p/revalidateTag?tag=s10-alone&profile=%7B%22expire%22%3A0%7D 200 in 16ms (next.js: 4ms, application-code: 12ms)
+ GET /api/p/tagged?tag=s10-alone 200 in 18ms (next.js: 3ms, application-code: 15ms)
+ GET /api/data 200 in 30ms (next.js: 21ms, application-code: 9ms)
+ GET /api/data 200 in 4ms (next.js: 0.8ms, application-code: 3ms)
+ GET /api/p/revalidatePath?path=%2Fapi%2Fdata 200 in 5ms (next.js: 0.7ms, application-code: 5ms)
+ GET /api/p/counter?k=apidata 200 in 9ms (next.js: 0.8ms, application-code: 8ms)
+ GET /api/data 200 in 21ms (next.js: 0.8ms, application-code: 20ms)
+ GET /api/data 200 in 8ms (next.js: 0.6ms, application-code: 7ms)
+ GET /api/data 200 in 5ms (next.js: 0.9ms, application-code: 4ms)
+ GET /api/data 200 in 5ms (next.js: 0.9ms, application-code: 4ms)
+ GET /api/p/classA 200 in 14ms (next.js: 8ms, application-code: 6ms)
+ GET /api/p/classB 200 in 9ms (next.js: 0.8ms, application-code: 8ms)
+ GET /api/p/plainA 200 in 7ms (next.js: 0.7ms, application-code: 6ms)
+ GET /api/p/plainB 200 in 7ms (next.js: 0.6ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-good 200 in 5ms (next.js: 1.3ms, application-code: 4ms)
+ GET /api/p/tagged?tag=s10-bad 200 in 6ms (next.js: 0.7ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-max 200 in 5ms (next.js: 0.6ms, application-code: 4ms)
+Error: Invalid profile provided "mx" must be configured under cacheLife in next.config or be "max"
+    at ignore-listed frames
+ GET /api/p/revalidatePair?good=s10-good&bad=s10-bad&max=s10-max 200 in 6ms (next.js: 0.8ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-good 200 in 33ms (next.js: 0.9ms, application-code: 32ms)
+ GET /api/p/tagged?tag=s10-bad 200 in 6ms (next.js: 0.6ms, application-code: 5ms)
+ GET /api/p/tagged?tag=s10-max 200 in 6ms (next.js: 0.6ms, application-code: 5ms)
+ GET /api/p/tagged?tag=s10-good 200 in 13ms (next.js: 9ms, application-code: 5ms)
+ GET /api/p/tagged?tag=s10-bad 200 in 7ms (next.js: 0.8ms, application-code: 6ms)
+ GET /api/p/tagged?tag=s10-max 200 in 5ms (next.js: 0.7ms, application-code: 4ms)
+ GET /api/p/tagged?tag=s10-alone 200 in 5ms (next.js: 0.6ms, application-code: 5ms)
+ GET /api/p/revalidateTag?tag=s10-alone&profile=%7B%22expire%22%3A0%7D 200 in 4ms (next.js: 0.6ms, application-code: 3ms)
+ GET /api/p/tagged?tag=s10-alone 200 in 6ms (next.js: 0.6ms, application-code: 5ms)
+ GET /api/p/tagged?tag=s10-maxalone 200 in 6ms (next.js: 0.5ms, application-code: 5ms)
+ GET /api/p/revalidateTag?tag=s10-maxalone&profile=max 200 in 4ms (next.js: 0.5ms, application-code: 3ms)
+ GET /api/p/tagged?tag=s10-maxalone 200 in 8ms (next.js: 0.8ms, application-code: 8ms)
+ GET /api/p/tagged?tag=s10-maxalone 200 in 13ms (next.js: 7ms, application-code: 6ms)
+ GET /api/data 200 in 4ms (next.js: 0.7ms, application-code: 3ms)
+ GET /api/data 200 in 9ms (next.js: 0.6ms, application-code: 8ms)
+ GET /api/p/revalidatePath?path=%2Fapi%2Fdata 200 in 5ms (next.js: 0.8ms, application-code: 5ms)
+ GET /api/p/counter?k=apidata 200 in 6ms (next.js: 0.5ms, application-code: 5ms)
+ GET /api/data 200 in 19ms (next.js: 0.6ms, application-code: 18ms)
+ GET /api/data 200 in 6ms (next.js: 1.8ms, application-code: 4ms)
+ GET /api/data 200 in 5ms (next.js: 0.9ms, application-code: 4ms)
+ GET /api/data 200 in 5ms (next.js: 1.5ms, application-code: 3ms)
+[?25h
