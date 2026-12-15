@@ -1,0 +1,13 @@
+after 3s: {"signal":{"ticks":9,"closed":true,"sendErrors":0},"none":{"ticks":9,"closed":true,"sendErrors":0},"nokeep":{"ticks":9,"closed":true,"sendErrors":0}}
+after 6s: {"signal":{"ticks":9,"closed":true,"sendErrors":0},"none":{"ticks":9,"closed":true,"sendErrors":0},"nokeep":{"ticks":9,"closed":true,"sendErrors":0}}
+first frames (signal): event: ready|data: {"tag":"signal"}||event: tick|data: 1||event: tick|data: 2||event: tick|data: 3||event: tick|data: 4|
+[interval] HTTP/1.1 200 OK | content-type: text/event-stream; charset=utf-8  | : keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: keep-alive||: ke
+[zero] HTTP/1.1 500 Internal Server Error | content-type: text/html; charset=utf-8  | <!doctype html>|<html lang="en">|  <head>|    <meta charset="utf-8" />|    <meta name="viewport" content="width=device-width, initial-scale=1" />|    <title>500: Internal Server Error</title>|    <sty
+[event-nl] HTTP/1.1 500 Internal Server Error | Content-Type: text/plain  | Error: sse: event must not contain CR, LF, or NUL characters.
+[data-nl] HTTP/1.1 200 OK | content-type: text/event-stream; charset=utf-8  | data: l1|data: l2|data: l3|data: l4||: c1|: data: inj||
+[undef] HTTP/1.1 500 Internal Server Error | Content-Type: text/plain  | Error: sse: unsupported data value undefined.
+[retry] HTTP/1.1 500 Internal Server Error | Content-Type: text/plain  | Error: sse: retry must be a non-negative integer.
+[bytes] HTTP/1.1 500 Internal Server Error | Content-Type: text/plain  | Error: sse: binary data is not supported.
+[status] HTTP/1.1 200 OK | content-type: text/plain x-extra: 1  | data: 1||
+[noreturn] HTTP/1.1 200 OK | content-type: text/event-stream; charset=utf-8  | data: a||data: b||
+[after] {"after":"SseStreamClosedError: sse: stream is closed."}

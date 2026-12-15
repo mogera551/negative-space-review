@@ -103,6 +103,12 @@ def main():
            fixed=lambda r: r["出どころ"] not in {"照合で追加"},
            silent=lambda r: r["根拠"] != "あり")
 
+    rows = tsv("11-void/ledger-final.tsv")
+    report("11 void", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(11 は practice/ のテンプレートの列で書いた最初の試行。practice/scripts/tally.py と同じ数になる)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),

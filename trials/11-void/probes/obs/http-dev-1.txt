@@ -1,0 +1,50 @@
+[F-01] GET /api/ret/promise => HTTP/1.1 200 OK | content-type: application/json | | {"a":1}
+[F-02a] GET /api/ret/bigint => HTTP/1.1 500 Internal Server Error | content-type: text/plain;charset=UTF-8 | | Internal Server Error
+[F-02b] GET /api/ret/circular => HTTP/1.1 500 Internal Server Error | content-type: text/plain;charset=UTF-8 | | Internal Server Error
+[F-03a] GET /api/ret/date => HTTP/1.1 200 OK | content-type: application/json | | "1970-01-01T00:00:00.000Z"
+[F-03b] GET /api/ret/map => HTTP/1.1 200 OK | content-type: application/json | | {}
+[F-04a] GET /api/ret/zero => HTTP/1.1 200 OK | content-type: application/json | | 0
+[F-04b] GET /api/ret/false => HTTP/1.1 200 OK | content-type: application/json | | false
+[F-05] GET /api/ret/empty => HTTP/1.1 200 OK | content-type: text/html; charset=utf-8 | | 
+[F-06a] GET /api/ret/stream => HTTP/1.1 200 OK | content-type: application/json | | {}
+[F-06b] GET /api/ret/buffer => HTTP/1.1 200 OK | content-type: application/json | | {}
+[F-06c] GET /api/ret/blob => HTTP/1.1 200 OK | content-type: application/json | | {}
+[F-ret-null] GET /api/ret/null => HTTP/1.1 204 No Content |  | | 
+[N-07] GET /api/ret/error => HTTP/1.1 500 Internal Server Error | content-type: text/plain;charset=UTF-8 | | Internal Server Error
+[C-01] GET /api/sync-throw => HTTP/1.1 500 Internal Server Error | content-type: text/plain;charset=UTF-8 | | Internal Server Error
+[C-02a] GET /api/ret/string-throw => HTTP/1.1 500 Internal Server Error |  | |          <!DOCTYPE html>         <html lang="en">           <head>             <meta charset="UTF-8" />             <title>Error</title>             <script type="module">               const error = {"message":"SECRET-string","stack":"","frame":""}               try {                 const { ErrorO
+[C-02b] GET /api/ret/null-throw => HTTP/1.1 500 Internal Server Error |  | |          <!DOCTYPE html>         <html lang="en">           <head>             <meta charset="UTF-8" />             <title>Error</title>             <script type="module">               const error = {"message":"null","stack":"","frame":""}               try {                 const { ErrorOverlay } 
+[F-07] HEAD /api/only-get => HTTP/1.1 200 OK | content-type: application/json | | 
+[F-07b] GET /api/only-get => HTTP/1.1 200 OK | content-type: application/json | | {"hits":2,"body":"xxxxxxxxxx"}
+[F-09] PUT /api/only-get => HTTP/1.1 404 Not Found | content-type: text/plain; charset=UTF-8 | | Not Found
+[F-10] OPTIONS /api/only-get => HTTP/1.1 404 Not Found | content-type: text/plain; charset=UTF-8 | | Not Found
+[F-12] GET /api/lower => HTTP/1.1 200 OK | content-type: application/json | | {"dflt":true}
+[F-15] POST /api/v/1 => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Invalid JSON body"}
+[F-16] POST /api/v/1 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"ada","profile":{"name":"x"}},"query":{},"again":"reread-failed:SyntaxError: No number after minus sign in JSON at position 1 (line 1 column 2)"}
+[F-16b] POST /api/v/1 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"ada","n":"1"},"query":{},"again":"reread-failed:SyntaxError: Unexpected token 'a', \"name=ada&n=1\" is not valid JSON"}
+[F-17] POST /api/v/abc => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Validation failed","issues":[{"slot":"params","issues":[{"message":"Invalid format: Expected /^\\d+$/ but received \"abc\"","path":"id"}]}]}
+[F-18] POST /api/v/abc?a=1 => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Validation failed","issues":[{"slot":"params","issues":[{"message":"Invalid format: Expected /^\\d+$/ but received \"abc\"","path":"id"}]},{"slot":"body","issues":[{"message":"Invalid length: Expected >=1 but received 0","path":"name"}]}]}
+[S-36] POST /api/v/1?a=1&a=2 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"a"},"query":{"a":["1","2"]},"again":{"name":"a"}}
+[V-06] POST /api/v/1 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"a"},"query":{},"again":{"name":"a"}}
+[C-08] PUT /api/v/1 => HTTP/1.1 500 Internal Server Error | content-type: text/plain;charset=UTF-8 | | Internal Server Error
+[F-19] PATCH /api/v/1 => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Validation failed","issues":[{"slot":"body","issues":[{"message":"async-fail"}]}]}
+[F-20] GET /api/v/1 => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Invalid JSON body"}
+[S-22] POST /api/v/1 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"a"},"query":{},"again":"reread-failed:SyntaxError: Unexpected token '_', \"__proto__[\"... is not valid JSON"}
+[S-24] POST /api/v/1 => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Invalid form body"}
+[S-25] POST /api/v/1 => HTTP/1.1 400 Bad Request | content-type: application/json | | {"error":"Invalid form body"}
+[S-26a] POST /api/v/1 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"a","profile":{"name":"x"}},"query":{},"again":"reread-failed:SyntaxError: Unexpected token 'a', \"name=a&prof\"... is not valid JSON"}
+[S-26b] POST /api/v/1 => HTTP/1.1 200 OK | content-type: application/json | | {"body":{"name":"a","profile":"s"},"query":{},"again":"reread-failed:SyntaxError: Unexpected token 'a', \"name=a&prof\"... is not valid JSON"}
+[C-03] GET /api/mw => HTTP/1.1 200 OK | content-type: application/json | | {"runs":2}
+[C-03b] GET /api/mw => HTTP/1.1 200 OK | content-type: application/json | | {"runs":4}
+[C-04] POST /api/mw => HTTP/1.1 200 OK |  | | 
+[C-05] PUT /api/mw => HTTP/1.1 200 OK |  | | 
+[S-37] PATCH /api/mw => HTTP/1.1 200 OK | content-type: application/json | | {"seven":true}
+[F-22] GET /api/basic => HTTP/1.1 200 OK | content-type: application/json | | {"in":"empty-user"}
+[F-22b] GET /api/basic => HTTP/1.1 401 Unauthorized | content-type: text/plain;charset=UTF-8 | www-authenticate: Basic realm="Restricted", charset="UTF-8" | Authentication required
+[C-06] PUT /api/basic => HTTP/1.1 500 Internal Server Error | content-type: text/plain;charset=UTF-8 | | Internal Server Error
+[F-26] GET /api/account/nothing-here => HTTP/1.1 404 Not Found | content-type: text/plain; charset=UTF-8 | | Not Found
+[N-17a] GET /api/account => HTTP/1.1 401 Unauthorized | content-type: text/plain; charset=UTF-8 | | dir-guard
+[N-17b] POST /api/account => HTTP/1.1 200 OK | content-type: application/json | | {"sibling":true}
+[N-17c] GET /api/account/ => HTTP/1.1 404 Not Found | content-type: text/plain; charset=UTF-8 | | Not Found
+[S-14] GET /api/only-get/ => HTTP/1.1 404 Not Found | content-type: text/plain; charset=UTF-8 | | Not Found
+[S-15] GET /API/only-get => HTTP/1.1 404  | content-type: text/html; charset=utf-8 | | <!doctype html> <html lang="en">   <head>     <meta charset="utf-8" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <title>404: Not Found</title>     <style> :root {   color-scheme: light dark;   --background: light-dark(#fff, #16171d);   --foreground: light-dark(#1

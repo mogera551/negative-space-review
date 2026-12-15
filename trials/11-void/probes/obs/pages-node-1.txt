@@ -1,0 +1,32 @@
+[F-35] POST /named => HTTP/1.1 404 Not Found |  | Unknown action
+[F-36] POST /named?foo => HTTP/1.1 404 Not Found |  | Unknown action: foo
+[S-19] POST /named?constructor => HTTP/1.1 404 Not Found |  | Unknown action: constructor
+[S-19b] POST /named?__proto__ => HTTP/1.1 404 Not Found |  | Unknown action: __proto__
+[S-18] POST /named?update&delete => HTTP/1.1 200 OK |  | <!doctype html> <html> <head><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/named-BL_s6xQb.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> <body>   <script id="__VOID_PAGE_DATA
+[S-20] POST /named?tab=x&update => HTTP/1.1 404 Not Found |  | Unknown action: tab
+[S-21] POST /named?update=1 => HTTP/1.1 200 OK |  | <!doctype html> <html> <head><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/named-BL_s6xQb.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> <body>   <script id="__VOID_PAGE_DATA
+[F-38] PUT /named?update => HTTP/1.1 200 OK |  | <!doctype html> <html> <head><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/named-BL_s6xQb.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> <body>   <script id="__VOID_PAGE_DATA
+[F-32] POST /named?json => HTTP/1.1 201 Created |  | {"custom":true}
+[F-33] POST /named?value => HTTP/1.1 200 OK |  | <!doctype html> <html> <head><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/named-BL_s6xQb.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> <body>   <script id="__VOID_PAGE_DATA
+[N-08] POST /named?boom => HTTP/1.1 500 Internal Server Error |  | Internal Server Error
+[V-08a] POST /named?http5 => HTTP/1.1 503 Service Unavailable |  | SECRET-503-message
+[F-37] POST /noaction => HTTP/1.1 404 Not Found |  | Not Found
+[N-02a] DELETE /named?delete => HTTP/1.1 403 Forbidden |  | Cross-origin page actions are not allowed.
+[N-03] POST /named?update => HTTP/1.1 403 Forbidden |  | Cross-origin page actions are not allowed.
+[N-04] POST /named?update => HTTP/1.1 403 Forbidden |  | Cross-origin page actions are not allowed.
+[N-05] POST /named?update => HTTP/1.1 403 Forbidden |  | Cross-origin page actions are not allowed.
+[N-06] POST /named?update => HTTP/1.1 403 Forbidden |  | Cross-origin page actions are not allowed.
+[N-noorigin] POST /named?update => HTTP/1.1 200 OK |  | <!doctype html> <html> <head><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/named-BL_s6xQb.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> <body>   <script id="__VOID_PAGE_DATA
+[V-01] POST /named?update&tab=1 => HTTP/1.1 200 OK |  | <!doctype html> <html> <head><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/named-BL_s6xQb.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> <body>   <script id="__VOID_PAGE_DATA
+[F-60] POST /single?lfail=1 => HTTP/1.1 500 Internal Server Error |  | Internal Server Error
+[STATE] GET /api/state => HTTP/1.1 200 OK |  | {"runs":["update:POST:?update&delete","update:POST:?update=1","update:PUT:?update","update:POST:?update","update:POST:?update&tab=1"]}
+[ER-500] GET /lerr => HTTP/1.1 500 Internal Server Error |  | <!doctype html> <html> <head><title>Internal Server Error</title><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/_error-COlzunQM.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> 
+[V-08b] GET /lerr?m=h500 => HTTP/1.1 500 Internal Server Error |  | <!doctype html> <html> <head><title>Internal Server Error</title><link rel="modulepreload" href="/assets/layout-Dii_hUqj.js"> <link rel="modulepreload" href="/assets/_error-COlzunQM.js"> <link rel="modulepreload" href="/assets/jsx-runtime-DPei8LGF.js"></head> 
+[F-51a] GET /lerr?m=h200 => HTTP/1.1 200 OK |  | two-hundred
+[F-51b] GET /lerr?m=h302 => HTTP/1.1 302 Found |  | redir
+[F-52] GET /lerr?m=res => HTTP/1.1 418 I'm a Teapot |  | custom-res-body
+[F-53] GET /lerr?m=404 => HTTP/1.1 404 Not Found |  | <!doctype html> <html lang="en">   <head>     <meta charset="utf-8" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <title>404: Not Found</title>     <style> :root {   color-scheme: light dark;   --background: light-dark(#fff,
+[F-58] HEAD /lerr?m=h500 => HTTP/1.1 500 Internal Server Error |  | 
+[N-09] GET /?mwthrow=1 => HTTP/1.1 500 Internal Server Error |  | <!doctype html> <html lang="en">   <head>     <meta charset="utf-8" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <title>500: Internal Server Error</title>     <style> :root {   color-scheme: light dark;   --background: ligh
+[F-31] GET /api/only-get?mwnf=1 => HTTP/1.1 404 Not Found |  | Not Found
+[F-31b] GET /?mwnf=1 => HTTP/1.1 404 Not Found |  | <!doctype html> <html lang="en">   <head>     <meta charset="utf-8" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <title>404: Not Found</title>     <style> :root {   color-scheme: light dark;   --background: light-dark(#fff,

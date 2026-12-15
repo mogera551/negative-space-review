@@ -1,0 +1,12 @@
+[S-01] exit=0 |  | 
+[S-02] exit=0 |  | 
+[S-03] exit=0 |  | 
+[S-04] exit=1 |   Error: Route '[a]-[b]': '[a]-[b]' is not a valid path segment. A segment can combine fixed text with one [param], such as ~[username] or [id].json. A catch-all [...param] must be the whole segment. | 
+[S-05] exit=1 |   Error: Route 'a[...slug]': 'a[...slug]' is not a valid path segment. A segment can combine fixed text with one [param], such as ~[username] or [id].json. A catch-all [...param] must be the whole segment. | 
+[S-06] exit=0 |  | 
+[S-07] exit=0 |  | 
+[S-08] exit=0 |  | 
+[S-09] exit=0 |  | 
+[S-12] exit=0 |  | 
+[S-17] exit=1 |   Error: routes: multiple directory middleware files: routes/api/_middleware.js, routes/api/_middleware.ts. Keep one _middleware file per directory. | 
+[S-16] exit=0 |  | 

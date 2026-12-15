@@ -1,0 +1,22 @@
+{
+ "sequential": [
+  "fulfilled:{\"ok\":true}",
+  "fulfilled:{\"ok\":true}"
+ ],
+ "log1": [
+  "a-start",
+  "a-end",
+  "b-start",
+  "b-end"
+ ],
+ "overlap": [
+  "rejected:AbortError",
+  "fulfilled:{\"ok\":true}"
+ ],
+ "log2": [
+  "a-start",
+  "b-start",
+  "b-end",
+  "a-end"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "W09": {
+  "messages": 3
+ },
+ "W10": {
+  "errors": 1
+ },
+ "C15": {
+  "got": [
+   {
+    "ok": 1
+   }
+  ]
+ },
+ "C13": {
+  "calls": [
+   "h1",
+   "h2"
+  ]
+ },
+ "C14": {
+  "calls": [
+   "h1",
+   "h2"
+  ]
+ },
+ "W11": {
+  "afterClose": 0
+ },
+ "conn": {
+  "closes": 6,
+  "unauth": 2,
+  "text": 2,
+  "throwh": 4
+ },
+ "W14": [
+  "rejected:AbortError Navigation aborted",
+  "fulfilled:{\"ok\":true}"
+ ],
+ "W14log": [
+  "a-start",
+  "b-start",
+  "b-end"
+ ],
+ "W15": {
+  "pendingMid": "true",
+  "log": [
+   "start",
+   "a-end",
+   "end"
+  ]
+ },
+ "pageErrors": [
+  "Unexpected token 'o', \"not json {\" is not valid JSON",
+  "h1-throws"
+ ]
+}

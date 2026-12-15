@@ -1,0 +1,10 @@
+import { defineHandler, defineMiddleware } from 'void';
+let runs = 0;
+const twice = defineMiddleware(async (c, next) => { await next(); await next(); });
+const none = defineMiddleware(async () => {});
+const obj = defineMiddleware(async () => ({ short: true }) as any);
+const count = (n: number) => defineMiddleware(async (c, next) => { c.header('x-mw-' + n, '1'); await next(); });
+export const GET = defineHandler(twice, (c) => ({ runs: ++runs }));
+export const POST = defineHandler(none, () => ({ reached: true }));
+export const PUT = defineHandler(obj, () => ({ reached: true }));
+export const PATCH = defineHandler(count(1), count(2), count(3), count(4), count(5), count(6), count(7), (() => ({ seven: true })) as any) as any;
