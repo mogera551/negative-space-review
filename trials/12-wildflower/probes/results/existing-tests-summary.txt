@@ -1,0 +1,12 @@
+ FAIL  |chromium| tests/jquery-coexistence.test.js > jQuery '3.7.1' coexistence
+ FAIL  |chromium| tests/jquery-coexistence.test.js > jQuery '4.0.0' coexistence
+ FAIL  |chromium| tests/wildquery-real-libs.test.js > WildQuery Real Third-Party Library Integration
+ Test Files  2 failed | 664 passed | 4 skipped (670)
+     29|         s.src = cdn
+     31|         s.onerror = (e) => reject(new Error(`Failed to load ${cdn}`))
+2:28:48 AM [vite] (client) [console.error] Failed to load third-party libraries from CDN: {"isTrusted":true}
+2:30:40 AM [vite] (client) [console.warn] Skipping DOMPurify test - CDN not available
+Error: Failed to load https://code.jquery.com/jquery-3.7.1.min.js
+Error: Failed to load https://code.jquery.com/jquery-4.0.0.min.js
+Failed to load third-party libraries from CDN: Event {
+Skipping DOMPurify test - CDN not available

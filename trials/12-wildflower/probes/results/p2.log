@@ -1,0 +1,134 @@
+{"id":"POOL-0","build":"full.dev","value":{"addViaGetPool":"a","cfgItems":"","len":0},"logs":["[warning] [WF-215] A component or store is being re-registered under a name that already exists with a DIFFERENT definition; the new definition is ignored and the original is kept. Unregister the existing one first (wildflower.unregister(name)) or use a distinct name: component \"pc\"","[warning]   ↳ Suggestion: Call wildflower.unregister('pc') before re-registering, or use a distinct name","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-215"],"diag":["WF-215 A component or store is being re-registered under a name that already exists with a DIFFERENT definition; the new definition is ignored and the original is kept. Unregister the existing one first (wildflower.unregister(name)) or use a distinct name"]}
+{"id":"POOL-0","build":"full.min","value":{"addViaGetPool":"a","cfgItems":"","len":0},"logs":["[warning] [WF]  Component \"pc\" is already registered. Skipping duplicate registration."],"diag":[]}
+{"id":"F-35","build":"full.dev","value":["clear2"],"logs":[],"diag":[]}
+{"id":"F-35","build":"full.min","value":["clear2"],"logs":[],"diag":[]}
+{"id":"F-36","build":"full.dev","value":{"byUid":true,"byId":false},"logs":["[warning] [WF-417] A pool's data-key attribute and the key in its pools block disagree; data-key is used: pool 'ps' in component 'pc': data-key=\"uid\" on the container, key: 'id' in the pools block","[warning]   ↳ Suggestion: Entities are keyed on 'uid'. Keep one of the two, or make them the same.","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-417"],"diag":["WF-417 A pool's data-key attribute and the key in its pools block disagree; data-key is used"]}
+{"id":"F-36","build":"full.min","value":{"byUid":true,"byId":false},"logs":[],"diag":[]}
+{"id":"F-37","build":"full.dev","value":{"n":"given","m":"M","text":"given"},"logs":[],"diag":[]}
+{"id":"F-37","build":"full.min","value":{"n":"given","m":"M","text":"given"},"logs":[],"diag":[]}
+{"id":"F-38","build":"full.dev","value":{"cnt":"1","raw":"1"},"logs":[],"diag":[]}
+{"id":"F-38","build":"full.min","value":{"cnt":"1","raw":"1"},"logs":[],"diag":[]}
+{"id":"F-40","build":"full.dev","value":{"at0":2,"text":"b,a"},"logs":[],"diag":[]}
+{"id":"F-40","build":"full.min","value":{"at0":2,"text":"b,a"},"logs":[],"diag":[]}
+{"id":"F-41","build":"full.dev","value":{"immediate":"a","later":"b"},"logs":[],"diag":[]}
+{"id":"F-41","build":"full.min","value":{"immediate":"a","later":"b"},"logs":[],"diag":[]}
+{"id":"F-42","build":"full.dev","value":{"same":true,"textBeforeDirty":"x","after":"x"},"logs":[],"diag":[]}
+{"id":"F-42","build":"full.min","value":{"same":true,"textBeforeDirty":"x","after":"x"},"logs":[],"diag":[]}
+{"id":"F-43","build":"full.dev","value":{"text":"a","length":1,"size":1,"get2":false},"logs":[],"diag":[]}
+{"id":"F-43","build":"full.min","value":{"text":"a","length":1,"size":1,"get2":false},"logs":[],"diag":[]}
+{"id":"F-44","build":"full.dev","value":{"add":1,"update":0,"swap":0,"markDirty":0,"remove":1},"logs":[],"diag":[]}
+{"id":"F-44","build":"full.min","value":{"add":1,"update":0,"swap":0,"markDirty":0,"remove":1},"logs":[],"diag":[]}
+{"id":"N-13","build":"full.dev","value":{"t0":"0","after":"0","version":1},"logs":[],"diag":[]}
+{"id":"N-13","build":"full.min","value":{"t0":"0","after":"0","version":1},"logs":[],"diag":[]}
+{"id":"N-14","build":"full.dev","value":{"v1":1,"v2":2,"v3":3},"logs":[],"diag":[]}
+{"id":"N-14","build":"full.min","value":{"v1":1,"v2":2,"v3":3},"logs":[],"diag":[]}
+{"id":"S-46","build":"full.dev","value":{"r":"ok","len":1,"text":"a","n":"a"},"logs":["[warning] [WF-415] Pool entity key missing or duplicate: Pool \"ps\": duplicate key \"1\", ignoring","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-415"],"diag":["WF-415 Pool entity key missing or duplicate"]}
+{"id":"S-46","build":"full.min","value":{"r":"ok","len":1,"text":"a","n":"a"},"logs":[],"diag":[]}
+{"id":"S-47","build":"full.dev","value":"ok","logs":[],"diag":[]}
+{"id":"S-47","build":"full.min","value":"ok","logs":[],"diag":[]}
+{"id":"S-48","build":"full.dev","value":{"r":"ok","len":0},"logs":[],"diag":[]}
+{"id":"S-48","build":"full.min","value":{"r":"ok","len":0},"logs":[],"diag":[]}
+{"id":"S-49","build":"full.dev","value":false,"logs":[],"diag":[]}
+{"id":"S-49","build":"full.min","value":false,"logs":[],"diag":[]}
+{"id":"S-50","build":"full.dev","value":[null,null],"logs":[],"diag":[]}
+{"id":"S-50","build":"full.min","value":[null,null],"logs":[],"diag":[]}
+{"id":"S-51","build":"full.dev","value":{"r":"ok","len":0,"text":""},"logs":["[warning] [WF-415] Pool entity key missing or duplicate: Pool \"ps\": entity missing key property \"id\"","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-415","[warning] [WF-415] Pool entity key missing or duplicate: Pool \"ps\": entity missing key property \"id\"","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-415"],"diag":["WF-415 Pool entity key missing or duplicate","WF-415 Pool entity key missing or duplicate"]}
+{"id":"S-51","build":"full.min","value":{"r":"ok","len":0,"text":""},"logs":[],"diag":[]}
+{"id":"C-24","build":"full.dev","value":{"r":"ok","len":3,"text":"a,b,c"},"logs":["[error] [WildflowerJS] Error in pool onAdd: Error: ADD\n    at Proxy.onAdd (eval at evaluate (:311:30), <anonymous>:9:165)\n    at Ko._onAdd (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:38486)\n    at Ko._addBulk (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:439767)\n    at Ko.add (http://1"],"diag":[]}
+{"id":"C-24","build":"full.min","value":{"r":"ok","len":3,"text":"a,b,c"},"logs":["[error] [WildflowerJS] Error in pool onAdd: Error: ADD\n    at Proxy.onAdd (eval at evaluate (:311:30), <anonymous>:9:165)\n    at Pi.Ka (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:24878)\n    at Pi.hd (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:294251)\n    at Pi.add (http://127.0.0.1:3"],"diag":[]}
+{"id":"C-25","build":"full.dev","value":{"r":"ok","len":1,"text":"c"},"logs":[],"diag":[]}
+{"id":"C-25","build":"full.min","value":{"r":"ok","len":1,"text":"c"},"logs":[],"diag":[]}
+{"id":"C-26","build":"full.dev","value":{"r":"throw:OC","len":1,"text":"a"},"logs":[],"diag":[]}
+{"id":"C-26","build":"full.min","value":{"r":"throw:OC","len":1,"text":"a"},"logs":[],"diag":[]}
+{"id":"C-40","build":"full.dev","value":{"r":"throw:EC","text":""},"logs":[],"diag":[]}
+{"id":"C-40","build":"full.min","value":{"r":"throw:EC","text":""},"logs":[],"diag":[]}
+{"id":"V-06","build":"full.dev","value":{"tags2":1,"ov2":9},"logs":[],"diag":[]}
+{"id":"V-06","build":"full.min","value":{"tags2":1,"ov2":9},"logs":[],"diag":[]}
+{"id":"N-24b","build":"full.dev","value":{"sameObject":true},"logs":[],"diag":[]}
+{"id":"N-24b","build":"full.min","value":{"sameObject":true},"logs":[],"diag":[]}
+{"id":"F-73","build":"full.dev","value":{"r":10,"readyDuring":false,"final":1},"logs":[],"diag":[]}
+{"id":"F-73","build":"full.min","value":{"r":10,"readyDuring":false,"final":1},"logs":[],"diag":[]}
+{"id":"F-74","build":"full.dev","value":{"r":"undefined","text":""},"logs":["[error] [WildflowerJS] Error in store 'store-s' computed 'bad': Error: SC\n    at Proxy.bad (eval at evaluate (:311:30), <anonymous>:9:178)\n    at Object.r (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:93207)\n    at Jt.fn (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:74705)\n    at http://"],"diag":[]}
+{"id":"F-74","build":"full.min","value":{"r":"undefined","text":""},"logs":["[error] [WildflowerJS] Error in store 'store-s' computed 'bad': Error: SC\n    at Proxy.bad (eval at evaluate (:311:30), <anonymous>:9:178)\n    at Object.l (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:51966)\n    at ve.fn (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:36670)\n    at http://"],"diag":[]}
+{"id":"F-75","build":"full.dev","value":{"true":"returned:undefined","false":"returned:undefined","undefined":"returned:undefined"},"logs":["[error] [WildflowerJS] Error in store-sfalse.boom: Error: B\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:9:232)\n    at Proxy.r (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:131268)\n    at eval (eval at evaluate (:311:30), <anonymous>:9:340)\n    at eval (eval at evaluate (:311:30)"],"diag":[]}
+{"id":"F-75","build":"full.min","value":{"true":"returned:undefined","false":"returned:undefined","undefined":"returned:undefined"},"logs":["[error] [WildflowerJS] Error in store-sfalse.boom: Error: B\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:9:232)\n    at Proxy.r (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:80566)\n    at eval (eval at evaluate (:311:30), <anonymous>:9:340)\n    at eval (eval at evaluate (:311:30),"],"diag":[]}
+{"id":"C-08","build":"full.dev","value":"undefined","logs":[],"diag":[]}
+{"id":"C-08","build":"full.min","value":"undefined","logs":[],"diag":[]}
+{"id":"C-09","build":"full.dev","value":"throw:B","logs":["[error] Error in boom: Error: B\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:9:147)\n    at Proxy.r (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:131268)\n    at eval (eval at evaluate (:311:30), <anonymous>:9:192)\n    at eval (eval at evaluate (:311:30), <anonymous>:10:13)\n    at "],"diag":[]}
+{"id":"C-09","build":"full.min","value":"throw:B","logs":[],"diag":[]}
+{"id":"C-10","build":"full.dev","value":{"first500":5,"total":5},"logs":["[error] [WildflowerJS] Error in store-s.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:461870)","[error] [WildflowerJS] Error in store-s.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:461870)","[error] [WildflowerJS] Error in store-s.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:461870)","[error] [WildflowerJS] Error in store-s.tick: Error: store-s.tick() threw on 5 consecutive frames, so it was stopped; everything else keeps running\n    at WildflowerJS._tickThrew (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:462435)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:34385/wf/"],"diag":[]}
+{"id":"C-10","build":"full.min","value":{"first500":5,"total":5},"logs":["[error] [WildflowerJS] Error in store-s.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS.Td (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:308079)","[error] [WildflowerJS] Error in store-s.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS.Td (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:308079)","[error] [WildflowerJS] Error in store-s.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS.Td (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:308079)","[error] [WildflowerJS] Error in store-s.tick: Error: store-s.tick() threw on 5 consecutive frames, so it was stopped; everything else keeps running\n    at WildflowerJS.Ld (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:308486)\n    at WildflowerJS.Td (http://127.0.0.1:34385/wf/wildflower.full.min"],"diag":[]}
+{"id":"F-76","build":"full.dev","value":{"noAutoSave":"SAVED","autoSave":"SAVED","raw":"{\"v\":\"SAVED\"}"},"logs":[],"diag":[]}
+{"id":"F-76","build":"full.min","value":{"noAutoSave":"SAVED","autoSave":"SAVED","raw":"{\"v\":\"SAVED\"}"},"logs":[],"diag":[]}
+{"id":"F-77","build":"full.dev","value":{"a":1,"dbl":2,"poolLen":0},"logs":[],"diag":[]}
+{"id":"F-77","build":"full.min","value":{"a":1,"dbl":2,"poolLen":0},"logs":[],"diag":[]}
+{"id":"F-78","build":"full.dev","value":{"before":"{\"a\":5}","after":"{\"a\":1}"},"logs":[],"diag":[]}
+{"id":"F-78","build":"full.min","value":{"before":"{\"a\":5}","after":"{\"a\":1}"},"logs":[],"diag":[]}
+{"id":"F-79","build":"full.dev","value":{"v":"first","ret":"object"},"logs":[],"diag":[]}
+{"id":"F-79","build":"full.min","value":{"v":"first","ret":"object"},"logs":[],"diag":[]}
+{"id":"F-80","build":"full.dev","value":{"a":{"comps":0,"store":false,"text":"SX"},"text":"SX"},"logs":[],"diag":[]}
+{"id":"F-80","build":"full.min","value":{"a":{"comps":0,"store":false,"text":"SX"},"text":"SX"},"logs":[],"diag":[]}
+{"id":"F-81","build":"full.dev","value":["bd1","d1"],"logs":["[warning] [WF-108] A directive or plugin registration was overwritten: Plugin \"pl\" is being overwritten","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-108"],"diag":["WF-108 A directive or plugin registration was overwritten"]}
+{"id":"F-81","build":"full.min","value":["bd1","d1"],"logs":[],"diag":[]}
+{"id":"F-82","build":"full.dev","value":{"r1":"ok","r2":"ok","list":[{"name":"b","version":"0.0.0"},{"name":"a","version":"0.0.0"}]},"logs":["[warning] [WF-107] A declared provider was never provided: Missing provider \"a\"","[warning]   ↳ Suggestion: Register it with wildflower.provide('a', value) before components that use it initialize.","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-107"],"diag":["WF-107 A declared provider was never provided"]}
+{"id":"F-82","build":"full.min","value":{"r1":"ok","r2":"ok","list":[{"name":"b","version":"0.0.0"},{"name":"a","version":"0.0.0"}]},"logs":[],"diag":[]}
+{"id":"C-11","build":"full.dev","value":{"r":"ok","has":false},"logs":["[error] [WF] Plugin installation failed: Error: INST\n    at Object.install (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS._installPlugin (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:499507)\n    at WildflowerJS.plugin (http://127.0.0.1:34385/wf/wildflower.full.dev.js:9:499"],"diag":[]}
+{"id":"C-11","build":"full.min","value":{"r":"ok","has":false},"logs":["[error] [WF] Plugin installation failed: Error: INST\n    at Object.install (eval at evaluate (:311:30), <anonymous>:9:161)\n    at WildflowerJS.vp (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:335283)\n    at WildflowerJS.plugin (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:335162)\n    at "],"diag":[]}
+{"id":"S-64","build":"full.dev","value":{"r":"ok","list":[{"name":"x","version":"0.0.0"},{"name":"y","version":"0.0.0"}]},"logs":["[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-107","[warning] [WF-109] A named plugin declares no state, computed, methods, or top-level functions: Plugin \"y\" declares no state, computed, methods, or top-level functions","[warning]   ↳ Suggestion: wildflower.$y will be undefined. Add a state/computed/methods block, or declare functions at the top level of the plugin definition.","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-109"],"diag":["WF-109 A named plugin declares no state, computed, methods, or top-level functions","WF-107 A declared provider was never provided","WF-109 A named plugin declares no state, computed, methods, or top-level functions"]}
+{"id":"S-64","build":"full.min","value":{"r":"ok","list":[{"name":"x","version":"0.0.0"},{"name":"y","version":"0.0.0"}]},"logs":[],"diag":[]}
+{"id":"S-65","build":"full.dev","value":{"r":"ok","a":true,"b":true},"logs":[],"diag":[]}
+{"id":"S-65","build":"full.min","value":{"r":"ok","a":true,"b":true},"logs":[],"diag":[]}
+{"id":"C-39","build":"full.dev","value":{"n":1,"v":2},"logs":["[warning] [WF-908] Store path written from inside its own change notification: Re-entrant store update detected for s:v; the nested notification was dropped (the write itself landed)","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-908"],"diag":["WF-908 Store path written from inside its own change notification"]}
+{"id":"C-39","build":"full.min","value":{"n":1,"v":2},"logs":[],"diag":[]}
+{"id":"W-05","build":"full.dev","value":{"r":"resolved","ready":true},"logs":["[error] [WF-903] Error in store init hook: s","[warning]   ↳ Suggestion: Check the init() function in your store definition","[warning]   ↳ Caused by: SI","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-903"],"diag":["WF-903 Error in store init hook"]}
+{"id":"W-05","build":"full.min","value":{"r":"resolved","ready":true},"logs":["[error] [WF-903] https://www.wildflowerjs.com/docs/error-codes?code=WF-903","[error] Error: SI\n    at Proxy.init (eval at evaluate (:311:30), <anonymous>:9:153)\n    at Je.createStoreComponent (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:52513)\n    at Je.store (http://127.0.0.1:34385/wf/wildflower.full.min.js:9:55776)\n    at WildflowerJS.store (http://127.0.0.1:34385/w"],"diag":[]}
+{"id":"W-06","build":"full.dev","value":{"r":"pending","ready":false},"logs":[],"diag":[]}
+{"id":"W-06","build":"full.min","value":{"r":"pending","ready":false},"logs":[],"diag":[]}
+{"id":"W-29","build":"full.dev","value":60,"logs":[],"diag":[]}
+{"id":"W-29","build":"full.min","value":60,"logs":[],"diag":[]}
+{"id":"S-58","build":"full.dev","value":"init","logs":[],"diag":[]}
+{"id":"S-58","build":"full.min","value":"init","logs":[],"diag":[]}
+{"id":"V-03","build":"full.dev","value":{"raw":"{\"v\":\"S2\",\"w\":1}"},"logs":[],"diag":[]}
+{"id":"V-03","build":"full.min","value":{"raw":"{\"v\":\"S2\",\"w\":1}"},"logs":[],"diag":[]}
+{"id":"V-07","build":"full.dev","value":"{\"list\":[1]}","logs":[],"diag":[]}
+{"id":"V-07","build":"full.min","value":"{\"list\":[1]}","logs":[],"diag":[]}
+{"id":"V-05","build":"full.dev","value":{"r":"ok","b":1,"same":true},"logs":["[warning] [WildflowerJS] Prop \"o\" has a non-primitive default value. Use a factory function: default: () => {\"list\":[]} to avoid shared reference bugs between component instances."],"diag":[]}
+{"id":"V-05","build":"full.min","value":{"r":"ok","b":1,"same":true},"logs":[],"diag":[]}
+{"id":"V-08","build":"full.dev","value":["watch5"],"logs":[],"diag":[]}
+{"id":"V-08","build":"full.min","value":["watch5"],"logs":[],"diag":[]}
+{"id":"V-09","build":"full.dev","value":{"d":true,"m":1,"f":"undefined"},"logs":[],"diag":[]}
+{"id":"V-09","build":"full.min","value":{"d":true,"m":1,"f":"undefined"},"logs":[],"diag":[]}
+{"id":"F-114","build":"full.dev","value":["init","destroy"],"logs":["[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)","[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106"],"diag":["WF-106 destroy() called with the component element still in the document"]}
+{"id":"F-114","build":"full.min","value":["init","destroy"],"logs":[],"diag":[]}
+{"id":"F-115","build":"full.dev","value":1,"logs":[],"diag":[]}
+{"id":"F-115","build":"full.min","value":1,"logs":[],"diag":[]}
+{"id":"F-116","build":"full.dev","value":2,"logs":[],"diag":[]}
+{"id":"F-116","build":"full.min","value":2,"logs":[],"diag":[]}
+{"id":"S-52","build":"full.dev","value":{"r":"ok","text":"DIRECTIVE"},"logs":[],"diag":[]}
+{"id":"S-52","build":"full.min","value":{"r":"ok","text":"DIRECTIVE"},"logs":[],"diag":[]}
+{"id":"S-53","build":"full.dev","value":[],"logs":[],"diag":[]}
+{"id":"S-53","build":"full.min","value":[],"logs":[],"diag":[]}
+{"id":"S-54","build":"full.dev","value":{"r":"throw at register:Failed to execute 'querySelectorAll' on 'Document': '!!bad[' is not a valid selector.","r2":"ok"},"logs":[],"diag":[]}
+{"id":"S-54","build":"full.min","value":{"r":"throw at register:Failed to execute 'querySelectorAll' on 'Document': '!!bad[' is not a valid selector.","r2":"ok"},"logs":[],"diag":[]}
+{"id":"S-55","build":"full.dev","value":{"r":"ok","at50":1,"at450":1},"logs":[],"diag":[]}
+{"id":"S-55","build":"full.min","value":{"r":"ok","at50":1,"at450":1},"logs":[],"diag":[]}
+{"id":"S-62","build":"full.dev","value":{"upper":true,"lower":true},"logs":[],"diag":[]}
+{"id":"S-62","build":"full.min","value":{"upper":true,"lower":true},"logs":[],"diag":[]}
+{"id":"F-120","build":"full.dev","value":{"used":0,"text":"103"},"logs":[],"diag":[]}
+{"id":"F-120","build":"full.min","value":{"used":0,"text":"103"},"logs":[],"diag":[]}
+{"id":"F-121","build":"full.dev","value":{"before":"<b>x</b><i>y</i>","after":"<b>x</b><i>y</i>"},"logs":["[warning] [WF] data-bind-html is rendering unsanitized HTML. To prevent XSS, configure a sanitizer: wildflower.setHtmlSanitizer(html => DOMPurify.sanitize(html))"],"diag":[]}
+{"id":"F-121","build":"full.min","value":{"before":"<b>x</b><i>y</i>","after":"<b>x</b><i>y</i>"},"logs":["[warning] [WF] data-bind-html is rendering unsanitized HTML. To prevent XSS, configure a sanitizer: wildflower.setHtmlSanitizer(html => DOMPurify.sanitize(html))"],"diag":[]}
+{"id":"F-122","build":"full.dev","value":"S","logs":[],"diag":[]}
+{"id":"F-122","build":"full.min","value":"S","logs":[],"diag":[]}
+{"id":"F-123","build":"full.dev","value":{"beforeGC":0,"afterGC":0},"logs":[],"diag":[]}
+{"id":"F-123","build":"full.min","value":{"beforeGC":0,"afterGC":0},"logs":[],"diag":[]}
+{"id":"F-127","build":"full.dev","value":0,"logs":[],"diag":[]}
+{"id":"F-127","build":"full.min","value":0,"logs":[],"diag":[]}
+{"id":"F-128","build":"full.dev","value":{"waited":0,"rows":0},"logs":[],"diag":[]}
+{"id":"F-128","build":"full.min","value":{"waited":0,"rows":0},"logs":[],"diag":[]}
+{"id":"F-130","build":"full.dev","value":{"len":200,"first":"WF-T5","last":"WF-T204"},"logs":["[warning] [WF-T203] m","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-T203","[warning] [WF-T204] m","[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-T204"],"diag":["WF-T202 m","WF-T203 m","WF-T204 m"]}
+{"id":"F-130","build":"full.min","value":"no diagnostics (production)","logs":[],"diag":[]}
+{"id":"V-02","build":"full.dev","value":"STORAGE","logs":[],"diag":[]}
+{"id":"V-02","build":"full.min","value":"STORAGE","logs":[],"diag":[]}
+{"id":"N-23","build":"full.dev","value":{"html":"<div><div data-component=\"c\" data-ssr=\"\" data-component-id=\"c-1\"><div data-bind-html=\"h\">client</div></div></div>","ran":1},"logs":[],"diag":[]}
+{"id":"N-23","build":"full.min","value":{"html":"<div><div data-component=\"c\" data-ssr=\"\" data-component-id=\"c-1\"><div data-bind-html=\"h\">client</div></div></div>","ran":1},"logs":[],"diag":[]}

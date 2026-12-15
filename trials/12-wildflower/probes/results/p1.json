@@ -1,0 +1,2507 @@
+[
+ {
+  "id": "F-01",
+  "build": "full.dev",
+  "value": {
+   "before": "",
+   "after": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-01",
+  "build": "full.min",
+  "value": {
+   "before": "",
+   "after": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-02",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "errs": [
+    "window:Uncaught Error: Error in action handler 'boom': Error in c.boom: X1"
+   ]
+  },
+  "logs": [
+   "[pageerror] Error in action handler 'boom': Error in c.boom: X1"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-02",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "errs": [
+    "window:Uncaught Error: Error in action handler 'boom': Error in c.boom: X1"
+   ]
+  },
+  "logs": [
+   "[pageerror] Error in action handler 'boom': Error in c.boom: X1"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-03",
+  "build": "full.dev",
+  "value": {
+   "got": [
+    "X2"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-03",
+  "build": "full.min",
+  "value": {
+   "got": [
+    "X2"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-04",
+  "build": "full.dev",
+  "value": [
+   "",
+   "X"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-04",
+  "build": "full.min",
+  "value": [
+   "",
+   "X"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-05",
+  "build": "full.dev",
+  "value": "B",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-05",
+  "build": "full.min",
+  "value": "B",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-06",
+  "build": "full.dev",
+  "value": {
+   "text": ""
+  },
+  "logs": [
+   "[pageerror] [WildflowerJS] Component \"ch\": Prop \"n\" failed custom validation"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-06",
+  "build": "full.min",
+  "value": {
+   "props": {
+    "n": -5
+   },
+   "text": "-5"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-07",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "typ": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-07",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "typ": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-08",
+  "build": "full.dev",
+  "value": {
+   "text": "6",
+   "newFunctionCalls": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-08",
+  "build": "full.min",
+  "value": {
+   "text": "6",
+   "newFunctionCalls": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-09",
+  "build": "full.dev",
+  "value": {
+   "html": "<img src=\"x\" onerror=\"window.__x=1\"><b>b</b>",
+   "ran": true
+  },
+  "logs": [
+   "[warning] [WF] data-bind-html is rendering unsanitized HTML. To prevent XSS, configure a sanitizer: wildflower.setHtmlSanitizer(html => DOMPurify.sanitize(html))"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-09",
+  "build": "full.min",
+  "value": {
+   "html": "<img src=\"x\" onerror=\"window.__x=1\"><b>b</b>",
+   "ran": true
+  },
+  "logs": [
+   "[warning] [WF] data-bind-html is rendering unsanitized HTML. To prevent XSS, configure a sanitizer: wildflower.setHtmlSanitizer(html => DOMPurify.sanitize(html))"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-15",
+  "build": "full.dev",
+  "value": [
+   "o.p.q"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-15",
+  "build": "full.min",
+  "value": [
+   "o.p.q"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-16",
+  "build": "full.dev",
+  "value": [
+   "beforeInit",
+   "watch",
+   "init"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-16",
+  "build": "full.min",
+  "value": [
+   "beforeInit",
+   "watch",
+   "init"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-17",
+  "build": "full.dev",
+  "value": [
+   1
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-17",
+  "build": "full.min",
+  "value": [
+   1
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-18",
+  "build": "full.dev",
+  "value": "changed",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-18",
+  "build": "full.min",
+  "value": "changed",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-19",
+  "build": "full.dev",
+  "value": "orig",
+  "logs": [
+   "[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)",
+   "[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106"
+  ],
+  "diag": [
+   "WF-106 destroy() called with the component element still in the document"
+  ]
+ },
+ {
+  "id": "F-19",
+  "build": "full.min",
+  "value": "orig",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-20",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "text": "str",
+   "val": "str"
+  },
+  "logs": [
+   "[warning] [WF] Type mismatch in component \"c\": Property \"n\" expects number but received string. Value: \"str\""
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-20",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "text": "str",
+   "val": "str"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-22",
+  "build": "full.dev",
+  "err": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'need')",
+  "logs": [
+   "[pageerror] [WildflowerJS] Component \"ch\": Missing required prop: \"need\""
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-22",
+  "build": "full.min",
+  "value": {
+   "exists": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-23",
+  "build": "full.dev",
+  "value": {
+   "inited": true,
+   "t1": "",
+   "t2": "L"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-23",
+  "build": "full.min",
+  "value": {
+   "inited": true,
+   "t1": "",
+   "t2": "L"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-24",
+  "build": "full.dev",
+  "value": {
+   "whileFalse": 0,
+   "afterTrue": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-24",
+  "build": "full.min",
+  "value": {
+   "whileFalse": 0,
+   "afterTrue": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-25",
+  "build": "full.dev",
+  "err": "page.evaluate: SyntaxError: \"undefined\" is not valid JSON",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-25",
+  "build": "full.min",
+  "err": "page.evaluate: SyntaxError: \"undefined\" is not valid JSON",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-26",
+  "build": "full.dev",
+  "err": "page.evaluate: SyntaxError: \"undefined\" is not valid JSON",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-26",
+  "build": "full.min",
+  "err": "page.evaluate: SyntaxError: \"undefined\" is not valid JSON",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-27",
+  "build": "full.dev",
+  "value": null,
+  "logs": [
+   "[warning] [WF-520] A component's tag and its root: block set the same attribute, style property or directive; the tag's value is used: Component 'inner': the attribute \"title\" is set both on its tag and in its root: block; the tag's value is used",
+   "[warning]   ↳ Suggestion: Set it in one place: on the tag for the markup around the component to control it, or in root: for the component itself",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-520"
+  ],
+  "diag": [
+   "WF-520 A component's tag and its root: block set the same attribute, style property or directive; the tag's value is used"
+  ]
+ },
+ {
+  "id": "F-27",
+  "build": "full.min",
+  "value": null,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-28",
+  "build": "full.dev",
+  "value": {
+   "display": "none",
+   "hidden": false,
+   "vis": "none"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-28",
+  "build": "full.min",
+  "value": {
+   "display": "none",
+   "hidden": false,
+   "vis": "none"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-29",
+  "build": "full.dev",
+  "value": "act",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-29",
+  "build": "full.min",
+  "value": "act",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-30",
+  "build": "full.dev",
+  "value": {
+   "got": [],
+   "text": "Error in c.onError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'Fs'\n    --- property '_wf' closes the circle"
+  },
+  "logs": [
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at NodeList.forEach (<anonymous>)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495700)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at Wildflow",
+   "[error] [WildflowerJS] Error in c.onError: TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'Fs'\n    --- property '_wf' closes the circle\n    at JSON.stringify (<anonymous>)\n   ",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at NodeList.forEach (<anonymous>)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495700)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at Wildflow",
+   "[error] [WildflowerJS] Error in c.onError: TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'Fs'\n    --- property '_wf' closes the circle\n    at JSON.stringify (<anonymous>)\n   ",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at NodeList.forEach (<anonymous>)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495700)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at Wildflow",
+   "[error] [WildflowerJS] Error in c.onError: TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'Fs'\n    --- property '_wf' closes the circle\n    at JSON.stringify (<anonymous>)\n   ",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at NodeList.forEach (<anonymous>)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495700)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at Wildflow",
+   "[error] [WildflowerJS] Error in c.onError: TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'Fs'\n    --- property '_wf' closes the circle\n    at JSON.stringify (<anonymous>)\n   ",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at NodeList.forEach (<anonymous>)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495700)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at Wildflow",
+   "[error] [WildflowerJS] Error in c.onError: TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'Fs'\n    --- property '_wf' closes the circle\n    at JSON.stringify (<anonymous>)\n   "
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-30",
+  "build": "full.min",
+  "value": {
+   "got": [],
+   "text": ""
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.onError: TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'WildflowerJS'\n    |     property '_contextRecords' -> object with constructor 'zn'\n    --- property 'M' closes the circle\n    at JSON.stringify (<anonymous>)\n    a",
+   "[error] [WildflowerJS] Error in c.onError: RangeError: Maximum call stack size exceeded"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-31",
+  "build": "full.dev",
+  "value": {
+   "html1": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"a\">A</span><button data-action=\"boom\">b</button></div>",
+   "text": "Bb"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-31",
+  "build": "full.min",
+  "value": {
+   "html1": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"a\">A</span><button data-action=\"boom\">b</button></div>",
+   "text": "Bb"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-32",
+  "build": "full.dev",
+  "value": 250,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-32",
+  "build": "full.min",
+  "value": 250,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-33",
+  "build": "full.dev",
+  "value": [],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-33",
+  "build": "full.min",
+  "value": [],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-41",
+  "build": "full.dev",
+  "value": {
+   "immediate": "",
+   "later": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-41",
+  "build": "full.min",
+  "value": {
+   "immediate": "",
+   "later": ""
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-43",
+  "build": "full.dev",
+  "value": {
+   "text": "",
+   "length": 0,
+   "size": 0,
+   "get2": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-43",
+  "build": "full.min",
+  "value": {
+   "text": "",
+   "length": 0,
+   "size": 0,
+   "get2": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-45",
+  "build": "full.dev",
+  "err": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'n')",
+  "logs": [
+   "[pageerror] [WildflowerJS] Component \"ch\": Prop \"n\" failed custom validation"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-45",
+  "build": "full.min",
+  "value": {
+   "n": -5
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-46",
+  "build": "full.dev",
+  "value": 1,
+  "logs": [
+   "[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)",
+   "[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106"
+  ],
+  "diag": [
+   "WF-106 destroy() called with the component element still in the document"
+  ]
+ },
+ {
+  "id": "F-46",
+  "build": "full.min",
+  "value": 1,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-47",
+  "build": "full.dev",
+  "value": 0,
+  "logs": [
+   "[warning] [WF] data-bind-html is rendering unsanitized HTML. To prevent XSS, configure a sanitizer: wildflower.setHtmlSanitizer(html => DOMPurify.sanitize(html))"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-47",
+  "build": "full.min",
+  "value": 0,
+  "logs": [
+   "[warning] [WF] data-bind-html is rendering unsanitized HTML. To prevent XSS, configure a sanitizer: wildflower.setHtmlSanitizer(html => DOMPurify.sanitize(html))"
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-48",
+  "build": "full.dev",
+  "value": "",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-48",
+  "build": "full.min",
+  "value": "",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-49",
+  "build": "full.dev",
+  "value": {
+   "r": "throw:[WildflowerJS] Cannot modify prop \"p\" directly. Props are read-only. Use events to request parent updates."
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"p\"",
+   "[warning] [WF-508] A data-prop-*/data-props value names a prop the component never declared, so it is ignored: prop 'p' passed to component 'ch' matches no declared prop (declared: )",
+   "[warning]   ↳ Suggestion: Only declared props are read. Fix the attribute name or add 'p' to the component's props block.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-508"
+  ],
+  "diag": [
+   "WF-508 A data-prop-*/data-props value names a prop the component never declared, so it is ignored"
+  ]
+ },
+ {
+  "id": "F-49",
+  "build": "full.min",
+  "value": {
+   "r": "nothrow"
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"p\""
+  ],
+  "diag": []
+ },
+ {
+  "id": "F-50",
+  "build": "full.dev",
+  "value": {
+   "before": [
+    "s1"
+   ],
+   "init": [
+    "s1"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-50",
+  "build": "full.min",
+  "value": {
+   "before": [
+    "s1"
+   ],
+   "init": [
+    "s1"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-51",
+  "build": "full.dev",
+  "value": [
+   "id",
+   "state",
+   "stateManager",
+   "computed",
+   "update",
+   "subscribe",
+   "isReady",
+   "waitForReady",
+   "external",
+   "framework"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-51",
+  "build": "full.min",
+  "value": [
+   "id",
+   "state",
+   "stateManager",
+   "computed",
+   "update",
+   "subscribe",
+   "isReady",
+   "waitForReady",
+   "external",
+   "framework"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-52",
+  "build": "full.dev",
+  "value": "COMP",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-52",
+  "build": "full.min",
+  "value": "COMP",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-53",
+  "build": "full.dev",
+  "value": true,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-53",
+  "build": "full.min",
+  "value": true,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-54",
+  "build": "full.dev",
+  "value": true,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-54",
+  "build": "full.min",
+  "value": true,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-55",
+  "build": "full.dev",
+  "value": {
+   "during": true,
+   "after": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-55",
+  "build": "full.min",
+  "value": {
+   "during": true,
+   "after": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-56",
+  "build": "full.dev",
+  "value": {
+   "without": 0,
+   "withRebind": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-56",
+  "build": "full.min",
+  "value": {
+   "without": 0,
+   "withRebind": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-57",
+  "build": "full.dev",
+  "value": {
+   "h1": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"v\"></span></div>",
+   "h2": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"v\"></span></div>"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-57",
+  "build": "full.min",
+  "value": {
+   "h1": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"v\"></span></div>",
+   "h2": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"v\"></span></div>"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-58",
+  "build": "full.dev",
+  "value": {
+   "formValid": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-58",
+  "build": "full.min",
+  "value": {
+   "formValid": "undefined"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-119",
+  "build": "full.dev",
+  "value": [
+   "comp"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-119",
+  "build": "full.min",
+  "value": [
+   "comp"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-124",
+  "build": "full.dev",
+  "value": "Z",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-124",
+  "build": "full.min",
+  "value": "Z",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-125",
+  "build": "full.dev",
+  "value": {
+   "inits": 1,
+   "count": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-125",
+  "build": "full.min",
+  "value": {
+   "inits": 1,
+   "count": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-126",
+  "build": "full.dev",
+  "value": {
+   "inits": 1,
+   "count": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-126",
+  "build": "full.min",
+  "value": {
+   "inits": 1,
+   "count": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-129",
+  "build": "full.dev",
+  "value": {
+   "existing": "2",
+   "comps": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-129",
+  "build": "full.min",
+  "value": {
+   "existing": "2",
+   "comps": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-131",
+  "build": "full.dev",
+  "value": {
+   "afterDestroy": 0,
+   "afterScan": 1
+  },
+  "logs": [
+   "[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)",
+   "[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106"
+  ],
+  "diag": [
+   "WF-106 destroy() called with the component element still in the document"
+  ]
+ },
+ {
+  "id": "F-131",
+  "build": "full.min",
+  "value": {
+   "afterDestroy": 0,
+   "afterScan": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-132",
+  "build": "full.dev",
+  "value": "second",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-132",
+  "build": "full.min",
+  "value": "second",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-133",
+  "build": "full.dev",
+  "value": {
+   "text": "b",
+   "diag": 2
+  },
+  "logs": [
+   "[warning] [WF-509] Binding validation: data-bind=\"nope.deep.x\" references undefined state property \"nope\" in component \"c\" Available properties: ",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-509",
+   "[warning] [WF-509] Binding validation: data-action references undefined method \"missing\" in component \"c\" Available methods: update, subscribe, isReady, waitForReady, external, getPool, find, findAll, closest, rebindActions, getStore, store, emit, saveToStorage, loadFromStorage, getItemFromEvent, $e",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-509"
+  ],
+  "diag": [
+   "WF-509 Binding validation",
+   "WF-509 Binding validation"
+  ]
+ },
+ {
+  "id": "F-133",
+  "build": "full.min",
+  "value": {
+   "text": "b",
+   "diag": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-134",
+  "build": "nano.dev",
+  "value": {
+   "html": "<div data-component=\"c\" data-component-id=\"c-1\"><ul data-list=\"items\"><template><li data-bind=\"n\"></li></template></ul></div>",
+   "lists": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "F-134",
+  "build": "nano.min",
+  "value": {
+   "html": "<div data-component=\"c\" data-component-id=\"c-1\"><ul data-list=\"items\"><template><li data-bind=\"n\"></li></template></ul></div>",
+   "lists": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-01",
+  "build": "full.dev",
+  "value": {
+   "ran": 6,
+   "stores": [
+    "never"
+   ]
+  },
+  "logs": [
+   "[error] [WF-909] A subscribed or watched store never registered: Component 'c' subscribes to store 'never' which does not exist",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-909"
+  ],
+  "diag": [
+   "WF-909 A subscribed or watched store never registered"
+  ]
+ },
+ {
+  "id": "W-01",
+  "build": "full.min",
+  "value": {
+   "ran": 6,
+   "stores": [
+    "never"
+   ]
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-02",
+  "build": "full.dev",
+  "value": {
+   "hasLate": true
+  },
+  "logs": [
+   "[error] [WF-909] A subscribed or watched store never registered: Component 'c' subscribes to store 'late' which does not exist",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-909"
+  ],
+  "diag": [
+   "WF-909 A subscribed or watched store never registered"
+  ]
+ },
+ {
+  "id": "W-02",
+  "build": "full.min",
+  "value": {
+   "hasLate": true
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-03",
+  "build": "full.dev",
+  "value": {
+   "r": "resolved",
+   "ready": true
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.init: Error: INIT\n    at Proxy.init (eval at evaluate (:311:30), <anonymous>:5:233)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at WildflowerJS._callInitHook (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:163408)\n    at Wildfl"
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-03",
+  "build": "full.min",
+  "value": {
+   "r": "resolved",
+   "ready": true
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.init: Error: INIT\n    at Proxy.init (eval at evaluate (:311:30), <anonymous>:5:233)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at WildflowerJS.mo (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:103451)\n    at WildflowerJS.bo ("
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-04",
+  "build": "full.dev",
+  "value": "resolved",
+  "logs": [
+   "[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)",
+   "[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106"
+  ],
+  "diag": [
+   "WF-106 destroy() called with the component element still in the document"
+  ]
+ },
+ {
+  "id": "W-04",
+  "build": "full.min",
+  "value": "resolved",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-07",
+  "build": "full.dev",
+  "value": "pending",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-07",
+  "build": "full.min",
+  "value": "pending",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-08",
+  "build": "full.dev",
+  "value": {
+   "r": "resolved",
+   "a": 467
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in watcher for a: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:20560)\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:496477)"
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-08",
+  "build": "full.min",
+  "value": {
+   "r": "resolved",
+   "a": 473
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in watcher for a: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:13162)\n    at WildflowerJS.yp (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:332982)\n    at Wildflow"
+  ],
+  "diag": []
+ },
+ {
+  "id": "W-27",
+  "build": "full.dev",
+  "value": 1,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-27",
+  "build": "full.min",
+  "value": 1,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-28",
+  "build": "full.dev",
+  "value": {
+   "textAfter500ms": "2",
+   "stateA": "2"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "W-28",
+  "build": "full.min",
+  "value": {
+   "textAfter500ms": "2",
+   "stateA": "2"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-01",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "text": "first"
+  },
+  "logs": [
+   "[warning] [WF]  Component \"c\" is already registered. Skipping duplicate registration."
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-01",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "text": "first"
+  },
+  "logs": [
+   "[warning] [WF]  Component \"c\" is already registered. Skipping duplicate registration."
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-02",
+  "build": "full.dev",
+  "value": {
+   "res": {
+    "MyComp": "ok",
+    "my comp": "ok",
+    "my-comp": "ok"
+   },
+   "text": "MyCompmy comp"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-02",
+  "build": "full.min",
+  "value": {
+   "res": {
+    "MyComp": "ok",
+    "my comp": "ok",
+    "my-comp": "ok"
+   },
+   "text": "MyCompmy comp"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-03",
+  "build": "full.dev",
+  "value": "orig",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-03",
+  "build": "full.min",
+  "value": "orig",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-04",
+  "build": "full.dev",
+  "value": 2,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-04",
+  "build": "full.min",
+  "value": 2,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-05",
+  "build": "full.dev",
+  "value": {
+   "r": {
+    "name": "MYNAME",
+    "id": "MYID",
+    "update": "function",
+    "emit": "function"
+   },
+   "a": "MYNAME",
+   "b": "MYID"
+  },
+  "logs": [
+   "[warning] [WF] \"c\": state property \"update\" collides with a framework property. Use this.state.update to access it explicitly.",
+   "[warning] [WF] \"c\": state property \"emit\" collides with a framework property. Use this.state.emit to access it explicitly."
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-05",
+  "build": "full.min",
+  "value": {
+   "r": {
+    "name": "MYNAME",
+    "id": "MYID",
+    "update": "function",
+    "emit": "function"
+   },
+   "a": "MYNAME",
+   "b": "MYID"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-06",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "text": "X"
+  },
+  "logs": [
+   "[warning] [WF-236] An underscore key in state is not reachable as this._name (underscore names are raw instance fields): Component 'c': state.__proto__ is declared in state, but this.__proto__ reads a raw instance field (only this.state.__proto__ reaches the state value), so this.__proto__ starts un",
+   "[warning]   ↳ Suggestion: Drop the underscore to make it ordinary state, or set this.__proto__ in init() for a non-reactive field.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-236"
+  ],
+  "diag": [
+   "WF-236 An underscore key in state is not reachable as this._name (underscore names are raw instance fields)"
+  ]
+ },
+ {
+  "id": "S-06",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "text": "X"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-07",
+  "build": "full.dev",
+  "value": {
+   "text": "b",
+   "val": "b"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-07",
+  "build": "full.min",
+  "value": {
+   "text": "b",
+   "val": "b"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-08",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "o": "{\"x\":{\"y\":1}}"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-08",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "o": "{\"x\":{\"y\":1}}"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-09",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "made": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-09",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "made": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-10",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "g": "undefined",
+   "made": 1
+  },
+  "logs": [
+   "[warning] [WF-107] A declared provider was never provided: Missing provider \"ghostsvc\"",
+   "[warning]   ↳ Suggestion: Register it with wildflower.provide('ghostsvc', value) before components that use it initialize.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-107"
+  ],
+  "diag": [
+   "WF-107 A declared provider was never provided"
+  ]
+ },
+ {
+  "id": "S-10",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "g": "undefined",
+   "made": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-11",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "opt": "warn"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.boom: Error: X\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:5:292)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at a (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:323116)\n    at WildflowerJS._invokeActionHandler "
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-11",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "opt": "warn"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.boom: Error: X\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:5:292)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at l (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:203369)\n    at WildflowerJS.af (http://127.0.0.1:"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-12",
+  "build": "full.dev",
+  "value": {
+   "-1": 5,
+   "NaN": 1
+  },
+  "logs": [
+   "[error] [WF-909] A subscribed or watched store never registered: Component 'ca' subscribes to store 'never' which does not exist",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-909",
+   "[error] [WF-909] A subscribed or watched store never registered: Component 'cb' subscribes to store 'never' which does not exist",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-909"
+  ],
+  "diag": [
+   "WF-909 A subscribed or watched store never registered",
+   "WF-909 A subscribed or watched store never registered"
+  ]
+ },
+ {
+  "id": "S-12",
+  "build": "full.min",
+  "value": {
+   "-1": 4,
+   "NaN": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-13",
+  "build": "full.dev",
+  "value": 5,
+  "logs": [
+   "[error] [WF-909] A subscribed or watched store never registered: Component 'c' subscribes to store 'never' which does not exist",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-909"
+  ],
+  "diag": [
+   "WF-909 A subscribed or watched store never registered"
+  ]
+ },
+ {
+  "id": "S-13",
+  "build": "full.min",
+  "value": 4,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-57",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "text": "A"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-57",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "text": "A"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-56",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "keys": []
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-56",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "keys": []
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-59",
+  "build": "full.dev",
+  "value": null,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-59",
+  "build": "full.min",
+  "value": null,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-60",
+  "build": "full.dev",
+  "value": "Root element not found: #nope",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-60",
+  "build": "full.min",
+  "value": "Root element not found: #nope",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-61",
+  "build": "full.dev",
+  "value": null,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-61",
+  "build": "full.min",
+  "value": null,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-63",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "v": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-63",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "v": 2
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-66",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "text": ""
+  },
+  "logs": [
+   "[error] [WF-202] Circular dependency detected: x → y → x",
+   "[warning]   ↳ Suggestion: Refactor computed properties to break the circular chain",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-202"
+  ],
+  "diag": [
+   "WF-202 Circular dependency detected"
+  ]
+ },
+ {
+  "id": "S-66",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "text": ""
+  },
+  "logs": [
+   "[error] [WF-202] https://www.wildflowerjs.com/docs/error-codes?code=WF-202"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-67",
+  "build": "full.dev",
+  "value": {
+   "a": 471,
+   "text": "471Error in watcher for a: Maximum call stack size exceeded"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in watcher for a: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:20560)\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:496477)"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-67",
+  "build": "full.min",
+  "value": {
+   "a": 473,
+   "text": "473"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in watcher for a: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:13162)\n    at WildflowerJS.yp (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:332982)\n    at Wildflow"
+  ],
+  "diag": []
+ },
+ {
+  "id": "S-68",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "made": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-68",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "made": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "S-69",
+  "build": "full.dev",
+  "value": {
+   "n": "undefined",
+   "t": "undefined"
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"n\"",
+   "[warning] [WF-508] A data-prop-*/data-props value names a prop the component never declared, so it is ignored: prop 'n' passed to component 'ch' matches no declared prop (declared: )",
+   "[warning]   ↳ Suggestion: Only declared props are read. Fix the attribute name or add 'n' to the component's props block.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-508"
+  ],
+  "diag": [
+   "WF-508 A data-prop-*/data-props value names a prop the component never declared, so it is ignored"
+  ]
+ },
+ {
+  "id": "S-69",
+  "build": "full.min",
+  "value": {
+   "n": "undefined",
+   "t": "undefined"
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"n\""
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-01",
+  "build": "full.dev",
+  "value": [
+   "M"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-01",
+  "build": "full.min",
+  "value": [
+   "M"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-02",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "text": "b2Error in c.onError: ONERR"
+  },
+  "logs": [
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181709)\n    at WildflowerJS._propagateErrorToBoundary (http:/",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:496477)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:496477)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495021)\n    at Proxy.n (http://127.0.",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:20560)\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:496477)\n    at Wildf",
+   "[error] Error in onError handler: RangeError: Maximum call stack size exceeded\n    at Reflect.set (<anonymous>)\n    at Object.set (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:20560)\n    at WildflowerJS._showErrorFallback (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:496477)\n    at Wildf",
+   "[error] [WildflowerJS] Error in c.onError: Error: ONERR\n    at Proxy.onError (eval at evaluate (:311:30), <anonymous>:5:332)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at WildflowerJS._propagateErrorToBoundary (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:49"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-02",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "text": "b2"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.onError: Error: ONERR\n    at Proxy.onError (eval at evaluate (:311:30), <anonymous>:5:332)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at WildflowerJS.mp (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:332585)\n    at Wildflower"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-03",
+  "build": "full.dev",
+  "value": {
+   "text": "AError in c.init: I",
+   "ready": true,
+   "html": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"a\">A</span><div class=\"wf-component-error\" style=\"color: red; padding: 10px; margin: 10px 0px; "
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.init: Error: I\n    at Proxy.init (eval at evaluate (:311:30), <anonymous>:5:275)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at WildflowerJS._callInitHook (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:163408)\n    at Wildflowe"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-03",
+  "build": "full.min",
+  "value": {
+   "text": "A",
+   "ready": true,
+   "html": "<div data-component=\"c\" data-component-id=\"c-1\"><span data-bind=\"a\">A</span></div>"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.init: Error: I\n    at Proxy.init (eval at evaluate (:311:30), <anonymous>:5:275)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at WildflowerJS.mo (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:103451)\n    at WildflowerJS.bo (htt"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-04",
+  "build": "full.dev",
+  "value": {
+   "got": [
+    "AI"
+   ],
+   "text": "A"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-04",
+  "build": "full.min",
+  "value": {
+   "got": [
+    "AI"
+   ],
+   "text": "A"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-05",
+  "build": "full.dev",
+  "value": {
+   "v": "",
+   "w": "A",
+   "html": "<div data-component=\"c\" data-component-id=\"c-1\"><span id=\"v\" data-bind=\"bad\"></span><span id=\"w\" data-bind=\"a\">A</span><div class=\"wf-component-error\" style=\"color: red; padding: 10px; margin: 10px 0p"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in computed property 'bad': Error: CE\n    at Proxy.bad (eval at evaluate (:311:30), <anonymous>:5:313)\n    at s.<computed> (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:160948)\n    at Jt.fn (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:74705)\n    at http://12"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-05",
+  "build": "full.min",
+  "value": {
+   "v": "",
+   "w": "A",
+   "html": "<div data-component=\"c\" data-component-id=\"c-1\"><span id=\"v\" data-bind=\"bad\"></span><span id=\"w\" data-bind=\"a\">A</span></div>"
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in computed property 'bad': Error: CE\n    at Proxy.bad (eval at evaluate (:311:30), <anonymous>:5:313)\n    at i.<computed> (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:101831)\n    at ve.fn (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:36670)\n    at http://12"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-06",
+  "build": "full.dev",
+  "value": {
+   "text": "2Error in watcher for a: W1",
+   "seen": [
+    "star"
+   ]
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in watcher for a: Error: W1\n    at Proxy.a (eval at evaluate (:311:30), <anonymous>:5:278)\n    at WildflowerJS._executeWatchers (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:134256)\n    at WildflowerJS._handleEntityStateChange (http://127.0.0.1:38913/wf/wildflower."
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-06",
+  "build": "full.min",
+  "value": {
+   "text": "2",
+   "seen": [
+    "star"
+   ]
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in watcher for a: Error: W1\n    at Proxy.a (eval at evaluate (:311:30), <anonymous>:5:278)\n    at WildflowerJS.Dn (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:82563)\n    at WildflowerJS.jt (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:79907)\n    at We.__oc ("
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-07",
+  "build": "full.dev",
+  "value": 5,
+  "logs": [
+   "[error] [WildflowerJS] Error in c.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:5:232)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:461870)",
+   "[error] [WildflowerJS] Error in c.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:5:232)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:461870)",
+   "[error] [WildflowerJS] Error in c.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:5:232)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:461870)",
+   "[error] [WildflowerJS] Error in c.tick: Error: c.tick() threw on 5 consecutive frames, so it was stopped; everything else keeps running\n    at WildflowerJS._tickThrew (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:462435)\n    at WildflowerJS._poolLoopTick (http://127.0.0.1:38913/wf/wildflower.f"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-07",
+  "build": "full.min",
+  "value": 5,
+  "logs": [
+   "[error] [WildflowerJS] Error in c.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:5:232)\n    at WildflowerJS.Td (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:308079)",
+   "[error] [WildflowerJS] Error in c.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:5:232)\n    at WildflowerJS.Td (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:308079)",
+   "[error] [WildflowerJS] Error in c.tick: Error: T\n    at Proxy.tick (eval at evaluate (:311:30), <anonymous>:5:232)\n    at WildflowerJS.Td (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:308079)",
+   "[error] [WildflowerJS] Error in c.tick: Error: c.tick() threw on 5 consecutive frames, so it was stopped; everything else keeps running\n    at WildflowerJS.Ld (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:308486)\n    at WildflowerJS.Td (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:308116"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-23",
+  "build": "full.dev",
+  "err": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'n')",
+  "logs": [
+   "[pageerror] [WildflowerJS] Component \"ch\": Prop \"n\" validator threw an error: V"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-23",
+  "build": "full.min",
+  "value": {
+   "made": true,
+   "n": 5
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-27",
+  "build": "full.dev",
+  "value": [
+   "one",
+   "two",
+   "two"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-27",
+  "build": "full.min",
+  "value": [
+   "one",
+   "two",
+   "two"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-28",
+  "build": "full.dev",
+  "err": "page.evaluate: RangeError: Maximum call stack size exceeded",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-28",
+  "build": "full.min",
+  "err": "page.evaluate: RangeError: Maximum call stack size exceeded",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-29",
+  "build": "full.dev",
+  "value": "A",
+  "logs": [
+   "[error] [WF] Directive \"boomdir\" init error: Error: D\n    at Object.init (eval at evaluate (:311:30), <anonymous>:5:191)\n    at WildflowerJS._initDirective (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:507039)\n    at WildflowerJS._processCustomDirectives (http://127.0.0.1:38913/wf/wildflower.f"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-29",
+  "build": "full.min",
+  "value": "A",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-30",
+  "build": "full.dev",
+  "value": {
+   "text": "A",
+   "made": 1
+  },
+  "logs": [
+   "[error] [WF] Hook \"component:beforeInit\" error: Error: H\n    at eval (eval at evaluate (:311:30), <anonymous>:5:195)\n    at WildflowerJS._triggerHook (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:509889)\n    at WildflowerJS._initSequence (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:1649"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-30",
+  "build": "full.min",
+  "value": {
+   "text": "A",
+   "made": 1
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-31",
+  "build": "full.dev",
+  "value": {
+   "n": 1,
+   "thrown": null
+  },
+  "logs": [
+   "[pageerror] D1"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-31",
+  "build": "full.min",
+  "value": {
+   "n": 1,
+   "thrown": null
+  },
+  "logs": [
+   "[pageerror] D1"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-32",
+  "build": "full.dev",
+  "value": {
+   "thrown": "B",
+   "afterThrow": "1",
+   "later": "3"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-32",
+  "build": "full.min",
+  "value": {
+   "thrown": "B",
+   "afterThrow": "1",
+   "later": "3"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-33",
+  "build": "full.dev",
+  "value": [
+   "2",
+   "3",
+   "4"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-33",
+  "build": "full.min",
+  "value": [
+   "2",
+   "3",
+   "4"
+  ],
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-34",
+  "build": "full.dev",
+  "value": {
+   "r1": {
+    "html": "",
+    "ran": false
+   },
+   "r2": "42"
+  },
+  "logs": [
+   "[error] [Effect \"component:c\" (Scope: c)] Error: Error: S\n    at WildflowerJS.eval [as _htmlSanitizer] (eval at evaluate (:311:30), <anonymous>:5:183)\n    at WildflowerJS._sanitizeOrPassHTML (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:111195)\n    at WildflowerJS._executeHtmlBindForEffect (ht"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-34",
+  "build": "full.min",
+  "value": {
+   "r1": {
+    "html": "",
+    "ran": false
+   },
+   "r2": "42"
+  },
+  "logs": [
+   "[error] [Effect (Scope: c)] Error: Error: S\n    at WildflowerJS.eval [as __hs] (eval at evaluate (:311:30), <anonymous>:5:183)\n    at WildflowerJS.Ue (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:64575)\n    at WildflowerJS.Nc (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:172683)\n    at W"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-35",
+  "build": "full.dev",
+  "value": "2",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-35",
+  "build": "full.min",
+  "value": "2",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-36",
+  "build": "full.dev",
+  "value": true,
+  "logs": [
+   "[error] [WildflowerJS] Error in par.onSave: Error: P\n    at Proxy.onSave (eval at evaluate (:311:30), <anonymous>:5:189)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at Proxy.emit (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:175276)\n    at s.<computed> (http:"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-36",
+  "build": "full.min",
+  "value": true,
+  "logs": [
+   "[error] [WildflowerJS] Error in par.onSave: Error: P\n    at Proxy.onSave (eval at evaluate (:311:30), <anonymous>:5:189)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at Proxy.emit (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:112147)\n    at i.<computed> (http:"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-37",
+  "build": "full.dev",
+  "value": {
+   "thrown": null
+  },
+  "logs": [
+   "[error] Error in global error handler: Error: G\n    at eval (eval at evaluate (:311:30), <anonymous>:5:174)\n    at http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495122\n    at Array.forEach (<anonymous>)\n    at WildflowerJS._handleError (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:495106)"
+  ],
+  "diag": []
+ },
+ {
+  "id": "C-37",
+  "build": "full.min",
+  "value": {
+   "thrown": null
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-38",
+  "build": "full.dev",
+  "value": {},
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-38",
+  "build": "full.min",
+  "value": {},
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "C-41",
+  "build": "full.dev",
+  "value": {
+   "thrown": null,
+   "destroyed": true,
+   "exists": false
+  },
+  "logs": [
+   "[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)",
+   "[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106",
+   "[error] [WildflowerJS] Error in c.beforeDestroy: Error: BD\n    at Proxy.beforeDestroy (eval at evaluate (:311:30), <anonymous>:5:248)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at WildflowerJS._callBeforeDestroyHook (http://127.0.0.1:38913/wf/wildflower.full.dev.j"
+  ],
+  "diag": [
+   "WF-106 destroy() called with the component element still in the document"
+  ]
+ },
+ {
+  "id": "C-41",
+  "build": "full.min",
+  "value": {
+   "thrown": null,
+   "destroyed": true,
+   "exists": false
+  },
+  "logs": [
+   "[error] [WildflowerJS] Error in c.beforeDestroy: Error: BD\n    at Proxy.beforeDestroy (eval at evaluate (:311:30), <anonymous>:5:248)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at WildflowerJS.xo (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:106242)\n    at W"
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-01",
+  "build": "full.dev",
+  "value": {
+   "text": "6x!g",
+   "used": 0,
+   "go": {
+    "isTrusted": false,
+    "_wfHandled": true
+   }
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-01",
+  "build": "full.min",
+  "value": {
+   "text": "6x!g",
+   "used": 0,
+   "go": {
+    "isTrusted": false,
+    "__hb": true
+   }
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-01b",
+  "build": "full.dev",
+  "value": {
+   "cls": "big",
+   "title": "3",
+   "used": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-01b",
+  "build": "full.min",
+  "value": {
+   "cls": "big",
+   "title": "3",
+   "used": 0
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-06",
+  "build": "full.dev",
+  "value": "6big",
+  "logs": [
+   "[info] [WF] CSP-safe expression evaluation enabled"
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-06",
+  "build": "full.min",
+  "value": "6big",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-07",
+  "build": "full.dev",
+  "value": "see logs",
+  "logs": [
+   "[error] [WildflowerJS] Error in c.boom: Error: LOGME\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:5:292)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:181680)\n    at a (http://127.0.0.1:38913/wf/wildflower.full.dev.js:9:323116)\n    at WildflowerJS._invokeActionHand"
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-07",
+  "build": "full.min",
+  "value": "see logs",
+  "logs": [
+   "[error] [WildflowerJS] Error in c.boom: Error: LOGME\n    at Proxy.boom (eval at evaluate (:311:30), <anonymous>:5:292)\n    at Proxy.n (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:116482)\n    at l (http://127.0.0.1:38913/wf/wildflower.full.min.js:9:203369)\n    at WildflowerJS.af (http://127.0."
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-08",
+  "build": "core.dev",
+  "value": "undefined / undefined",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-08",
+  "build": "core.min",
+  "value": "undefined / undefined",
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-15",
+  "build": "full.dev",
+  "value": 0,
+  "logs": [
+   "[warning] [WF-106] destroy() called with the component element still in the document: destroyComponent('c-1'): the component's element is still in the document, so the next scan will auto-resurrect it (fresh instance, init() re-fired)",
+   "[warning]   ↳ Suggestion: For a real teardown remove the element as well: instance.element.remove(). If you wanted a reset, re-initialize state instead.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-106"
+  ],
+  "diag": [
+   "WF-106 destroy() called with the component element still in the document"
+  ]
+ },
+ {
+  "id": "N-15",
+  "build": "full.min",
+  "value": 0,
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-18",
+  "build": "full.dev",
+  "value": {
+   "parentX": 1,
+   "text": "1",
+   "e": "Cannot set properties of undefined (setting 'x')"
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"o\"",
+   "[warning] [WF-508] A data-prop-*/data-props value names a prop the component never declared, so it is ignored: prop 'o' passed to component 'kid' matches no declared prop (declared: )",
+   "[warning]   ↳ Suggestion: Only declared props are read. Fix the attribute name or add 'o' to the component's props block.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-508"
+  ],
+  "diag": [
+   "WF-508 A data-prop-*/data-props value names a prop the component never declared, so it is ignored"
+  ]
+ },
+ {
+  "id": "N-18",
+  "build": "full.min",
+  "value": {
+   "parentX": 1,
+   "text": "1",
+   "e": "Cannot set properties of undefined (setting 'x')"
+  },
+  "logs": [
+   "[warning] [WF]  Invalid prop definition for \"o\""
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-19",
+  "build": "full.dev",
+  "value": {
+   "plainModel": "",
+   "wfModel": "A",
+   "text": "A"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-19",
+  "build": "full.min",
+  "value": {
+   "plainModel": "",
+   "wfModel": "A",
+   "text": "A"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-21",
+  "build": "full.dev",
+  "value": {
+   "html": "<b>b</b>",
+   "ran": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-21",
+  "build": "full.min",
+  "value": {
+   "html": "<b>b</b>",
+   "ran": false
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-22",
+  "build": "full.dev",
+  "value": {
+   "href": null
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-22",
+  "build": "full.min",
+  "value": {
+   "href": null
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-24",
+  "build": "full.dev",
+  "value": {
+   "sameInPool": true,
+   "heldIsProxy": true,
+   "text": "b",
+   "entN": "b"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-24",
+  "build": "full.min",
+  "value": {
+   "sameInPool": true,
+   "heldIsProxy": true,
+   "text": "b",
+   "entN": "b"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-25",
+  "build": "full.dev",
+  "value": {
+   "v0": "init",
+   "afterInput": "typed",
+   "afterChange": "changed"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-25",
+  "build": "full.min",
+  "value": {
+   "v0": "init",
+   "afterInput": "typed",
+   "afterChange": "changed"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-31",
+  "build": "full.dev",
+  "value": {
+   "normal": "11|true||2|t1|1|false|Infinity",
+   "csp": "11|true||2|||false|Infinity"
+  },
+  "logs": [
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-CSP-SYNTAX",
+   "[error] [WF-CSP-SYNTAX] Cannot parse expression: \"`t${a}`\", position 0: Unexpected character at position 0",
+   "[warning]   ↳ Suggestion: CSP mode supports identifiers, member access, arithmetic, comparisons, logical operators, ternary, array and object literals, and external() calls. Arrow functions, template literals, destructuring, spread, async/await are not supported.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-CSP-SYNTAX",
+   "[error] [WF-CSP-SYNTAX] Cannot parse expression: \"a ?? 9\", position 6: Expected : in ternary expression",
+   "[warning]   ↳ Suggestion: CSP mode supports identifiers, member access, arithmetic, comparisons, logical operators, ternary, array and object literals, and external() calls. Arrow functions, template literals, destructuring, spread, async/await are not supported.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-CSP-SYNTAX",
+   "[error] [WF-CSP-SYNTAX] Cannot parse expression: \"a ?? 9\", position 6: Expected expression after ?",
+   "[warning]   ↳ Suggestion: CSP mode supports identifiers, member access, arithmetic, comparisons, logical operators, ternary, array and object literals, and external() calls. Arrow functions, template literals, destructuring, spread, async/await are not supported.",
+   "[warning]   ↳ Docs: https://www.wildflowerjs.com/docs/error-codes?code=WF-CSP-SYNTAX"
+  ],
+  "diag": [
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression",
+   "WF-CSP-SYNTAX Cannot parse expression"
+  ]
+ },
+ {
+  "id": "N-31",
+  "build": "full.min",
+  "value": {
+   "normal": "11|true||2|t1|1|false|Infinity",
+   "csp": "11|true||2|||false|Infinity"
+  },
+  "logs": [],
+  "diag": []
+ },
+ {
+  "id": "N-32",
+  "build": "full.dev",
+  "value": [
+   "components",
+   "stores"
+  ],
+  "logs": [
+   "[warning] [Wildflower] Application Inspector",
+   "[warning]   Components",
+   "[table] [Object]",
+   "[warning]   Stores",
+   "[warning]     app-store: {}",
+   "[warning]   Summary: 1 component (1 instance), 1 store"
+  ],
+  "diag": []
+ },
+ {
+  "id": "N-32",
+  "build": "full.min",
+  "value": [
+   "components",
+   "stores"
+  ],
+  "logs": [
+   "[warning] [Wildflower] Application Inspector",
+   "[warning]   Components",
+   "[table] [Object]",
+   "[warning]   Stores",
+   "[warning]     app-store: {}",
+   "[warning]   Summary: 1 component (1 instance), 1 store"
+  ],
+  "diag": []
+ }
+]
