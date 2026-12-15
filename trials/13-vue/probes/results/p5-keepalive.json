@@ -1,0 +1,618 @@
+[
+ {
+  "id": "F-74",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-75",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "a unmounted"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "a unmounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-76",
+  "dev": {
+   "r": {
+    "log": [
+     "a deactivated",
+     "b activated",
+     "b deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: p \n  at <P> \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <P> \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a deactivated",
+     "b activated",
+     "b deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-113",
+  "dev": {
+   "r": {
+    "log": [
+     "noname mounted",
+     "noname unmounted",
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "noname mounted"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive include=\"n,a\" > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "noname mounted",
+     "noname unmounted",
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "noname mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-114",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a unmounted",
+     "b mounted"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive include=\"a\" exclude=\"a\" > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include=\"a\" exclude=\"a\" > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a unmounted",
+     "b mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-115",
+  "dev": {
+   "r": {
+    "log": [
+     "a unmounted"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive include=\"a,b\" > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include=\"a,b\" > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a unmounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-116",
+  "dev": {
+   "r": {
+    "log": [
+     "b unmounted"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=2 > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=2 > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "b unmounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-117",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a unmounted",
+     "b mounted",
+     "b activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=1 > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=1 > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a unmounted",
+     "b mounted",
+     "b activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-118",
+  "dev": {
+   "r": {
+    "log": [
+     "a watch"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a watch"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-119",
+  "dev": {
+   "r": {
+    "rendersWhileDeactivated": 1
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "rendersWhileDeactivated": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-120",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A key=1 > \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A key=2 > \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-15",
+  "dev": {
+   "r": {
+    "log": [
+     "a deactivated",
+     "b mounted"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive include=\"a, b\" > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include=\"a, b\" > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include=\"a, b\" > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a deactivated",
+     "b mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-16",
+  "dev": {
+   "r": {
+    "mountsOfA": 1,
+    "activationsOfA": 4,
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b unmounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b unmounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b unmounted",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive include= {} > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include= {} > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include= {} > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive include= {} > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "mountsOfA": 1,
+    "activationsOfA": 4,
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b unmounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b unmounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b unmounted",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-17",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a unmounted",
+     "b mounted",
+     "b activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=\"1\" > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=\"1\" > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a unmounted",
+     "b mounted",
+     "b activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-18",
+  "dev": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b activated",
+     "b deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=0 > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=0 > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a mounted",
+     "a activated",
+     "a deactivated",
+     "b mounted",
+     "b activated",
+     "b deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-19",
+  "dev": {
+   "r": {
+    "-1": [
+     "a activated",
+     "a deactivated",
+     "b activated",
+     "b deactivated",
+     "c activated",
+     "c deactivated",
+     "a activated"
+    ],
+    "NaN": [
+     "a activated",
+     "a deactivated",
+     "b activated",
+     "b deactivated",
+     "c activated",
+     "c deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=-1 > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=-1 > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=NaN > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=NaN > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "-1": [
+     "a activated",
+     "a deactivated",
+     "b activated",
+     "b deactivated",
+     "c activated",
+     "c deactivated",
+     "a activated"
+    ],
+    "NaN": [
+     "a activated",
+     "a deactivated",
+     "b activated",
+     "b deactivated",
+     "c activated",
+     "c deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-46",
+  "dev": {
+   "r": {
+    "threw": null,
+    "html": "<i>other</i>",
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null,
+    "html": "<i>other</i>",
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-47",
+  "dev": {
+   "r": {
+    "html": "<b>a0</b><b>b0</b>",
+    "log": [
+     "a mounted",
+     "b mounted"
+    ],
+    "warns": [
+     "warn: [Vue warn]: KeepAlive should contain exactly one component child. \n  at <KeepAlive> \n  at <App",
+     "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <",
+     "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: KeepAlive should contain exactly one component child. \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive> \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "html": "<b>a0</b><b>b0</b>",
+    "log": [
+     "a mounted",
+     "b mounted"
+    ],
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "V-07",
+  "dev": {
+   "r": {
+    "afterShrink": [],
+    "afterNext": [
+     "d deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <KeepAlive max=10 > \n  at <App>",
+    "warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <KeepAlive max=10 > \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterShrink": [],
+    "afterNext": [
+     "d deactivated",
+     "a activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

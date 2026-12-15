@@ -1,0 +1,34 @@
+F-95  {"pending":"FALLBACK","after":"INNER"} 
+F-96  {"at20":"FALLBACK","at60":"INNER"} 
+F-97  {"at5":"LOADCOMP","at45":"INNER"} 
+F-104  {"pending":"FALLBACK","after":"A"} 
+F-105  {"text":"SYNC","fallbackRendered":1} 
+F-106  {"during":"ROOT","after":"ROOTDEEP"} 
+F-107  {"during":"OLD","after":"NEW"} 
+F-108  {"during":"FALLBACK","after":"NEW"} 
+F-109  {"ev":["pending","fallback","resolve"]} 
+F-111  {"ev":["inner pending","outer pending","outer resolve","inner resolve"],"text":"I"} 
+W-21  {"text":"FALLBACK"} 
+W-22  {"got":["setup-reject"],"html":"<!---->"} 
+W-22b  {"got":["setup-reject"],"html":"<div><!----><i>SIBLING</i></div>"} 
+W-23 [dev≠prod] {"before":"<div><!----></div>","after":"<div><!----></div>","warns":["warn: [Vue warn]: Component <Anonymous>: setup function returned a promise, but no <Suspense> boundary was found in the parent component tre"]}  | prod: {"before":"<div><!----></div>","after":"<div><!----></div>","warns":[]}
+   dev warn: warn: [Vue warn]: Component <Anonymous>: setup function returned a promise, but no <Suspense> boundary was found in the parent component tree. A component with async setup() must be nested in a <Suspense> in order to be rendered. 
+  at <Anonymous> 
+  at <App>
+W-24  {"text":"OLD"} 
+W-25  {"log":[],"html":"<p>gone</p>"} 
+W-26  {"ev":[],"text":"FALLBACK"} 
+W-27  {"during":"A","afterB":"A","afterC":"C","ev":["resolve:A","resolve:C"]} 
+W-28  {"p1":"FALLBACK","back":"XA"} 
+P-05  {"log":["setup continued"]} 
+P-06  {"during":"FALLBACK","after":"NEW"} 
+S-21  {"during":"FALLBACK"} 
+S-22  {"-1":"OLD","NaN":"OLD"} 
+  at <App>
+S-23  {"during":"FALLBACK"} 
+   dev warn: warn: [Vue warn]: <Suspense> slots expect a single root node. 
+   dev warn: warn: [Vue warn]: <Suspense> slots expect a single root node. 
+S-49  {"html":"<!---->","ev":["resolve","pending","resolve"]} 
+N-05  {"loaderCalls":2,"text":"INNER"} 
+N-06  {"got":["Error: deep-fail"],"ev":[],"text":"ROOT"} 
+V-06  {"during":"OLD"} 

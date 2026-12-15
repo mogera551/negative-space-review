@@ -1,0 +1,2453 @@
+[
+ {
+  "id": "F-01",
+  "dev": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-02",
+  "dev": {
+   "r": {
+    "isReactive": false,
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "isReactive": false,
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-03",
+  "dev": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-04",
+  "dev": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-05",
+  "dev": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-06",
+  "dev": {
+   "r": {
+    "out": [
+     "throw boom",
+     null,
+     2
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "out": [
+     "throw boom",
+     null,
+     2
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-07",
+  "dev": {
+   "r": {
+    "threw": null,
+    "value": 1
+   },
+   "warn": [
+    "warn: [Vue warn] Write operation failed: computed value is readonly"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null,
+    "value": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-08",
+  "dev": {
+   "r": {
+    "seen": [
+     "undefined",
+     "1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "seen": [
+     "undefined",
+     "1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-09",
+  "dev": {
+   "r": {
+    "n": 0,
+    "c": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "n": 0,
+    "c": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-10",
+  "dev": {
+   "r": {
+    "effectRuns": 1,
+    "b": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "effectRuns": 1,
+    "b": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-11",
+  "dev": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-12",
+  "dev": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-13",
+  "dev": {
+   "r": {
+    "isRef": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "isRef": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-14",
+  "dev": {
+   "r": {
+    "isRef": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "isRef": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-15",
+  "dev": {
+   "r": {
+    "ref": 5
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "ref": 5
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-16",
+  "dev": {
+   "r": {
+    "a": 1,
+    "ox": 3,
+    "replaced": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "a": 1,
+    "ox": 3,
+    "replaced": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-17",
+  "dev": {
+   "r": {
+    "a": 1,
+    "threw": null
+   },
+   "warn": [
+    "warn: [Vue warn] Set operation on key \"a\" failed: target is readonly. {\"a\":1}"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "a": 1,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-18",
+  "dev": {
+   "r": {
+    "a": 1,
+    "threw": null
+   },
+   "warn": [
+    "warn: [Vue warn] Set operation on key \"a\" failed: target is readonly. {\"a\":1}"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "a": 1,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-19",
+  "dev": {
+   "r": {
+    "cleanupCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "cleanupCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-21",
+  "dev": {
+   "r": {
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-22",
+  "dev": {
+   "r": {
+    "during": 1,
+    "after": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": 1,
+    "after": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-23",
+  "dev": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-24",
+  "dev": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-25",
+  "dev": {
+   "r": {
+    "old": "undefined"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "old": "undefined"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-26",
+  "dev": {
+   "r": {
+    "old": "array []"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "old": "array []"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-27",
+  "dev": {
+   "r": {
+    "afterRootProp": 1,
+    "afterNested": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterRootProp": 1,
+    "afterNested": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-28",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-29",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-30",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-31",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-32",
+  "dev": {
+   "r": {
+    "afterNested": 0,
+    "afterRoot": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterNested": 0,
+    "afterRoot": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-33",
+  "dev": {
+   "r": {
+    "afterNested": 0,
+    "afterRoot": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterNested": 0,
+    "afterRoot": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-34",
+  "dev": {
+   "r": {
+    "ok": "not called"
+   },
+   "warn": [
+    "warn: [Vue warn] onWatcherCleanup() was called when there was no active watcher to associate with.",
+    "warn: [Vue warn] onWatcherCleanup() was called when there was no active watcher to associate with."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "ok": "not called"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-35",
+  "dev": {
+   "r": {
+    "threw": null
+   },
+   "warn": [
+    "warn: [Vue warn] onWatcherCleanup() was called when there was no active watcher to associate with."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-36",
+  "dev": {
+   "r": {
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-37",
+  "dev": {
+   "r": {
+    "cleanupCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "cleanupCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-38",
+  "dev": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-38b",
+  "dev": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-39",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-40",
+  "dev": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-41",
+  "dev": {
+   "r": {
+    "isRef": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "isRef": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-42",
+  "dev": {
+   "r": {
+    "b": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "b": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-43",
+  "dev": {
+   "r": {
+    "same": true,
+    "prim": 5
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true,
+    "prim": 5
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-44",
+  "dev": {
+   "r": {
+    "isX": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "isX": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-45",
+  "dev": {
+   "r": {
+    "same": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-46",
+  "dev": {
+   "r": {
+    "r": "undefined",
+    "called": false
+   },
+   "warn": [
+    "warn: [Vue warn] cannot run an inactive effect scope."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "undefined",
+    "called": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-47",
+  "dev": {
+   "r": {
+    "warns": 1
+   },
+   "warn": [
+    "warn: [Vue warn] cannot run an inactive effect scope."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-48",
+  "dev": {
+   "r": {
+    "c": 1,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "c": 1,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-49",
+  "dev": {
+   "r": {
+    "innerRunsAfterOuterStop": 0,
+    "innerActive": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "innerRunsAfterOuterStop": 0,
+    "innerActive": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-50",
+  "dev": {
+   "r": {
+    "innerRunsAfterOuterStop": 1,
+    "innerActive": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "innerRunsAfterOuterStop": 1,
+    "innerActive": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-51",
+  "dev": {
+   "r": {
+    "warns": 1
+   },
+   "warn": [
+    "warn: [Vue warn] onScopeDispose() is called when there is no active effect scope to be associated with."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-52",
+  "dev": {
+   "r": {
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-54",
+  "dev": {
+   "r": {
+    "scope": "undefined"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "scope": "undefined"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-121",
+  "dev": {
+   "r": {
+    "threw": null,
+    "type": "function",
+    "hasPause": true,
+    "warns": 1
+   },
+   "warn": [
+    "warn: [Vue warn]: `watch(fn, options?)` signature has been moved to a separate API. Use `watchEffect(fn, options?)` instead. `watch` now only supports `watch(source, cb, options?) signature."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null,
+    "type": "function",
+    "hasPause": true,
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-122",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-02",
+  "dev": {
+   "r": {
+    "started": [
+     1,
+     2
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "started": [
+     1,
+     2
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-03",
+  "dev": {
+   "r": {
+    "got": [
+     "async-boom / watcher callback"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "async-boom / https://vuejs.org/error-reference/#runtime-3"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "W-05",
+  "dev": {
+   "r": {
+    "afterB": 1,
+    "afterA": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterB": 1,
+    "afterA": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-06",
+  "dev": {
+   "r": {
+    "log": [
+     "--after both registered",
+     "cleanup of 0",
+     "cleanup of 1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "--after both registered",
+     "cleanup of 0",
+     "cleanup of 1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-34",
+  "dev": {
+   "r": {
+    "data": "data1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "data": "data1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-35",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-36",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-36b",
+  "dev": {
+   "r": {
+    "effectRuns": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "effectRuns": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-39",
+  "dev": {
+   "r": {
+    "calls": 5
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 5
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-40",
+  "dev": {
+   "r": {
+    "calls": 337,
+    "final": 338,
+    "threw": "Maximum call stack size exceeded"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 341,
+    "final": 341,
+    "threw": null
+   },
+   "warn": [
+    "error: Error(Maximum call stack size exceeded)"
+   ],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "W-41",
+  "dev": {
+   "r": {
+    "calls": 101,
+    "final": 102,
+    "recursionWarn": 0
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of app errorHandler"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 5000,
+    "final": 5000,
+    "recursionWarn": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "W-41-comp",
+  "dev": {
+   "r": {
+    "calls": 101,
+    "final": 102,
+    "recursionWarn": 0
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of app errorHandler"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 5000,
+    "final": 5000,
+    "recursionWarn": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "V-01",
+  "dev": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-02",
+  "dev": {
+   "r": {
+    "oldIsFirst": true,
+    "newIsOld": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "oldIsFirst": true,
+    "newIsOld": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-03",
+  "dev": {
+   "r": {
+    "sameElem": true,
+    "sameArr": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "sameElem": true,
+    "sameArr": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-08",
+  "dev": {
+   "r": {
+    "e1": "A1",
+    "e2": "B1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "e1": "A1",
+    "e2": "B1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-09",
+  "dev": {
+   "r": {
+    "runs": 1,
+    "read": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1,
+    "read": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-10",
+  "dev": {
+   "r": {
+    "before": "1:1",
+    "after": "2:2"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "before": "1:1",
+    "after": "2:2"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-11",
+  "dev": {
+   "r": {
+    "b": 9
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "b": 9
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-01",
+  "dev": {
+   "r": {
+    "x": 1,
+    "warns": 2
+   },
+   "warn": [
+    "warn: [Vue warn] value cannot be made reactive: 1"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "x": 1,
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-02",
+  "dev": {
+   "r": {
+    "same": true,
+    "isReactive": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true,
+    "isReactive": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-03",
+  "dev": {
+   "r": {
+    "r": "throw TypeError: Cannot read private member #x from an object whose class did"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "throw TypeError: Cannot read private member #x from an object whose class did"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-04",
+  "dev": {
+   "r": {
+    "r": 0,
+    "isReactive": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": 0,
+    "isReactive": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-05",
+  "dev": {
+   "r": {
+    "refValue": 1,
+    "elemIsRef": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "refValue": 1,
+    "elemIsRef": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-06",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-07",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-08",
+  "dev": {
+   "r": {
+    "rootProp": 0,
+    "nested": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "rootProp": 0,
+    "nested": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-09",
+  "dev": {
+   "r": {
+    "-1": {
+     "rootProp": 0,
+     "nested": 0
+    },
+    "NaN": {
+     "rootProp": 0,
+     "nested": 0
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "-1": {
+     "rootProp": 0,
+     "nested": 0
+    },
+    "NaN": {
+     "rootProp": 0,
+     "nested": 0
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-10",
+  "dev": {
+   "r": {
+    "calls": 0,
+    "warns": 1
+   },
+   "warn": [
+    "warn: [Vue warn]: Invalid watch source:  0 A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0,
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-11",
+  "dev": {
+   "r": {
+    "r": [
+     1,
+     null
+    ],
+    "warns": 2
+   },
+   "warn": [
+    "warn: [Vue warn]: Invalid watch source:  5 A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types.",
+    "warn: [Vue warn]: Invalid watch source:  5 A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": [
+     1,
+     null
+    ],
+    "warns": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-12",
+  "dev": {
+   "r": {
+    "lazy": 0,
+    "immediate": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "lazy": 0,
+    "immediate": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-13",
+  "dev": {
+   "r": {
+    "r": [
+     5,
+     2
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": [
+     5,
+     2
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-14",
+  "dev": {
+   "r": {
+    "r": "throw this._get is not a function"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "throw this._get is not a function"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-38",
+  "dev": {
+   "r": {
+    "r": "reject fn.bind is not a function"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "reject e.bind is not a function"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-39",
+  "dev": {
+   "r": {
+    "r": "null"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "null"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-40",
+  "dev": {
+   "r": {
+    "r": "ok",
+    "reactiveSame": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "ok",
+    "reactiveSame": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-41",
+  "dev": {
+   "r": {
+    "r": "ok"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "ok"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-42",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-43",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-44",
+  "dev": {
+   "r": {
+    "nestedSym": 1,
+    "replaceSym": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "nestedSym": 1,
+    "replaceSym": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-45",
+  "dev": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-50",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-01",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-02",
+  "dev": {
+   "r": {
+    "a": 2,
+    "isReadonly": false,
+    "same": true,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "a": 2,
+    "isReadonly": false,
+    "same": true,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-03",
+  "dev": {
+   "r": {
+    "refValue": 1,
+    "threw": null
+   },
+   "warn": [
+    "warn: [Vue warn] Set operation on key \"value\" failed: target is readonly. {\"dep\":{\"version\":0,\"sc\":0,\"__v_skip\":true},\"__v_isRef\":true,\"__v_isShallow\":false,\"_rawValue\":1,\"_value\":1}"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "refValue": 1,
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-04",
+  "dev": {
+   "r": {
+    "setCalled": false,
+    "n": 1
+   },
+   "warn": [
+    "warn: [Vue warn] Set operation on key \"c\" failed: target is readonly. {\"c\":1}"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "setCalled": false,
+    "n": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-09",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-15",
+  "dev": {
+   "r": {
+    "includesRaw": true,
+    "includesProxy": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "includesRaw": true,
+    "includesProxy": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-16",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-02",
+  "dev": {
+   "r": {
+    "calls": 2
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of scheduler flush",
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of scheduler flush"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 2
+   },
+   "warn": [
+    "error: Error(cb)",
+    "error: Error(cb)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-03",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of watcher callback",
+    "warn: [Vue warn]: Unhandled error during execution of scheduler flush"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [
+    "error: Error(cb)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-04",
+  "dev": {
+   "r": {
+    "log": [
+     "cb1",
+     "tick reject"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of watcher cleanup function",
+    "warn: [Vue warn]: Unhandled error during execution of scheduler flush",
+    "warn: [Vue warn]: Unhandled error during execution of watcher cleanup function",
+    "warn: [Vue warn]: Unhandled error during execution of scheduler flush"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "cb1",
+     "cb2",
+     "cb3"
+    ]
+   },
+   "warn": [
+    "error: Error(cleanup)",
+    "error: Error(cleanup)"
+   ],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-05",
+  "dev": {
+   "r": {
+    "log": [
+     "a1",
+     "b1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "a1",
+     "b1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-06",
+  "dev": {
+   "r": {
+    "log": [
+     "onCleanup1",
+     "onWatcherCleanup1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "onCleanup1",
+     "onWatcherCleanup1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-07",
+  "dev": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-08",
+  "dev": {
+   "r": {
+    "calls": 2,
+    "final": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 2,
+    "final": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-09",
+  "dev": {
+   "r": {
+    "runs": 1,
+    "final": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1,
+    "final": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-09b",
+  "dev": {
+   "r": {
+    "runs": 1,
+    "final": 1,
+    "recursionWarn": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1,
+    "final": 1,
+    "recursionWarn": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-15",
+  "dev": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-16",
+  "dev": {
+   "r": {
+    "active": true,
+    "effectRunsAfterThrow": 1,
+    "current": "undefined"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "active": true,
+    "effectRunsAfterThrow": 1,
+    "current": "undefined"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-17",
+  "dev": {
+   "r": {
+    "mid": true,
+    "after": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "mid": true,
+    "after": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-18",
+  "dev": {
+   "r": {
+    "log": [
+     "d1"
+    ],
+    "threw": "dispose",
+    "effectRunsAfterStop": 0,
+    "active": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "d1"
+    ],
+    "threw": "dispose",
+    "effectRunsAfterStop": 0,
+    "active": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-26",
+  "dev": {
+   "r": {
+    "tracked": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "tracked": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-27",
+  "dev": {
+   "r": {
+    "got": [
+     "err watcher getter",
+     "cb",
+     "cb"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "err https://vuejs.org/error-reference/#runtime-2",
+     "cb",
+     "cb"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-30",
+  "dev": {
+   "r": {
+    "r": "1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-29",
+  "dev": {
+   "r": {
+    "thisIsInstance": false,
+    "thisType": "object"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "thisIsInstance": false,
+    "thisType": "object"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

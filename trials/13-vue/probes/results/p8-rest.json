@@ -1,0 +1,116 @@
+[
+ {
+  "id": "F-53",
+  "dev": {
+   "r": {
+    "disposeCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "disposeCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-110",
+  "dev": {
+   "r": {
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-01",
+  "dev": {
+   "r": {
+    "log": [
+     "aborted 1",
+     "stale 1 skipped",
+     "done 2"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "aborted 1",
+     "stale 1 skipped",
+     "done 2"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-04",
+  "dev": {
+   "r": {
+    "log": [
+     "done 1",
+     "cleanup 1",
+     "done 2"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "done 1",
+     "cleanup 1",
+     "done 2"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-48",
+  "dev": {
+   "r": {
+    "got": "string:a string"
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": "string:a string"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

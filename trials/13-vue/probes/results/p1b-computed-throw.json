@@ -1,0 +1,140 @@
+[
+ {
+  "id": "F-06b",
+  "dev": {
+   "r": {
+    "out": [
+     10,
+     "throw boom",
+     10,
+     10
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "out": [
+     10,
+     "throw boom",
+     10,
+     10
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-06c",
+  "dev": {
+   "r": {
+    "out": [
+     "throw boom",
+     10
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "out": [
+     "throw boom",
+     10
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-06d",
+  "dev": {
+   "r": "throw: boom",
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of scheduler flush"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "seen": [
+     10,
+     "direct:10"
+    ],
+    "calls": 2
+   },
+   "warn": [
+    "error: Error(boom)"
+   ],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-06e",
+  "dev": {
+   "r": {
+    "t0": "c=10 other=0",
+    "t1": "c=10 other=0",
+    "t2": "c=10 other=1",
+    "errs": [
+     "boom/component update"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "t0": "c=10 other=0",
+    "t1": "c=10 other=0",
+    "t2": "c=10 other=1",
+    "errs": [
+     "boom/https://vuejs.org/error-reference/#runtime-15"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-06f",
+  "dev": {
+   "r": {
+    "out": [
+     10,
+     20,
+     20,
+     20
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "out": [
+     10,
+     20,
+     20,
+     20
+    ],
+    "calls": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

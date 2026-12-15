@@ -1,0 +1,284 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+F-01	自由	RC L28	ref に object を入れると deep reactive	すでに reactive() の proxy であるオブジェクトを ref に入れると、.value はその同じ proxy か(二重に包まないか)	黙っている	
+F-02	自由	RC L28	ref に object を入れると deep reactive	markRaw() したオブジェクトを ref に入れると、.value は proxy にならないか	根拠あり	RA L246(never be converted to a proxy)
+F-03	自由	RC L12	ref() は内側の値を包む	ref() に ref を渡すと、新しい ref ができるか、渡した ref がそのまま返るか	黙っている	
+F-04	自由	RC L26	書き込みは effect を起こす	ref に今と同じ値を代入すると、依存する effect は走るか	黙っている	
+F-05	自由	RC L26	書き込みは effect を起こす	NaN の入った ref にもう一度 NaN を代入すると、effect は走るか	黙っている	
+F-06	自由	RC L48	computed は getter の値	getter が例外を投げたとき、.value の読み出しで例外が出て、次の読み出しでもう一度 getter が呼ばれるか	黙っている	
+F-07	自由	RC L80	読み取り専用の computed への代入は error	読み取り専用の computed に代入すると、実行時に例外になるか(L80 は「error」とだけ書く)	根拠あり	RC L80(// error)
+F-08	自由	RC L55	getter の引数 oldValue	getter の最初の呼び出しで oldValue は undefined か	黙っている	
+F-09	自由	RC L94-95	書き込める computed	set で元の ref を変えた直後に .value を読むと、新しい値になるか	根拠あり	RC L94-95
+F-10	自由	RC L48	computed の getter	getter の中でほかの reactive な状態を書き換えると、何が起きるか(警告、無限の再計算、黙って通る)	黙っている	
+F-11	自由	RC L119	reactive() は proxy を返す	同じ元のオブジェクトに reactive() を 2 回呼ぶと、同じ proxy が返るか	黙っている	
+F-12	自由	RC L119	reactive() は proxy を返す	reactive() の proxy にもう一度 reactive() を呼ぶと、同じ proxy が返るか	黙っている	
+F-13	自由	RC L131	配列の要素の ref は外さない	reactive な配列の要素の ref は、読むときに .value が要るか	根拠あり	RC L131,L166-171
+F-14	自由	RC L131	Map の値の ref は外さない	reactive な Map の get で返る ref は、.value が要るか	根拠あり	RC L131,L173-175
+F-15	自由	RC L161	ref を持つプロパティへの代入	ref を持つ reactive のプロパティに普通の値を代入すると、元の ref の値が変わるか	根拠あり	RC L160-163
+F-16	自由	RC L178	ref の代入は外して扱う	ref を持つ reactive のプロパティに、別の ref を代入すると、プロパティは新しい ref に差し替わるか、古い ref に値が書かれるか	黙っている	
+F-17	自由	RC L227	readonly への書き込みは失敗して警告	開発版で readonly の proxy に書き込むと、警告が出て値は変わらないか	根拠あり	RC L227-228
+F-18	自由	RC L227	readonly への書き込みは失敗して警告	本番版で readonly の proxy に書き込むと、例外にならず黙って失敗するか	黙っている	
+F-19	自由	RC L261	cleanup は次の再実行の直前	watchEffect の onCleanup で登録した関数は、stop() を呼んだときにも呼ばれるか	黙っている	
+F-20	自由	RC L261	cleanup は次の再実行の直前	watchEffect の onCleanup で登録した関数は、持ち主のコンポーネントのアンマウントでも呼ばれるか	黙っている	
+F-21	自由	RC L267	返り値で止める	止める関数を 2 回呼んでも、例外にならないか	黙っている	
+F-22	自由	RC L290-303	pause と resume(3.5+)	pause の間に依存が変わったとき、resume で effect は 1 回走るか、走らないか	黙っている	
+F-23	自由	RC L290-303	pause と resume(3.5+)	pause の間に何も変わらなかったとき、resume で effect は走らないか	黙っている	
+F-24	自由	RC L290-303	pause と resume(3.5+)	stop した後に resume を呼ぶと、effect は動き出すか	黙っている	
+F-25	自由	RC L425	immediate の初回の oldValue は undefined	immediate の最初の呼び出しの oldValue は undefined か	根拠あり	RC L425
+F-26	自由	RC L421,L425	複数の源と immediate	複数の源を immediate で見るとき、最初の oldValue は undefined か、undefined の配列か	黙っている	
+F-27	自由	RC L426	deep は数で深さを指定(3.5+)	deep: 1 のとき、根のオブジェクトの直下のプロパティの変更で発火するか	黙っている	
+F-28	自由	RC L429	once は最初の呼び出しの後に止まる	once と immediate を両方付けると、immediate の呼び出しの後に止まるか	黙っている	
+F-29	自由	RC L468	getter は返り値が変わったときだけ発火	getter の返り値が前と同じなら、依存が変わってもコールバックは呼ばれないか	根拠あり	RC L468
+F-30	自由	RC L468	getter は返り値が変わったときだけ発火	getter が毎回新しい配列を返すとき(() => [a.value])、中身が同じでもコールバックは呼ばれるか	黙っている	
+F-31	自由	RC L481	reactive を直接見ると deep	reactive なオブジェクトを直接見るとき、深い所の変更で発火するか	根拠あり	RC L481-487
+F-32	自由	RC L481	reactive を直接見ると deep	reactive なオブジェクトを直接見て deep: false を明示すると、深い所の変更で発火しないか	黙っている	
+F-33	自由	RC L481	reactive を直接見ると deep	shallowReactive なオブジェクトを直接見ると、深い所の変更で発火するか	黙っている	
+F-34	自由	RC L559	onWatcherCleanup は同期の間だけ	await の後で onWatcherCleanup を呼ぶと、何が起きるか(警告、例外、黙って登録されない)	黙っている	
+F-35	自由	RC L559	onWatcherCleanup は同期の間だけ	watcher の外(setup の本体)で onWatcherCleanup を呼ぶと、何が起きるか	黙っている	
+F-36	自由	RC L564-567	onWatcherCleanup の failSilently	failSilently に true を渡すと、watcher の外での呼び出しで警告が出ないか	黙っている	
+F-37	自由	RC L419	watch の cleanup は次の再実行の直前	watch の onCleanup で登録した関数は、stop() を呼んだときにも呼ばれるか	黙っている	
+F-38	自由	RA L41	triggerRef は shallowRef の依存を起こす	shallowRef でない普通の ref に triggerRef を呼ぶと、依存する effect は走るか	黙っている	
+F-39	自由	RA L41	triggerRef は shallowRef の依存を起こす	watch(shallowRef, cb) で、中身を書き換えて triggerRef を呼ぶと、値の同一性が同じでも cb は呼ばれるか	黙っている	
+F-40	自由	RA L90	customRef は track と trigger を任せる	get で track を呼ばないと、effect はその customRef に依存しないか	根拠あり	RA L90
+F-41	自由	RA L155	shallowReactive は ref を外さない	shallowReactive のプロパティに入れた ref は、読むと ref のまま返るか	根拠あり	RA L155
+F-42	自由	RA L193,L213	shallowReadonly は根だけ	shallowReadonly の入れ子のオブジェクトには書けるか	根拠あり	RA L212-216
+F-43	自由	RA L221	toRaw は proxy の元を返す	proxy でない値を toRaw に渡すと、その値がそのまま返るか	黙っている	
+F-44	自由	RA L231	toRaw は proxy の元を返す	readonly(reactive(x)) を toRaw に渡すと、x が返るか、reactive の proxy が返るか	黙っている	
+F-45	自由	RA L272	markRaw は根だけ	markRaw したオブジェクトの入れ子のオブジェクトを reactive に入れると、proxy になるか	根拠あり	RA L272-285
+F-46	自由	RA L301	run は止まったスコープで undefined	stop した effectScope の run は、関数を呼ばずに undefined を返すか	根拠あり	RA L301
+F-47	自由	RA L301	run は止まったスコープで undefined	stop した effectScope の run を開発版で呼ぶと、警告が出るか	黙っている	
+F-48	自由	RA L302	stop	effectScope の stop を 2 回呼んでも、例外にならず dispose のコールバックは 1 回だけか	黙っている	
+F-49	自由	RA L298	effectScope(detached)	detached を付けずに入れ子に作ったスコープは、外のスコープの stop で一緒に止まるか	黙っている	
+F-50	自由	RA L298	effectScope(detached)	detached: true で作ったスコープは、外のスコープの stop で止まらないか	黙っている	
+F-51	自由	RA L339	onScopeDispose はスコープがないと警告	スコープの外で onScopeDispose を呼ぶと、警告が出て、コールバックは登録されないか	根拠あり	RA L339(警告。登録されないかは書かない)
+F-52	自由	RA L339	failSilently で警告を消す(3.5+)	第 2 引数に true を渡すと、スコープの外でも警告が出ないか	根拠あり	RA L339
+F-53	自由	RA L337	setup はスコープの中	setup で登録した onScopeDispose は、アンマウントで呼ばれるか	根拠あり	RA L337
+F-54	自由	RA L325	getCurrentScope	スコープの外で getCurrentScope は undefined を返すか	根拠あり	RA L325,L330
+F-55	自由	LC L4	フックは setup の同期の間に呼ぶ	<script setup> の最上位の await の後で onMounted を呼ぶと、登録されるか	黙っている	
+F-56	自由	LC L4	フックは setup の同期の間に呼ぶ	普通の async setup() の await の後で onMounted を呼ぶと、何が起きるか(警告、黙って無視)	黙っている	
+F-57	自由	LC L4	フックは setup の同期の間に呼ぶ	コンポーネントの外(モジュールの最上位)で onMounted を呼ぶと、開発版で警告が出るか	黙っている	
+F-58	自由	LC L21	mounted は同期の子のマウントの後	非同期コンポーネントの子が読み込み中でも、親の onMounted は呼ばれるか	根拠あり	LC L21
+F-59	自由	LC L23	root の container が文書の中なら DOM も文書の中	文書に入っていない要素に mount したとき、onMounted は呼ばれるか	根拠あり	LC L23(呼ばれるが文書の中とは限らない)
+F-60	自由	LC L61	親の updated は子の後	親と子が同じ変更で更新されるとき、子の onUpdated が先に呼ばれるか	根拠あり	LC L61
+F-61	自由	LC L68	updated で状態を変えると無限ループ	onUpdated で毎回状態を変えると、どこかで止まるか(回数の上限があるか)	黙っている	
+F-62	自由	LC L106	unmounted は子のアンマウントの後	子の onUnmounted は親の onUnmounted より先に呼ばれるか	根拠あり	LC L106
+F-63	自由	LC L108	unmounted の前に effect は止まる	onUnmounted の中で、setup で作った computed を読むと、新しい値を計算するか	黙っている	
+F-64	自由	LC L197-205	errorCaptured が拾う出どころ	watch の async コールバックが reject したとき、onErrorCaptured に届くか	黙っている	
+F-65	自由	LC L223	errorCaptured 自身の例外	onErrorCaptured が例外を投げると、元の例外と新しい例外の両方が errorHandler に届くか	根拠あり	LC L223
+F-66	自由	LC L225	false を返すと止まる	false を返すと、上のフックと app.config.errorHandler は呼ばれないか	根拠あり	LC L225
+F-67	自由	LC L219	errorHandler に届く	どのフックも false を返さず errorHandler もないとき、例外はどうなるか(投げ直す、console に出す)	黙っている	
+F-68	自由	LC L210	本番の info は短い符号	本番版で onErrorCaptured の第 3 引数は短い符号か	根拠あり	LC L210
+F-69	自由	LC L181	子孫からの例外	コンポーネント自身の描画の例外で、そのコンポーネントの onErrorCaptured は呼ばれないか	根拠あり	LC L181(descendant)
+F-70	自由	GEN L31	nextTick に関数を渡すか await	関数を渡したとき、返る Promise は関数が終わってから解決するか	黙っている	
+F-71	自由	GEN L31	nextTick に関数を渡すか await	nextTick に渡した関数が例外を投げると、返る Promise は reject されるか	黙っている	
+F-72	自由	GEN L19	次の DOM 更新の flush を待つ	更新の flush の途中(watch のコールバックの中)で nextTick を呼ぶと、今の flush の終わりを待つか、次の flush を待つか	黙っている	
+F-73	自由	LC L227,L250	onRenderTracked と onRenderTriggered は開発版だけ	本番版で onRenderTracked を登録しても、例外にならず呼ばれないか	根拠あり	LC L231
+F-74	自由	KA L136	activated はマウント時も	KeepAlive の中のコンポーネントの onActivated は、最初のマウントでも呼ばれるか	根拠あり	KA L102-105,L136
+F-75	自由	KA L136	deactivated はアンマウント時も	KeepAlive の中のコンポーネントが本当にアンマウントされるとき、onDeactivated は呼ばれるか	根拠あり	KA L107-110,L136
+F-76	自由	KA L138	子孫にも効く	キャッシュされた木の子孫のコンポーネントの onActivated も呼ばれるか	根拠あり	KA L138
+F-77	自由	LC L278	activated は KeepAlive の木の中	KeepAlive の下にないコンポーネントで onActivated を登録すると、呼ばれないか、警告が出るか	黙っている	
+F-78	自由	LC L316	Promise を返せば待つ	onServerPrefetch の Promise が reject すると、サーバーの描画はどうなるか	黙っている	
+F-79	自由	GEN L120	defineComponent は実行時に何もしない	defineComponent(options) は渡したオブジェクトそのものを返すか	根拠あり	GEN L120
+F-80	自由	GEN L136-179	関数の形の defineComponent	関数の形で props を extraOptions に宣言しないと、渡した値は props でなく attrs に入るか	黙っている	
+F-81	自由	AS L31	loader は描画されたときだけ呼ぶ	v-if で一度も描画されない間、loader は呼ばれないか	根拠あり	AS L31
+F-82	自由	AS L31	loader は描画されたときだけ呼ぶ	読み込み済みの非同期コンポーネントを 2 つ目のインスタンスで描くとき、loader はもう一度呼ばれないか	黙っている	
+F-83	自由	AS L109	失敗で errorComponent	読み込みに失敗した後で、もう一度描画すると、loader はもう一度呼ばれるか	黙っている	
+F-84	自由	AS L96	delay の既定は 200ms	delay を指定しないとき、loadingComponent は 200ms たってから出るか	根拠あり	AS L96,L107
+F-85	自由	AS L102	timeout の既定は Infinity	timeout を指定しないとき、読み込みがいつまでも終わらなくても errorComponent は出ないか	根拠あり	AS L101-102
+F-86	自由	AS L109	timeout を超えたら errorComponent	timeout を超えたとき errorComponent がなければ、何が出るか(何も出ない、例外が errorCaptured に届く)	黙っている	
+F-87	自由	AS L109	reject で errorComponent	loader が reject して errorComponent がないとき、例外は onErrorCaptured に届くか	黙っている	
+F-88	自由	AS L26	import() をそのまま返す	loader が ES モジュール(default を持つ)を返すとき、default が使われるか	根拠あり	AS L21-28
+F-89	自由	AS L107	delay より早く読み込めば loading は出ない	delay より前に読み込みが終われば、loadingComponent は一度も出ないか	根拠あり	AS L107
+F-90	自由	AS L96	delay	delay: 0 のとき、loadingComponent はすぐ出るか	黙っている	
+F-91	自由	AS L31	props と slots を渡す	非同期コンポーネントに渡した props と slots は、中のコンポーネントに届くか	根拠あり	AS L31
+F-92	自由	AS L31	props と slots を渡す	非同期コンポーネントに付けた template ref は、読み込みの後で中のコンポーネントのインスタンスを指すか	黙っている	
+F-93	自由	AS L31	props と slots を渡す	非同期コンポーネントに付けたイベントのリスナー(@foo)は、中のコンポーネントの emit で呼ばれるか	黙っている	
+F-94	自由	AS L109	errorComponent	errorComponent は、起きたエラーを props で受け取れるか	黙っている	
+F-95	自由	SU L68	非同期コンポーネントは既定で suspensible	Suspense の下の非同期コンポーネントは、Suspense の待ちに入るか	根拠あり	SU L68
+F-96	自由	SU L68	Suspense の下では自分の loading、error、delay、timeout は無視	Suspense の下で、非同期コンポーネントの timeout を超えても errorComponent は出ないか	根拠あり	SU L68
+F-97	自由	SU L70	suspensible: false	suspensible: false の非同期コンポーネントは、Suspense の下でも自分の loadingComponent を出すか	根拠あり	SU L70
+F-98	自由	AS L130	hydrateOnIdle に最大の待ち	hydrateOnIdle に渡した時間がたてば、アイドルにならなくてもハイドレートするか	根拠あり	AS L130(optionally pass a max timeout)
+F-99	自由	AS L168	hydrateOnInteraction はイベントを 1 回再生	ハイドレートのきっかけになったイベントは、ハイドレートの後でもう一度 1 回だけ届くか	根拠あり	AS L168
+F-100	自由	AS L168	hydrateOnInteraction	ハイドレートが終わる前に同じイベントが 2 回起きると、再生されるのは 1 回か 2 回か	黙っている	
+F-101	自由	AS L199	カスタム戦略の後始末	カスタム戦略が返した後始末の関数は、いつ呼ばれるか(ハイドレートの後、アンマウント、両方)	黙っている	
+F-102	自由	AS L113	SSR のときだけ	SSR でない(クライアントだけの)描画で hydrate を指定すると、無視されてすぐ描かれるか	黙っている	
+F-103	自由	AS L155	hydrateOnMediaQuery	読み込んだ時点ですでにメディアクエリが合っているとき、すぐハイドレートするか	黙っている	
+F-104	自由	SU L88	非同期の依存があれば pending で fallback	最初の描画で非同期の依存があると、fallback が出るか	根拠あり	SU L88
+F-105	自由	SU L90	依存がなければすぐ resolved	非同期の依存がないとき、fallback は一度も出ないか	根拠あり	SU L90
+F-106	自由	SU L92	深い所の新しい依存では pending に戻らない	resolved の後で深い所に非同期コンポーネントが現れても、fallback に戻らないか	根拠あり	SU L92
+F-107	自由	SU L94	根が替わると前の内容を出して待つ	default の根が替わると、新しい内容の準備ができるまで前の内容が出たままか	根拠あり	SU L94
+F-108	自由	SU L94	timeout 0 ですぐ fallback	timeout が 0 なら、根が替わるとすぐ fallback が出るか	根拠あり	SU L94
+F-109	自由	SU L98	3 つのイベント	最初の描画で fallback が出るとき、fallback イベントは出るか	黙っている	
+F-110	自由	SU L98	resolve イベント	最初の描画で依存が解決したとき、resolve イベントは出るか	根拠あり	SU L98
+F-111	自由	SU L164	入れ子の suspensible	suspensible の内側の Suspense のイベントは、外側の Suspense が出すか	根拠あり	SU L164
+F-112	自由	SU L134	Vue Router の遅延読み込みは Suspense を起こさない	ルートの遅延読み込みの間、Suspense は pending にならないか	根拠あり	SU L134
+F-113	自由	KA L74	include は name で照合	include を指定したとき、name のないコンポーネントはキャッシュされないか	根拠あり	KA L74
+F-114	自由	KA L55	include と exclude	同じ名前が include と exclude の両方に当たるとき、キャッシュされるか	黙っている	
+F-115	自由	KA L55	include と exclude	include を後から変えたとき、すでにキャッシュされていて当たらなくなったインスタンスは破棄されるか	黙っている	
+F-116	自由	KA L82	max は LRU	max を超えるとき、最も長く使われていないインスタンスが破棄されるか	根拠あり	KA L82
+F-117	自由	KA L82	max で破棄	max で追い出されたインスタンスで onUnmounted は呼ばれるか	黙っている	
+F-118	自由	KA L92	非表示の間は deactivated	deactivated の間、そのコンポーネントの watch は動き続けるか	黙っている	
+F-119	自由	KA L92	非表示の間は deactivated	deactivated の間に、描画に使う状態が変わると、描画の関数は走るか	黙っている	
+F-120	自由	KA L7	インスタンスをキャッシュする	同じコンポーネントを違う key で描くと、キャッシュは別々になるか	黙っている	
+F-121	自由	RC L516	文書の例 watch(() => {})	文書の例のように、コールバックなしで watch(() => {}) を呼ぶと、pause、resume、stop を持つ handle が返って動くか	根拠あり	RC L516(例)
+F-122	自由	W L363	watch はコールバックの中を追跡しない	watch のコールバックの中で読んだ ref が変わっても、コールバックは呼ばれないか	根拠あり	W L363
+F-123	自由	W L257	options の immediate は created の前	Options API の immediate の handler は、created フックより前に呼ばれるか	根拠あり	W L257
+F-124	自由	W L615	options の watch はアンマウントで止まる	this.$watch で作った watcher は、アンマウントで止まるか	根拠あり	W L615
+F-125	自由	W L60	options の watch のキーは単純なパスだけ	'a[0].b' のような式をキーにすると、何が起きるか(警告、黙って発火しない)	黙っている	
+W-01	待ち	W L400-420	async の watch と古い要求	source が変わったとき、前の呼び出しの onWatcherCleanup が呼ばれ、要求を止められるか	根拠あり	W L400-420
+W-02	待ち	W L400	async の watch	前の async コールバックが終わる前に source が変わると、次のコールバックは前の終わりを待たずに走るか	黙っている	
+W-03	待ち	RC L531	async の watch	async コールバックが reject したとき、その例外は errorHandler に届くか	黙っている	
+W-04	待ち	W L402	onWatcherCleanup は再実行の直前	async コールバックが待っている間に持ち主がアンマウントされると、onWatcherCleanup で登録した関数は呼ばれるか	黙っている	
+W-05	待ち	W L356	async の watchEffect は最初の await まで追跡	最初の await の後で読んだ ref は依存にならないか	根拠あり	W L356
+W-06	待ち	W L489	onCleanup は同期の制約を受けない	await の後で onCleanup を登録したとき、その間にすでに次の実行が始まっていたら、登録した関数はいつ呼ばれるか	黙っている	
+W-07	待ち	GEN L19	nextTick は flush を待つ	flush の途中で描画が例外を投げると、nextTick の Promise は解決するか、reject されるか	黙っている	
+W-08	待ち	GEN L19	nextTick は flush を待つ	待っている更新がないとき、nextTick の Promise はすぐ(次のマイクロタスクで)解決するか	黙っている	
+W-09	待ち	GEN L19	nextTick は flush を待つ	更新が更新を呼び続けるとき、nextTick の Promise は解決するか(出口はあるか)	黙っている	
+W-10	待ち	AS L19	loader が resolve	loader が resolve すると、中のコンポーネントが描かれるか	根拠あり	AS L19
+W-11	待ち	AS L109	loader が reject	loader が reject すると、errorComponent が出るか	根拠あり	AS L109
+W-12	待ち	AS L109	timeout を超える	timeout を指定し、loader が終わらないと、timeout の後に errorComponent が出るか	根拠あり	AS L109
+W-13	待ち	AS L109	timeout を超えた後で resolve	timeout で errorComponent が出た後で loader が resolve すると、中のコンポーネントに替わるか	黙っている	
+W-14	待ち	AS L109	timeout を超えた後で reject	timeout の後で loader が reject すると、onError や errorCaptured は 2 回呼ばれるか	黙っている	
+W-15	待ち	AS L31	読み込みの途中でアンマウント	読み込みの途中でアンマウントされ、その後で loader が resolve すると、何かが描かれたり例外が出たりしないか	黙っている	
+W-16	待ち	AS L96-103	読み込みの途中でアンマウント	読み込みの途中でアンマウントされると、delay と timeout の時計は止まるか	黙っている	
+W-17	待ち	AS L31	同時に 2 つのインスタンス	読み込みの途中で同じ非同期コンポーネントを 2 か所で描くと、loader は 1 回だけ呼ばれるか	黙っている	
+W-18	待ち	GEN L218-223	onError と retry	onError で毎回 retry を呼ぶと、再試行に回数の上限はあるか(出口はあるか)	黙っている	
+W-19	待ち	GEN L218-223	onError	onError が retry も fail も呼ばないと、読み込み中のまま止まるか	黙っている	
+W-20	待ち	GEN L218-223	onError と timeout	timeout で errorComponent が出た後に retry すると、loadingComponent に戻るか	黙っている	
+W-21	待ち	SU L88	async setup が終わらない	Suspense の下の async setup が終わらないと、fallback が出たままか	根拠あり	SU L88
+W-22	待ち	SU L104	async setup が reject	Suspense の下の async setup が reject すると、errorCaptured で拾った後、Suspense は fallback のままか、default を出すか	黙っている	
+W-23	待ち	SU L33	Suspense なしの async setup	Suspense の親がないコンポーネントの async setup は、何を描くか(何も描かない、警告)	黙っている	
+W-24	待ち	SU L94	戻った pending が終わらない	根が替わって pending に戻り、新しい内容の依存が終わらず timeout もないと、前の内容がいつまでも出たままか	黙っている	
+W-25	待ち	SU L88	pending の途中で Suspense がアンマウント	pending の間に Suspense ごとアンマウントされ、その後で async setup が resolve すると、例外や描画が起きないか	黙っている	
+W-26	待ち	SU L88	pending の途中で依存が消える	pending の間に、待っている async setup のコンポーネントが v-if で消えると、Suspense は resolved になるか	黙っている	
+W-27	待ち	SU L94	pending の途中でもう一度根が替わる	A から B に替わって pending の間に C に替わると、B を飛ばして C が出るか	黙っている	
+W-28	待ち	SU L108-131	KeepAlive と Suspense	pending の間に KeepAlive で非表示にされ、後で戻すと、待ちは続いているか	黙っている	
+W-29	待ち	LC L316	onServerPrefetch が終わらない	onServerPrefetch の Promise が終わらないと、サーバーの描画は止まったままか(期限はあるか)	黙っている	
+W-30	待ち	AS L123	hydrateOnIdle	requestIdleCallback のない環境で hydrateOnIdle を使うと、ハイドレートされるか	黙っている	
+W-31	待ち	AS L136	hydrateOnVisible	見えるようになる前にアンマウントされると、IntersectionObserver は外されるか	黙っている	
+W-32	待ち	AS L168	hydrateOnInteraction	loader の読み込みが終わる前にイベントが起きると、読み込みの後でそのイベントは再生されるか	黙っている	
+W-33	待ち	RC L290-303	pause の間にアンマウント	pause した watcher の持ち主がアンマウントされると、watcher は止まるか(resume で動き出さないか)	黙っている	
+W-34	待ち	W L400	古い応答が後から届く	古い要求の応答が新しい要求より後に届くとき、cleanup で止めなければ古い値で上書きされるか	根拠あり	W L400
+W-35	待ち	W L495	同じ tick の変更はまとめる	同じ tick で source を何度も変えると、pre の watch のコールバックは 1 回だけか	根拠あり	W L495
+W-36	待ち	W L495	同じ tick の変更はまとめる	同じ tick で source を変えてから元の値に戻すと、コールバックは呼ばれないか	黙っている	
+W-37	待ち	W L497	pre はマウントの前	setup の中で、マウントの前に source を変えると、pre の watch はいつ呼ばれるか	黙っている	
+W-38	待ち	W L501	post は DOM の更新の後	同じ tick でコンポーネントがアンマウントされると、flush: 'post' のコールバックは呼ばれないか	黙っている	
+W-39	待ち	W L588	sync はまとめない	flush: 'sync' の watch は、変更のたびに呼ばれるか	根拠あり	W L587-588
+W-40	待ち	W L588	sync はまとめない	flush: 'sync' のコールバックが自分の source を書き換えると、再帰して何回呼ばれるか	黙っている	
+W-41	待ち	W L495	pre の watch が状態を変える	pre のコールバックが自分の source を書き換え続けると、どこかで止まるか(回数の上限)	黙っている	
+P-01	相手側	GEN L218-223	要求が届いていない(loader がすぐ reject)	1 回目の失敗で onError に渡る attempts は 1 か	黙っている	
+P-02	相手側	GEN L218-223	処理の途中(timeout)	timeout になったとき、走っている loader の要求を止める手段(signal など)は渡されるか	黙っている	
+P-03	相手側	GEN L218-223	処理は終えて応答だけ失われた	1 回目が失敗した後の retry で、loader の関数はもう一度呼ばれるか(前の Promise を使い回さないか)	黙っている	
+P-04	相手側	W L402-420	処理は終えて応答だけ失われた	要求が終わった後でも、次の実行の前に onWatcherCleanup の関数は呼ばれるか	黙っている	
+P-05	相手側	SU L39-50	処理の途中でアンマウント	async setup の await の途中でアンマウントされると、await の後の setup の続き(watch の登録など)は走るか	黙っている	
+P-06	相手側	SU L94	timeout で fallback に替わった後で解決	timeout で fallback に替わった後で新しい内容の依存が解決すると、新しい内容が出るか	根拠あり	SU L94
+P-07	相手側	AS L109	timeout の後で loader の要求が届く	timeout で errorComponent が出た後で、同じ loader の要求が成功しても、次に描くときに loader をもう一度呼ぶか	黙っている	
+V-01	値	RC L468	deep の変更で old と new は同じ	reactive を直接見るとき、深い変更のコールバックの newValue と oldValue は同じオブジェクトか	根拠あり	W L192-196
+V-02	値	W L215-221	getter と deep	getter と deep で見るとき、オブジェクトが差し替わると oldValue は前のオブジェクトか	根拠あり	W L218-219
+V-03	値	RC L421	複数の源の oldValue	複数の源の 1 つが reactive オブジェクトのとき、深い変更で oldValue の配列のその要素は newValue と同じオブジェクトか	黙っている	
+V-04	値	LC L159	beforeUpdate で状態を変えてよい	onBeforeUpdate で変えた状態は、同じ回の描画に入るか	黙っている	
+V-05	値	LC L213	errorCaptured で状態を変えてよい	onErrorCaptured で変えた状態で、エラーの表示に切り替わるか	根拠あり	LC L213
+V-06	値	SU L94	Suspense の timeout	pending の間に timeout の prop を変えると、新しい値が使われるか	黙っている	
+V-07	値	KA L82	max	max を小さい値に変えると、すぐ追い出されるか、次にキャッシュするときか	黙っている	
+V-08	値	RC L12	ref はどこからでも共有できる	モジュールの最上位の ref を 2 つのアプリ(createApp を 2 回)で使うと、片方の書き込みでもう片方の描画も更新されるか	黙っている	
+V-09	値	RA L233	toRaw で書けば変更を起こさない	toRaw した元に書いた値は、effect を起こさないか	根拠あり	RA L233
+V-10	値	RA L233	toRaw で書けば変更を起こさない	toRaw した元に書いた後で、別の変更で computed が計算し直されると、元に書いた値も見えるか	黙っている	
+V-11	値	RC L155-163	ref を 2 つの reactive で共有	同じ ref を 2 つの reactive オブジェクトに入れると、片方からの書き込みがもう片方の読み出しに出るか	根拠あり	RC L155-163(1 つの reactive で示す)
+V-12	値	W L497	pre の watch と別のコンポーネント	子の pre の watch が親の状態を書き換えると、親は同じ flush でもう一度描画されるか	黙っている	
+S-01	入力の構造	RC L124	reactive は object を取る	reactive(1) のように原始値を渡すと、何が返るか(警告、そのまま)	黙っている	
+S-02	入力の構造	RC L124	reactive は object を取る	Object.freeze したオブジェクトを reactive に渡すと、何が返るか	黙っている	
+S-03	入力の構造	RC L124	reactive は object を取る	プライベートフィールド(#x)を持つクラスのインスタンスを reactive に入れ、メソッドを呼ぶと、例外になるか	黙っている	
+S-04	入力の構造	RC L124	reactive は object を取る	Date を reactive に入れて getTime() を呼ぶと、例外になるか	黙っている	
+S-05	入力の構造	RC L131	配列の ref	reactive な配列で ref の入った添字に普通の値を代入すると、ref が差し替わるか、ref に書かれるか	黙っている	
+S-06	入力の構造	RC L426	deep の走査	輪のある reactive オブジェクトを deep で見ると、走査は終わるか	黙っている	
+S-07	入力の構造	RC L426	deep の数	deep: Infinity は deep: true と同じか	黙っている	
+S-08	入力の構造	RC L426	deep の数	deep: 0 のとき、何が起きるか(浅い、deep: false と同じ)	黙っている	
+S-09	入力の構造	RC L426	deep の数	deep に負の数や NaN を渡すと、何が起きるか	黙っている	
+S-10	入力の構造	W L137-145	watch(obj.count) は効かない	watch に数(原始値)を渡すと、何が起きるか(警告、黙って発火しない)	黙っている	
+S-11	入力の構造	RC L384-387	源の配列	源の配列に普通の数が入っていると、何が起きるか	黙っている	
+S-12	入力の構造	RC L384-387	源の配列	源に空の配列を渡すと、何が起きるか	黙っている	
+S-13	入力の構造	RC L421	源の配列	immediate なしで、源の配列の要素の 1 つが変わると、newValue の配列のほかの要素は今の値か	根拠あり	RC L421
+S-14	入力の構造	RA L88	customRef の factory	factory が get を持たないオブジェクトを返すと、何が起きるか	黙っている	
+S-15	入力の構造	KA L55	include の文字列	"include=""a, b""(カンマの後に空白)のとき、b は当たるか"	黙っている	
+S-16	入力の構造	KA L55	include の正規表現	g の付いた正規表現を include に渡すと、同じ名前の照合が交互に外れないか	黙っている	
+S-17	入力の構造	KA L85	max	"v-bind なしの max=""10""(文字列)は数として扱われるか"	黙っている	
+S-18	入力の構造	KA L82	max	max に 0 を渡すと、何が起きるか(キャッシュしない、無制限、毎回破棄)	黙っている	
+S-19	入力の構造	KA L82	max	max に負の数や NaN を渡すと、何が起きるか	黙っている	
+S-20	入力の構造	KA L77	名前はファイル名から	<script setup> のファイル名から推した名前で include に当たるか	根拠あり	KA L77
+S-21	入力の構造	SU L94	Suspense の timeout	"v-bind なしの timeout=""0""(文字列)で、すぐ fallback になるか"	黙っている	
+S-22	入力の構造	SU L94	Suspense の timeout	timeout に負の数や NaN を渡すと、何が起きるか	黙っている	
+S-23	入力の構造	SU L94	Suspense の timeout	timeout に 2^31 ms 以上を渡すと、fallback は期待どおり出ないままか、すぐ出るか	黙っている	
+S-24	入力の構造	SU L74	default は子 1 つだけ	default に 2 つの子を置くと、何が起きるか(警告、最初だけ)	黙っている	
+S-25	入力の構造	SU L74	fallback は子 1 つだけ	fallback に 2 つの子を置くと、何が起きるか	黙っている	
+S-26	入力の構造	AS L96	delay	delay に 2^31 ms 以上を渡すと、loadingComponent はすぐ出るか	黙っている	
+S-27	入力の構造	AS L102	timeout	timeout に 2^31 ms 以上を渡すと、すぐ errorComponent になるか	黙っている	
+S-28	入力の構造	AS L102	timeout の既定は Infinity	timeout: Infinity を明示すると、既定と同じく errorComponent は出ないか	根拠あり	AS L102(Default: Infinity)
+S-29	入力の構造	AS L102	timeout	timeout: 0 のとき、すぐ errorComponent になるか、timeout なしか	黙っている	
+S-30	入力の構造	AS L96	delay	delay に負の数や NaN を渡すと、何が起きるか	黙っている	
+S-31	入力の構造	AS L102	timeout	timeout に負の数や NaN を渡すと、何が起きるか	黙っている	
+S-32	入力の構造	AS L130	hydrateOnIdle の時間	hydrateOnIdle に 2^31 ms 以上を渡すと、何が起きるか	黙っている	
+S-33	入力の構造	AS L19	loader は component を resolve	loader が component でない値(undefined、文字列)を resolve すると、何が起きるか	黙っている	
+S-34	入力の構造	AS L19	loader は Promise を返す	loader が Promise でない値(component そのもの)を返すと、何が起きるか	黙っている	
+S-35	入力の構造	GEN L211-212	loader は必須	options の形で loader を書き忘れると、何が起きるか	黙っている	
+S-36	入力の構造	AS L182	hydrateOnInteraction のイベント	空の配列を渡すと、ハイドレートは起きないままか	黙っている	
+S-37	入力の構造	AS L162	hydrateOnMediaQuery	書式の誤ったメディアクエリを渡すと、何が起きるか	黙っている	
+S-38	入力の構造	GEN L24	nextTick の引数	関数でない値を nextTick に渡すと、何が起きるか	黙っている	
+S-39	入力の構造	RA L226	toRaw の引数	toRaw(null) は null を返すか	黙っている	
+S-40	入力の構造	RA L251	markRaw の引数	Object.freeze したオブジェクトに markRaw を呼ぶと、何が起きるか	黙っている	
+S-41	入力の構造	RA L46	triggerRef の引数	ref でない値を triggerRef に渡すと、何が起きるか	黙っている	
+S-42	入力の構造	RC L426	deep と Map、Set	deep の watch は、reactive な Map の値の深い変更で発火するか	黙っている	
+S-43	入力の構造	RC L426	deep と markRaw	deep の watch は、markRaw した入れ子の中を走査するか	黙っている	
+S-44	入力の構造	RC L426	deep と symbol のキー	deep の watch は、symbol のキーのプロパティの変更で発火するか	黙っている	
+S-45	入力の構造	RC L28	ref に Map	ref(new Map()) の .value の set で effect が走るか	根拠あり	RC L28
+S-46	入力の構造	KA L7	KeepAlive の子	KeepAlive の子がコンポーネントでない(普通の要素)とき、何が起きるか	黙っている	
+S-47	入力の構造	KA L7	KeepAlive の子	KeepAlive に 2 つの子を置くと、何が起きるか	黙っている	
+S-48	入力の構造	LC L189	errorCaptured の err は unknown	文字列を throw すると、そのまま err として渡るか	根拠あり	LC L189
+S-49	入力の構造	SU L88	default が空	v-if で default が空になると、Suspense はどうなるか	黙っている	
+S-50	入力の構造	RC L387	源は reactive オブジェクト	readonly の proxy を源に渡すと、元の reactive の深い変更で発火するか	黙っている	
+N-01	否定形の言い切り	RA L28	shallowRef の中の書き換えは変更を起こさない	shallowRef を deep: true で watch すると、中を書き換えたときコールバックは呼ばれないか	黙っている	
+N-02	否定形の言い切り	RA L246	markRaw は決して proxy にしない	markRaw したオブジェクトに readonly() をかけると、書き込みは止まるか	黙っている	
+N-03	否定形の言い切り	RC L131,L208	配列の ref は外さない、readonly は深い	readonly な配列の中の ref の .value に書き込めるか	黙っている	
+N-04	否定形の言い切り	RC L227	readonly への書き込みは失敗する	readonly な reactive の中の、書き込める computed に代入すると、set が走るか	黙っている	
+N-05	否定形の言い切り	SU L68	Suspense の下では loading、error、delay、timeout を無視	Suspense の下で onError も無視されるか(retry は効くか)	黙っている	
+N-06	否定形の言い切り	SU L92	深い所の新しい依存では pending に戻らない	resolved の後で深い所に現れた非同期コンポーネントが失敗すると、Suspense の状態は変わらないか	黙っている	
+N-07	否定形の言い切り	LC L159	beforeUpdate で状態を変えても安全	onBeforeUpdate で状態を変えると、もう 1 回の描画が起きないか(無限にならないか)	黙っている	
+N-08	否定形の言い切り	LC L175	beforeUnmount では完全に動く	onBeforeUnmount で状態を変えると、描画と watch は動くか	黙っている	
+N-09	否定形の言い切り	W L495	千回 push しても 1 回	同じ tick で配列に 1,000 回 push すると、deep の pre の watch のコールバックは 1 回だけか	根拠あり	W L495
+N-10	否定形の言い切り	W L630	同期に作った watcher はアンマウントで止まる	setup の中で effectScope(true) を作り、その中で watch を作ると、アンマウントで止まらないか	黙っている	
+N-11	否定形の言い切り	LC L213	エラーの表示で元の内容を描くと無限ループ	onErrorCaptured で状態を変え、元の内容を描き続けると、どこかで止まるか	黙っている	
+N-12	否定形の言い切り	LC L225	false で errorHandler に届かない	watch の async コールバックの reject も、onErrorCaptured が false を返せば errorHandler に届かないか	黙っている	
+N-13	否定形の言い切り	GEN L29	コンポーネントは何度変えても 1 回だけ更新	pre の watch が flush の途中で親の状態を変え、親が子の props を変えると、子は 1 回だけ更新されるか	黙っている	
+N-14	否定形の言い切り	LC L231	開発版だけ	onRenderTriggered に渡る DebuggerEvent は、本番版で一度も作られないか(呼ばれないか)	根拠あり	LC L254
+N-15	否定形の言い切り	RC L135	proxy は元と等しくない	reactive の配列の includes に、元(proxy でない)のオブジェクトを渡すと見つかるか	黙っている	
+N-16	否定形の言い切り	RA L272	markRaw は根だけ	markRaw したオブジェクトを shallowRef に入れ、deep の watch で見ると、中の変更で発火しないか	黙っている	
+N-17	否定形の言い切り	AS L31	描画されたときだけ loader を呼ぶ	KeepAlive の中で一度読み込んだ非同期コンポーネントを、非表示から戻すと、loader は呼ばれないか	黙っている	
+N-18	否定形の言い切り	W L632	非同期に作った watcher は止まらない	setTimeout の中で作った watchEffect は、アンマウントの後も動き続けるか	根拠あり	W L632-645
+C-01	コールバック	LC L203	watch の例外は errorCaptured へ	watch のコールバックの例外は onErrorCaptured に届くか	根拠あり	LC L203
+C-02	コールバック	RC L419	watch のコールバック	コールバックが例外を投げた後も、watcher は次の変更で呼ばれるか	黙っている	
+C-03	コールバック	RC L429	once	once の watcher のコールバックが例外を投げても、watcher は止まるか	黙っている	
+C-04	コールバック	RC L261	cleanup	cleanup の関数が例外を投げると、次のコールバックは走るか	黙っている	
+C-05	コールバック	RC L261	cleanup	1 回の実行の中で onCleanup を 2 回呼ぶと、両方の関数が呼ばれるか	黙っている	
+C-06	コールバック	W L451	onCleanup と onWatcherCleanup	onCleanup と onWatcherCleanup の両方で登録すると、どちらも呼ばれ、どの順か	黙っている	
+C-07	コールバック	RC L267	コールバックの中で止める	コールバックの中で自分の stop を呼ぶと、その後のコールバックは呼ばれないか	黙っている	
+C-08	コールバック	RC L410	コールバックの再入	flush: 'pre' のコールバックが自分の source を 1 回書き換えると、コールバックはもう 1 回呼ばれるか	黙っている	
+C-09	コールバック	RC L233	watchEffect が自分の依存を書く	watchEffect の関数が自分の依存する ref を書き換えると、何回走るか	黙っている	
+C-10	コールバック	LC L9	onMounted の例外	onMounted が例外を投げると、同じコンポーネントのほかの onMounted と、兄弟のコンポーネントのマウントは続くか	黙っている	
+C-11	コールバック	LC L94	onUnmounted の例外	onUnmounted が例外を投げると、ほかのアンマウントの処理は続くか	黙っている	
+C-12	コールバック	LC L165	onBeforeUnmount の例外	onBeforeUnmount が例外を投げると、DOM は外されるか	黙っている	
+C-13	コールバック	LC L215	false 以外を返す	onErrorCaptured が true を返すと、例外は上へ伝わるか	根拠あり	LC L215,L225
+C-14	コールバック	LC L188-192	onErrorCaptured の返り値	onErrorCaptured が Promise(async 関数)を返すと、伝わり方はどうなるか	黙っている	
+C-15	コールバック	RA L90	customRef の get の中の trigger	get の中で trigger を呼ぶと、effect は無限に走るか	黙っている	
+C-16	コールバック	RA L301	scope.run の例外	run の関数が例外を投げると、スコープは動いたままで、例外の前に作った effect は残るか	黙っている	
+C-17	コールバック	RA L301	scope.run の入れ子	別のスコープの run の中で run を呼ぶと、終わった後で元のスコープが現在のスコープに戻るか	黙っている	
+C-18	コールバック	RA L335	onScopeDispose の例外	dispose のコールバックの 1 つが例外を投げると、ほかのコールバックと effect の停止は続くか	黙っている	
+C-19	コールバック	AS L19	loader が同期で例外	loader が Promise を返さず同期で例外を投げると、reject と同じに扱われるか	黙っている	
+C-20	コールバック	GEN L218-223	onError で retry を 2 回	onError の中で retry を 2 回呼ぶと、loader は 2 回呼ばれるか	黙っている	
+C-21	コールバック	GEN L218-223	onError で retry と fail	onError の中で retry と fail の両方を呼ぶと、何が起きるか	黙っている	
+C-22	コールバック	GEN L218-223	onError の例外	onError が例外を投げると、何が起きるか	黙っている	
+C-23	コールバック	AS L190-202	カスタム戦略	戦略が hydrate を 2 回呼ぶと、2 回ハイドレートされるか	黙っている	
+C-24	コールバック	AS L190-202	カスタム戦略	戦略が例外を投げると、何が起きるか	黙っている	
+C-25	コールバック	AS L199	後始末の関数	ハイドレートの前にアンマウントされると、戦略の後始末の関数は呼ばれるか	黙っている	
+C-26	コールバック	RC L101-108	computed の onTrack	本番版で computed の onTrack と onTrigger は呼ばれないか	黙っている	
+C-27	コールバック	RC L387	watch の getter の例外	源の getter が例外を投げると、watcher はどうなるか(errorCaptured、次の変更で再び動く)	黙っている	
+C-28	コールバック	LC L219	errorHandler の例外	app.config.errorHandler 自身が例外を投げると、何が起きるか	黙っている	
+C-29	コールバック	GEN L31	nextTick の関数の this	nextTick にコンポーネントのメソッドを渡すと、this はそのインスタンスか	黙っている	
+C-30	コールバック	RC L101-108	computed の getter の再入	computed の getter の中で同じ computed の .value を読むと、何が起きるか	黙っている	

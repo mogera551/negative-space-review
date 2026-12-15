@@ -1,0 +1,149 @@
+F-74  {"log":["a mounted","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive> 
+  at <App>
+F-75  {"log":["a mounted","a activated","a deactivated","a unmounted"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive> 
+  at <App>
+F-76  {"log":["a deactivated","b activated","b deactivated","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: p 
+  at <P> 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <P> 
+  at <KeepAlive> 
+  at <App>
+F-113  {"log":["noname mounted","noname unmounted","a mounted","a activated","a deactivated","noname mounted"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive include="n,a" > 
+  at <App>
+F-114  {"log":["a mounted","a unmounted","b mounted"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive include="a" exclude="a" > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive include="a" exclude="a" > 
+  at <App>
+F-115  {"log":["a unmounted"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive include="a,b" > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive include="a,b" > 
+  at <App>
+F-116  {"log":["b unmounted"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max=2 > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive max=2 > 
+  at <App>
+F-117  {"log":["a mounted","a activated","a unmounted","b mounted","b activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max=1 > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive max=1 > 
+  at <App>
+F-118  {"log":["a watch"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive> 
+  at <App>
+F-119  {"rendersWhileDeactivated":1} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive> 
+  at <App>
+F-120  {"log":["a mounted","a activated","a deactivated","a mounted","a activated","a deactivated","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A key=1 > 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A key=2 > 
+  at <KeepAlive> 
+  at <App>
+S-15  {"log":["a deactivated","b mounted"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive include="a, b" > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive include="a, b" > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive include=
+S-16  {"mountsOfA":1,"activationsOfA":4,"log":["a mounted","a activated","a deactivated","b mounted","b unmounted","a activated","a deactivated","b mounted","b unmounted","a activated","a deactivated","b mounted","b unmounted","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive include= {} > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive include= {} > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive include= {} > 
+S-17  {"log":["a mounted","a activated","a unmounted","b mounted","b activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max="1" > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive max="1" > 
+  at <App>
+S-18  {"log":["a mounted","a activated","a deactivated","b mounted","b activated","b deactivated","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max=0 > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive max=0 > 
+  at <App>
+S-19  {"-1":["a activated","a deactivated","b activated","b deactivated","c activated","c deactivated","a activated"],"NaN":["a activated","a deactivated","b activated","b deactivated","c activated","c deactivated","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max=-1 > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive max=-1 > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max=NaN > 
+  at <App> / 
+S-46  {"threw":null,"html":"<i>other</i>","warns":[]} 
+S-47 [dev≠prod] {"html":"<b>a0</b><b>b0</b>","log":["a mounted","b mounted"],"warns":["warn: [Vue warn]: KeepAlive should contain exactly one component child. \n  at <KeepAlive> \n  at <App","warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a \n  at <A> \n  at <","warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b \n  at <B> \n  at <"]}  | prod: {"html":"<b>a0</b><b>b0</b>","log":["a mounted","b mounted"],"warns":[]}
+   dev warn: warn: [Vue warn]: KeepAlive should contain exactly one component child. 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive> 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive> 
+  at <App>
+V-07  {"afterShrink":[],"afterNext":["d deactivated","a activated"]} 
+   dev warn: warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: a 
+  at <A> 
+  at <KeepAlive max=10 > 
+  at <App> / warn: [Vue warn]: Do not use built-in or reserved HTML elements as component id: b 
+  at <B> 
+  at <KeepAlive max=10 > 
+  at <App>

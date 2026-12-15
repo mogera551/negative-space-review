@@ -1,0 +1,141 @@
+F-01  {"same":true} 
+F-02  {"isReactive":false,"same":true} 
+F-03  {"same":true} 
+F-04  {"runs":1} 
+F-05  {"runs":1} 
+F-06  {"out":["throw boom",null,2],"calls":2} 
+F-07  {"threw":null,"value":1} 
+   dev warn: warn: [Vue warn] Write operation failed: computed value is readonly
+F-08  {"seen":["undefined","1"]} 
+F-09  {"n":0,"c":1} 
+F-10  {"effectRuns":1,"b":1} 
+F-11  {"same":true} 
+F-12  {"same":true} 
+F-13  {"isRef":true} 
+F-14  {"isRef":true} 
+F-15  {"ref":5} 
+F-16  {"a":1,"ox":3,"replaced":true} 
+F-17  {"a":1,"threw":null} 
+   dev warn: warn: [Vue warn] Set operation on key "a" failed: target is readonly. {"a":1}
+F-18  {"a":1,"threw":null} 
+   dev warn: warn: [Vue warn] Set operation on key "a" failed: target is readonly. {"a":1}
+F-19  {"cleanupCalls":1} 
+F-21  {"threw":null} 
+F-22  {"during":1,"after":2} 
+F-23  {"runs":1} 
+F-24  {"runs":1} 
+F-25  {"old":"undefined"} 
+F-26  {"old":"array []"} 
+F-27  {"afterRootProp":1,"afterNested":1} 
+F-28  {"calls":1} 
+F-29  {"calls":0} 
+F-30  {"calls":1} 
+F-31  {"calls":1} 
+F-32  {"afterNested":0,"afterRoot":1} 
+F-33  {"afterNested":0,"afterRoot":1} 
+F-34  {"ok":"not called"} 
+   dev warn: warn: [Vue warn] onWatcherCleanup() was called when there was no active watcher to associate with. / warn: [Vue warn] onWatcherCleanup() was called when there was no active watcher to associate with.
+F-35  {"threw":null} 
+   dev warn: warn: [Vue warn] onWatcherCleanup() was called when there was no active watcher to associate with.
+F-36  {"warns":0} 
+F-37  {"cleanupCalls":1} 
+F-38  {"runs":2} 
+F-38b  {"runs":2} 
+F-39  {"calls":1} 
+F-40  {"runs":1} 
+F-41  {"isRef":true} 
+F-42  {"b":2} 
+F-43  {"same":true,"prim":5} 
+F-44  {"isX":true} 
+F-45  {"same":false} 
+F-46  {"r":"undefined","called":false} 
+   dev warn: warn: [Vue warn] cannot run an inactive effect scope.
+F-47 [dev≠prod] {"warns":1}  | prod: {"warns":0}
+   dev warn: warn: [Vue warn] cannot run an inactive effect scope.
+F-48  {"c":1,"threw":null} 
+F-49  {"innerRunsAfterOuterStop":0,"innerActive":false} 
+F-50  {"innerRunsAfterOuterStop":1,"innerActive":true} 
+F-51 [dev≠prod] {"warns":1}  | prod: {"warns":0}
+   dev warn: warn: [Vue warn] onScopeDispose() is called when there is no active effect scope to be associated with.
+F-52  {"warns":0} 
+F-54  {"scope":"undefined"} 
+F-121 [dev≠prod] {"threw":null,"type":"function","hasPause":true,"warns":1}  | prod: {"threw":null,"type":"function","hasPause":true,"warns":0}
+   dev warn: warn: [Vue warn]: `watch(fn, options?)` signature has been moved to a separate API. Use `watchEffect(fn, options?)` instead. `watch` now only supports `watch(source, cb, options?) signature.
+F-122  {"calls":1} 
+W-02  {"started":[1,2]} 
+W-03 [dev≠prod] {"got":["async-boom / watcher callback"]}  | prod: {"got":["async-boom / https://vuejs.org/error-reference/#runtime-3"]}
+W-05  {"afterB":1,"afterA":2} 
+W-06  {"log":["--after both registered","cleanup of 0","cleanup of 1"]} 
+W-34  {"data":"data1"} 
+W-35  {"calls":1} 
+W-36  {"calls":0} 
+W-36b  {"effectRuns":2} 
+W-39  {"calls":5} 
+W-40 [dev≠prod] {"calls":337,"final":338,"threw":"Maximum call stack size exceeded"}  | prod: {"calls":341,"final":341,"threw":null}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error d
+W-41 [dev≠prod] {"calls":101,"final":102,"recursionWarn":0}  | prod: {"calls":5000,"final":5000,"recursionWarn":0}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of app errorHandler
+W-41-comp [dev≠prod] {"calls":101,"final":102,"recursionWarn":0}  | prod: {"calls":5000,"final":5000,"recursionWarn":0}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of app errorHandler
+V-01  {"same":true} 
+V-02  {"oldIsFirst":true,"newIsOld":false} 
+V-03  {"sameElem":true,"sameArr":false} 
+V-08  {"e1":"A1","e2":"B1"} 
+V-09  {"runs":1,"read":2} 
+V-10  {"before":"1:1","after":"2:2"} 
+V-11  {"b":9} 
+S-01 [dev≠prod] {"x":1,"warns":2}  | prod: {"x":1,"warns":0}
+   dev warn: warn: [Vue warn] value cannot be made reactive: 1
+S-02  {"same":true,"isReactive":false} 
+S-03  {"r":"throw TypeError: Cannot read private member #x from an object whose class did"} 
+S-04  {"r":0,"isReactive":false} 
+S-05  {"refValue":1,"elemIsRef":false} 
+S-06  {"calls":1} 
+S-07  {"calls":1} 
+S-08  {"rootProp":0,"nested":0} 
+S-09  {"-1":{"rootProp":0,"nested":0},"NaN":{"rootProp":0,"nested":0}} 
+S-10 [dev≠prod] {"calls":0,"warns":1}  | prod: {"calls":0,"warns":0}
+   dev warn: warn: [Vue warn]: Invalid watch source:  0 A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types.
+S-11 [dev≠prod] {"r":[1,null],"warns":2}  | prod: {"r":[1,null],"warns":0}
+   dev warn: warn: [Vue warn]: Invalid watch source:  5 A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types. / warn: [Vue warn]: Invalid watch source:  5 A watch source can only be a getter/effect function, a ref, a reactive object, or an array of these types.
+S-12  {"lazy":0,"immediate":1} 
+S-13  {"r":[5,2]} 
+S-14  {"r":"throw this._get is not a function"} 
+S-38 [dev≠prod] {"r":"reject fn.bind is not a function"}  | prod: {"r":"reject e.bind is not a function"}
+S-39  {"r":"null"} 
+S-40  {"r":"ok","reactiveSame":true} 
+S-41  {"r":"ok"} 
+S-42  {"calls":1} 
+S-43  {"calls":0} 
+S-44  {"nestedSym":1,"replaceSym":2} 
+S-45  {"runs":2} 
+S-50  {"calls":1} 
+N-01  {"calls":0} 
+N-02  {"a":2,"isReadonly":false,"same":true,"threw":null} 
+N-03  {"refValue":1,"threw":null} 
+   dev warn: warn: [Vue warn] Set operation on key "value" failed: target is readonly. {"dep":{"version":0,"sc":0,"__v_skip":true},"__v_isRef":true,"__v_isShallow":false,"_rawValue":1,"_value":1}
+N-04  {"setCalled":false,"n":1} 
+   dev warn: warn: [Vue warn] Set operation on key "c" failed: target is readonly. {"c":1}
+N-09  {"calls":1} 
+N-15  {"includesRaw":true,"includesProxy":true} 
+N-16  {"calls":0} 
+C-02  {"calls":2} 
+   dev warn: warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of scheduler flush / warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of scheduler flush
+C-03  {"calls":1} 
+   dev warn: warn: [Vue warn]: Unhandled error during execution of watcher callback / warn: [Vue warn]: Unhandled error during execution of scheduler flush
+C-04 [dev≠prod] {"log":["cb1","tick reject"]}  | prod: {"log":["cb1","cb2","cb3"]}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of watcher cleanup function / warn: [Vue warn]: Unhandled error during execution of scheduler flush / warn: [Vue warn]: Unhandled error during execution of watcher cleanup function / warn: [Vue warn]: Unhandled error during execution of scheduler flush
+C-05  {"log":["a1","b1"]} 
+C-06  {"log":["onCleanup1","onWatcherCleanup1"]} 
+C-07  {"calls":1} 
+C-08  {"calls":2,"final":2} 
+C-09  {"runs":1,"final":1} 
+C-09b  {"runs":1,"final":1,"recursionWarn":0} 
+C-15  {"runs":1} 
+C-16  {"active":true,"effectRunsAfterThrow":1,"current":"undefined"} 
+C-17  {"mid":true,"after":true} 
+C-18  {"log":["d1"],"threw":"dispose","effectRunsAfterStop":0,"active":false} 
+C-26 [dev≠prod] {"tracked":1}  | prod: {"tracked":0}
+C-27 [dev≠prod] {"got":["err watcher getter","cb","cb"]}  | prod: {"got":["err https://vuejs.org/error-reference/#runtime-2","cb","cb"]}
+C-30  {"r":"1"} 
+C-29  {"thisIsInstance":false,"thisType":"object"} 

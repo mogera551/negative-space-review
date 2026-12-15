@@ -1,0 +1,88 @@
+F-20  {"cleanupCalls":1} 
+F-55  {"log":["mounted"],"text":"child"} 
+   dev warn: info: <Suspense> is an experimental feature and its API will likely change.
+F-56  {"log":[],"text":"child"} 
+   dev warn: info: <Suspense> is an experimental feature and its API will likely change. / warn: [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+F-57  {"threw":null} 
+   dev warn: warn: [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+F-58  {"log":["parent mounted","async child mounted"]} 
+F-59  {"called":true,"inDoc":false} 
+F-60  {"log":["child","parent"]} 
+F-61 [dev≠prod] {"updatedCalls":101}  | prod: {"updatedCalls":5000}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of app errorHandler
+F-62  {"log":["child","parent"]} 
+F-63  {"got":20} 
+F-64 [dev≠prod] {"got":["async-watch/watcher callback"]}  | prod: {"got":["async-watch/https://vuejs.org/error-reference/#runtime-3"]}
+F-65 [dev≠prod] {"got":["hook/errorCaptured hook","orig/setup function"]}  | prod: {"got":["hook/https://vuejs.org/error-reference/#runtime-ec","orig/https://vuejs.org/error-reference/#runtime-0"]}
+   dev warn: warn: [Vue warn]: Component is missing template or render function:  {} 
+  at <Anonymous> 
+  at <App>
+F-66  {"got":[]} 
+   dev warn: warn: [Vue warn]: Component is missing template or render function:  {} 
+  at <Anonymous> 
+  at <Anonymous> 
+  at <App>
+F-67 [dev≠prod] {"threw":"orig"}  | prod: {"threw":null}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of setup function 
+  at <Anonymous> 
+  at <App>
+F-68 [dev≠prod] {"info":"setup function"}  | prod: {"info":"https://vuejs.org/error-reference/#runtime-0"}
+   dev warn: warn: [Vue warn]: Component is missing template or render function:  {} 
+  at <Anonymous> 
+  at <App>
+F-69  {"got":["errorHandler"]} 
+F-73 [dev≠prod] {"tracked":1}  | prod: {"tracked":0}
+F-77  {"calls":0} 
+F-79  {"same":true} 
+F-80  {"props":"{}","attrs":"{\"msg\":\"hi\"}"} 
+F-123  {"log":["beforeCreate","watch","created"]} 
+F-124  {"callsAfterUnmount":0} 
+F-125  {"calls":0,"warns":[]} 
+F-70  {"log":["cb done","promise resolved"]} 
+F-71  {"r":"reject cb"} 
+F-72  {"log":["nextTick text=b=1"]} 
+W-07  {"r":"resolved"} 
+W-07b [dev≠prod] {"r":"reject render"}  | prod: {"r":"resolved"}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of render function 
+  at <App> / warn: [Vue warn]: Unhandled error during execution of component update 
+  at <App>
+W-08  {"log":["nt","micro1"]} 
+W-09 [dev≠prod] {"r":"pending"}  | prod: {"r":"resolved n=3000"}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of app errorHandler
+   uncaught: ["unhandledRejection: Cannot read properties of undefined (reading 'slice')"] []
+W-04  {"log":["cleanup 1","unmounted","continued 1"]} 
+W-33  {"calls":0} 
+W-37  {"log":["beforeMount","watch, mounted=true","mounted"]} 
+W-38  {"log":[]} 
+V-04  {"text":"1b1","renders":2} 
+V-05  {"text":"error: x"} 
+   dev warn: warn: [Vue warn]: Component is missing template or render function:  {} 
+  at <Anonymous> 
+  at <App>
+V-12  {"parentRenders":1,"text":"1c"} 
+N-07  {"renders":1,"beforeUpdate":1,"text":"1:1"} 
+N-08  {"log":["render 0"]} 
+N-10  {"callsAfterUnmount":1} 
+N-11  {"captured":1} 
+N-12  {"got":["hook"]} 
+N-13  {"childUpdates":1,"text":"2"} 
+N-14 [dev≠prod] {"triggered":1}  | prod: {"triggered":0}
+N-18  {"runs":2} 
+C-01 [dev≠prod] {"got":["watcher callback"]}  | prod: {"got":["https://vuejs.org/error-reference/#runtime-3"]}
+C-10  {"log":["A1","handler","A2","B"],"text":"ab"} 
+C-11  {"log":["A","handler","B"],"text":"gone"} 
+C-12  {"log":["handler"],"text":"gone"} 
+C-13  {"got":["mid","top"]} 
+   dev warn: warn: [Vue warn]: Component is missing template or render function:  {} 
+  at <Anonymous> 
+  at <Anonymous> 
+  at <App>
+C-14  {"got":["hook","errorHandler"]} 
+   dev warn: warn: [Vue warn]: Component is missing template or render function:  {} 
+  at <Anonymous> 
+  at <App>
+C-18b [dev≠prod] {"log":["d1","handler component update"],"threw":null,"text":"a"}  | prod: {"log":["d1","handler https://vuejs.org/error-reference/#runtime-15"],"threw":null,"text":"a"}
+C-28 [dev≠prod] {"threw":"handler"}  | prod: {"threw":null}
+   dev warn: warn: [Vue warn]: Unhandled error during execution of app errorHandler 
+  at <Anonymous> 
+  at <App>

@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "F-20",
+  "dev": {
+   "r": {
+    "cleanupCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "cleanupCalls": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-55",
+  "dev": {
+   "r": {
+    "log": [
+     "mounted"
+    ],
+    "text": "child"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "mounted"
+    ],
+    "text": "child"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-56",
+  "dev": {
+   "r": {
+    "log": [],
+    "text": "child"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change.",
+    "warn: [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [],
+    "text": "child"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-57",
+  "dev": {
+   "r": {
+    "threw": null
+   },
+   "warn": [
+    "warn: [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-58",
+  "dev": {
+   "r": {
+    "log": [
+     "parent mounted",
+     "async child mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "parent mounted",
+     "async child mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-59",
+  "dev": {
+   "r": {
+    "called": true,
+    "inDoc": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "called": true,
+    "inDoc": false
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-60",
+  "dev": {
+   "r": {
+    "log": [
+     "child",
+     "parent"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "child",
+     "parent"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-61",
+  "dev": {
+   "r": {
+    "updatedCalls": 101
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of app errorHandler"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "updatedCalls": 5000
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-62",
+  "dev": {
+   "r": {
+    "log": [
+     "child",
+     "parent"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "child",
+     "parent"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-63",
+  "dev": {
+   "r": {
+    "got": 20
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": 20
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-64",
+  "dev": {
+   "r": {
+    "got": [
+     "async-watch/watcher callback"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "async-watch/https://vuejs.org/error-reference/#runtime-3"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-65",
+  "dev": {
+   "r": {
+    "got": [
+     "hook/errorCaptured hook",
+     "orig/setup function"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "hook/https://vuejs.org/error-reference/#runtime-ec",
+     "orig/https://vuejs.org/error-reference/#runtime-0"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-66",
+  "dev": {
+   "r": {
+    "got": []
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-67",
+  "dev": {
+   "r": {
+    "threw": "orig"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of setup function \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null
+   },
+   "warn": [
+    "error: Error(orig)"
+   ],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-68",
+  "dev": {
+   "r": {
+    "info": "setup function"
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "info": "https://vuejs.org/error-reference/#runtime-0"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-69",
+  "dev": {
+   "r": {
+    "got": [
+     "errorHandler"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "errorHandler"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-73",
+  "dev": {
+   "r": {
+    "tracked": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "tracked": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-77",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-79",
+  "dev": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "same": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-80",
+  "dev": {
+   "r": {
+    "props": "{}",
+    "attrs": "{\"msg\":\"hi\"}"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "props": "{}",
+    "attrs": "{\"msg\":\"hi\"}"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-123",
+  "dev": {
+   "r": {
+    "log": [
+     "beforeCreate",
+     "watch",
+     "created"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "beforeCreate",
+     "watch",
+     "created"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-124",
+  "dev": {
+   "r": {
+    "callsAfterUnmount": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "callsAfterUnmount": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-125",
+  "dev": {
+   "r": {
+    "calls": 0,
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0,
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-70",
+  "dev": {
+   "r": {
+    "log": [
+     "cb done",
+     "promise resolved"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "cb done",
+     "promise resolved"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-71",
+  "dev": {
+   "r": {
+    "r": "reject cb"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "reject cb"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-72",
+  "dev": {
+   "r": {
+    "log": [
+     "nextTick text=b=1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "nextTick text=b=1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-07",
+  "dev": {
+   "r": {
+    "r": "resolved"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "resolved"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-07b",
+  "dev": {
+   "r": {
+    "r": "reject render"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of render function \n  at <App>",
+    "warn: [Vue warn]: Unhandled error during execution of component update \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "resolved"
+   },
+   "warn": [
+    "error: Error(render)"
+   ],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "W-08",
+  "dev": {
+   "r": {
+    "log": [
+     "nt",
+     "micro1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "nt",
+     "micro1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-04",
+  "dev": {
+   "r": {
+    "log": [
+     "cleanup 1",
+     "unmounted",
+     "continued 1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "cleanup 1",
+     "unmounted",
+     "continued 1"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-33",
+  "dev": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "calls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-37",
+  "dev": {
+   "r": {
+    "log": [
+     "beforeMount",
+     "watch, mounted=true",
+     "mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "beforeMount",
+     "watch, mounted=true",
+     "mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-38",
+  "dev": {
+   "r": {
+    "log": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-04",
+  "dev": {
+   "r": {
+    "text": "1b1",
+    "renders": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "1b1",
+    "renders": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-05",
+  "dev": {
+   "r": {
+    "text": "error: x"
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "error: x"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-12",
+  "dev": {
+   "r": {
+    "parentRenders": 1,
+    "text": "1c"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "parentRenders": 1,
+    "text": "1c"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-07",
+  "dev": {
+   "r": {
+    "renders": 1,
+    "beforeUpdate": 1,
+    "text": "1:1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "renders": 1,
+    "beforeUpdate": 1,
+    "text": "1:1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-08",
+  "dev": {
+   "r": {
+    "log": [
+     "render 0"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "render 0"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-10",
+  "dev": {
+   "r": {
+    "callsAfterUnmount": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "callsAfterUnmount": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-12",
+  "dev": {
+   "r": {
+    "got": [
+     "hook"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "hook"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-13",
+  "dev": {
+   "r": {
+    "childUpdates": 1,
+    "text": "2"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "childUpdates": 1,
+    "text": "2"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-14",
+  "dev": {
+   "r": {
+    "triggered": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "triggered": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "N-18",
+  "dev": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "runs": 2
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-01",
+  "dev": {
+   "r": {
+    "got": [
+     "watcher callback"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "https://vuejs.org/error-reference/#runtime-3"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-10",
+  "dev": {
+   "r": {
+    "log": [
+     "A1",
+     "handler",
+     "A2",
+     "B"
+    ],
+    "text": "ab"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "A1",
+     "handler",
+     "A2",
+     "B"
+    ],
+    "text": "ab"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-11",
+  "dev": {
+   "r": {
+    "log": [
+     "A",
+     "handler",
+     "B"
+    ],
+    "text": "gone"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "A",
+     "handler",
+     "B"
+    ],
+    "text": "gone"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-12",
+  "dev": {
+   "r": {
+    "log": [
+     "handler"
+    ],
+    "text": "gone"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "handler"
+    ],
+    "text": "gone"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-13",
+  "dev": {
+   "r": {
+    "got": [
+     "mid",
+     "top"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "mid",
+     "top"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-14",
+  "dev": {
+   "r": {
+    "got": [
+     "hook",
+     "errorHandler"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {} \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "hook",
+     "errorHandler"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-18b",
+  "dev": {
+   "r": {
+    "log": [
+     "d1",
+     "handler component update"
+    ],
+    "threw": null,
+    "text": "a"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "d1",
+     "handler https://vuejs.org/error-reference/#runtime-15"
+    ],
+    "threw": null,
+    "text": "a"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-28",
+  "dev": {
+   "r": {
+    "threw": "handler"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of app errorHandler \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null
+   },
+   "warn": [
+    "error: Error(handler)"
+   ],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "W-09",
+  "dev": {
+   "r": {
+    "r": "rejected n=101 Maximum recursive updates exceeded. This means you have a re"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of app errorHandler"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "r": "resolved n=3000"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "N-11",
+  "dev": {
+   "r": {
+    "captured": 102
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of app errorHandler"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "captured": 3000
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ }
+]

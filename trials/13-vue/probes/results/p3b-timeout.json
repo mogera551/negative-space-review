@@ -1,0 +1,146 @@
+[
+ {
+  "id": "S-28c-undefined",
+  "dev": {
+   "r": {
+    "at20": "",
+    "at60": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "",
+    "at60": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-28c-1e5",
+  "dev": {
+   "r": {
+    "at20": "",
+    "at60": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "",
+    "at60": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-28c-2^31-1",
+  "dev": {
+   "r": {
+    "at20": "",
+    "at60": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "",
+    "at60": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-28c-2^31",
+  "dev": {
+   "r": {
+    "at20": "ERROR",
+    "at60": "INNER",
+    "errs": [
+     "Async component timed out after 2147483648ms."
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "ERROR",
+    "at60": "INNER",
+    "errs": [
+     "Async component timed out after 2147483648ms."
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-28c-Infinity",
+  "dev": {
+   "r": {
+    "at20": "ERROR",
+    "at60": "INNER",
+    "errs": [
+     "Async component timed out after Infinityms."
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "ERROR",
+    "at60": "INNER",
+    "errs": [
+     "Async component timed out after Infinityms."
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-28d",
+  "dev": {
+   "r": {
+    "at20": "<!---->",
+    "at60": "<b>INNER</b>"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>"
+   ],
+   "unc": [
+    "Async component timed out after Infinityms."
+   ]
+  },
+  "prod": {
+   "r": {
+    "at20": "<!---->",
+    "at60": "<b>INNER</b>"
+   },
+   "warn": [
+    "error: Error(Async component timed out after Infinityms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ }
+]

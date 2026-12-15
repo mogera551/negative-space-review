@@ -1,0 +1,112 @@
+[
+ {
+  "id": "R-01",
+  "dev": {
+   "r": {
+    "log": [
+     "one activated",
+     "one unmounted",
+     "two activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "one activated",
+     "one unmounted",
+     "two activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "R-01-control-max2",
+  "dev": {
+   "r": {
+    "log": [
+     "one activated",
+     "one deactivated",
+     "two activated",
+     "one unmounted",
+     "two deactivated",
+     "three activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "one activated",
+     "one deactivated",
+     "two activated",
+     "one unmounted",
+     "two deactivated",
+     "three activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "R-02",
+  "dev": {
+   "r": {
+    "log": [
+     "one activated",
+     "one unmounted",
+     "two activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "one activated",
+     "one unmounted",
+     "two activated"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "R-02-control-unmount",
+  "dev": {
+   "r": {
+    "log": [
+     "one activated",
+     "one deactivated",
+     "one unmounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "one activated",
+     "one deactivated",
+     "one unmounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]
