@@ -88,6 +88,7 @@ AI に実装させると、この問題は見えにくくなる。人間が書�
 | [docs/example-order.md](docs/example-order.md) | 具体例。「入金済みで在庫があれば出荷する」の 1 文から質問 14 件を出すまで |
 | [docs/trials.md](docs/trials.md) | 試行の記録の要約。対象ごとの数、出どころ別の当たり、予想の当たり外れ、繰り返し出た型 |
 | [docs/limitations.md](docs/limitations.md) | 限界と補い方、まだ言えないこと、検出率の試験の計画、未決の論点 |
+| [docs/roadmap.md](docs/roadmap.md) | ロードマップ(案)。到達点、まだ言えないこと、人間の決定を待っている論点、段階ごとの次の一手 |
 | [practice/](practice/) | 実践の手順。上から順に従う手引き、台帳などのテンプレート、集計のスクリプト |
 | [spec-template/](spec-template/) | 仕様の必須の節(案、まだ使っていない)。試行で繰り返し黙った型を、仕様を書く段階で答えさせるためのひな形 |
 | [trials/](trials/) | 試行ごとの結果。記録、予想、台帳の各段階、確認用のコード、数え直しのスクリプト |
