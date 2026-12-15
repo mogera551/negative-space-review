@@ -7,19 +7,54 @@
 
 ## 脆弱性らしきもの(先に挙げます)
 
-(伏せた項目のため外しました。扱いが決まるまで中身を書きません) 伏せていない項目は下の一覧にあります。
+1. **F-01(高)中止された配信のたびにファイル記述子が 1 つ漏れる。** `staticFiles()` が配る大きいファイルを、クライアントが受け取り始めてから切断する、を繰り返すと、1 回ごとに記述子が 1 つ残ります。100 回で 100 個残りました。上限を 128 に下げたプロセスでは、150 回の後に `EMFILE` になり、普通の GET も失敗しました(p36、p36b)。認証のいらない要求だけで、サーバー全体が止まります。原因は `packages/fs` の `streamFile` が `cancel` を持たないことで、`node-fetch-server` の切断時の取り消しと、ルーターの HEAD の取り消しが、どちらも記述子を閉じません。
+2. **F-02(中)HEAD 要求で応答本文のストリームが取り消されない。** ハンドラーが返したストリームを `node-fetch-server` は読まずに捨てるので、ストリームが持つ資源(ファイル記述子など)が残ります。`fs.createReadStream` のストリームを返すハンドラーに HEAD を 200 回送ると、記述子が 192 個増え、GC の後も残りました(p04)。
+3. **F-03(中)応答の Content-Length と本文の長さが合わないとき、そのまま書く。** 宣言より長い本文(1 つの塊)は全部書かれ、短い本文は接続を閉じずに次の応答が続きます。keep-alive の接続で、余ったバイトが次の応答として読まれうる形です(p14)。
+4. **F-04(中)上限の値に NaN を渡すと、上限が黙って外れる。** `maxFileSize: NaN` で 200 MiB のファイルが通り、`maxFiles: NaN` で既定の合計上限(41 MiB)を超える 60 MiB が通りました(p10)。`Number(process.env.X)` のような書き方で起こります。
+5. **F-05(中)要求の頭を途中まで送った接続が 1 つあると、`server.stop()` が終わらない。** Node の既定の設定で 100 秒待っても終わりませんでした(p19、p19b)。
+6. **F-06(中)absolute-form の要求(`GET http://host/path HTTP/1.1`)で、`request.url` のホストが固定したホストから外れる。** `host: 'app.example'` を指定していても、`request.url` は `http://app.examplehttp//app.example/abs` になります(p02)。ホストの検査を通った後に、検査していないホスト名ができます。
+7. **F-07(中)`trustProxy` で、`Forwarded` にない項目を、クライアントが付けた `X-Forwarded-*` から補う。** プロキシが `Forwarded: for=...;proto=...` だけを付ける構成だと、クライアントの `X-Forwarded-Host: evil.example` が `request.url` のホストになります(p13)。
+8. **F-28(中)読まれなかった要求本文が残ると、同じ keep-alive の接続の次の要求が止まり、約 6 秒後に切られる。** 経路のない POST への 404、本文を読む前の 403、安定版の上限超過の 413 のあとで起きました(p39、p39c、p39d)。1 つの接続の中の話で、ほかの利用者の接続には広がりません。
+9. **F-08(中)README の Low-level API の例は、応答本文のストリームが途中で失敗すると、プロセスごと落ちる。** catch の中の `res.writeHead(500)` が `ERR_HTTP_HEADERS_SENT` を投げ、処理されない reject になります(p23)。
+10. **F-29(中)future 版で、uploadHandler がアップロードを途中まで読んで取り消さずに戻ると、解析がいつまでも終わらない。** 先頭だけ読んで中身を検査し、拒む、という書き方で、要求ごとに解析と接続が残り続けます(p40)。
 
 ---
 
 ## 一覧
 
-### F-01 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-01 ファイルのストリームが cancel で閉じず、中止された配信ごとにファイル記述子が漏れる
+- 場所: 実装 `packages/fs/src/lib/fs.ts` 61〜80 行(`streamFile`。`pull` しかなく `cancel` がない。`fs.createReadStream(...).iterator()` を `stream()` の呼び出し時にすぐ作る)。この関数を、`packages/static-middleware/src/lib/static.ts` 174 行(`openLazyFile`)と `packages/response/src/lib/file.ts` 291、306 行(`file.stream()`)が使う。取り消しを送る側は `packages/node-fetch-server/src/lib/request-abort.ts` 25〜32 行(`close()` が `responseReader.cancel()` を呼ぶ)と `packages/fetch-router/src/lib/router.ts` 259〜270 行(`headResponse` が `body.cancel()` を呼ぶ)。
+- 内容: 応答本文の `ReadableStream` に `cancel` がないため、取り消されても中の `fs.ReadStream` が壊されず、ファイル記述子が閉じません。GC の後も残ります。次の 3 つの経路で起きます。(1) `staticFiles()` や `createFileResponse()` で配っている途中にクライアントが切断する。(2) GET の経路に HEAD を送り、ルーターが GET の応答の本文を取り消す。(3) `openLazyFile(...).stream()` を作っただけで使わない(作った時点で開く)。12 章と決定記録 011 は、中止のときは本文を取り消して止める、と書いており、取り消せば資源が返ることを前提にしています。決定記録 011 の「late response bodies are cancelled」も、この本文では資源を返しません。
+- 種類: バグ
+- 重さ: 高(認証のいらない要求の繰り返しで、記述子が尽きてサーバー全体が止まる)
+- 再現: `probes/p36-static-abort-fd-leak.mjs`(`node --expose-gc`。最後まで読む 100 回では記述子が 23→23、最初の塊で切断する 100 回では 23→123)。`probes/p36b-static-abort-emfile.mjs`(`(ulimit -n 128; node p36b-static-abort-emfile.mjs)`。150 回の切断の後、普通の GET が `ECONNRESET`、サーバー側に `EMFILE`)。`probes/p04b-head-fd-leak-lazyfile.mjs`(ルーターの GET 経路への HEAD 200 回で 223→423)。`probes/p04c-lazyfile-cancel.mjs`(HTTP なしの切り分け。`openLazyFile().stream()` を cancel しても 100 個残る。対照の `Readable.toWeb(fs.createReadStream())` は残らない)。
+- 確かめたか: 動かした
+- 補足: `packages/fs` は依頼の中心のパッケージの外ですが、要求の中止の経路で起きるので挙げました。既存のテストが見つけなかった理由は、`node-fetch-server` のテストが取り消しを「cancel が呼ばれたか」で見ており、呼ばれた側が資源を返すかを見ていないからだと考えます(読んだだけ)。
 
-### F-02 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-02 HEAD 要求のとき、node-fetch-server が応答本文を取り消さない
+- 場所: 実装 `packages/node-fetch-server/src/lib/request-listener.ts` 190〜193 行(`sendResponseForRequest`)、887〜891 行(`writeResponse`)。文書 `spec/node-fetch-server.README.md`「Streaming Responses」、`spec/011-cooperative-request-aborts.md`「What the router does now」3。
+- 内容: メソッドが HEAD のとき、`res.end()` だけを呼び、`response.body` を読みも取り消しもしません。ストリームの `cancel` は呼ばれず、元の資源(ファイル記述子、DB のカーソル、描画の続き)が残ります。`fs.createReadStream` を `Readable.toWeb` で包んだ本文は、cancel すれば記述子を閉じます(p04c の対照 C)が、HEAD では cancel されないので 200 回で 192 個残りました。ルーターの GET 経路に落ちる HEAD はルーターが取り消しますが、HEAD を直接受けるハンドラー、`serve()` に直接渡したハンドラー(README の例はメソッドを見ずにストリームを返すものがある)、ルーターの前で応答するミドルウェアでは取り消されません。決定記録 011 は、使われなかった本文を取り消すことを決めていますが、HEAD の扱いには触れていません。
+- 種類: バグ
+- 重さ: 中
+- 再現: `probes/p03-head-body-cancel.mjs`(HEAD では cancel が呼ばれない。対照の GET の途中切断では呼ばれる)。`probes/p04-head-fd-leak.mjs`(`node --expose-gc`。GET 200 回で 23→31、HEAD 200 回で 31→223)。
+- 確かめたか: 動かした
+- 補足: 既存のテスト(request-listener.test.ts 1131 行付近「truncates the response body when the request method is HEAD」)は、本文が書かれないことだけを見ており、取り消しを見ていません。
 
-### F-03 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-03 応答の Content-Length と本文の長さの食い違いを検査せず、そのまま書く
+- 場所: 実装 `packages/node-fetch-server/src/lib/request-listener.ts` 939 行(`parseContentLength`)、960〜1025 行(`writeResponseBody`、とくに 995〜999 行)。文書はどこも決めていない。
+- 内容: アプリが `content-length: 5` を付けて、10 バイトの本文を 1 つの塊で返すと、10 バイト全部をソケットに書きます。同じ接続の次の応答は、その後ろに続きます。本文が 2 つの塊のときは、2 つ目が黙って捨てられました。本文が宣言より短い(2 バイト)ときは、接続を閉じずに次の応答を書き、クライアントは次の応答の頭を本文の残りとして読みます。node の http クライアントは余りを捨てて新しい接続を使いましたが(p15)、ほかのクライアントや中継が余りを次の応答として読むと、別の要求への応答が混ざります。Content-Length は、上流の `fetch()` の応答(復号した本文に圧縮時の長さが残る)を返すときや、ファイルが途中で変わったときに食い違います。
+- 種類: 文書が決めていない
+- 重さ: 中
+- 再現: `probes/p14-content-length-mismatch.mjs`(生のバイトを表示。`/long1` で `helloEXTRAHTTP/1.1 200 ...`、`/short` で `hiHTTP/1.1 200 ...`)。`probes/p15-content-length-desync-client.mjs`(node の http クライアントから見た結果)。
+- 確かめたか: 動かした
 
-### F-04 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-04 上限の値を検査せず、NaN を渡すと上限が黙って外れる
+- 場所: 実装 `packages/multipart-parser/src/lib/multipart.ts` 368〜372 行(既定値)、573〜579 行(`#append` の比較)、243〜245 行(`maxHeaderSize` が NaN なら Infinity にする)。`packages/form-data-parser/src/lib/form-data.ts` 280〜286 行(既定の `maxTotalSize = maxFiles * maxFileSize + 1MiB`)、319 行(`++fileCount > maxFiles`)。future 版も同じ。文書 `spec/form-data-parser.README.md`「Usage」の上限の段落、`spec/multipart-parser.README.md`「Size Limits」。
+- 内容: 上限は `>` で比べるだけなので、NaN との比較は常に偽になり、上限がなくなります。さらに `maxTotalSize` の既定値は `maxFiles * maxFileSize` から作るので、`maxFiles` か `maxFileSize` の一方が NaN なら、合計の上限もなくなります。`maxHeaderSize` だけは NaN を Infinity として明示的に扱っています(243 行)。文字列(`"1048576"`)は比較で数に変わるので効きました。文書は上限の値の形(数であること、NaN や負の数の扱い)を決めていません。
+- 種類: 文書が決めていない
+- 重さ: 中(設定の誤りが前提だが、誤ると上限を超えた入力が通り、メモリを使い切りうる)
+- 再現: `probes/p10-limit-values-unchecked.mjs`(`node --max-old-space-size=2048`)。既定では止まる 200 MiB のファイルが `maxFileSize: NaN` で受理、既定では止まる 60 ファイル 60 MiB が `maxFiles: NaN` で受理、3000 パートが `maxParts: NaN` で受理。
+- 確かめたか: 動かした
 
 ### F-05 要求の頭を途中まで送った接続があると、serve().stop() が終わらない
 - 場所: 実装 `packages/node-fetch-server/src/lib/serve.ts` 229〜263 行(`stop`)、186〜196 行(`trackSocket`)。文書 `spec/node-fetch-server.README.md`「Graceful Shutdown」。
@@ -46,7 +81,13 @@
 - 再現: `probes/p13-trustproxy-mixed.mjs`
 - 確かめたか: 動かした
 
-### F-08 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-08 README の Low-level API の例は、本文のストリームが途中で失敗するとプロセスが落ちる
+- 場所: 文書 `spec/node-fetch-server.README.md`「Low-level API」の例(catch の中の `res.writeHead(500, ...)`)。
+- 内容: `sendResponse()` がヘッダーを送った後で本文のストリームが失敗すると、例の catch が `res.writeHead(500)` を呼び、`ERR_HTTP_HEADERS_SENT` が投げられます。リスナーは async 関数なので、処理されない reject になり、Node 24 の既定でプロセスが終了コード 1 で落ちました。例をそのまま使うと、1 つの要求の本文の失敗で、サーバー全体が止まります。
+- 種類: その他(文書の例の誤り)
+- 重さ: 中
+- 再現: `probes/p23-lowlevel-readme-example.mjs`(`exit=1`、`ERR_HTTP_HEADERS_SENT`)
+- 確かめたか: 動かした
 
 ### F-09 suppressErrors が、uploadHandler の誤りなど、本文の形と関係のない誤りまで抑える
 - 場所: 実装 `packages/form-data-middleware/src/lib/form-data.ts` 86〜96 行(上限の誤り以外をすべて捕まえる)。文書 `spec/form-data-middleware.README.md`「Suppress Parse Errors」(「suppress those malformed-body parse errors」)、`spec/form-data-parser.README.md`(「Errors thrown or rejected by your uploadHandler are not wrapped」)。
@@ -64,7 +105,13 @@
 - 再現: `probes/p06-invalid-utf8.mjs`、`probes/p18-native-differential.mjs`(最後の行)
 - 確かめたか: 動かした
 
-### F-11 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-11 後のパートで誤りが出ると、先に uploadHandler が保存したファイルが残り、知らせる手段がない
+- 場所: 実装 `packages/form-data-parser/src/lib/form-data.ts` 314〜330 行、future 版 353〜374 行。文書 `spec/form-data-parser.README.md`「Usage」(uploadHandler で保存して鍵を返す例)、`spec/form-data-middleware.README.md`「Custom File Upload Handler」。
+- 内容: 1 つ目のファイルを uploadHandler が保存した後で、2 つ目が `maxFileSize` を超える、本文が途中で切れる、閉じ区切りが壊れている、のどれかが起きると、`parseFormData` は投げるだけで、保存済みのものは呼び出し側に返りません。アクションは動かないので、アプリは消す相手を知りません。future 版では、上限を超えた 2 つ目のファイルにも uploadHandler が呼ばれます。multipart-parser の README は「パートを処理しても、メッセージ全体が正しいとは限らない」と書いていますが、form-data-parser とミドルウェアの README は、失敗したときに保存済みのファイルをどうするかを書いていません。途中で切断する要求を繰り返すと、使われないファイルがたまります。
+- 種類: 文書が決めていない
+- 重さ: 中
+- 再現: `probes/p27-orphan-uploads.mjs`
+- 確かめたか: 動かした
 
 ### F-12 クライアントの入力の誤り(上限超過、壊れた本文)が、既定の構成で 500 になり、サーバーの失敗として記録される
 - 場所: 実装 `packages/form-data-middleware/src/lib/form-data.ts` 86〜96 行、`packages/node-fetch-server/src/lib/request-listener.ts` 220〜231 行。文書 `spec/12-errors-and-cancellation.md`「Return expected failures as responses」「Handle uncaught action and middleware errors」、`spec/form-data-middleware.README.md`「Limit Multipart Growth」「Suppress Parse Errors」。
@@ -245,9 +292,9 @@
 - 判定と重さは、私 1 人が付けました。別の手で確かめ直していません。
 - 動かした環境は Linux と Node 24.24.0 の 1 つだけです。Bun、Deno、ほかの版の Node では動かしていません。
 - 実装の書き出しには依存が入っていないので、各パッケージの既存のテスト(`*.test.ts`)は走らせていません。挙動は npm の remix@3.4.0(dist)で確かめ、行番号は書き出した src で示しました。両者が同じ版であることは、版の番号でしか確かめていません。
-- F-01 についての注記(伏せた項目のため外しました)。
+- F-01 は依頼の中心のパッケージ(node-fetch-server、multipart-parser、form-data-parser、form-data-middleware)の外の `packages/fs` が原因です。要求の中止の経路で起きるので挙げました。
 - F-05 は、node:http だけでも同じになることを確かめました。Node の版ごとの違いは見ていません。
-- F-03 についての注記(伏せた項目のため外しました)。
+- F-03 の「別のクライアントや中継が余りを次の応答として読む」は、node の http クライアントでしか試していません(node のクライアントは余りを捨てました)。
 - 文書は Remix 3.4.0 のもので、私の学習より後の文書かどうかは判断できません。
 
 終えた時刻: 2026-12-15 15:08:16 UTC

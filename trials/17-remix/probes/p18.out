@@ -1,0 +1,8 @@
+async-undefined end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0" TypeError: Cannot read properties of undefined (reading 'headers')
+router.fetch.length = 1
+   !! uncaughtException: Cannot read properties of undefined (reading 'then')
+sync-undefined timeout | (no bytes) | "" 
+router.fetch.length = 1
+   !! uncaughtException: Cannot read properties of null (reading 'then')
+sync-null timeout | (no bytes) | "" 
+router.fetch.length = 1

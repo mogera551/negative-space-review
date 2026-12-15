@@ -1,0 +1,35 @@
+F-57 parseMultipart(empty Uint8Array) => OK 0
+F-57 parseMultipartStream(empty stream) => THROW MultipartParseError MultipartParseError Multipart stream not finished 
+F-57 parseMultipartRequest(0-byte body) => THROW MultipartParseError MultipartParseError Multipart stream not finished 
+F-57 parseFormData(0-byte multipart body) => THROW FormDataParseError FormDataParseError Cannot parse form data cause=MultipartParseError:Multipart stream not finished
+F-57 parseMultipart(iterable of []) => THROW MultipartParseError MultipartParseError Multipart stream not finished 
+F-58 no closing, low-level write without finish => OK 0
+F-58 no closing, parseFormData => THROW FormDataParseError FormDataParseError Cannot parse form data cause=MultipartParseError:Multipart stream not finished
+F-59 epilogue garbage => OK [ [ 'a', '1' ] ]
+F-59 epilogue contains another part => OK [ [ 'a', '1' ] ]
+F-59 epilogue counts toward maxTotalSize? (5MB epilogue, maxTotalSize 100) => OK [ [ 'a', '1' ] ]
+F-59 preamble 5MB, maxTotalSize 100 => OK [ [ 'a', '1' ] ]
+F-55 no boundary => THROW FormDataParseError FormDataParseError Cannot parse form data cause=MultipartParseError:Invalid Content-Type header: missing boundary
+F-55 empty boundary => THROW FormDataParseError FormDataParseError Cannot parse form data cause=MultipartParseError:Invalid Content-Type header: missing boundary
+F-55 quoted boundary => OK [ [ 'a', '1' ] ]
+F-55 71-char boundary => THROW FormDataParseError FormDataParseError Cannot parse form data cause=MultipartParseError:Multipart boundary exceeds maximum length of 70 characters
+S-07 boundary inside content => OK [ [ 'a', 'x' ], [ 'inj', 'y' ] ]
+S-10 300 header lines (~3KB) maxHeaderSize default => OK [ [ 'a', '1' ] ]
+S-10 300 header lines maxHeaderSize=1000 => THROW MaxHeaderSizeExceededError MaxHeaderSizeExceededError Multipart header size exceeds maximum allowed size of 1000 bytes 
+S-10 maxHeaderSize=NaN, 100KB header => OK [ [ 'a', '1' ] ]
+S-10 control maxHeaderSize default, 100KB header => THROW MaxHeaderSizeExceededError MaxHeaderSizeExceededError Multipart header size exceeds maximum allowed size of 8192 bytes 
+N-08 parseMultipart default maxFileSize (3MiB part) => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 2097152 bytes 
+N-08 MultipartParser defaults => OK [ 8192, 2097152, 1000, 42991616 ]
+F-82 MaxFileSizeExceededError extends MultipartParseError: true
+F-83 MaxFileSizeExceededError instanceof FormDataParseError: false  MaxFiles: true
+     same class from both pkgs: true
+F-84 unconsumed write then next write => OK { second: [], firstLate: [] }
+F-85 README example: node parseMultipartRequest(fetchRequest) => THROW MultipartParseError MultipartParseError Request is not a multipart request 
+N-23 parseMultipartRequest(text/plain) => THROW MultipartParseError MultipartParseError Request is not a multipart request 
+W-23 future part.text() twice => THROW TypeError TypeError Multipart part body has already been used 
+Warning: Detected unsettled top-level await at file:///home/user/arms17/L2/probes/p02-multipart.mjs:55
+await tryit('W-22 future partial read then next', async () => { let o = []; for await (let p of MPF.parseMultipartRequest(req(mp([field('a', 'x'.repeat(200000)), field('b', 'two')])))) { if (p.name === 'a') { let r = p.body.getReader(); let c = await r.read(); o.push('a:' + c.value.length); r.releaseLock() } else o.push('b:' + await p.text()) } return o })
+^
+
+
+

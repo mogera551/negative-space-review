@@ -1,0 +1,5 @@
+J56 fail-first: ERR UND_ERR_SOCKET | log: onError:read fail
+J56 対照 throw: 500 custom error page | log: onError:handler throw
+J42 stall (2s で中止): ERR TimeoutError
+J42 クライアント中止後の cancel 呼び出し: 1
+J25 HEAD 50 回, cancel 呼び出し: 0

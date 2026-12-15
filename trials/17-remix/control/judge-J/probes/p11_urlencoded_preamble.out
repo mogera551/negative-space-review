@@ -1,0 +1,5 @@
+J02 urlencoded 40 MiB (既定の上限): 200 ok 1 RSS の増加のピーク 133 MiB
+J02 urlencoded 42 MiB (既定の上限): 400 MaxTotalSizeExceededError RSS の増加のピーク 53 MiB
+J36 maxTotalSize=1MiB 前文 64MiB: 200 ok 1 112ms
+J36 maxTotalSize=1MiB 境界の後ろの空白 64MiB: 200 ok 1 259ms
+J36 maxTotalSize=1MiB 後文 64MiB: 200 ok 1 74ms

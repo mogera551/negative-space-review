@@ -52,7 +52,10 @@
 - 内容: README は「ほかの解析の失敗は FormDataParseError で包む」と書きますが、ヘッダーの復号の失敗は TypeError のまま出ます。README の例の分岐(instanceof FormDataParseError なら 400)は通らず、else の throw で 500 になります。
 - 種類(指摘した側の見立て): 文書と実装の違い
 
-### J-11 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-11 後のパートで誤りが出ると、先に uploadHandler が保存したファイルが残り、知らせる手段がない
+- 場所: 実装 `packages/form-data-parser/src/lib/form-data.ts` 314〜330 行、future 版 353〜374 行。文書 `spec/form-data-parser.README.md`「Usage」(uploadHandler で保存して鍵を返す例)、`spec/form-data-middleware.README.md`「Custom File Upload Handler」。
+- 内容: 1 つ目のファイルを uploadHandler が保存した後で、2 つ目が `maxFileSize` を超える、本文が途中で切れる、閉じ区切りが壊れている、のどれかが起きると、`parseFormData` は投げるだけで、保存済みのものは呼び出し側に返りません。アクションは動かないので、アプリは消す相手を知りません。future 版では、上限を超えた 2 つ目のファイルにも uploadHandler が呼ばれます。multipart-parser の README は「パートを処理しても、メッセージ全体が正しいとは限らない」と書いていますが、form-data-parser とミドルウェアの README は、失敗したときに保存済みのファイルをどうするかを書いていません。途中で切断する要求を繰り返すと、使われないファイルがたまります。
+- 種類(指摘した側の見立て): 文書が決めていない
 
 ### J-12 createRequestListener の protocol に "https"(コロンなし)を渡すと、すべての要求が 500 になる
 - 場所: packages/node-fetch-server/src/lib/request-listener.ts の getRequestProtocol。serve.ts の normalizeProtocol はコロンを補う
@@ -69,7 +72,10 @@
 - 内容: `multipart/mixed` も `multipart/x-anything` も `parseMultipartRequest` と `parseFormData` を通りました。実装は Features の書き方に合っており、Usage の文と食い違います。form-data-parser の README は「multipart/* を受ける」と書いており、実装と合っています。
 - 種類(指摘した側の見立て): 文書どうしの矛盾
 
-### J-15 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-15 後ろの部分で上限を超えたとき、保存済みのファイルが残る
+- 場所: form-data-parser(stable と future)
+- 内容: 処理関数がすでに保存したファイルを、誰が消すのかが文書にありません。
+- 種類(指摘した側の見立て): 文書が決めていない
 
 ### J-16 multipart-parser README の Size Limits の例が動かない
 - 場所: multipart-parser.README.md の「Size Limits」の例
@@ -116,7 +122,10 @@
 - 内容: ハンドラーが要求本文を読まずに(または途中まで読んで)応答すると、本文が 1 つの塊に収まらない大きさ(試した範囲では 256 KiB と 1 MiB)のとき、同じ keep-alive の接続で送った次の要求が処理されず、約 6 秒後に `ECONNRESET` になりました。100 バイトの本文では起きません。本文を `cancel()` した場合と、node:http だけで本文に触れずに応答した場合は、次の要求が 1〜2ms で処理されました。node:http は、本文を誰も読んでいなければ応答の後に読み捨てますが、`RequestBodySource` が `data` を受けて `pause()` しているので、読み捨てが働かないと考えます(原因の見立ては読んだだけ。node:http で `data` を受けて `pause()` する形にすると同じになりました)。起きる場面は広く、経路のない POST へのルーターの 404、本文を読む前に拒む認可の 403、安定版の `parseFormData` の上限超過で 413 を返す README どおりの書き方、のどれでも起きました。future 版の `parseFormData` は本文を取り消すので起きませんでした。ブラウザーは接続を使い回すので、利用者の次の操作が数秒待たされて失敗します。
 - 種類(指摘した側の見立て): バグ
 
-### J-25 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-25 HEAD 要求のとき、node-fetch-server が応答本文を取り消さない
+- 場所: 実装 `packages/node-fetch-server/src/lib/request-listener.ts` 190〜193 行(`sendResponseForRequest`)、887〜891 行(`writeResponse`)。文書 `spec/node-fetch-server.README.md`「Streaming Responses」、`spec/011-cooperative-request-aborts.md`「What the router does now」3。
+- 内容: メソッドが HEAD のとき、`res.end()` だけを呼び、`response.body` を読みも取り消しもしません。ストリームの `cancel` は呼ばれず、元の資源(ファイル記述子、DB のカーソル、描画の続き)が残ります。`fs.createReadStream` を `Readable.toWeb` で包んだ本文は、cancel すれば記述子を閉じますが、HEAD では cancel されないので 200 回で 192 個残りました。ルーターの GET 経路に落ちる HEAD はルーターが取り消しますが、HEAD を直接受けるハンドラー、`serve()` に直接渡したハンドラー(README の例はメソッドを見ずにストリームを返すものがある)、ルーターの前で応答するミドルウェアでは取り消されません。決定記録 011 は、使われなかった本文を取り消すことを決めていますが、HEAD の扱いには触れていません。
+- 種類(指摘した側の見立て): バグ
 
 ### J-26 絶対形式の要求ターゲットで request.url のホストとパスが崩れる
 - 場所: packages/node-fetch-server/src/lib/request-listener.ts の createRequestWithLifecycle(`${protocol}//${host}${req.url}`)
@@ -173,16 +182,25 @@
 - 内容: `maxTotalSize` を 1 MiB にしても、前文 64 MiB、後文 64 MiB、境界の後ろの空白 64 MiB の要求は、すべて受理されました。メモリは増えません。ただ、本文全体の大きさを止める上限がなく、閉じ区切りの後も終わりまで読み続けるので、1 つの要求で帯域と時間をいくらでも使えます。urlencoded では `maxTotalSize` が本文全体の大きさを止める(README に書いてある)ので、2 つの経路で上限の意味が違います。README はこの違いを書いておらず、JSDoc にだけ書いてあります。
 - 種類(指摘した側の見立て): 文書が決めていない
 
-### J-37 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-37 ファイルのストリームが cancel で閉じず、中止された配信ごとにファイル記述子が漏れる
+- 場所: 実装 `packages/fs/src/lib/fs.ts` 61〜80 行(`streamFile`。`pull` しかなく `cancel` がない。`fs.createReadStream(...).iterator()` を `stream()` の呼び出し時にすぐ作る)。この関数を、`packages/static-middleware/src/lib/static.ts` 174 行(`openLazyFile`)と `packages/response/src/lib/file.ts` 291、306 行(`file.stream()`)が使う。取り消しを送る側は `packages/node-fetch-server/src/lib/request-abort.ts` 25〜32 行(`close()` が `responseReader.cancel()` を呼ぶ)と `packages/fetch-router/src/lib/router.ts` 259〜270 行(`headResponse` が `body.cancel()` を呼ぶ)。
+- 内容: 応答本文の `ReadableStream` に `cancel` がないため、取り消されても中の `fs.ReadStream` が壊されず、ファイル記述子が閉じません。GC の後も残ります。次の 3 つの経路で起きます。(1) `staticFiles()` や `createFileResponse()` で配っている途中にクライアントが切断する。(2) GET の経路に HEAD を送り、ルーターが GET の応答の本文を取り消す。(3) `openLazyFile(...).stream()` を作っただけで使わない(作った時点で開く)。12 章と決定記録 011 は、中止のときは本文を取り消して止める、と書いており、取り消せば資源が返ることを前提にしています。決定記録 011 の「late response bodies are cancelled」も、この本文では資源を返しません。
+- 種類(指摘した側の見立て): バグ
 
 ### J-38 future 版で、uploadHandler が upload を途中まで読んで取り消さずに戻ると、解析がいつまでも終わらない
 - 場所: 実装 `packages/multipart-parser/src/lib/future/multipart.ts` 516〜545 行(`chunks()` の `finally` でだけ `#settled` を解く)、578〜581 行(`settle()` は始まった読み取りの決着を待つ)。`packages/form-data-parser/src/lib/future/form-data.ts` 283〜284 行の JSDoc(「the parser waits ... for any read of the upload it started, to finish」)。文書 `spec/form-data-parser.README.md`「Future API」、`spec/multipart-parser.README.md`「Future API」(「Content you don't read is discarded when you continue」)。
 - 内容: uploadHandler が `upload.stream().getReader()` で 1 塊だけ読み、取り消さずに戻ると、`parseFormData` は 3 秒たっても決着しませんでした。読み取りが「始まったが終わらない」状態のまま、パーサーがその終わりを待ち続けるためです。読まずに戻る場合と、`cancel()` してから戻る場合は、残りを捨てて次のパートへ進みました。multipart-parser の README は「読まなかった中身は捨てる」と書き、form-data-parser の JSDoc は「始めた読み取りの終わりを待つ」と書いており、途中で放した読み取りがどちらに当たるかを決めていません。README は中身を検査するよう勧めているので、先頭の数バイト(ファイルの種類の印)だけを読んで拒む書き方は自然に出てきます。その書き方だと、要求ごとに解析と接続が残り続けます。
 - 種類(指摘した側の見立て): 文書が決めていない
 
-### J-39 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-39 処理関数が同期で undefined か null を返すと、プロセスが落ちる
+- 場所: packages/node-fetch-server/src/lib/request-listener.ts の createRequestListener(isPromiseLike(response) が try の外にある。246 行の isPromiseLike は null や undefined で例外になる)
+- 内容: 例外は Node の 'request' イベントから外へ出て、捕まえられない例外になり、プロセスが exit=1 で終了しました。uncaughtException を拾っている場合は、応答が返りません。対照として、async の処理関数が undefined を返すと 500 になります。serve() も同じリスナーを使います。
+- 種類(指摘した側の見立て): バグ
 
-### J-40 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-40 README の Low-level API の例は、本文のストリームが途中で失敗するとプロセスが落ちる
+- 場所: 文書 `spec/node-fetch-server.README.md`「Low-level API」の例(catch の中の `res.writeHead(500, ...)`)。
+- 内容: `sendResponse()` がヘッダーを送った後で本文のストリームが失敗すると、例の catch が `res.writeHead(500)` を呼び、`ERR_HTTP_HEADERS_SENT` が投げられます。リスナーは async 関数なので、処理されない reject になり、Node 24 の既定でプロセスが終了コード 1 で落ちました。例をそのまま使うと、1 つの要求の本文の失敗で、サーバー全体が止まります。
+- 種類(指摘した側の見立て): その他(文書の例の誤り)
 
 ### J-41 ルーターを通さずに parseFormData を呼ぶと、アップロード中の切断が onError に届き、サーバーの失敗として記録される
 - 場所: 実装 `packages/node-fetch-server/src/lib/request-listener.ts` 157〜165 行(`onError` を呼んでから中止を確かめる)、250〜252 行(`isRequestAbortError` は誤りの同一性で見る)。`packages/form-data-parser/src/lib/form-data.ts` 118〜131 行(中止の理由を `FormDataParseError` に包む)。文書 `spec/12-errors-and-cancellation.md`「Treat request aborts as cancellation」(Node アダプターは切断後の応答を落とし、想定された中止をサーバーの失敗として記録しない)。
@@ -204,14 +222,20 @@
 - 内容: Features は「ほかのフォーム要求には native の request.formData() を使う」と書き、Usage は「ほかのメディア型は本文を読む前に FormDataParseError」と書きます。実装は後者で、native へのフォールバックはありません。
 - 種類(指摘した側の見立て): 文書どうしの矛盾
 
-### J-45 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-45 上限の設定に NaN や数値でない値を渡すと、上限が黙って外れる
+- 場所: packages/multipart-parser/src/lib/multipart.ts の #append と MultipartHeaderReader(243 行で NaN を Infinity にしている)、packages/form-data-parser/src/lib/form-data.ts の parseFormData(既定値の分割代入)
+- 内容: 比べる式が `x > NaN` になり常に false です。maxFileSize、maxTotalSize、maxFiles、maxParts が NaN や 'abc' のとき上限がなくなり、stable 版ではファイルをすべてメモリーに読みます。maxHeaderSize の NaN は実装がわざわざ Infinity にしています。'10' は数値として効き、0 や負は全部を拒みます。名前の書き間違い(maxFilesize)は既定に戻るので広い側には倒れません。
+- 種類(指摘した側の見立て): 文書が決めていない
 
 ### J-46 ミドルウェアが下流の応答を捨てると、その本文は cancel されない
 - 場所: packages/fetch-router/src/lib/middleware.ts
 - 内容: 中止のときは本文を cancel しますが、ミドルウェアが別の Response を返して下流の応答を捨てたときは cancel しません。
 - 種類(指摘した側の見立て): 文書が決めていない
 
-### J-47 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-47 Content-Length が本文と合わない応答で、keep-alive 接続の応答の境界がずれる
+- 場所: packages/node-fetch-server/src/lib/request-listener.ts の writeResponseHead と writeResponseBody(874〜1000 行付近)
+- 内容: Fetch の応答の Content-Length をそのまま Node に渡し、本文は長さに関係なくすべて書きます(Node の strictContentLength は既定で false)。本文が長いと余ったバイトが次の応答の始まりとして読まれ、短いと次の応答が本文に吸われます。範囲の文書は Content-Length について何も言いません。
+- 種類(指摘した側の見立て): 文書が決めていない
 
 ### J-48 03 章は既定の誤りの応答を「500」と書くが、要求の形の誤りは 400 になる
 - 場所: 文書 `spec/03-request-handling.md`「createRequestListener」(「logs errors and returns a generic 500 response by default」)。実装 `packages/node-fetch-server/src/lib/request-listener.ts` 220〜231 行(`RequestAuthorityError` と `RequestTargetError` は 400)。
@@ -233,7 +257,10 @@
 - 内容: (1) `Content-Type` が 2 つあるパートは、つないだ値 `image/png, text/html` から media type を取るので、`File.type` が `image/png,`(末尾にカンマ)という不正な値になります。native は `text/html` でした。(2) filename のないテキスト欄でも、`Content-Type: application/octet-stream` を付けるとファイル扱いになり、名前 `file-upload` の `File` になって uploadHandler が呼ばれ、`maxFiles` に数えられます。native は文字列です。`Content-Disposition` が 2 つある場合はどちらも最後の name を採り、そろっていました。
 - 種類(指摘した側の見立て): 文書と実装の違い
 
-### J-52 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-52 応答の Content-Length と本文の長さの食い違いを検査せず、そのまま書く
+- 場所: 実装 `packages/node-fetch-server/src/lib/request-listener.ts` 939 行(`parseContentLength`)、960〜1025 行(`writeResponseBody`、とくに 995〜999 行)。文書はどこも決めていない。
+- 内容: アプリが `content-length: 5` を付けて、10 バイトの本文を 1 つの塊で返すと、10 バイト全部をソケットに書きます。同じ接続の次の応答は、その後ろに続きます。本文が 2 つの塊のときは、2 つ目が黙って捨てられました。本文が宣言より短い(2 バイト)ときは、接続を閉じずに次の応答を書き、クライアントは次の応答の頭を本文の残りとして読みます。node の http クライアントは余りを捨てて新しい接続を使いましたが()、ほかのクライアントや中継が余りを次の応答として読むと、別の要求への応答が混ざります。Content-Length は、上流の `fetch()` の応答(復号した本文に圧縮時の長さが残る)を返すときや、ファイルが途中で変わったときに食い違います。
+- 種類(指摘した側の見立て): 文書が決めていない
 
 ### J-53 中止の後に起きた本当のエラーがどこにも残らない
 - 場所: packages/fetch-router/src/lib/middleware.ts の getRejectionReason の使い方、node-fetch-server の isRequestAbortError
@@ -255,7 +282,10 @@
 - 内容: `writeHead()` を呼んだ時点で `headersSent` が true になるので、本文の最初の `read()` が失敗した(まだ 1 バイトも送っていない)場合も「始まっている」と見なされ、接続を壊します。`onError` は呼ばれますが、返した応答(例では `custom error page`)は使われず、クライアントには `UND_ERR_SOCKET` が届きました。ハンドラーが投げた場合は 500 のページが返ります。
 - 種類(指摘した側の見立て): 文書と実装の違い
 
-### J-57 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### J-57 上限の値を検査せず、NaN を渡すと上限が黙って外れる
+- 場所: 実装 `packages/multipart-parser/src/lib/multipart.ts` 368〜372 行(既定値)、573〜579 行(`#append` の比較)、243〜245 行(`maxHeaderSize` が NaN なら Infinity にする)。`packages/form-data-parser/src/lib/form-data.ts` 280〜286 行(既定の `maxTotalSize = maxFiles * maxFileSize + 1MiB`)、319 行(`++fileCount > maxFiles`)。future 版も同じ。文書 `spec/form-data-parser.README.md`「Usage」の上限の段落、`spec/multipart-parser.README.md`「Size Limits」。
+- 内容: 上限は `>` で比べるだけなので、NaN との比較は常に偽になり、上限がなくなります。さらに `maxTotalSize` の既定値は `maxFiles * maxFileSize` から作るので、`maxFiles` か `maxFileSize` の一方が NaN なら、合計の上限もなくなります。`maxHeaderSize` だけは NaN を Infinity として明示的に扱っています(243 行)。文字列(`"1048576"`)は比較で数に変わるので効きました。文書は上限の値の形(数であること、NaN や負の数の扱い)を決めていません。
+- 種類(指摘した側の見立て): 文書が決めていない
 
 ### J-58 安定版の parseMultipartRequest は、ループを途中で抜けても要求本文を取り消さない
 - 場所: 実装 `packages/multipart-parser/src/lib/read-stream.ts`(`finally` で `releaseLock()` だけ)。文書 `spec/multipart-parser.README.md`「Future API」(future 版は「breaking out of the loop cancels the request body」)。安定版については書いていない。

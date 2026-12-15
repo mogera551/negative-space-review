@@ -1,0 +1,13 @@
+W-21 future throw inside loop => THROW Error Error user 
+   body cancelled: true
+W-21 stable throw inside loop => THROW Error Error user 
+   stable body cancelled: false
+S-11 empty pairs a=1&&&&b=2 maxParts=2 => OK [ [ 'a', '1' ], [ 'b', '2' ] ]
+S-11 "&=&=&=" maxParts=2 => THROW MaxPartsExceededError MaxPartsExceededError Multipart part count exceeds maximum allowed count of 2 
+S-12 broken % => OK [ [ 'a', '%zz' ], [ 'b', '�' ], [ 'c', '%' ] ]
+S-13 charset=Shift_JIS => OK [ [ 'a', '��' ] ]
+S-23 urlencoded maxTotalSize=10, 11 bytes => THROW MaxTotalSizeExceededError MaxTotalSizeExceededError Multipart content size exceeds maximum allowed size of 10 bytes 
+S-23 control 10 bytes => OK [ [ 'a', '12345678' ] ]
+urlencoded maxFileSize=1 applies? => OK [ [ 'a', '12345678' ] ]
+urlencoded maxTotalSize NaN => OK 5000000
+urlencoded default maxTotalSize (20*2MiB+1MiB) 42MiB body => THROW MaxTotalSizeExceededError MaxTotalSizeExceededError Multipart content size exceeds maximum allowed size of 42991616 bytes 

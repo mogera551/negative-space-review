@@ -1,0 +1,24 @@
+W-08 disconnect mid-body: handler start aborted=false ; signal abort ; text rejected AbortError | errs: 
+W-17 router via serve, disconnect mid-body: (onError not called) | errs: 
+   server.requestTimeout= 300000 headersTimeout= 60000 timeout= 0
+W-09 body never completes (2.5s): h start socket closed: false
+W-14 stop() with stuck request after 1s: resolved= false pendingRequests= 1
+W-16 after stop(true): text rejected AbortError stopped= true
+W-28 idle keep-alive B closed by stop(): true
+F-28 A after in-flight done: got "HTTP/1.1 200 " closed= true stopped= true (no Connection: close)
+F-29 stop() twice returns same promise: true
+F-30 ref/closeIdle after stop: no throw
+W-27 partial headers conn, stop() resolved after 1.5s: false headersTimeout= 60000
+F-32 pendingRequests while body streaming: 1
+P-07 stop() waited for body ms~ 201 end | HTTP/1.1 200  | "1\r\nx\r\n0"
+F-31 port in use rejects: EADDRINUSE
+S-21 port NaN: threw ERR_SOCKET_BAD_PORT options.port should be >= 0 and < 65536. Received type numbe
+F-27 protocol "ftp": end | HTTP/1.1 200  | "9\r\nftp://h/p\r\n0" 
+F-27 protocol "HTTPS": end | HTTP/1.1 200  | "b\r\nhttps://h/p\r\n0" 
+F-27 protocol "javascript": end | HTTP/1.1 200  | "10\r\njavascript://h/p\r\n0" 
+F-27 protocol " https": end | HTTP/1.1 200  | "b\r\nhttps://h/p\r\n0" 
+F-80 bad tls: threw synchronously or rejected: ERR_OSSL_PEM_NO_START_LINE
+F-78 hostname 0.0.0.0: hostname=0.0.0.0 url=http://0.0.0.0:39513/
+F-78 :: EAFNOSUPPORT
+F-78 [::1] EAFNOSUPPORT
+N-07 unread body then pipelined req: "b\r\nn=1 POST /a\r\n0 || a\r\nn=2 GET /b\r\n0"

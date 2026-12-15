@@ -307,7 +307,10 @@
 - 内容: Mutation 型のないスキーマで検証を通さずに `mutation { a }` を実行すると、`{"errors":[...],"data":null}` が返ります。同じ条件の購読は `data` のない要求エラーです。エラーには path がありません。仕様は Assert としか書いていないので、どちらが正しいかは決まっていません。
 - 種類(指摘した側の見立て): 仕様が決めていない
 
-### J-62 (伏せた項目。CLAUDE.md の「公開してはいけないこと」により、決着するまで中身を書かない)
+### J-62 既定値の強制結果を要求をまたいで共有し、リゾルバーの書き込みが次の要求に残る
+- 場所: src/utilities/coerceInputValue.ts 422〜449 行(`coerceDefaultValue` が結果を `_memoizedCoercedDefaultValue` に保存し、同じオブジェクトを返す)。呼び出し元は src/execution/values.ts 259〜300 行(`maybeUseDefaultValue`)と coerceInputValue.ts 121 行・330 行(入力フィールドの既定値)。仕様は Section 6「Coercing Field Arguments」の注記(Implementations are encouraged to optimize the coercion of an argument's default value by doing so only once and caching the resulting coerced value)。
+- 内容: 引数の既定値(`items(filter: Filter = { tags: [] })`、`list(xs: [Int] = [1, 2])`)と、入力オブジェクトのフィールドの既定値(`input I { tags: [String] = [] }`)は、強制した結果のオブジェクトや配列がスキーマの定義に保存され、以後のすべての要求で同じものがリゾルバーに渡ります。凍結もされません。そのため、リゾルバーが引数に書き込むと、次の要求に残ります。 - `filter.ownerId` が空なら今の利用者を書き込むリゾルバーで、alice、bob、carol の順に要求すると、3 人とも `ownerId: "alice"` になりました。対照として、同じ値をリテラル `filter: { tags: [] }` で渡すと、bob には `"bob"` が入りました。 - `xs.push(...)` をするリゾルバーでは、要求のたびに既定値の配列が伸びました(`[1,2,3]`、`[1,2,3,4]`、`[1,2,3,4,5]`)。 - 入力フィールドの既定値は、変数で `{}` を渡しても、リテラル `{}` を書いても、同じ配列が共有されました。 - プログラムで書いたスキーマの `defaultValue: [1, 2]` では、メモ化されるのがスキーマの設定の値そのものなので、書き込みがイントロスペクションと printSchema にも現れました(`f(xs: [Int] = [1, 2, 7, 7])`、 - 関連して、1 つの要求の中でも、同じ変数を使う 2 つのフィールドには同じ配列が渡ります。`a: f(xs: $l) b: f(xs: $l)` で、a の書き込みが b に見えました(`a: [1,99]`、`b: [1,99,99]`)。リテラルで書くと別々の配列になります( 仕様の注記は既定値のキャッシュを勧めていますが、キャッシュした値を要求から書き換えられないようにする(または写しを渡す)ことを求めていません。仕様の側の書き漏れでもあります。
+- 種類(指摘した側の見立て): バグ(実装)、あわせて仕様が決めていない(注記)
 
 ### J-63 取り消しの後で、実行中だったイベントの結果が届く()
 - 場所: src/execution/withConcurrentAbruptClose.ts

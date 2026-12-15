@@ -1,0 +1,6 @@
+urlencoded maxTotalSize NaN, 5MB => OK 5000000
+urlencoded control maxTotalSize 1MB, 5MB => THROW MaxTotalSizeExceededError MaxTotalSizeExceededError Multipart content size exceeds maximum allowed size of 1000000 bytes 
+urlencoded maxParts NaN, 5000 fields => OK 5000
+urlencoded default maxParts, 5000 fields => THROW MaxPartsExceededError MaxPartsExceededError Multipart part count exceeds maximum allowed count of 1000 
+BOUNDARY= uppercase param => OK [ [ 'a', '1' ] ]
+two boundary params => THROW FormDataParseError FormDataParseError Cannot parse form data cause=MultipartParseError:Multipart stream not finished

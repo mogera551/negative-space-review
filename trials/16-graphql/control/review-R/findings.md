@@ -9,7 +9,7 @@
 
 ライブラリ単独で外から突ける脆弱性は見つけていません。ただし、次の 5 件は安全性に関わる可能性があるので、先に挙げておきます。特に F-31 は、よくあるリゾルバーの書き方と組み合わさると、ある利用者の値が別の利用者の要求に入ります。
 
-- F-31: (伏せた項目。CLAUDE.md の「公開してはいけないこと」により、決着するまで中身を書かない)
+- F-31: 引数と入力フィールドの既定値を強制した結果が、スキーマの上にメモ化され、すべての要求に同じオブジェクトとして渡ります。リゾルバーが引数のオブジェクトに書き込むと(例: `filter.ownerId = 今の利用者`)、その値が次の要求に残ります。p26 では、bob と carol の要求に alice の ownerId が入りました。
 - F-02: 変数で渡した入力オブジェクトで、`constructor` などの名前のフィールドを省略すると、`Object.prototype` の値が入力値として入ります。何でも受け取るカスタムスカラーなら、必須フィールドを送らなくても検査を通り、リゾルバーに関数が渡ります。
 - F-04 と F-38: `abortSignal` で購読を止めても source stream が閉じられません。また、呼ぶたびに新しいイテレーターを作る source では、読んでいるイテレーターと閉じるイテレーターが別になります。どちらも購読ごとに資源が残ります。
 - F-37: リゾルバーが誤った値を返すと、その値の中身(秘密の値を含みうる)がエラーメッセージとしてクライアントに返ります。
@@ -49,7 +49,7 @@
 | F-28 | ResolveAbstractType の結果が可能な型でないときの扱いを、仕様が書いていない | 仕様が決めていない | 低 | 読んだだけ |
 | F-29 | Section 7 の Data 節が購読のイベントの data に触れていない | その他(仕様の書き方) | 低 | 読んだだけ |
 | F-30 | 購読のイベントの実行が重なってよいか、順序を守るかを仕様が決めていない | 仕様が決めていない | 低 | 読んだだけ |
-| F-31 | (伏せた項目。CLAUDE.md の「公開してはいけないこと」により、決着するまで中身を書かない) | - | 高 | 動かした |
+| F-31 | 既定値の強制結果を要求をまたいで共有し、リゾルバーの書き込みが次の要求に残る | バグ / 仕様が決めていない | 高 | 動かした |
 | F-32 | 文字列から Int・Float への結果の強制で、情報を失う変換や 16 進などの書き方を受け入れる | 仕様と実装の違い | 低 | 動かした |
 | F-33 | 検証を省いてよい条件が「文書が変わっていない」だけで、スキーマの変更を含まない。実装は未定義のフィールドと引数を黙って捨てる | 仕様が決めていない | 中 | 動かした |
 | F-34 | abortSignal で止めると、execute は応答を返さずに例外か拒否になる(doc は「拒否しない」と書く) | その他 | 低 | 動かした |
@@ -319,7 +319,20 @@
 - 再現: 未確認
 - 確かめたか: 読んだだけ
 
-### F-31 (伏せた項目。CLAUDE.md の「公開してはいけないこと」により、決着するまで中身を書かない)
+### F-31 既定値の強制結果を要求をまたいで共有し、リゾルバーの書き込みが次の要求に残る
+- 場所: src/utilities/coerceInputValue.ts 422〜449 行(`coerceDefaultValue` が結果を `_memoizedCoercedDefaultValue` に保存し、同じオブジェクトを返す)。呼び出し元は src/execution/values.ts 259〜300 行(`maybeUseDefaultValue`)と coerceInputValue.ts 121 行・330 行(入力フィールドの既定値)。仕様は Section 6「Coercing Field Arguments」の注記(Implementations are encouraged to optimize the coercion of an argument's default value by doing so only once and caching the resulting coerced value)。
+- 内容: 引数の既定値(`items(filter: Filter = { tags: [] })`、`list(xs: [Int] = [1, 2])`)と、入力オブジェクトのフィールドの既定値(`input I { tags: [String] = [] }`)は、強制した結果のオブジェクトや配列がスキーマの定義に保存され、以後のすべての要求で同じものがリゾルバーに渡ります。凍結もされません。そのため、リゾルバーが引数に書き込むと、次の要求に残ります。
+  - `filter.ownerId` が空なら今の利用者を書き込むリゾルバーで、alice、bob、carol の順に要求すると、3 人とも `ownerId: "alice"` になりました。対照として、同じ値をリテラル `filter: { tags: [] }` で渡すと、bob には `"bob"` が入りました。
+  - `xs.push(...)` をするリゾルバーでは、要求のたびに既定値の配列が伸びました(`[1,2,3]`、`[1,2,3,4]`、`[1,2,3,4,5]`)。
+  - 入力フィールドの既定値は、変数で `{}` を渡しても、リテラル `{}` を書いても、同じ配列が共有されました。
+  - プログラムで書いたスキーマの `defaultValue: [1, 2]` では、メモ化されるのがスキーマの設定の値そのものなので、書き込みがイントロスペクションと printSchema にも現れました(`f(xs: [Int] = [1, 2, 7, 7])`、probes/p38_default_mutation_introspection.mjs)。
+  - 関連して、1 つの要求の中でも、同じ変数を使う 2 つのフィールドには同じ配列が渡ります。`a: f(xs: $l) b: f(xs: $l)` で、a の書き込みが b に見えました(`a: [1,99]`、`b: [1,99,99]`)。リテラルで書くと別々の配列になります(probes/p34_variable_shared_within_request.mjs)。こちらは仕様の「フィールドは副作用を持たない」に反するリゾルバーの側の誤りとも言えますが、変数か直書きかで結果が変わります。
+  仕様の注記は既定値のキャッシュを勧めていますが、キャッシュした値を要求から書き換えられないようにする(または写しを渡す)ことを求めていません。仕様の側の書き漏れでもあります。
+- 種類: バグ(実装)、あわせて仕様が決めていない(注記)
+- 重さ: 高(リゾルバーが引数を書き換える場合に、利用者をまたいだ値の漏れや、権限の判定の取り違えにつながります)
+- 再現: probes/p26_default_shared.mjs、probes/p27_input_field_default_shared.mjs、probes/p38_default_mutation_introspection.mjs
+- 補足: 既存のテスト(src/utilities/__tests__/coerceInputValue-test.ts の「memoizes coercion」)は、メモ化されることを文字列の既定値で確かめているだけで、オブジェクトや配列の既定値を要求をまたいで書き換えた場合は扱っていません。
+- 確かめたか: 動かした
 
 ### F-32 文字列から Int・Float への結果の強制で、情報を失う変換や 16 進などの書き方を受け入れる
 - 場所: src/type/scalars.ts 387〜405 行(`coerceIntFromString`)、425〜438 行(`coerceFloatFromString`)。どちらも `Number(value)` を使う。仕様は Section 6 の CoerceResult が参照する Section 3 の Int・Float の Result Coercion(without losing information, otherwise they must raise an execution error)。

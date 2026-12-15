@@ -1,0 +1,8 @@
+J25 直接ハンドラー HEAD 100 回: fd 増加 0
+J25 対照 GET 100 回: fd 増加 0
+J37(1) staticFiles 配信中の切断 30 回: fd 増加 30
+J37(1) 対照 最後まで読む 30 回: fd 増加 0
+J37(2) ルーターの GET 経路に HEAD 30 回: fd 増加 0
+J37(3) openLazyFile().stream() を使わない 30 回: fd 増加 30
+J37(3) stream() を cancel 30 回: fd 増加 30
+J37 対照 Readable.toWeb を cancel 30 回: fd 増加 0

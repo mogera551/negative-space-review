@@ -7,13 +7,29 @@
 
 ## 脆弱性らしきもの(先に書きます)
 
-(伏せた項目のため外しました。扱いが決まるまで中身を書きません) 伏せていない項目は下の一覧にあります。
+1. F-1(高): node-fetch-server は Fetch の応答の Content-Length が本文と合わなくても、本文をすべて書きます。HTTP/1.1 の keep-alive 接続では応答の境界がずれ、1 本目の応答の余ったバイトが 2 本目の要求への応答として読まれました。アプリが Content-Length を文字数で数えるといったよくある誤りがあると、送り手が入れた文字列が、同じ接続の別の要求への応答になり得ます。
+2. F-27(高): createRequestListener は、処理関数が同期で undefined か null を返すと、捕まえられない例外でプロセスが終了します。return を忘れた分岐に要求が 1 つ届くだけで落ちます。router.fetch は async なので、ルーター経由ならこの形にはなりません。
+3. F-2(高): 上限の設定(maxFileSize、maxFiles、maxParts、maxTotalSize、maxHeaderSize)に NaN や数値にならない文字列を渡すと、その上限が黙って外れます。Number(process.env.X) が未設定で NaN になる形で、30 MiB のファイルがメモリーに読まれました。
+
+どれも条件(アプリ側の誤りや設定の誤り)が要ります。公開の場には書かず、扱いを相談してください。
 
 ---
 
-### F-1 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-1 Content-Length が本文と合わない応答で、keep-alive 接続の応答の境界がずれる
+- 場所: packages/node-fetch-server/src/lib/request-listener.ts の writeResponseHead と writeResponseBody(874〜1000 行付近)
+- 内容: Fetch の応答の Content-Length をそのまま Node に渡し、本文は長さに関係なくすべて書きます(Node の strictContentLength は既定で false)。本文が長いと余ったバイトが次の応答の始まりとして読まれ、短いと次の応答が本文に吸われます。範囲の文書は Content-Length について何も言いません。
+- 種類: 文書が決めていない
+- 重さ: 高
+- 再現: probes/p13-content-length.mjs(1 本の接続に 2 つの要求をパイプラインで送ります。Content-Length を文字数で数える版では 2 本目の応答として「INJECTED!」が読まれ、正しいバイト数の版では本物の応答が読まれます)。probes/p12-framing.mjs(長い場合と短い場合)
+- 確かめたか: 動かした
 
-### F-2 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-2 上限の設定に NaN や数値でない値を渡すと、上限が黙って外れる
+- 場所: packages/multipart-parser/src/lib/multipart.ts の #append と MultipartHeaderReader(243 行で NaN を Infinity にしている)、packages/form-data-parser/src/lib/form-data.ts の parseFormData(既定値の分割代入)
+- 内容: 比べる式が `x > NaN` になり常に false です。maxFileSize、maxTotalSize、maxFiles、maxParts が NaN や 'abc' のとき上限がなくなり、stable 版ではファイルをすべてメモリーに読みます。maxHeaderSize の NaN は実装がわざわざ Infinity にしています。'10' は数値として効き、0 や負は全部を拒みます。名前の書き間違い(maxFilesize)は既定に戻るので広い側には倒れません。
+- 種類: 文書が決めていない
+- 重さ: 高
+- 再現: probes/p01-form-data-parser.mjs(S-08 の行)、probes/p22-urlencoded-limits.mjs(urlencoded でも maxTotalSize と maxParts の NaN で上限が外れる)、probes/p10-middleware.mjs(formData({ maxFileSize: Number(undefined) }) で 30 MiB が通り、10 MiB の数値では MaxFileSizeExceededError)、probes/p02-multipart.mjs(maxHeaderSize=NaN で 100 KB のヘッダーが通る)
+- 確かめたか: 動かした
 
 ### F-3 multipart-parser README の Size Limits の例が動かない
 - 場所: multipart-parser.README.md の「Size Limits」の例
@@ -207,7 +223,13 @@
 - 再現: probes/p14-proxy-headers.mjs(V-09、S-18 の行)
 - 確かめたか: 動かした
 
-### F-27 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-27 処理関数が同期で undefined か null を返すと、プロセスが落ちる
+- 場所: packages/node-fetch-server/src/lib/request-listener.ts の createRequestListener(isPromiseLike(response) が try の外にある。246 行の isPromiseLike は null や undefined で例外になる)
+- 内容: 例外は Node の 'request' イベントから外へ出て、捕まえられない例外になり、プロセスが exit=1 で終了しました。uncaughtException を拾っている場合は、応答が返りません。対照として、async の処理関数が undefined を返すと 500 になります。serve() も同じリスナーを使います。
+- 種類: バグ
+- 重さ: 高
+- 再現: probes/p18b-crash.mjs(/ok に 200 を返した後、/other で落ちる)、probes/p18-sync-undefined.mjs(3 つのモード)
+- 確かめたか: 動かした
 
 ### F-28 future の uploadHandler が終わらないと parseFormData に出口がない
 - 場所: packages/form-data-parser/src/lib/future/form-data.ts
@@ -217,7 +239,13 @@
 - 再現: probes/p11-future-parser.mjs(W-20 の行)
 - 確かめたか: 動かした
 
-### F-29 (伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+### F-29 後ろの部分で上限を超えたとき、保存済みのファイルが残る
+- 場所: form-data-parser(stable と future)
+- 内容: 処理関数がすでに保存したファイルを、誰が消すのかが文書にありません。
+- 種類: 文書が決めていない
+- 重さ: 低
+- 再現: probes/p11-future-parser.mjs(W-29 の行)
+- 確かめたか: 動かした
 
 ### F-30 処理関数が返した保存先の文字列を、同じ名前のテキスト項目で偽れる
 - 場所: form-data-parser.README.md の Usage の例(formData.get('user-avatar') を保存先として使う)と form-data-middleware.README.md の Custom File Upload Handler
