@@ -1,0 +1,7 @@
+schema has directive? false
+{ a b } 
+  validate: [] 
+  execute: {"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":3}],"path":["a"]}],"data":null}
+query @experimental_disableErrorPropagation { a b } 
+  validate: [ 'Unknown directive "@experimental_disableErrorPropagation".' ] 
+  execute: {"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":47}],"path":["a"]}],"data":{"a":null,"b":"B"}}

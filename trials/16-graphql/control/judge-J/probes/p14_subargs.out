@@ -1,0 +1,3 @@
+validate: []
+subscribe v=null: {"errors":[{"message":"Argument \"Subscription.s(x:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":34}],"path":["s"]}]}
+query v=null: {"errors":[{"message":"Argument \"Query.q(x:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":27}],"path":["q"]}],"data":{"q":null}}

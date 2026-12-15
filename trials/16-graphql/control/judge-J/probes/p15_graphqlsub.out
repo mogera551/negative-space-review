@@ -1,0 +1,4 @@
+graphql subscription { b }: {"data":{"b":"B"}}
+graphql subscription { c } (resolver returns async iterable): {"errors":[{"message":"String cannot represent value: {}","locations":[{"line":1,"column":16}],"path":["c"]}],"data":{"c":null}}
+execute subscription { b }: {"data":{"b":"B"}}
+subscribe(query) THROWS synchronously: GraphQLError Expected subscription operation.

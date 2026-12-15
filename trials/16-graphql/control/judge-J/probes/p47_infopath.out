@@ -1,0 +1,7 @@
+{"data":{"us":[{"x":"[\"us\",0,\"x\"]"},{"x":"[\"us\",1,\"x\"]"}],"as":[{"x":"[\"as\",0,\"x\"]"},{"x":"[\"as\",1,\"x\"]"}]}}
+["resolveType",["us"]]
+["A.isTypeOf",["us"]]
+["resolveType",["us"]]
+["A.isTypeOf",["us"]]
+["A.isTypeOf",["as"]]
+["A.isTypeOf",["as"]]

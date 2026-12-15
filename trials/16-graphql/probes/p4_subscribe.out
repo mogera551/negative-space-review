@@ -1,0 +1,30 @@
+W-04 source silent: next() hangs; then return()	{"r1":"TIMEOUT","rr":"TIMEOUT","pendingNextAfterReturn":"TIMEOUT","log":["src-return"]}
+W-05 overlapping events: order & concurrency	{"results":["a","b","c"],"log":["start-a","end-a","start-b","end-b","start-c","end-c"]}
+W-06 event execution hangs blocks later events	{"r1":"TIMEOUT","r2":"TIMEOUT","rr":"TIMEOUT","log":["src-return"]}
+W-07 return() while event executing: result emitted?	{"rr":{"done":true},"v1":{"value":{"data":{"ev":"a"}},"done":false},"log":["src-return","resolved-a","src-return"]}
+W-08 source completes while event executing	{"a":{"value":{"data":{"ev":"a"}},"done":false},"b":{"done":true},"log":["src-complete"]}
+W-09 source errors after a value	{"a":{"value":{"data":{"ev":"a"}},"done":false},"b":{"threw":"src-err"},"c":{"done":true},"log":[]}
+W-10/P-02 return() hangs in source	{"rr":"TIMEOUT","log":["src-return"]}
+P-02 return() throws in source	{"rr":{"done":true},"after":{"done":true},"log":["src-return"]}
+W-13 subscribe resolver never resolves	"TIMEOUT"
+W-13/W-15 never + abortSignal	{"errors":[{"message":"unsub","locations":[{"line":1,"column":16}],"path":["ev"]}]}
+W-15 abort during async establish, source arrives later: closed?	{"r":{"errors":[{"message":"unsub","locations":[{"line":1,"column":16}],"path":["ev"]}]},"log":["source-created"]}
+W-14 return() twice	{"r1":{"done":true},"r2":{"done":true},"log":["src-return"]}
+C-10 subscribe returns plain value	{"errors":[{"message":"Subscription field must return Async Iterable. Received: \"notastream\".","locations":[{"line":1,"column":16}],"path":["ev"]}]}
+C-10 subscribe returns null	{"errors":[{"message":"Subscription field must return Async Iterable. Received: null.","locations":[{"line":1,"column":16}],"path":["ev"]}]}
+C-11 subscribe throws	{"errors":[{"message":"sub-throw","locations":[{"line":1,"column":16}],"path":["ev"]}]}
+F-19 NN arg missing at sub root (unvalidated)	{"errors":[{"message":"Argument \"Subscription.ev(x:)\" of required type \"Int!\" was not provided.","locations":[{"line":1,"column":16}],"path":["ev"]}]}
+F-19 NN arg null via variable at sub root (validated)	{"valid":[],"r":{"errors":[{"message":"Argument \"Subscription.ev(x:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":35}],"path":["ev"]}]}}
+C-12 shared source among two subs	{"n2":{"value":{"data":{"ev":"b"}},"done":false},"log":["src-return","src-return"]}
+C-13 source yields after error (custom iterator)	{"a":{"threw":"e1"},"b":{"done":true},"log":[]}
+C-14 source completes twice	{"a":{"done":true},"b":{"done":true},"nextCalls":1}
+C-15 internal error in event (resolve throws non-field error?)	{"a":{"value":{"errors":[{"message":"field-err-a","locations":[{"line":1,"column":16}],"path":["ev"]}],"data":{"ev":null}},"done":false},"b":{"value":{"errors":[{"message":"field-err-b","locations":[{"line":1,"column":16}],"path":["ev"]}],"data":{"ev":null}},"done":false},"log":[]}
+C-15 internal error via custom executor	{"a":{"threw":"internal"},"b":{"done":true},"log":["src-return"]}
+C-17/C-22 null event value, no resolve fn	[{"value":{"data":{"ev":null}},"done":false},{"value":{"data":{"ev":"X"}},"done":false},{"value":{"data":{"ev":null}},"done":false}]
+C-19 NN root null in event: continue?	[{"value":{"errors":[{"message":"Cannot return null for non-nullable field Subscription.nn.","locations":[{"line":1,"column":16}],"path":["nn"]}],"data":null},"done":false},{"value":{"data":{"nn":"ok"}},"done":false},[]]
+F-62 __typename only subscription	{"valid":["Anonymous Subscription must not select an introspection top level field."],"r":{"errors":[{"message":"Subscription field must return Async Iterable. Received: undefined.","locations":[{"line":1,"column":16}],"path":["__typename"]}]}}
+F-63 skip at sub root (variables)	{"valid":["Anonymous Subscription must not use `@skip` or `@include` directives in the top level selection."],"r":{"errors":[{"message":"Subscription field must return Async Iterable. Received: undefined.","locations":[{"line":1,"column":47}],"path":["other"]}]}}
+F-63b skip all root fields (unvalidated)	{"valid":["Anonymous Subscription must not use `@skip` or `@include` directives in the top level selection."],"r":{"errors":[{"message":"firstRootField is not iterable"}]}}
+F-60/V-09 path in event error & rootValue	{"a":{"value":{"errors":[{"message":"ev-err-a","locations":[{"line":1,"column":16}],"path":["ev"]}],"data":{"ev":null}},"done":false},"log":["sub-root={\"init\":1}"]}
+V-08 variable mutation across events	{"a":{"data":{"ev":"a:orig"}},"b":{"data":{"ev":"b:mutated-by-resolver"}}}
+V-17 arg coerced twice: count	{"THROWN":"Error","message":"Cnt must provide both \"coerceInputValue\" and \"coerceInputLiteral\" functions."}

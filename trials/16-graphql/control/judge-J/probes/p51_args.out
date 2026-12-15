@@ -1,0 +1,8 @@
+siblings same variable: {"a":"1","b":"2"}
+siblings literal: {"a":"1","b":"1"}
+next request same variable: {"a":"1"}
+event 0 {"data":{"s":"S","e":"1"}}
+event 1 {"data":{"s":"S","e":"2"}}
+event 2 {"data":{"s":"S","e":"3"}}
+literal event 0 {"data":{"s":"S","e":"1"}}
+literal event 1 {"data":{"s":"S","e":"1"}}

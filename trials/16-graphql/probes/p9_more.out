@@ -1,0 +1,3 @@
+N-08 two concurrent mutation requests	{"r1":{"inc":1},"r2":{"inc":1},"final":1}
+N-08 control: sequential requests	{"r1":{"inc":1},"r2":{"inc":2},"final":2}
+C-23 subscription event resolver side effect per event	{"e1":{"data":{"a":1,"b":2}},"e2":{"data":{"a":3,"b":4}},"n":4}

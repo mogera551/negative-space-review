@@ -1,0 +1,12 @@
+query($v: Boolean = true) { a @include(if: $v) b }
+  validate: []
+  v=null : {"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":44}]}],"data":null}
+  v unset: {"data":{"a":"A","b":"B"}}
+query($v: Boolean = true) { a @skip(if: $v) b }
+  validate: []
+  v=null : {"errors":[{"message":"Argument \"@skip(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":41}]}],"data":null}
+  v unset: {"data":{"b":"B"}}
+query($v: Boolean = true) { b o { x @include(if: $v) y } }
+  validate: []
+  v=null : {"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":50}],"path":["o"]}],"data":{"b":"B","o":null}}
+  v unset: {"data":{"b":"B","o":{"x":"X","y":"Y"}}}

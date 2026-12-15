@@ -1,0 +1,2 @@
+X-16 A: abort with pending next; source emits later -> resolver runs?	{"log":["next-rejected","src-emit-1","src-return"],"n2":{"threw":"ab"}}
+X-16 B (control: return() instead of abort)	{"log":["src-return","src-emit-1","resolve-e1","src-return"],"v":{"value":{"data":{"ev":"e1"}},"done":false}}

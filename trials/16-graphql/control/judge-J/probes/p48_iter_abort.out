@@ -1,0 +1,4 @@
+(a) macrotask-yielding async iterator + abort@50ms: {"settled":"rejected","e":"AbortedGraphQLExecutionError: timeout"} reads= 40003 return called= true
+(b) same iterator, no abortSignal: {"settled":"PENDING after 300ms"}
+(c) iterator whose next() resolves immediately (microtasks only): the abort timer never fires; process had to be killed by timeout (see note in p48_iter_abort.out)
+note: an earlier version with an immediately-resolving async next() and setTimeout abort ran until killed by `timeout 10` (exit 143): microtask starvation prevents the abort timer.

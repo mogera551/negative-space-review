@@ -1,0 +1,10 @@
+import { G, run } from './h.mjs';
+const { buildSchema, parse, execute } = G;
+const s = buildSchema('input In { k: String } enum E { A B } type Query { f(x: In): String  e(x: E): String  r: E  m(x: In): String }');
+const root = { f: ({ x }) => JSON.stringify({ x, proto: Object.getPrototypeOf(x) === null ? 'null' : 'Object', polluted: ({}).polluted ?? null }), e: ({ x }) => String(x), r: () => 'toString', m: ({ x }) => String(x.toString) };
+await run('X-11 __proto__ key in input object variable', () => execute({ schema: s, document: parse('query($v: In) { f(x: $v) }'), variableValues: JSON.parse('{"v": {"__proto__": {"polluted": 1}, "k": "x"}}'), rootValue: root }));
+await run('X-11 control: unknown ordinary key', () => execute({ schema: s, document: parse('query($v: In) { f(x: $v) }'), variableValues: { v: { zz: 1, k: 'x' } }, rootValue: root }));
+await run('X-11 literal __proto__ field (unvalidated)', () => execute({ schema: s, document: parse('{ f(x: { __proto__: { polluted: 1 }, k: "x" }) }'), rootValue: root }));
+await run('X-12 enum input "toString" / "constructor"', async () => ({ a: await execute({ schema: s, document: parse('query($v: E) { e(x: $v) }'), variableValues: { v: 'toString' }, rootValue: root }), b: await execute({ schema: s, document: parse('query($v: E) { e(x: $v) }'), variableValues: { v: 'constructor' }, rootValue: root }) }));
+await run('X-12 enum result "toString"', () => execute({ schema: s, document: parse('{ r }'), rootValue: root }));
+await run('X-12 input object prototype method visible to resolver?', () => execute({ schema: s, document: parse('{ m(x: { k: "x" }) }'), rootValue: root }));

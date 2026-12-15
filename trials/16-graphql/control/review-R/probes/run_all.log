@@ -1,0 +1,262 @@
+===== p01_include_null.mjs
+validation errors: []
+query($v: Boolean = true) { a @include(if: $v) } {"v":null} => {"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":44}]}],"data":null}
+query($v: Boolean = true) { a @skip(if: $v) } {"v":null} => {"errors":[{"message":"Argument \"@skip(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":41}]}],"data":null}
+query($v: Boolean = true) { a o { x @include(if: $v) y } } {"v":null} => {"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":50}],"path":["o"]}],"data":{"a":"A","o":null}}
+query($v: Boolean = false) { a o { x @skip(if: $v) y } } {"v":null} => {"errors":[{"message":"Argument \"@skip(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":48}],"path":["o"]}],"data":{"a":"A","o":null}}
+query($v: Boolean = true) { a ... @include(if: $v) { o { x } } } {"v":null} => {"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":48}]}],"data":null}
+exit=0
+===== p02_sub_rootcount.mjs
+subscription { a b } => stream; first event: {"data":{"a":"fromA","b":"fromA"}}
+subscription { b a } => stream; first event: {"data":{"b":"fromB","a":"fromB"}}
+subscription($s: Boolean = true) { a @skip(if: $s) } => {"errors":[{"message":"firstRootField is not iterable"}]}
+subscription { a @skip(if: true) } => {"errors":[{"message":"firstRootField is not iterable"}]}
+exit=0
+===== p03_sub_abort.mjs
+A first {"value":{"data":{"a":"v1"}},"done":false}
+A second rejected: stop
+A log after abort (no explicit return): [ 'next1', 'next2' ]
+A third rejected: stop
+A log: [ 'next1', 'next2' ]
+B pending next still pending after 100ms [ 'next1', 'next2', 'source.return' ]
+exit=0
+===== p04_sub_return_pending.mjs
+source honors return=false: pending next -> PENDING after 200ms ; return() -> PENDING after 200ms [ 'next', 'source.return' ]
+source honors return=true: pending next -> {"done":true} ; return() -> {"done":true} [ 'next', 'source.return' ]
+exit=0
+===== p05_errors_paths.mjs
+sibling error recorded before parent nulled 
+   {"errors":[{"message":"c failed","locations":[{"line":1,"column":7}],"path":["a","c"]},{"message":"b failed","locations":[{"line":1,"column":9}],"path":["a","b"]}],"data":{"a":null}}
+sibling error after parent nulled 
+   {"errors":[{"message":"b failed","locations":[{"line":1,"column":7}],"path":["a","b"]}],"data":{"a":null}}
+two list items fail (non-null items) 
+   {"errors":[{"message":"i0","locations":[{"line":1,"column":3}],"path":["l",0]}],"data":{"l":null}}
+nullable item errors then non-null fail (sync) 
+   {"errors":[{"message":"m0","locations":[{"line":1,"column":7}],"path":["m",0,"b"]}],"data":{"m":null}}
+nn at root null -> data null 
+   {"errors":[{"message":"Cannot return null for non-nullable field Query.nn.","locations":[{"line":1,"column":5}],"path":["nn"]}],"data":null}
+same field twice via alias error 
+   {"errors":[{"message":"boom","locations":[{"line":1,"column":3}],"path":["x1"]},{"message":"boom","locations":[{"line":1,"column":9}],"path":["x2"]}],"data":{"x1":null,"x2":null}}
+exit=0
+===== p06_leaf_list.mjs
+{ i } 2147483648 => {"errors":[{"message":"Int cannot represent non 32-bit signed integer value: 2147483648","locations":[{"line":1,"column":3}],"path":["i"]}],"data":{"i":null}}
+{ i } 1.5 => {"errors":[{"message":"Int cannot represent non-integer value: 1.5","locations":[{"line":1,"column":3}],"path":["i"]}],"data":{"i":null}}
+{ i } 12 => {"data":{"i":12}}
+{ i } true => {"data":{"i":1}}
+{ f } NaN => {"errors":[{"message":"Float cannot represent non numeric value: NaN","locations":[{"line":1,"column":3}],"path":["f"]}],"data":{"f":null}}
+{ f } Infinity => {"errors":[{"message":"Float cannot represent non numeric value: Infinity","locations":[{"line":1,"column":3}],"path":["f"]}],"data":{"f":null}}
+{ f } 1.5 => {"data":{"f":1.5}}
+{ s } Object => {"errors":[{"message":"String cannot represent value: { a: 1 }","locations":[{"line":1,"column":3}],"path":["s"]}],"data":{"s":null}}
+{ s } Array => {"errors":[{"message":"String cannot represent value: [1, 2]","locations":[{"line":1,"column":3}],"path":["s"]}],"data":{"s":null}}
+{ s } Symbol(x) => {"errors":[{"message":"String cannot represent value: Symbol(x)","locations":[{"line":1,"column":3}],"path":["s"]}],"data":{"s":null}}
+{ s } 12 => {"data":{"s":"12"}}
+{ b } true => {"errors":[{"message":"Boolean cannot represent a non boolean value: \"true\"","locations":[{"line":1,"column":3}],"path":["b"]}],"data":{"b":null}}
+{ b } 0 => {"data":{"b":false}}
+{ id } 1.5 => {"errors":[{"message":"ID cannot represent value: 1.5","locations":[{"line":1,"column":3}],"path":["id"]}],"data":{"id":null}}
+{ id } 12 => {"data":{"id":"12"}}
+{ e } BLUE => {"errors":[{"message":"Enum \"E\" cannot represent value: \"BLUE\"","locations":[{"line":1,"column":3}],"path":["e"]}],"data":{"e":null}}
+{ e } red => {"errors":[{"message":"Enum \"E\" cannot represent value: \"red\"","locations":[{"line":1,"column":3}],"path":["e"]}],"data":{"e":null}}
+{ ls } abc => {"errors":[{"message":"Expected Iterable, but did not find one for field \"Query.ls\".","locations":[{"line":1,"column":3}],"path":["ls"]}],"data":{"ls":null}}
+{ ls } Map => {"errors":[{"message":"String cannot represent value: [\"k\", \"v\"]","locations":[{"line":1,"column":3}],"path":["ls",0]}],"data":{"ls":[null]}}
+{ ls } Set => {"data":{"ls":["a","b"]}}
+{ ls } Object => {"errors":[{"message":"Expected Iterable, but did not find one for field \"Query.ls\".","locations":[{"line":1,"column":3}],"path":["ls"]}],"data":{"ls":null}}
+{ ls }  => {"data":{"ls":["g1","g2"]}}
+{ s } Error => {"errors":[{"message":"returned error object","locations":[{"line":1,"column":3}],"path":["s"]}],"data":{"s":null}}
+{ ls } Array => {"errors":[{"message":"item error obj","locations":[{"line":1,"column":3}],"path":["ls",1]}],"data":{"ls":["ok",null]}}
+{ s } () => Promise.resolve(new Error('resolved to error')) => {"errors":[{"message":"resolved to error","locations":[{"line":1,"column":3}],"path":["s"]}],"data":{"s":null}}
+{ lli } Array => {"errors":[{"message":"Int cannot represent non-integer value: \"x\"","locations":[{"line":1,"column":3}],"path":["lli",0,1]},{"message":"Expected Iterable, but did not find one for field \"Query.lli\".","locations":[{"line":1,"column":3}],"path":["lli",1]}],"data":{"lli":[[1,null],null]}}
+exit=0
+===== p07_located_brand.mjs
+1: {"errors":[{"path":["input","email"]}],"data":{"a":null,"b":"B"}}
+1: error is GraphQLError? false has locations? false
+2: {"errors":[{"message":"from downstream","path":["downstream",0,"name"]},{"message":"from downstream","path":["downstream",0,"name"]}],"data":{"a":null,"b":null}}
+3: {"errors":[{"message":"batch failed","locations":[{"line":1,"column":3}],"path":["a"]},{"message":"batch failed","locations":[{"line":1,"column":5}],"path":["b"]}],"data":{"a":null,"b":null}}
+4: {"errors":[{"message":"from downstream","path":["downstream",0,"name"]}],"data":{"l":[null,"ok"]}}
+5: {"errors":[{"message":"empty path","path":[]}],"data":{"a":null}}
+exit=0
+===== p08_error_extensions.mjs
+{"errors":[{"message":"arr ext","locations":[{"line":1,"column":3}],"path":["a"],"extensions":["x","y"]},{"message":"string ext","locations":[{"line":1,"column":5}],"path":["b"]},{"message":"fn ext","locations":[{"line":1,"column":7}],"path":["c"],"extensions":42}],"data":{"a":null,"b":null,"c":null}}
+top-level keys: [ 'errors', 'data' ]
+exit=0
+===== p09_request_errors.mjs
+mutation without Mutation type => {"errors":[{"message":"Schema is not configured to execute mutation operation.","locations":[{"line":1,"column":1}]}],"data":null} hasDataKey= true
+subscription without Subscription type (subscribe) => {"errors":[{"message":"Schema is not configured to execute subscription operation.","locations":[{"line":1,"column":1}]}]} hasDataKey= false
+subscription without Subscription type (execute) => {"errors":[{"message":"Schema is not configured to execute subscription operation.","locations":[{"line":1,"column":1}]}],"data":null} hasDataKey= true
+unknown field at root => {"data":{"a":"A"}} hasDataKey= true
+fragment spread to missing fragment => {"data":{"a":"A"}} hasDataKey= true
+variables not an object (array) => {"data":{"a":null}} hasDataKey= true
+operationName given, single op, name mismatch => {"errors":[{"message":"Unknown operation named \"R\"."}]} hasDataKey= false
+two anonymous ops, no name => {"errors":[{"message":"Must provide operation name if query contains multiple operations."}]} hasDataKey= false
+subscribe() with a query THROWS: GraphQLError Expected subscription operation.
+no operations => {"errors":[{"message":"Must provide an operation."}]} hasDataKey= false
+exit=0
+===== p10_execute_subscription.mjs
+execute: {"errors":[{"message":"String cannot represent value: {}","locations":[{"line":1,"column":16}],"path":["a"]}],"data":{"a":null}}
+execute, 2 root fields: {"data":{"b":"B"}}
+graphql(): {"data":{"b":"B"}}
+exit=0
+===== p11_mutation_serial.mjs
+{"errors":[{"message":"Cannot return null for non-nullable field Mutation.m1.","locations":[{"line":1,"column":15}],"path":["m1"]}],"data":null} [ 'm2 run', 'm1 start', 'm1 end' ]
+{"errors":[{"message":"Cannot return null for non-nullable field Mutation.m1.","locations":[{"line":1,"column":12}],"path":["m1"]}],"data":null} [ 'm1 start', 'm1 end' ]
+exit=0
+===== p12_disable_propagation.mjs
+validate: [ 'Unknown directive "@experimental_disableErrorPropagation".' ]
+execute: {"errors":[{"message":"Cannot return null for non-nullable field Query.nn.","locations":[{"line":1,"column":47}],"path":["nn"]}],"data":{"nn":null,"x":"X"}}
+exit=0
+===== p13_input_proto.mjs
+vars {name}: {"errors":[{"message":"Variable \"$i\" has invalid value at .constructor: String cannot represent a non string value: [function Object]","locations":[{"line":1,"column":7}]},{"message":"Variable \"$i\" has invalid value at .toString: String cannot represent a non string value: [function toString]","locations":[{"line":1,"column":7}]},{"message":"Variable \"$i\" has invalid value at .valueOf: Int cannot represent non-integer value: [function valueOf]","locations":[{"line":1,"column":7}]}]}
+vars {} : {"errors":[{"message":"Variable \"$i\" has invalid value at .constructor: String cannot represent a non string value: [function Object]","locations":[{"line":1,"column":7}]},{"message":"Variable \"$i\" has invalid value at .toString: String cannot represent a non string value: [function toString]","locations":[{"line":1,"column":7}]},{"message":"Variable \"$i\" has invalid value at .valueOf: Int cannot represent non-integer value: [function valueOf]","locations":[{"line":1,"column":7}]}]}
+vars null-proto {} : {"data":{"echo":"{\"name\":\"n\"}"}}
+literal {name:"n"}: {"data":{"echo":"{\"name\":\"n\"}"}}
+exit=0
+===== p14_input_proto_scalar.mjs
+{"data":{"echo":"keys=constructor,name typeof constructor=function value=function Object() { [native co"}}
+{"errors":[{"message":"Expected value of type \"I\" to include required field \"constructor\", found: { name: \"n\" }.","locations":[{"line":1,"column":11}]}]}
+exit=0
+===== p15_default_resolver_proto.mjs
+{"errors":[{"message":"String cannot represent value: { name: \"n\" }","locations":[{"line":1,"column":21}],"path":["o","valueOf"]},{"message":"String cannot represent value: {}","locations":[{"line":1,"column":29}],"path":["o","constructor"]},{"message":"Cannot convert object to primitive value","locations":[{"line":1,"column":41}],"path":["o","hasOwnProperty"]}],"data":{"o":{"name":"n","toString":"[object Object]","valueOf":null,"constructor":null,"hasOwnProperty":null,"isPrototypeOf":false}}}
+exit=0
+===== p16_foreign_nodes.mjs
+{"errors":[{"message":"downstream failed","locations":[{"line":5,"column":6}],"path":["a"]}],"data":{"a":null}}
+exit=0
+===== p17_sub_source_error.mjs
+1st {"value":{"data":{"a":"one"}},"done":false}
+2nd rejected with Error false source broke
+3rd {"done":true}
+exit=0
+===== p18_sub_abort_during_create.mjs
+subscribe result: {"errors":[{"message":"client went away","locations":[{"line":1,"column":16}],"path":["a"]}]}
+log: [ 'source created' ]
+exit=0
+===== p19_exec_descriptions.mjs
+"mutation M { a }" => {"errors":[{"message":"Schema is not configured to execute mutation operation.","locations":[{"line":1,"column":1}]}],"data":null}
+"\"\"\"\nA long\ndescription\n\"\"\"\nmutation M { a }" => {"errors":[{"message":"Schema is not configured to execute mutation operation.","locations":[{"line":1,"column":1}]}],"data":null}
+"query Q($v: String!) { a }" validate: 1 => {"errors":[{"message":"Variable \"$v\" has invalid value: Expected a value of non-null type \"String!\" to be provided.","locations":[{"line":1,"column":9}]}]}
+"query Q(\n  \"the v\"\n  $v: String!) { a }" validate: 1 => {"errors":[{"message":"Variable \"$v\" has invalid value: Expected a value of non-null type \"String!\" to be provided.","locations":[{"line":2,"column":3}]}]}
+exit=0
+===== p20_misc_exec.mjs
+S object field returns 42 => {"data":{"o":{"name":null,"id":null}}}
+S object field returns "abc" => {"data":{"o":{"name":null,"id":null}}}
+S object field returns true => {"data":{"o":{"name":null,"id":null}}}
+S object field returns [1,2] => {"data":{"o":{"name":null,"id":null}}}
+C order (fragment textually first): [ 'm1', 'm2' ] {"data":{"m1":"1","m2":"2"}}
+L duplicate op name => {"data":{"b":"B"}}
+L2 duplicate fragment name => {"data":{"b":"B"}}
+exit=0
+===== p21_info_path_list.mjs
+{"data":{"us":[{"a":"x"},{"b":"y"}]}} resolveType saw paths: [ '["us"]', '["us"]' ]
+exit=0
+===== p22_iterable_drain.mjs
+l pulled 100000 finally ran true ms 20 {"errors":[{"message":"Cannot return null for non-nullable field Query.l.","locations":[{"line":1,"column":3}],"path":["l",0]}],"data":{"l":null}}
+ln pulled 100000 finally ran true ms 32 {"data":{"ln":[null,"v1","v2","v3","v4","v5","v6","v7","v8","v9","v10","v11","v12","v13","v14","v15","v16","v17","v18","v19","v20","v21","v22","v23","v24","v25"
+infinite-ish iterator, item0 null: pulled 2000001 ms 41 {"errors":[{"message":"Cannot return null for non-nullable field Query.l.","locations":[{"line":1,"column":3}],"path":["l",0]}],"data":{"l":null}}
+exit=0
+===== p23_custom_defer_directive.mjs
+execute THROWS: The provided schema unexpectedly contains experimental directives (@defer or @stream). The
+executeSync: {"data":{"a":"A"}}
+graphql REJECTS: The provided schema unexpectedly contains experimental directives (@defer or @stream). The
+exit=0
+===== p24_bigint.mjs
+{ i } 12n => {"data":{"i":12}} | typeof data value: number
+{ i } 1099511627776n => {"errors":[{"message":"Int cannot represent non 32-bit signed integer value: 1099511627776","locations":[{"line":1,"column":3}],"path":["i"]}],"data":{"i":null}} | typeof data value: object
+{ f } 12n => {"data":{"f":12}} | typeof data value: number
+{ f } 1208925819614629174706176n => {"data":{"f":1.2089258196146292e+24}} | typeof data value: number
+{ s } 12n => {"data":{"s":"12"}} | typeof data value: string
+{ id } 1180591620717411303424n => {"data":{"id":"1180591620717411303424"}} | typeof data value: string
+{ b } 0n => {"data":{"b":false}} | typeof data value: boolean
+{ f } 9007199254740993n => {"errors":[{"message":"Float cannot represent non numeric value: 9007199254740993 (value would lose precision)","locations":[{"line":1,"column":3}],"path":["f"]}],"data":{"f":null}} | exact? error (null)
+{ f } "9007199254740993" (string) => {"data":{"f":9007199254740992}}
+exit=0
+===== p25_numeric_strings.mjs
+i "0x10" => {"i":16} 
+i " 7 \n" => {"i":7} 
+i "1e3" => {"i":1000} 
+i "0b101" => {"i":5} 
+i "-0" => {"i":0} 
+f "9007199254740993" => {"f":9007199254740992} 
+f "0x1F" => {"f":31} 
+f "10000000000000000000000000000001" => {"f":1e+31} 
+f "9007199254740993n" => {"f":null} Float cannot represent non numeric value: 9007199254740993 (value would lose precision)
+exit=0
+===== p26(伏せた項目のため削除)
+===== p27(伏せた項目のため削除)
+===== p28_schema_changed.mjs
+validate against old schema: 0 errors
+validate against new schema: [
+  'Cannot query field "b" on type "Query". Did you mean "a" or "f"?',
+  'Unknown argument "x" on field "Query.f".'
+]
+execute against new schema: {"data":{"a":"A","f":"{}"}}
+exit=0
+===== p29_query_abort.mjs
+pre-aborted: execute THROWS synchronously: already
+mid-flight: promise REJECTS: AbortedGraphQLExecutionError mid-flight has partial result? [ 'name', 'abortedResult' ]
+exit=0
+===== p30_istypeof_order.mjs
+A.isTypeOf async=false => {"data":{"u":{"__typename":"A"}}}
+A.isTypeOf async=true => {"data":{"u":{"__typename":"B"}}}
+exit=0
+===== p31_custom_scalar_nonserializable.mjs
+nan: Any! => {"data":{"nan":null}}
+inf: Any! => {"data":{"inf":null}}
+fn: Any! => {"data":{}}
+sym: Any! => {"data":{}}
+undef_in_obj: Any! => {"data":{"undef_in_obj":{}}}
+big: Any! => JSON.stringify FAILED: Do not know how to serialize a BigInt
+exit=0
+===== p32_error_message_leak.mjs
+[
+ "String cannot represent value: { name: \"alice\", passwordHash: \"$2b$10$secretsecretsecret\", apiKey: \"sk_live_123\", nested: { token: \"tkn\" } }",
+ "ID cannot represent value: { name: \"alice\", passwordHash: \"$2b$10$secretsecretsecret\", apiKey: \"sk_live_123\", nested: { token: \"tkn\" } }"
+]
+exit=0
+===== p33_suggestions.mjs
+[
+ "Variable \"$r\" has invalid value: Value \"ADMIN\" does not exist in \"Role\" enum.",
+ "Variable \"$i\" has invalid value: Expected value of type \"I\" not to include unknown field \"secretFlag\", found: { secretFlag: true }."
+]
+hideSuggestions: [
+ "Variable \"$r\" has invalid value: Value \"ADMIN\" does not exist in \"Role\" enum.",
+ "Variable \"$i\" has invalid value: Expected value of type \"I\" not to include unknown field \"secretFlag\", found: { secretFlag: true }."
+]
+exit=0
+===== p34_variable_shared_within_request.mjs
+{"data":{"a":[1,99],"b":[1,99,99]}}
+literal control: {"data":{"a":[1,99],"b":[1,99]}}
+exit=0
+===== p35_two_iterators.mjs
+1st {"data":{"a":"#2-1"}}
+A: return while suspended at yield. log: [ 'create#1', 'create#2', '#2.next', '#1.return', '#2.return' ]
+B: return while waiting: return() still pending after 200ms log: [
+  'create#1',
+  'create#2',
+  '#2.next',
+  '#2.next',
+  '#2.next',
+  '#1.return'
+]
+exit=0
+===== p36_sub_preaborted.mjs
+subscribe returned a stream
+next() rejected: already aborted
+log: [ 'subscribe resolver called', 'next' ]
+exit=0
+===== p37_istypeof_twice.mjs
+{"data":{"u":{"__typename":"B"}}} isTypeOf calls: { A: 1, B: 2 }
+exit=0
+===== p38(伏せた項目のため削除)
+===== p39_sub_arg_null.mjs
+validate: 0 errors
+subscribe => {"errors":[{"message":"Argument \"Subscription.s(x:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":34}],"path":["s"]}]} hasData= false
+same thing in a query => {"errors":[{"message":"Argument \"Query.q(x:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":27}],"path":["q"]}],"data":{"q":null}}
+exit=0
+===== p40_lone_surrogate.mjs
+{"data":{"s":"a\ud800b","id":"\udc00"}} | well-formed? false false
+input via variable => {"data":{"e":"got ILL-formed string"}}
+literal rejected: Syntax Error: Invalid Unicode escape sequence: "\uD800".
+exit=0
+===== p41_field_order.mjs
+{ b ...F a } fragment F on Query { a c } => {"b":"B","a":"A","c":"C"}
+{ a @skip(if: true) b a } => {"b":"B","a":"A"}
+{ d ... on Query { c b } a } => {"d":"D","c":"C","b":"B","a":"A"}
+exit=0

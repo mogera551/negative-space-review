@@ -1,0 +1,2 @@
+F-09 validated on s1, executed on s2 (schema changed)	{"validOnS1":0,"validOnS2":["Cannot query field \"secret\" on type \"Query\"."],"exec":{"data":{"a":"A"}}}
+F-09b arg became required after validation	{"errors":[{"message":"Argument \"Query.a(x:)\" of required type \"Int!\" was not provided.","locations":[{"line":1,"column":3}],"path":["a"]}],"data":{"a":null}}

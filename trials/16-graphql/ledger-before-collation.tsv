@@ -1,0 +1,171 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	S6 GetOperation	operationName が null で文書に操作がちょうど 1 つなら、それを返す	operationName が null で文書に操作が 0 個のとき(フラグメントだけの文書)、どの request error にするか、メッセージは何か	根拠あり	S6(Section 6 -- Execution.md) GetOperation「Otherwise raise a request error requiring operationName」。ただし 0 個のとき operationName を求める誤りでよいかは黙っている								
+F-02	自由	S6 GetOperation	operationName が与えられたら、その名前の操作を返す	同じ名前の操作が文書に 2 つあるとき、どちらを返すか、誤りにするか	黙っている	検証(別の節)に任されているかは読んだ範囲では分からない								
+F-03	自由	S6 GetOperation	operationName が null なら単一の操作を返す	operationName が空文字列のとき、null と同じに扱うか、名前として探して見つからない誤りにするか	黙っている									
+F-04	自由	S6 GetOperation	operationName が与えられたら名前で探す	操作が 1 つで無名、operationName に何かの名前が与えられたとき、見つからない誤りにするか	根拠あり	S6(Section 6 -- Execution.md) GetOperation「If operation was not found, raise a request error」								
+F-05	自由	S6 ExecuteRequest	query/mutation/subscription のいずれかで分岐する	操作の種類が 3 つのどれでもないとき(将来の種類や壊れた文書)、ExecuteRequest は何を返すか。手順に最後の else がない	黙っている									
+F-06	自由	S6 Executing Operations	mutation/subscription を支えるなら root 型を持つ	スキーマに mutation の root 型がないのに mutation 操作が来たとき、request error か、Assert 失敗か	黙っている	ExecuteMutation の Assert のみ。Assert が破れたときの扱いは書いていない								
+F-07	自由	S6 ExecuteQuery 等	Assert: root 型は Object 型	Assert が成り立たないとき、request error か、execution error か、内部の例外か	黙っている									
+F-08	自由	S6 Validating Requests	検証の誤りが分かっていれば errors に入れ、実行せずに失敗する	検証の誤りを返すとき、応答は request error result か(data なし)	根拠あり	S7(Section 7 -- Response.md) Request Error Result の Note「validation failure」と Request Errors 節								
+F-09	自由	S6 Validating Requests	以前に検証済みで変わっていない文書は検証を省いてよい	検証を省いた文書が、スキーマの変更後に無効になっていたとき、どうするか。「変わっていない」は文書だけかスキーマも含むか	黙っている									
+F-10	自由	S6 CoerceVariableValues	値がなく既定値があれば既定値を強制する	既定値自体が variableType に強制できないとき、request error か、どの段で検出するか	黙っている									
+F-11	自由	S6 CoerceVariableValues	既定値がある場合は hasValue でない限り既定値を使う	Non-Null 型で既定値が null(既定値 null は「存在する」扱い)で値が与えられないとき、null が入って Non-Null の検査を通り抜けるか	黙っている	手順の順序では既定値の分岐が先に当たる。それで良いかは書いていない								
+F-12	自由	S6 CoerceVariableValues	Non-Null 型で値が null なら request error	Non-Null 型で既定値があり、値として明示の null が渡されたとき、request error か(hasValue は true なので既定値の分岐は通らない)	根拠あり	S6(Section 6 -- Execution.md) CoerceVariableValues の 2 つ目の分岐								
+F-13	自由	S6 CoerceVariableValues	variablesDefinition の各定義について処理する	variableValues に、操作が定義していない名前の値が入っているとき、無視するか誤りにするか	黙っている									
+F-14	自由	S6 CoerceVariableValues	値がなく、既定値もなく、Nullable 型	この場合 coercedValues に項目を作らない(null と区別する)ことでよいか。後段で「値がない」と「null」の違いが観測されるか	根拠あり	S6(Section 6 -- Execution.md) CoerceVariableValues 手順(どの分岐にも入らず項目を足さない)。観測の違いは CoerceArgumentValues の hasValue に表れる								
+F-15	自由	S6 CoerceVariableValues	Assert: IsInputType(variableType)	変数の型が入力型でないとき、Assert 失敗をどう返すか(request error か)	黙っている									
+F-16	自由	S6 CoerceVariableValues	強制できなければ request error	強制できない変数が複数あるとき、最初の 1 つで止めるか、すべてを errors に並べるか	黙っている									
+F-17	自由	S6 CoerceArgumentValues	引数が変数で variableValues に値があれば hasValue を立てる	引数が変数で、その変数が variableValues にないとき(既定値もない Nullable 変数)、hasValue は未定義のまま既定値の分岐へ進むことでよいか	根拠あり	S6(Section 6 -- Execution.md) CoerceArgumentValues 手順(hasValue は立たず既定値の分岐へ)								
+F-18	自由	S6 CoerceArgumentValues	hasValue と value は手順の中で設定される	前の argumentDefinition の繰り返しで立てた hasValue/value が、次の引数に持ち越されないか。変数の初期化が手順に書いていない	黙っている									
+F-19	自由	S6 CoerceArgumentValues	Non-Null 引数に値がなければ execution error	Non-Null 引数の誤りが root の subscription フィールドで起きたとき(CreateSourceEventStream 内)、execution error か request error か	黙っている	S6 は CoerceArgumentValues の request error を execution error に読み替えると言い、CreateSourceEventStream の Note は誤りを request error と言う								
+F-20	自由	S6 CoerceArgumentValues	文書の引数が定義にない名前のとき	argumentValues に argumentDefinitions にない引数名があるとき、黙って捨てるか誤りにするか	黙っている									
+F-21	自由	S6 CoerceArgumentValues	変数の値は強制しない	変数の型と引数の型が違う(例: 変数 Int、引数 Float)とき、強制せずに渡してよいか	黙っている	Note は検証が型の合う変数だけを許すと言うだけ								
+F-22	自由	S6 CollectFields	@skip の if が true なら飛ばす	@skip の if が変数で、その変数が variableValues にないとき(値なし)、飛ばさないことでよいか	根拠あり	S6(Section 6 -- Execution.md) CollectFields「is a variable in variableValues with the value true」の否定								
+F-23	自由	S6 CollectFields	@include の if が true でなければ飛ばす	@include の if が変数で variableValues にないとき、飛ばす(含めない)ことでよいか	根拠あり	S6(Section 6 -- Execution.md) CollectFields @include の条件								
+F-24	自由	S6 CollectFields	@skip と @include	同じ選択に @skip を 2 回付けたとき、どちらの if を使うか	黙っている									
+F-25	自由	S6 CollectFields	選択は Field/FragmentSpread/InlineFragment のどれか	3 種のどれでもない選択が来たとき、黙って捨てるか誤りにするか	黙っている									
+F-26	自由	S6 DoesFragmentTypeApply	Object/Interface/Union で分岐	fragmentType がスカラーや入力型など 3 つのどれでもないとき、何を返すか(手順は何も返さない)	黙っている									
+F-27	自由	S6 ExecuteCollectedFields	fieldType が定義されていれば実行する	fieldType が定義されていないとき(フィールドが型にない)、結果からその応答名を黙って落とすことでよいか。誤りを出さないか	根拠あり	S6(Section 6 -- Execution.md) ExecuteCollectedFields「If fieldType is defined」(else なし=項目を作らない)。誤りを出すかは黙っている								
+F-28	自由	S6 ExecuteCollectedFields	__typename などのメタフィールド	fieldName が __typename のように objectType に定義されないメタフィールドのとき、fieldType is defined の分岐で落ちないか	黙っている									
+F-29	自由	S6 CompleteValue	Non-Null は内側を完了して null なら execution error	Non-Null の内側の CompleteValue が execution error を出したとき、Non-Null の位置でもう 1 つ誤りを足すか(二重に数えるか)	根拠あり	S6(Section 6 -- Execution.md) Handling Execution Errors「must not be further affected」と一意の path								
+F-30	自由	S6 CompleteValue	null または undefined に似た内部値なら null	「null に似た内部値」に何が含まれるか(NaN、空の Optional、欠けたキー)の境界	黙っている									
+F-31	自由	S6 CompleteValue	List 型で集合でなければ execution error	文字列(文字の並びとして反復できる値)や Map を List 型に返したとき、集合として扱うか誤りにするか	黙っている									
+F-32	自由	S6 CompleteValue	Scalar/Enum は CoerceResult	Object 型のフィールドに数値などスカラーが返ったとき、誤りにするか、そのまま下位のフィールドを解決するか	黙っている									
+F-33	自由	S6 CompleteValue	Object/Interface/Union なら下位を集めて実行	fieldType が上の 4 種(Non-Null、List、Scalar/Enum、Object/Interface/Union)のどれでもないとき(入力型が返り型になった)、何を返すか	黙っている									
+F-34	自由	S6 CompleteValue	Object 型なら下位選択を実行する	Object 型のフィールドで下位選択が空のとき(CollectSubfields が空の地図を返す)、空のマップ {} を返すことでよいか	黙っている									
+F-35	自由	S6 CoerceResult	内部の方法は有効な値を返し null を返さない。そうでなければ execution error	内部の方法が例外を投げたとき、execution error になるか	根拠あり	S6(Section 6 -- Execution.md) CoerceResult「Otherwise raise an execution error」および Handling Execution Errors「raised during ... coercion」								
+F-36	自由	S6 CoerceResult	Enum の結果強制	Enum 型に、定義にない値が返ったとき、execution error になるか	黙っている	Scalars 節に委ねており、読んだ範囲には Enum の規則がない								
+F-37	自由	S6 Normal and Serial	通常実行では順序は結果に影響してはならない	top-level mutation 以外のフィールドに副作用があったとき(前提が破れた)、どうなるか。誰が検出するか	黙っている									
+F-38	自由	S6 Normal and Serial	serial では各項目を完了まで決めてから次へ	serial の途中の項目で execution error が出たとき、後続の mutation フィールドを実行し続けるか止めるか	黙っている									
+F-39	自由	S6 Normal and Serial	serial では各項目を完了まで決めてから次へ	serial の途中の Non-Null の root mutation フィールドが null になり data 全体が null に伝わるとき、後続の mutation を実行するか(兄弟の取り消しは「may」)	黙っている									
+F-40	自由	S6 Errors and Non-Null Types	実行していない兄弟の位置は取り消してよい(may)	取り消した兄弟で起きていた、または起きたはずの誤りを errors に入れるか。取り消すか否かで errors の中身が変わってよいか	黙っている									
+F-41	自由	S6 Handling Execution Errors	すべての位置が Non-Null なら data は null(should)	root のフィールドが Non-Null で伝わったとき data が null 以外(例: 欠ける、空マップ)でもよいか。should の例外は何か	黙っている									
+F-42	自由	S6 Handling Execution Errors	List が Non-Null 要素を包み、要素が null ならリスト全体が null	リストの複数の要素が同時に誤りになったとき、要素ごとの誤りをすべて errors に入れるか、最初の 1 つだけか	黙っている									
+F-43	自由	S7 Execution Result	errors は非空の execution error のリスト	execution error が出たが伝わった結果 data が null になったとき、data:null と errors の両方を持つことでよいか	根拠あり	S7(Section 7 -- Response.md) Data「should be null」と Execution Result の errors の規則								
+F-44	自由	S7 Execution Result	execution result は data を必ず持つ	操作の実行中に内部の例外(仕様にない誤り)が起きたとき、data を持つ execution result にするか、request error result にするか	黙っている									
+F-45	自由	S7 Data	操作の実行中に有効な応答を妨げる誤りが起きたら data は null(should)	「有効な応答を妨げる誤り」とは何か。Non-Null の伝わり以外に何があるか	黙っている									
+F-46	自由	S7 Data	query は query root 型、mutation は mutation root 型の object	subscription のイベントごとの data が何の型の object かを Data 節が言っていない。subscription root 型でよいか	黙っている									
+F-47	自由	S7 Error Result Format	locations は文書の位置に結べるとき(should)	変数の強制の誤りのように文書の位置が変数定義にあるとき、locations をどこにするか	黙っている									
+F-48	自由	S7 Error Result Format	locations の line/column は 1 から始まる正の数	column を何で数えるか(バイト、UTF-16 単位、コードポイント)	黙っている									
+F-49	自由	S7 Error Result Format	結果の特定のフィールドに結べるなら path を必ず持つ	request error に path を付けてよいか、付けてはいけないか	黙っている									
+F-50	自由	S7 Request Error Result	少なくとも 1 つの request error で、データが返せない理由を示す	request error result の errors に、execution error が混ざってよいか	黙っている									
+F-51	自由	S6 Executing Requests (Note)	実行前の誤りは「たいてい」request error、実行開始後は「たいてい」execution error	「たいてい」の例外は何か。実行開始後に request error が起きうるか	黙っている	S6 Note は typically。S7 Request Errors も Typically								
+W-01	待ち	S6 Value Resolution(Note)	リゾルバーは非同期でありうる	リゾルバーの非同期の結果が返らない(何も起きない)とき、実行に時間の上限や出口はあるか	黙っている									
+W-02	待ち	S6 Value Resolution(Note)	リゾルバーは非同期でありうる	非同期の結果が拒否(reject)されたとき、execution error になるか	根拠あり	S6(Section 6 -- Execution.md) Handling Execution Errors「raised during ... value resolution」(非同期の拒否が raise に当たるかは解釈)								
+W-03	待ち	S6 Value Resolution(Note)	リストの各要素も非同期に取れる	リストの要素の一部の非同期が返らないとき、リスト全体と応答全体はどうなるか	黙っている									
+W-04	待ち	S6 MapSourceToResponseEvent	sourceStream が値を出したら実行して emit	sourceStream が何も出さず完了もしないとき、responseStream は永遠に開いたままか。出口は購読解除だけか	根拠あり	S6(Section 6 -- Execution.md) Event Streams「may never complete」と Unsubscribe								
+W-05	待ち	S6 MapSourceToResponseEvent	sourceStream が値を出したら実行して emit	前のイベントの ExecuteSubscriptionEvent が終わる前に次のイベントが来たとき、並行に実行するか、順に待つか。emit の順序は source の順か	黙っている									
+W-06	待ち	S6 MapSourceToResponseEvent	ExecuteSubscriptionEvent の結果を emit	ExecuteSubscriptionEvent(非同期のリゾルバーを含む)が終わらないとき、後続のイベントは詰まるか	黙っている									
+W-07	待ち	S6 MapSourceToResponseEvent	responseStream が取り消されたら sourceStream を取り消して正常完了	取り消しの後に、実行中だった ExecuteSubscriptionEvent が結果を出したとき、emit するか捨てるか	黙っている									
+W-08	待ち	S6 MapSourceToResponseEvent	sourceStream が正常完了したら responseStream を正常完了	source の完了時に実行中のイベントがあるとき、その結果を emit してから完了するか、捨てて完了するか	黙っている									
+W-09	待ち	S6 MapSourceToResponseEvent	sourceStream が誤りで完了したら responseStream も誤りで完了	誤りで完了する前に実行中のイベントの結果を待つか	黙っている									
+W-10	待ち	S6 Event Streams	取り消されたストリームは完了しなければならない	取り消しを受けても source が完了しないとき(相手が従わない)、responseStream は完了するか	根拠あり	S6(Section 6 -- Execution.md) MapSourceToResponseEvent「When responseStream is cancelled ... Complete responseStream normally」(source の完了を待たない)								
+W-11	待ち	S6 Delivery Agnostic	確認応答、バッファ、再送は定めない	クライアントが受け取れない速さでイベントが来たとき(背圧)、捨てるか溜めるか	根拠あり	S6(Section 6 -- Execution.md) Delivery Agnostic「intentionally no specifications ... buffering」(実装の選択に委ねると明示)								
+W-12	待ち	S6 Normal and Serial	serial は前の項目の完了を待って次へ	前の mutation フィールドの非同期が終わらないとき、後続は永遠に始まらないか	黙っている									
+W-13	待ち	S6 CreateSourceEventStream	リゾルバーがイベントストリームを返す	イベントストリームの確立が非同期で、終わらないとき(購読の確立が返らない)	黙っている									
+P-01	相手側	S6 Unsubscribe	Unsubscribe は responseStream を取り消し、source も取り消す	取り消しの要求が source の提供元(Pub-Sub)に届かなかったとき、資源は残るか。応答ストリームはすでに完了扱いでよいか	黙っている									
+P-02	相手側	S6 MapSourceToResponseEvent	内部の誤りなら source を取り消し、response を誤りで完了	source の取り消しが処理の途中で失敗したとき(取り消し自体が例外を出す)、responseStream の完了はどうなるか	黙っている									
+P-03	相手側	S6 Supporting Subscriptions at Scale	1 台の機械の故障で状態が失われる場合を考えよ	購読状態を持つ機械が落ちたとき、クライアントにストリームの完了を知らせるか、黙って止まるか	黙っている	S6 は「考えよ」とだけ言う								
+P-04	相手側	S6 Supporting Subscriptions at Scale	Subscribe と ExecuteSubscriptionEvent は別のサービスで動いてよい	ExecuteSubscriptionEvent を担うサービスがイベントを処理し終えて、応答だけが失われたとき、そのイベントは再送されるか欠けるか	根拠あり	S6(Section 6 -- Execution.md) Delivery Agnostic(QoS は定めない、実装が選ぶ)								
+P-05	相手側	S6 Mutation	mutation の root フィールドは副作用を持つ	mutation の副作用は済んだが応答が返らなかった(リゾルバーの相手側が処理を終えて応答だけ失われた)とき、execution error として報告してよいか。再実行の安全は	黙っている									
+V-01	値	S6 CollectFields / CollectSubfields	visitedFragments は CollectFields が書き、CollectFields が読む。CollectSubfields は visitedFragments を渡さない	同じフラグメントが別のフィールドの下位選択で再び使われたとき、visitedFragments が新しく作られるので展開されることでよいか	根拠あり	S6(Section 6 -- Execution.md) CollectSubfields は visitedFragments を省いて呼ぶので空集合から始まる								
+V-02	値	S6 CollectFields	visitedFragments に名前を足すのは、型条件を見る前	フラグメントが型に合わず飛ばされても visitedFragments に名前が入るので、同じ選択集合の中で別の(型の違う)位置から同じフラグメントを展開しても飛ばされる。これは意図どおりか	黙っている	手順上は足してから型を見る。抽象型の下で objectType は 1 つなので結果は同じになるかを確かめる必要がある								
+V-03	値	S6 CollectFields	FragmentSpread は「Add each item」、InlineFragment は「Append each item」	field set は順序付き集合。同じ Field の選択が 2 度加えられるとき(順序付き集合なので重複しない)、どちらの位置を残すか。Add と Append の語の違いは意味を持つか	黙っている									
+V-04	値	S6 CollectFields / ExecuteCollectedFields	fieldName は fields の最初の項目の名前	検証を通らずに、同じ応答名で違うフィールド名が並んだとき(検証を省いた場合)、最初の名前だけで実行し、ほかを黙って捨てるか	黙っている	S6 Field Collection は「検証が保証する」とだけ言う								
+V-05	値	S6 ExecuteField / CoerceArgumentValues	引数は fields の最初の項目から取る	同じ応答名で引数が違う選択が並んだとき(検証を省いた場合)、最初の引数だけを使うことでよいか	黙っている									
+V-06	値	S6 CoerceVariableValues → CoerceArgumentValues	coercedVariableValues は「項目がない」と「null の項目」を区別して書き、CoerceArgumentValues は「provides a value」で読む	値がない変数を参照する引数で、引数の既定値が使われる。null を明示した変数では引数の既定値は使われず null になる。この違いは意図どおりか	根拠あり	S6(Section 6 -- Execution.md) CoerceVariableValues と CoerceArgumentValues の手順								
+V-07	値	S6 CoerceVariableValues → CoerceArgumentValues	Nullable 変数が null、Non-Null 引数で既定値あり	Nullable の変数に null が渡され、その変数を既定値つきの Non-Null 引数に使ったとき、execution error になるか(hasValue は true、既定値の分岐を通らない)	根拠あり	S6(Section 6 -- Execution.md) CoerceArgumentValues「Otherwise if argumentType is a Non-Nullable type ... value is null, raise an execution error」								
+V-08	値	S6 ExecuteRequest → Subscribe	coercedVariableValues は購読の生成時に一度書かれ、各イベントで読まれる	購読の生存期間中に、変数値の中の可変な値(リストやマップ)が変わったとき、後のイベントに反映されるか	黙っている									
+V-09	値	S6 ExecuteRequest / Subscription	initialValue は購読の確立に使われ、各イベントでは sourceValue が initialValue になる	購読の各イベントの実行で、要求の initialValue はまったく使われないことでよいか	根拠あり	S6(Section 6 -- Execution.md) Response Stream「using that event's value as the initialValue」								
+V-10	値	S6 Handling Execution Errors / S7 Errors	errors は実行が書き、各誤りの path は一意	同じ位置で 2 つの誤りが起きたとき(引数の強制とリゾルバーの両方など)、2 つ目を捨てるか	根拠あり	S6(Section 6 -- Execution.md) Handling Execution Errors「each error added ... must have a unique response path」(捨てる理由になるかは解釈)								
+V-11	値	S6 ExecuteRootSelectionSet	errors は選択集合の実行中に起きたすべての execution error	取り消された兄弟の位置で、取り消しの後に起きた誤りを errors に入れるか	黙っている									
+V-12	値	S7 Execution Result / S6 ExecuteRootSelectionSet	ExecuteRootSelectionSet は errors を常に返し、Execution Result は誤りがなければ errors を出さない	errors が空のリストのとき、応答から errors の項目を除く責任はどこか(手順は空のリストを返す)	根拠あり	S7(Section 7 -- Response.md) Execution Result「this entry must not be present」								
+V-13	値	S7 Serialized Map Ordering / S6 ExecuteCollectedFields	結果のマップは CollectFields の順	fieldType が定義されず飛ばされた項目があっても、残りの順序は保たれるか	根拠あり	S6(Section 6 -- Execution.md) ExecuteCollectedFields は順に処理し、飛ばした項目を作らない								
+V-14	値	S6 CompleteValue / S7 Response Position	Non-Null の伝わりで位置が応答から消えても、誤りの path は完全な path を持つ(should)	伝わりの先で親のリストが null になったとき、親の位置そのものにも誤りを足すか	根拠あり	S6(Section 6 -- Execution.md) Handling Execution Errors「must not be further affected」								
+S-01	入力の構造	S6 CollectFields	FragmentSpread は visitedFragments で輪を止める	インラインフラグメントの入れ子が深いとき(輪はないが非常に深い)、再帰の深さに上限はあるか	黙っている									
+S-02	入力の構造	S6 CollectFields	FragmentSpread が名前で文書のフラグメントを指す	指す先のフラグメントがないとき、黙って飛ばす	根拠あり	S6(Section 6 -- Execution.md) CollectFields「If no such fragment exists, continue」								
+S-03	入力の構造	S6 CollectFields	フラグメントの名前で探す	同じ名前のフラグメントが文書に 2 つあるとき、どちらを使うか	黙っている									
+S-04	入力の構造	S6 CollectFields	FragmentSpread の輪(A→B→A)	輪のあるフラグメントは visitedFragments で止まる。輪は誤りとして報告されるか、黙って打ち切られるか	根拠あり	S6(Section 6 -- Execution.md) CollectFields「If fragmentSpreadName is in visitedFragments, continue」(黙って打ち切る)								
+S-05	入力の構造	S6 CompleteValue	List の下位の値に再帰する	リゾルバーが自分自身を含むリスト(輪のあるデータ)を返したとき、完了は終わるか。選択の深さで止まるか	黙っている	選択集合は有限なので Object の輪は止まるが、入れ子のリスト型 [[T]] の値の輪は止まるかが書いていない								
+S-06	入力の構造	S6 CompleteValue	入れ子の深さ	選択集合の入れ子の深さや、応答の大きさに上限はあるか	黙っている									
+S-07	入力の構造	S7 Response Path	リストの添字は 0 から始まる整数	リストの要素数が処理系の整数の上限(2^31 や 2^53)を超えるとき、path の整数を正しく表せるか	黙っている									
+S-08	入力の構造	S7 Response Path	path の応答名は文字列、添字は整数	応答名が数字だけの文字列にはならない(名前の規則)前提でよいか。拡張で数字の応答名を許したとき、文字列 "0" と整数 0 の区別はシリアライズ後も保たれるか	黙っている									
+S-09	入力の構造	S7 Error Result Format	line/column は 1 からの正の数	文書が非常に長く line が処理系の整数の上限を超えるとき	黙っている									
+S-10	入力の構造	S7 JSON Serialization	Int と Float は JSON の Number	Float が NaN や Infinity のとき(JSON の Number で表せない)、どうするか	黙っている	結果強制は Scalars 節に委ねられ、読んだ範囲にない								
+S-11	入力の構造	S7 JSON Serialization	Int は Number	Int が JSON を読む側の精度(2^53)を超えるとき	黙っている									
+S-12	入力の構造	S6 Request の extensions	extensions があるなら map でなければならない	extensions が map でないとき(配列、文字列、null)、request error か、無視か	黙っている									
+S-13	入力の構造	S6 Request の extensions	キーは一意の接頭辞を使うべき	接頭辞の規則に従わないキーが来たとき、検査するか	黙っている	検査なしの候補								
+S-14	入力の構造	S7 Error Result Format	error の extensions があるなら map でなければならない	error の extensions に null を入れたとき(「set」に当たるか)	黙っている									
+S-15	入力の構造	S7 Extensions	応答の extensions があるなら map	応答の extensions が null のとき、項目なしと同じか違反か	黙っている									
+S-16	入力の構造	S6 CoerceVariableValues	variableValues は名前から値への対応	variableValues 自体が map でない(配列、null、文字列)とき、request error か	黙っている									
+S-17	入力の構造	S6 GetOperation	operationName は文字列	operationName が文字列でない(数値、配列)とき	黙っている									
+S-18	入力の構造	S7 Error Result Format	message は文字列	message が空文字列のとき違反か	黙っている	検査なしの候補								
+N-01	否定形の言い切り	S6 Request	実装は要求にほかの性質を足すべきでない(should not)	要求に未知の最上位キーがあるとき、サーバーは拒むか無視するか	黙っている									
+N-02	否定形の言い切り	S6 Request (Note)	実行可能文書の説明とコメントは観測できる実行、検証、応答に影響してはならない(MUST)	説明やコメントの長さや数で文書の大きさの上限や解析時間の上限に引っかかったとき、応答が変わる。これは「影響」に当たるか	黙っている									
+N-03	否定形の言い切り	S6 Request (Note)	説明とコメントは実行に影響しない	検証済みの文書をメモする際に、コメントだけが違う 2 つの文書を同じとみなしてよいか(「変わっていない」の判定)	黙っている									
+N-04	否定形の言い切り	S6 Validating Requests	検証の誤りがあれば操作を実行せずに失敗しなければならない	検証の誤りがあるのにメモ化した結果(以前は有効)で実行してしまう経路はないか。メモのキーが文書だけでスキーマを含まないとき	黙っている									
+N-05	否定形の言い切り	S6 Field Collection	同じ応答名のフィールドは一度だけ実行する	@skip/@include の違う同じ応答名の 2 つの選択で、片方だけが残ったとき、1 回実行することでよいか	根拠あり	S6(Section 6 -- Execution.md) CollectFields(飛ばされた選択は field set に入らない)								
+N-06	否定形の言い切り	S6 Normal and Serial	top-level mutation 以外のフィールドの解決は副作用がなく冪等でなければならない	通常実行の兄弟の取り消し(may)と冪等の前提を掛けると、取り消すかどうかで結果が変わらないか	黙っている									
+N-07	否定形の言い切り	S6 Mutation	serial 実行は副作用の競合を防ぐ	mutation の root フィールドの下位選択(通常実行、並列)で副作用のあるフィールドが選ばれたとき、競合は防がれないがそれでよいか	黙っている									
+N-08	否定形の言い切り	S6 Mutation	serial 実行は競合を防ぐ	同時に届いた 2 つの mutation 要求の間の競合は防がれないことでよいか	黙っている									
+N-09	否定形の言い切り	S6 Handling Execution Errors	すでに errors に入った誤りで null になった位置は、errors をさらに変えてはならない	伝わりの途中の Non-Null の各位置で「null だから execution error」の規則(S6 の前段)と掛け合わせると、親でも誤りを足すべきに読める。どちらが優先か	根拠あり	S6(Section 6 -- Execution.md) Handling Execution Errors「must not be further affected」								
+N-10	否定形の言い切り	S7 Request Error Result	request error result は data を含んではならない	subscription の確立に失敗した(request error)ときと、確立した後の source の誤りで、応答の形はどう違うか。後者に data を持つ result を出すか	黙っている									
+N-11	否定形の言い切り	S7 Data(Note) / Request Error Result	request error のとき data は存在すべきでない(should not)と、存在してはならない(must not)	S7 Data の Note「Request errors ... data entry should not be present」(should)と Request Error Result の must not の強さが違う。どちらが正か	黙っている	文書内の食い違いの候補: S7 Data の Note(should not)と Request Error Result(must not)								
+N-12	否定形の言い切り	S7 Execution Result	誤りがなければ errors は存在してはならない	誤りでない警告(非推奨の使用など)を errors に入れたいとき、extensions に入れるしかないか	黙っている									
+N-13	否定形の言い切り	S7 Execution Errors	誤りの位置は data に存在してはならない(null を除く)	Non-Null の伝わりで data が null のとき、誤りの path の位置は「存在しない」ことでよいか	根拠あり	S7(Section 7 -- Response.md) Execution Errors と Error Result Format の Non-Null の例								
+N-14	否定形の言い切り	S7 Error Result Format	サービスは誤りの形式に追加の項目を足すべきでない(should not)。非規定の項目は違反ではない	S7 Additional Entries の must not は誤りのマップの中にも及ぶか。及ばないなら誤りのマップには追加の項目が許されるか	黙っている									
+N-15	否定形の言い切り	S7 Additional Entries	クライアントは記述にない項目を無視しなければならない	クライアントが無視するので、サーバーが出した未知の項目による違反を誰も検出しない	黙っている	検査なしの候補								
+C-01	コールバック	S6 ResolveFieldValue	リゾルバーを呼んで値を得る	リゾルバーが同期で例外を投げたとき、execution error になるか	根拠あり	S6(Section 6 -- Execution.md) Handling Execution Errors「raised during ... value resolution」								
+C-02	コールバック	S6 ResolveFieldValue	objectType がリゾルバーを提供する	objectType がそのフィールドのリゾルバーを提供していないとき、どうするか(既定のリゾルバーはあるか)	黙っている									
+C-03	コールバック	S6 ResolveFieldValue	リゾルバーは値を返す	リゾルバーが同じ要求の実行を再び呼んだとき(再入)、変数や状態が混ざらないか	黙っている									
+C-04	コールバック	S6 ResolveFieldValue	リゾルバーは 1 つのフィールドにつき 1 回呼ばれる	同じフィールドのリゾルバーが応答名ごとに複数回呼ばれる(別名で同じフィールドを 2 回選ぶ)のは仕様どおりか	根拠あり	S6(Section 6 -- Execution.md) Field Collection(応答名ごとに 1 回)								
+C-05	コールバック	S6 ResolveFieldValue	非同期のリゾルバーの結果は 1 回解決される	非同期の結果が 2 回解決されたら(コールバック型のリゾルバーが 2 回呼ぶ)、どちらを使うか	黙っている									
+C-06	コールバック	S6 ResolveAbstractType	内部の方法がオブジェクト型を返す	型の解決が abstractType の可能な型でない Object 型を返したとき、execution error か	黙っている									
+C-07	コールバック	S6 ResolveAbstractType	内部の方法がオブジェクト型を返す	型の解決が null を返す、存在しない型名を返す、例外を投げるとき、どうなるか	黙っている									
+C-08	コールバック	S6 ResolveAbstractType	型の解決	型の解決が非同期で返らないとき	黙っている									
+C-09	コールバック	S6 CoerceResult	内部の方法は有効な値を返す	結果強制が「有効でない値」を返したことを誰がどう判定するか(内部の方法が自分で誤りを出すのか、呼び出し側が検査するのか)	黙っている									
+C-10	コールバック	S6 ResolveFieldEventStream	リゾルバーがイベントストリームを返す	購読のリゾルバーがイベントストリームでない値(普通の値、null)を返したとき、request error か	黙っている									
+C-11	コールバック	S6 ResolveFieldEventStream	リゾルバーがイベントストリームを返す	購読のリゾルバーが例外を投げたとき、request error になるか	根拠あり	S6(Section 6 -- Execution.md) CreateSourceEventStream の Note「an error raised here will be a request error」								
+C-12	コールバック	S6 ResolveFieldEventStream	source stream は 1 つの購読に 1 つ	同じ source stream が複数の購読で共有されているとき、1 つの購読の取り消しがほかの購読を止めないか	黙っている									
+C-13	コールバック	S6 Event Streams	source は誤りに出会ったら誤りで完了しなければならない	source が誤りを出した後にさらに値を出したとき(完了後の emit)、無視するか	黙っている									
+C-14	コールバック	S6 Event Streams	source は完了する	source が 2 回完了を知らせたとき、responseStream を 2 回完了しないか	黙っている									
+C-15	コールバック	S6 MapSourceToResponseEvent	内部の誤りなら source を取り消して response を誤りで完了	1 つのイベントの内部の誤りで購読全体を終えるのは意図どおりか(イベントを飛ばして続けない)	根拠あり	S6(Section 6 -- Execution.md) MapSourceToResponseEvent「If internal error was raised: Cancel sourceStream. Complete responseStream with error」								
+C-16	コールバック	S6 MapSourceToResponseEvent	responseStream が誤りで完了する	response stream が誤りで完了したとき、クライアントにどの形で知らせるか(execution result か request error result か)。S7 は response stream を execution result の流れとしか言わない	黙っている									
+C-17	コールバック	S6 MapSourceToResponseEvent	sourceValue が initialValue になる	source が null や undefined のイベントを出したとき、root の実行は null の initialValue で行うか	黙っている									
+C-18	コールバック	S6 Event Streams	内部の利用者コードがストリームを取り消してよい	内部のコードが responseStream を取り消したとき、source も取り消されるか(MapSourceToResponseEvent の取り消しの手順に乗るか)	根拠あり	S6(Section 6 -- Execution.md) MapSourceToResponseEvent「When responseStream is cancelled: Cancel sourceStream」								
+F-52	自由	S7 Execution Result	request が実行を含むとき execution result を返す	「要求が実行を含まない」場合(検証だけの要求など)、応答は 3 種のどれになるか	黙っている									
+F-53	自由	S6 Request	initialValue は省略できる	initialValue を省略したとき、root のリゾルバーに何が渡るか(null か、未定義か)	黙っている									
+F-54	自由	S6 Request	variableValues は省略できる	variableValues を省略したとき、空のマップと同じに扱うか(Non-Null 変数は request error になるか)	黙っている									
+F-55	自由	S6 Mutation	mutation の選択集合は serial に実行すべき(should)	Mutation の文は should、ExecuteMutation の手順は "serial" を固定で渡す。serial にしない実装は許されるか	黙っている	文書内の強さの違いの候補								
+F-56	自由	S6 Normal and Serial	mutation の最上位は、文書の中で最初に現れるフィールドから順に実行する	フラグメントの展開が先に書かれ、フラグメントの定義が文書の後にあるとき、「textually first」と collected fields map の順(深さ優先)のどちらに従うか	黙っている	文書内の食い違いの候補: 同節の「in the order provided in the collected fields map」								
+F-57	自由	S7 Errors	errors は非空のリスト	errors のリストの中の順序(起きた順、path の順、文書の順)を決めているか。通常実行(並列)で順序が変わってよいか	黙っている									
+F-58	自由	S6 Normal and Serial	実行の順序は結果に影響してはならない	並列の実行で errors の順序や message が変わるのは「結果に影響」に当たるか	黙っている									
+F-59	自由	S7 Error Result Format	locations は関係する構文要素の始まり	1 つの応答名の field set に複数の選択(複数のフラグメント由来)があるとき、locations に全部を並べるか最初の 1 つだけか	黙っている									
+F-60	自由	S7 Response Path	path は応答の root から始まる	subscription のイベントの結果で、誤りの path は各イベントの data の root から始まるか	黙っている									
+F-61	自由	S7 Execution Errors	execution error は特定の位置で起きなければならない	CollectFields や内部の処理など、特定のフィールドに結べない実行中の誤りが起きたとき、どの位置に付けるか。request error にしてよいか	黙っている									
+F-62	自由	S6 CreateSourceEventStream	collectedFieldsMap がちょうど 1 項目でなければ request error	subscription の root の唯一のフィールドが __typename のとき、型にフィールドがなくリゾルバーもない。どうなるか	黙っている									
+F-63	自由	S6 CreateSourceEventStream / ExecuteSubscriptionEvent	確立のときは最初のフィールドだけを使い、各イベントでは root 選択集合全体を実行する	@skip/@include の変数で確立時に 1 項目でも、各イベントの CollectFields で別の結果になることはないか(変数は同じなので同じ結果になるはずか)	黙っている									
+S-19	入力の構造	S6 CollectFields	@skip の if が変数で、その値が null(Nullable の Boolean 変数)	飛ばさないことでよいか。@include なら除くことでよいか	根拠あり	S6(Section 6 -- Execution.md) CollectFields の条件(値が true のときだけ)								
+S-20	入力の構造	S6 CollectFields	@skip と @include の if	if に変数でもリテラルでもない値(文字列、リスト)が来たとき(検証を省いた場合)、true でないとして扱うか	根拠あり	S6(Section 6 -- Execution.md) CollectFields「is true」の否定側(検証を省いた場合の扱いは黙っている)								
+W-14	待ち	S6 Unsubscribe	Unsubscribe は responseStream を取り消す	Unsubscribe が 2 回呼ばれたとき、2 回目は何もしないか	黙っている									
+W-15	待ち	S6 Unsubscribe	Unsubscribe は responseStream を取り消す	source stream の確立(CreateSourceEventStream)が終わる前にクライアントが購読を解除したとき	黙っている									
+W-16	待ち	S6 MapSourceToResponseEvent	source の完了と responseStream の取り消しが同時に起きる	両方が同時に起きたとき、responseStream は 1 回だけ完了するか、source を取り消すか	黙っている									
+C-19	コールバック	S6 MapSourceToResponseEvent	ExecuteSubscriptionEvent は execution error を扱う	イベントの実行で root の Non-Null フィールドが null になり data が null になったとき、それは内部の誤りではないので emit し続けることでよいか	根拠あり	S6(Section 6 -- Execution.md) MapSourceToResponseEvent の Note(execution error は ExecuteSubscriptionEvent が扱う)								
+N-16	否定形の言い切り	S7 Response Stream	response stream は execution result の流れでなければならない	response stream が誤りで完了するとき(MapSourceToResponseEvent)、その誤りは execution result ではない。「must be a stream of execution result」と両立するか	黙っている	文書内の食い違いの候補								
+V-15	値	S6 CoerceArgumentValues	既定値の強制結果はキャッシュしてよい(Note)	スキーマが変わったときにキャッシュした強制結果が古いまま使われないか	黙っている									
+S-21	入力の構造	S6 CompleteValue	List の各要素に再帰	リストが空のとき、Non-Null 要素型でも空リストを返すことでよいか	根拠あり	S6(Section 6 -- Execution.md) CompleteValue の List 分岐(要素がなければ空のリスト)								
+S-22	入力の構造	S6 CompleteValue	List 型で集合を受け取る	集合が無限(遅延の反復子)のとき、完了は終わるか	黙っている									
+F-64	自由	S7 Error Result Format	message はクライアントの開発者への手引き	内部の詳細(スタックトレース、内部の識別子)を message に入れてよいか、入れてはいけないか	黙っている									
+F-65	自由	S6 ExecuteField	引数の強制で execution error が出たら、その後の手順に進まない	引数の強制が失敗したとき、リゾルバーは呼ばれないことでよいか	根拠あり	S6(Section 6 -- Execution.md) ExecuteField の手順(raise で止まる)								
+F-66	自由	S7 Response Format	response は execution result、response stream、request error result のどれか	subscription の確立で request error が出たとき、response stream ではなく request error result を返すことでよいか	根拠あり	S7(Section 7 -- Response.md) Response Format と Request Errors「the response must be a request error result」								
+F-67	自由	S7 Response Position	response path が error にあれば誤りを出した位置を示す	Non-Null で伝わり、親の位置が null になったとき、path が誤りの起きた子を指すことと、data で null になった位置が違うことをクライアントがどう読み取るか	根拠あり	S7(Section 7 -- Response.md) Error Result Format の Non-Null の例								
+N-17	否定形の言い切り	S6 Validating Requests / CollectFields	サービスは検証済みの操作だけを実行すべき(should)	検証を省いて実行したとき、指す先のないフラグメントや型の合わない変数が黙って通り、誤りなしの結果になる。これを許すか	黙っている	検査なしの候補								
+S-23	入力の構造	S7 Serialization Format	Boolean、Int、Float、Enum は表せなければ文字列などで代えてよい	代えた結果、文字列の "true" と真偽の true をクライアントが区別できないとき、どう見分けるか	黙っている									
+S-24	入力の構造	S7 Response Path	別名を使ったときは別名を path に使う	path の応答名に、シリアライズの形式で特別な意味を持つ文字が入ることはないか(名前の規則外)	黙っている									
+V-16	値	S6 CompleteValue / Handling Execution Errors	List の要素が Non-Null で null になったら、リスト全体が null	リストの要素の 1 つが Non-Null の誤りで null になったとき、ほかの要素の完了中に起きた誤りは errors に入るか、捨てられるか	黙っている									
+C-20	コールバック	S6 ResolveFieldValue	リゾルバーは objectValue と argumentValues を受け取る	リゾルバーが受け取った objectValue や argumentValues を書き換えたとき、兄弟のフィールドの解決に影響してよいか	黙っている									
+C-21	コールバック	S6 CoerceResult	結果強制の内部の方法	結果強制が非同期の値(Promise)を受け取ったとき、待つか誤りにするか	黙っている									
+V-17	値	S6 CreateSourceEventStream / ExecuteSubscriptionEvent	root の購読フィールドの引数は、確立のときと各イベントの ExecuteField で 2 回強制される	2 回の強制の結果が違うとき(既定値の強制が状態に依存する場合など)、どちらを正とするか。確立で通った引数が各イベントで execution error になりうるか	黙っている									
+C-22	コールバック	S6 ExecuteSubscriptionEvent	各イベントで root の購読フィールドに ResolveFieldValue を呼ぶ	購読フィールドには ResolveFieldEventStream 用のリゾルバーと、各イベントの値を解決する ResolveFieldValue 用のリゾルバーの 2 つが要るか。後者がないとき何を返すか	黙っている									
+C-23	コールバック	S6 ExecuteSubscriptionEvent	各イベントの sourceValue を root の値として実行する	イベントの値を処理するリゾルバーが、イベントごとに副作用を持つとき(通常実行の「副作用なし」の前提が破れる)	黙っている									
+N-18	否定形の言い切り	S6 Request (Note)	説明とコメントはログなど観測できない目的に使ってよい(MAY)	ログに出した説明やコメントが応答の extensions に載ったとき、「観測できない」を破るか	黙っている									

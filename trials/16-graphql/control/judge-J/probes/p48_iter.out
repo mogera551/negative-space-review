@@ -1,0 +1,3 @@
+sync gen, item0 null: {"l":null} items read after error = 99999 finally ran (generator exhausted or returned) = true
+infinite sync iterator, item0 null: {"l":null} reads = 2000001 return() called = false ms = 38
+infinite async iterator, item0 null: {"la":null} reads = 1 return() called = true

@@ -1,0 +1,9 @@
+U-1 NN list: item0 null sync, item1 rejects later	{"r":{"errors":[{"message":"Cannot return null for non-nullable field Query.l.","locations":[{"line":1,"column":3}],"path":["l",0]}],"data":{"l":null}},"unhandled":[]}
+U-2 NN field null, sibling field rejects later	{"r":{"errors":[{"message":"Cannot return null for non-nullable field O.x.","locations":[{"line":1,"column":7}],"path":["o","x"]}],"data":{"o":null}},"unhandled":[]}
+U-3 root NN rejects, sibling rejects later	{"r":{"errors":[{"message":"a","locations":[{"line":1,"column":3}],"path":["a"]}],"data":null},"unhandled":[]}
+U-4 NN list of objects, later items reject deep	{"r":{"errors":[{"message":"Cannot return null for non-nullable field O.x.","locations":[{"line":1,"column":8}],"path":["ol",0,"x"]}],"data":{"ol":null}},"unhandled":[]}
+U-5 abort while rejections pending	{"r":{"threw":"ab"},"unhandled":[]}
+U-6 sync iterator throws mid-list after promise item	{"r":{"errors":[{"message":"iter-throw","locations":[{"line":1,"column":3}],"path":["l"]}],"data":{"l":null}},"unhandled":[]}
+W-16 source done and return() at same time	{"nr":{"done":true},"rr":{"done":true},"n2":{"done":true},"log":["src-return"]}
+F-26 inline fragment on scalar (unvalidated)	{"data":{"b":"B"}}
+final unhandled []

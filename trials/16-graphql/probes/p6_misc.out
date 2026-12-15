@@ -1,0 +1,25 @@
+W-15 D (control B + rs.return())	{"rr":{"done":true},"log":["src-return"]}
+F-59 locations for merged fields	{"errors":[{"message":"e","locations":[{"line":1,"column":3},{"line":1,"column":34}],"path":["a"]}],"data":{"a":null}}
+F-48 column with non-BMP char	{"errors":[{"message":"Unknown argument \"x\" on field \"Query.a\".","locations":[{"line":1,"column":5}]},{"message":"Cannot query field \"zz\" on type \"Query\".","locations":[{"line":1,"column":16}]}]}
+F-48 column with BMP multibyte	{"errors":[{"message":"Unknown argument \"x\" on field \"Query.a\".","locations":[{"line":1,"column":5}]},{"message":"Cannot query field \"zz\" on type \"Query\".","locations":[{"line":1,"column":14}]}]}
+F-49 request error path	{"errors":[{"message":"Variable \"$v\" expected value of type \"Int!\" which cannot be used as an input type.","locations":[{"line":1,"column":11}]}]}
+F-47 var coercion error location	{"errors":[{"message":"Variable \"$v\" expected value of type \"Int!\" which cannot be used as an input type.","locations":[{"line":2,"column":7}]}]}
+S-14 error extensions null	{"json":{"message":"m"},"hasKey":false}
+S-14 resolver error with extensions	{"errors":[{"message":"m","locations":[{"line":1,"column":3}],"path":["a"],"extensions":{"code":"X"}}],"data":{"a":null}}
+S-14b resolver error with extensions array	{"errors":[{"message":"m","locations":[{"line":1,"column":3}],"path":["a"],"extensions":["bad"]}],"data":{"a":null}}
+S-18 empty message	{"errors":[{"message":"","locations":[{"line":1,"column":3}],"path":["a"]}],"data":{"a":null}}
+F-64 GraphQLError originalError not serialized	{"errors":[{"message":"db password=xyz at host","locations":[{"line":1,"column":3}],"path":["a"]}],"data":{"a":null}}
+N-02 executable description and comments accepted	{"data":{"a":"A"}}
+N-02 descriptions affect validation?	[]
+N-02 maxTokens counts comments?	"ok-with-50-comments"
+N-02 maxTokens counts descriptions?	{"err":"Syntax Error: Document contains more than 4 tokens. Parsing aborted."}
+N-02 control: no description, maxTokens 4	"ok"
+S-12 extensions in execute args?	["PossibleTypeExtensionsRule","isTypeExtensionNode","isTypeSystemExtensionNode"]
+V-12 no errors key when empty	{"keys":["data"]}
+C-16 response stream error form	{"a":{"value":{"data":{"ev":"a"}},"done":false},"b":{"threwType":"Error","message":"src-broke"}}
+F-37/N-06 parallel sibling side effects order-dependent	{"data":{"a":"2","b":"1"}}
+F-58 parallel errors order	{"r1":["B","A"],"r2":["A","B"]}
+F-44 graphql() with invalid schema	{"errors":[{"message":"Query root type must be provided."}]}
+F-44 execute() with invalid schema (throws?)	{"thrown":"Query root type must be provided."}
+F-07 root type not object: impossible by schema construction	["Query root type must be Object type, it cannot be String."]
+F-50 request error result with mixed	"see F-16"

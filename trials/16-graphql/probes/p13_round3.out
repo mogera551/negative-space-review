@@ -1,0 +1,5 @@
+F-33 assumeValid: input type as output field type	{"errors":[{"message":"Cannot complete value of unexpected output type: In","locations":[{"line":1,"column":6}],"path":["bad"]}],"data":{"ok":"O","bad":null}}
+F-07 assumeValid: scalar as query root	{"data":{}}
+W-11 pull-based: source pulls without consumer next()	{"pullsBeforeConsumer":0,"pullsAfterTwoNext":2}
+V-15 memoized default value across schema rebuild	{"r1":{"data":{"f":"internal-A-v1"}},"r2":{"data":{"f":"internal-A-v2"}},"r3":{"data":{"f":"internal-A-v1"}}}
+V-15b defaultValue (legacy) memo	{"data":{"f":"A"}}

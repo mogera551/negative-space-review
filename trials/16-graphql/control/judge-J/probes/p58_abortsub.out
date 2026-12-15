@@ -1,0 +1,10 @@
+1 pending next: {"settled":"rejected","e":"Error: stop"} | later next: {"settled":"rejected","e":"Error: stop"}
+1 log after 50ms: next,next
+1 then user calls rs.return(): {"settled":"PENDING after 200ms"} log: next,next,source.return
+2 subscribe result: {"errors":[{"message":"stop","locations":[{"line":1,"column":16}],"path":["s"]}]}
+2 log after source arrived: source created
+3 subscribe returned a stream
+3 first next: {"settled":"rejected","e":"Error: pre"}
+3 log: resolver called,next,source.return
+3b first next: {"settled":"rejected","e":"Error: pre"}
+3b log: resolver called,next

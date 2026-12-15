@@ -1,0 +1,6 @@
+validate 2 fields: [ 'Anonymous Subscription must select only one top level field.' ]
+2 fields: stream? true event: {"data":{"a":"A1","b":"B1"}} subscribe calls: [ 'a-subscribe' ]
+validate 0 fields: [
+  'Anonymous Subscription must not use `@skip` or `@include` directives in the top level selection.'
+]
+0 fields: {"errors":[{"message":"firstRootField is not iterable"}]}

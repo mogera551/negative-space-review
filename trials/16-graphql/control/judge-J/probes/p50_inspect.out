@@ -1,0 +1,3 @@
+String cannot represent value: { name: "alice", passwordHash: "pbkdf2$SECRET", apiKey: "sk-SECRET", nested: { token: "tok-SECRET", deeper: [Object] } }
+String cannot represent value: { k0: "v0", k1: "v1", k2: "v2", k3: "v3", k4: "v4", k5: "v5", k6: "v6", k7: "v7", k8: "v8", k9: "v9", k10: "v10", k11: "v11", k12: "v12", k13: "v13", k14: "v14", k15: "v15", k16: "v16", k17: "v17", k18: "v18", k19: "v19", k20: "v20", k21: "v21", k22: "v22", k23: "v23", k24: "v24", k25: "v25", k26: "v26", k27: "v27", k28: "v28", k29: "v29" }
+String cannot represent value: { leaked: "via toJSON" }

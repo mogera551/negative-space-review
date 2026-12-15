@@ -1,0 +1,8 @@
+import { G, run, sleep } from './h.mjs';
+const { buildSchema, parse, execute, subscribe } = G;
+const s = buildSchema('type Query { a: String } type Mutation { inc: Int  read: Int }');
+let counter = 0; const log = [];
+const root = { inc: async () => { const v = counter; await sleep(10); counter = v + 1; log.push('inc->' + counter); return counter; }, read: () => counter };
+await run('N-08 two concurrent mutation requests', async () => { counter = 0; const [r1, r2] = await Promise.all([execute({ schema: s, document: parse('mutation { inc }'), rootValue: root }), execute({ schema: s, document: parse('mutation { inc }'), rootValue: root })]); return { r1: r1.data, r2: r2.data, final: counter }; });
+await run('N-08 control: sequential requests', async () => { counter = 0; const r1 = await execute({ schema: s, document: parse('mutation { inc }'), rootValue: root }); const r2 = await execute({ schema: s, document: parse('mutation { inc }'), rootValue: root }); return { r1: r1.data, r2: r2.data, final: counter }; });
+await run('C-23 subscription event resolver side effect per event', async () => { let n = 0; const sch = new G.GraphQLSchema({ query: new G.GraphQLObjectType({ name: 'Query', fields: { q: { type: G.GraphQLString } } }), subscription: new G.GraphQLObjectType({ name: 'Subscription', fields: { ev: { type: G.GraphQLInt, subscribe: async function* () { yield 1; yield 2; }, resolve: () => ++n } } }) }); const rs = await subscribe({ schema: sch, document: parse("subscription { a: ev b: ev }") }); if (!rs.next) return rs; return { e1: (await rs.next()).value, e2: (await rs.next()).value, n }; });

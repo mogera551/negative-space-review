@@ -1,0 +1,4 @@
+validate: [ 'There can be only one operation named "Q".' ]
+opName Q: {"data":{"b":"B"}}
+anon two ops: {"errors":[{"message":"Must provide operation name if query contains multiple operations."}]}
+dup fragments: {"data":{"b":"B"}}

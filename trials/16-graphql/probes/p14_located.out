@@ -1,0 +1,4 @@
+X-14 A: resolver rethrows error from an inner execute (already has path)	{"errors":[{"message":"inner-fail","locations":[{"line":3,"column":3}],"path":["inner"]}],"data":{"b":"B","a":null}}
+X-14 B (control: GraphQLError without path)	{"errors":[{"message":"no-path","locations":[{"line":1,"column":5}],"path":["a"]}],"data":{"b":"B","a":null}}
+X-14 C: GraphQLError with explicit foreign path	{"errors":[{"message":"foreign","path":["zzz",9]}],"data":{"b":"B","a":null}}
+X-14 D: two fields throw same pre-located error	{"errors":[{"message":"shared","path":["x"]},{"message":"shared","path":["x"]}],"data":{"a":null,"b":null}}

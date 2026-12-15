@@ -130,6 +130,12 @@ def main():
            silent=lambda r: r["初期分類"] == "黙っている")
     print("(15 は台帳を作る担当と照合する担当を別のサブエージェントにした。対照試験の数は 15-astro/record.md にある)\n")
 
+    rows = tsv("16-graphql/ledger-final.tsv")
+    report("16 GraphQL", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(16 は 15 と同じ分け方で、両群の持ち時間をそろえた。対照試験の数は 16-graphql/record.md にある)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),

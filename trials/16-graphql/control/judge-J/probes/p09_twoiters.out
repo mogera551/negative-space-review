@@ -1,0 +1,6 @@
+A first event: {"data":{"s":"ev from #2"}}
+A return(): {"settled":"PENDING after 200ms"} pending next: {"settled":"PENDING after 200ms"}
+A log: create#1 create#2 next#2 next#2 return#1
+B events: {"value":{"data":{"s":"ev from #2"}},"done":false} {"done":true} log: create#1 create#2 next#2 next#2
+C return(): {"settled":"resolved","v":{"done":true}} log: create#1 create#2 next#2 return#1 return#2
+D (async generator, return during pending next): {"settled":"PENDING after 200ms"} pending: {"settled":"PENDING after 200ms"} log: 
