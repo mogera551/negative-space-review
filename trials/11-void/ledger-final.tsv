@@ -131,10 +131,10 @@ C-03	コールバック	server-routing.md Middleware	(c, next)	middleware が ne
 C-04	コールバック	server-routing.md Middleware	(c, next)	middleware が next() を呼ばず、応答も返さないとき何が返るか	黙っている				実装だけ	動かした	next も応答もないと 200 の空。グローバル middleware でも同じ			
 C-05	コールバック	server-routing.md Per-route middleware	short-circuit は Response を返す	per-route middleware がオブジェクトを返したとき、JSON に変換されるか	黙っている				未決	動かした	per-route middleware がオブジェクトを返すと無視され 200 の空。対照のグローバル middleware では 500	A-3	中	
 C-06	コールバック	api/handlers.md basicAuth	資格情報の関数	username の関数が投げたとき何が返るか	黙っている				実装だけ	動かした	500 Internal Server Error			
-C-07	コールバック	api/handlers.md basicAuth	資格情報の関数	関数が Promise を返したとき、待たれるか	黙っている				未決	動かした	(詳細は記録に書かない)対照の同期の関数では起きない	A-9	高	型の外の値を渡すテストがない
+C-07	コールバック	api/handlers.md basicAuth	資格情報の関数	関数が Promise を返したとき、待たれるか	黙っている				未決	動かした	(別途報告中のため書かない)	A-9	高	
 C-08	コールバック	server-routing.md Validation	スキーマの検証	スキーマの validate が投げたとき、400 か 500 か	黙っている				未決	動かした	スキーマの validate が投げると 500	A-13	低	
-C-09	コールバック	sse.md Server streams	start	start が同期で投げたとき、Response は返るか	黙っている				未決	動かした	(詳細は記録に書かない)開発と PV は 500、ND は別の形	A-1	高	本番の Node で start の失敗を見るテストがない
-C-10	コールバック	sse.md Server streams	start	start が送信の後に reject したとき、ストリームは閉じるか、クライアントに何か届くか	黙っている				未決	動かした	(詳細は記録に書かない)最初の書き込みが読まれる前なら C-09 と同じ。読まれた後なら途中で切れるだけ	A-1	高	
+C-09	コールバック	sse.md Server streams	start	start が同期で投げたとき、Response は返るか	黙っている				未決	動かした	(別途報告中のため書かない)	A-1	高	
+C-10	コールバック	sse.md Server streams	start	start が送信の後に reject したとき、ストリームは閉じるか、クライアントに何か届くか	黙っている				未決	動かした	(別途報告中のため書かない)	A-1	高	
 C-11	コールバック	sse.md Server streams	start	start の中で閉じた後も send を続けたとき、投げるか	根拠あり	sse.md Sending events			文書どおり	動かした	SseStreamClosedError			
 C-12	コールバック	sse.md Client	独自の parser	parser が投げたとき、ほかのハンドラーとストリームはどうなるか	黙っている				見ていない	見ていない				
 C-13	コールバック	sse.md Client	stream.on	ハンドラーが投げたとき、同じイベントのほかのハンドラーは呼ばれるか	黙っている				実装だけ	動かした	ほかのハンドラーは呼ばれ、例外はページのエラーになる			
