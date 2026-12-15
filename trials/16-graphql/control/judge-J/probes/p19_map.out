@@ -1,0 +1,1 @@
+{"errors":[{"message":"String cannot represent value: [\"k\", \"v\"]","locations":[{"line":1,"column":3}],"path":["m",0]},{"message":"Expected Iterable, but did not find one for field \"Query.str\".","locations":[{"line":1,"column":7}],"path":["str"]}],"data":{"m":[null],"s":["a","b"],"str":null,"mj":[["k","v"]]}}

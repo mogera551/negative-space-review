@@ -1,0 +1,3 @@
+source honors cancel           return(): {"settled":"resolved","v":{"done":true}} | pending next: {"settled":"resolved","v":{"done":true}} | source.return called
+source ignores cancel          return(): {"settled":"PENDING after 200ms"} | pending next: {"settled":"PENDING after 200ms"} | source.return called
+source.return never settles    return(): {"settled":"PENDING after 200ms"} | pending next: {"settled":"PENDING after 200ms"} | source.return called

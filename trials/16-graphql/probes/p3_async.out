@@ -1,0 +1,39 @@
+W-01 never resolves	"TIMEOUT"
+W-01 never resolves + abortSignal	{"rejected":"AbortedGraphQLExecutionError","message":"client gone"}
+W-03 list item never	"TIMEOUT"
+F-38 serial error in middle (nullable)	{"r":{"errors":[{"message":"m3fail","locations":[{"line":1,"column":15}],"path":["hang"]},{"message":"m3fail","locations":[{"line":1,"column":24}],"path":["m3"]}],"data":{"m1":"M1","hang":null,"m3":null}},"calls":["m1","m3","m3"]}
+F-39 serial NN null then later mutation	{"r":{"errors":[{"message":"Cannot return null for non-nullable field Mutation.m2.","locations":[{"line":1,"column":15}],"path":["m2"]}],"data":null},"calls":["m1","m2"]}
+F-39 control: same with nullable m3 error (no NN)	{"r":{"errors":[{"message":"x","locations":[{"line":1,"column":12}],"path":["m1"]}],"data":{"m1":null,"m3":"M3"}},"calls":["m1","m3"]}
+F-39 query parallel: NN null at root, siblings run?	{"r":{"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":3}],"path":["a"]}],"data":null},"c":["a","b"]}
+W-12 serial hang blocks later	{"r":"TIMEOUT","calls":["hang"]}
+W-05/serial order	{"r":{"data":{"slow":"S","m1":"M1"}},"calls":["slow-start","slow-end","m1"]}
+F-56 textual vs collected order	{"r":{"data":{"m3":"M3","m1":"M1"}},"calls":["m3","m1"],"valid":0}
+F-40/V-11 sibling error after propagation	{"r":{"errors":[{"message":"Cannot return null for non-nullable field P.a.","locations":[{"line":1,"column":7}],"path":["p","a"]}],"data":{"p":null}},"c":["a","c-ran","b-ran"]}
+F-40 control: same w/o propagation	{"r":{"errors":[{"message":"b-late","locations":[{"line":1,"column":9}],"path":["p","b"]}],"data":{"p":{"a":null,"b":null}}}}
+V-16 NN list async: item0 null, item1 later error	{"errors":[{"message":"Cannot return null for non-nullable field Query.objs.","locations":[{"line":1,"column":3}],"path":["objs",0]}],"data":{"objs":null}}
+F-57 error order (async, reversed timing)	{"errors":[{"message":"b","locations":[{"line":1,"column":5}],"path":["b"]},{"message":"a","locations":[{"line":1,"column":3}],"path":["a"]}],"data":{"a":null,"b":null}}
+C-06 resolveType not possible (C)	{"errors":[{"message":"Runtime Object type \"C\" is not a possible type for \"U\".","locations":[{"line":1,"column":3}],"path":["u"]}],"data":{"u":null}}
+C-07 resolveType null	{"errors":[{"message":"Abstract type \"U\" must resolve to an Object type at runtime for field \"Query.u\". Either the \"U\" type should provide a \"resolveType\" function or each possible type should provide an \"isTypeOf\" function.","locations":[{"line":1,"column":3}],"path":["u"]}],"data":{"u":null}}
+C-07 unknown type name	{"errors":[{"message":"Abstract type \"U\" was resolved to a type \"Zzz\" that does not exist inside the schema.","locations":[{"line":1,"column":3}],"path":["u"]}],"data":{"u":null}}
+C-07 resolveType throws	{"errors":[{"message":"rt-throw","locations":[{"line":1,"column":3}],"path":["u"]}],"data":{"u":null}}
+C-08 resolveType never	"TIMEOUT"
+C-02 no resolver -> default prop	{"data":{"a":"prop"}}
+C-02 default prop is function	{"data":{"a":"fn:object"}}
+C-03 reentrant execute from resolver	{"data":{"a":"{\"data\":{\"b\":\"INNER\"}}","b":"OUTER"}}
+C-04 alias twice calls twice	{"r":{"data":{"x":"1","y":"2"}},"n":2}
+C-05 promise-like resolves twice	{"data":{"a":"first"}}
+C-05 thenable calls reject after resolve	{"data":{"a":"first"}}
+C-20 resolver mutates parent object	{"data":{"obj":{"v":"V","w":"MUTATED"}}}
+C-20 resolver mutates args	{"data":{"a":"MUT","b":"MUT"}}
+V-04 same response name diff fields (unvalidated)	{"data":{"x":"A"}}
+V-05 same name diff args (unvalidated)	{"data":{"e":"v1"}}
+V-02 fragment visited then type mismatch	{"data":{"i":{"n":"bn"}}}
+V-02b same fragment twice: first spread type mismatch	{"data":{"i":{"n":"bn"}}}
+V-02c named frag spread twice in same set, first under skipped inline? 	{"data":{"i":{"n":"bn"}}}
+V-01 fragment reused under another field	{"data":{"obj":{"v":"V"},"o2":{"v":"V"}}}
+S-02 missing fragment (unvalidated)	{"data":{"a":"A"}}
+S-03 duplicate fragment names	{"data":{"b":"B"}}
+S-04 fragment cycle (unvalidated)	{"data":{"a":"A","b":"B"}}
+S-01 deep inline nesting	{"parseErr":"Maximum call stack size exceeded"}
+S-01 deep inline nesting w maxTokens off	{"parseErr":"RangeError:Maximum call stack size exceeded"}
+S-01 graphql() deep nesting	{"errors":["Maximum call stack size exceeded"]}

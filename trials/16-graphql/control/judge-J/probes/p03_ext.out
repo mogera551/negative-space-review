@@ -1,0 +1,1 @@
+{"errors":[{"message":"arr","locations":[{"line":1,"column":3}],"path":["a"],"extensions":["x","y"]},{"message":"gqlstr","locations":[{"line":1,"column":5}],"path":["b"]},{"message":"str","locations":[{"line":1,"column":7}],"path":["c"]},{"message":"gqlarr","locations":[{"line":1,"column":9}],"path":["d"],"extensions":["p","q"]}],"data":{"a":null,"b":null,"c":null,"d":null}}

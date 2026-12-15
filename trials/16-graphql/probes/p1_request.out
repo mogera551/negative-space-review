@@ -1,0 +1,47 @@
+F-01 frag only	{"errors":[{"message":"Must provide an operation."}]}
+F-02 dup names exec	{"data":{"b":"B"}}
+F-02 dup names validate	["There can be only one operation named \"Q\"."]
+F-03 empty opname anon	{"errors":[{"message":"Unknown operation named \"\"."}]}
+F-04 anon with name	{"errors":[{"message":"Unknown operation named \"Foo\"."}]}
+F-06 no mutation root	{"errors":[{"message":"Schema is not configured to execute mutation operation.","locations":[{"line":1,"column":1}]}],"data":null}
+F-06 validate	["The mutation operation is not supported by the schema."]
+F-10 bad default	{"errors":[{"message":"Variable \"$v\" has invalid default value: Int cannot represent non-integer value: \"x\"","locations":[{"line":1,"column":7}]}]}
+F-10 validate	["Int cannot represent non-integer value: \"x\""]
+F-11 NN default null	{"errors":[{"message":"Variable \"$v\" has invalid default value: Expected value of non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":7}]}]}
+F-11 validate	["Expected value of non-null type \"Int!\" not to be null."]
+F-12 NN with default explicit null	{"errors":[{"message":"Variable \"$v\" has invalid value: Expected value of non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":7}]}]}
+F-13 unknown var	{"data":{"echo":"echo:{\"x\":1}:has=true"}}
+F-14 nullable absent	{"data":{"echo":"echo:{}:has=false"}}
+F-14 nullable null	{"data":{"echo":"echo:{\"x\":null}:has=true"}}
+F-15 var non-input type	{"errors":[{"message":"Variable \"$v\" expected value of type \"Query\" which cannot be used as an input type.","locations":[{"line":1,"column":11}]}]}
+F-16 multi bad vars	{"errors":[{"message":"Variable \"$v\" has invalid value: Int cannot represent non-integer value: \"x\"","locations":[{"line":1,"column":7}]},{"message":"Variable \"$w\" has invalid value: Int cannot represent non-integer value: \"y\"","locations":[{"line":1,"column":17}]}]}
+F-17 var absent arg default	{"data":{"echoNN":"echoNN:{\"x\":7}"}}
+V-06/V-07 var null into NN arg w default	{"errors":[{"message":"Argument \"Query.echoNN(x:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Int!\" not to be null.","locations":[{"line":1,"column":28}],"path":["echoNN"]}],"data":{"echoNN":null}}
+F-18 multi args	{"data":{"t":"{\"a\":1} hasB=false"}}
+F-20 unknown arg exec	{"data":{"echo":"echo:{\"x\":1}:has=true"}}
+F-21 Int var into Float arg exec	{"data":{"f":3}}
+F-21 validate	["Variable \"$v\" of type \"Int\" used in position expecting type \"Float\"."]
+F-21b String var 123 into String	{"errors":[{"message":"Variable \"$v\" has invalid value: String cannot represent a non string value: 123","locations":[{"line":1,"column":7}]}]}
+F-21c ID var into String arg exec (unvalidated)	{"errors":[{"message":"Variable \"$v\" expected value of type \"ID\" which cannot be used as an input type.","locations":[{"line":1,"column":11}]}]}
+F-22 skip var absent (nullable, unvalidated)	{"r":{"errors":[{"message":"Argument \"@skip(if:)\" has invalid value: Expected variable \"$v\" provided to type \"Boolean!\" to provide a runtime value.","locations":[{"line":1,"column":34}]}],"data":null},"calls":[]}
+F-23 include var absent (unvalidated)	{"r":{"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to type \"Boolean!\" to provide a runtime value.","locations":[{"line":1,"column":37}]}],"data":null},"calls":[]}
+F-22/23 validate	["Variable \"$v\" of type \"Boolean\" used in position expecting type \"Boolean!\"."]
+S-19 skip var=null w default (validated)	{"valid":0,"r":{"errors":[{"message":"Argument \"@skip(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":41}]}],"data":null},"calls":[]}
+S-19 include var=null w default (validated)	{"valid":0,"r":{"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":44}]}],"data":null},"calls":[]}
+S-19 control: skip var=false	{"r":{"data":{"a":"A","b":"B"}},"calls":["a"]}
+S-19 nested include null	{"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":57}]}],"data":null}
+F-24 double skip	{"r":{"data":{"a":"A","b":"B"}},"calls":["a"]}
+F-24 validate	["The directive \"@skip\" can only be used once at this location."]
+S-20 skip if string literal (unvalidated)	{"r":{"errors":[{"message":"Argument \"@skip(if:)\" has invalid value: Boolean cannot represent a non boolean value: \"true\"","locations":[{"line":1,"column":15}]}],"data":null},"calls":[]}
+N-05 skip one keep other	{"r":{"data":{"a":"A"}},"calls":["a"]}
+F-54 omit variableValues NN var	{"errors":[{"message":"Variable \"$v\" has invalid value: Expected a value of non-null type \"Int!\" to be provided.","locations":[{"line":1,"column":7}]}]}
+S-16 variableValues array	{"data":{"echo":"echo:{}:has=false"}}
+S-16 variableValues string	{"data":{"echo":"echo:{}:has=false"}}
+S-16 variableValues null	{"data":{"echo":"echo:{}:has=false"}}
+S-17 operationName number	{"errors":[{"message":"Unknown operation named \"5\"."}]}
+S-17 operationName array	{"errors":[{"message":"Unknown operation named \"Q\"."}]}
+F-53 initialValue omitted	{"data":{"r":"src=undefined"}}
+F-08 graphql() validation error shape	{"errors":[{"message":"Cannot query field \"zzz\" on type \"Query\".","locations":[{"line":1,"column":3}]}]}
+F-52 parse error shape	{"errors":[{"message":"Syntax Error: Expected Name, found <EOF>.","locations":[{"line":1,"column":5}]}]}
+F-05 op kind bogus	{"errors":[{"message":"Schema is not configured to execute bogus operation.","locations":[{"line":1,"column":1}]}],"data":null}
+F-25 bogus selection kind	{"data":{"b":"B"}}

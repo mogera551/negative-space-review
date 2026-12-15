@@ -1,0 +1,11 @@
+"9007199254740993"                   Float -> 9007199254740992  Int -> null  errors: Int cannot represent non 32-bit signed integer value: "9007199254740993"
+"10000000000000000000000000000001"   Float -> 1e+31  Int -> null  errors: Int cannot represent non 32-bit signed integer value: "10000000000000000000000000000001"
+"0x10"                               Float -> 16  Int -> 16 
+"0b101"                              Float -> 5  Int -> 5 
+" 7 \n"                              Float -> 7  Int -> 7 
+"1e3"                                Float -> 1000  Int -> 1000 
+""                                   Float -> null  Int -> null  errors: Float cannot represent non numeric value: "" | Int cannot represent non-integer value: ""
+"  "                                 Float -> 0  Int -> 0 
+"Infinity"                           Float -> null  Int -> null  errors: Float cannot represent non numeric value: "Infinity" | Int cannot represent non-integer value: "Infinity"
+"1.5"                                Float -> 1.5  Int -> null  errors: Int cannot represent non-integer value: "1.5"
+BigInt 9007199254740993n -> Float: {"errors":[{"message":"Float cannot represent non numeric value: 9007199254740993 (value would lose precision)","locations":[{"line":1,"column":3}],"path":["fb"]}],"data":{"fb":null}}

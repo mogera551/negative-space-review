@@ -1,0 +1,16 @@
+W-04 A: pending next, source.return does NOT settle pending next	{"rr":"TIMEOUT","n":"TIMEOUT","log":["src-return"]}
+W-04 B (control: no pending next)	{"rr":{"done":true},"log":["src-return"]}
+W-04 C (control: source.return settles pending next)	{"rr":{"done":true},"n":{"done":true},"log":["src-return"]}
+W-04 D (control: async generator source, pending next)	{"rr":"TIMEOUT","n":"TIMEOUT","log":[]}
+W-04 E (pending next + abortSignal abort)	{"nr":{"threw":"abort"},"rr":"TIMEOUT","log":["src-return"]}
+W-06 A: event exec hangs, return()	{"rr":"TIMEOUT","n":"TIMEOUT","log":["src-return"]}
+W-06 B (control: event exec hangs, abortSignal)	{"nr":{"threw":"abort"},"log":["src-return"]}
+W-15 A: abort during async establish -> late source returned?	{"r":{"errors":[{"message":"unsub","locations":[{"line":1,"column":16}],"path":["ev"]}]},"log":["source-created"]}
+W-15 B (control: abort after establish)	{"log":["source-created","next-rejected:unsub"]}
+W-15 C (control: abort after establish, no pending next, then call next)	{"log":["next-rejected:unsub"]}
+X-01 two root fields unvalidated	{"valid":["Anonymous Subscription must select only one top level field."],"first":{"value":{"data":{"ev":"a","other":"O"}},"done":false}}
+V-17 arg coercion count	{"atSubscribe":1,"afterTwoEvents":3}
+V-17b state-dependent coercion: ok at subscribe, fails on event	{"value":{"errors":[{"message":"Argument \"Subscription.ev(x:)\" has invalid value: Expected value of type \"Flip\", but encountered error \"now invalid\"; found: \"lit\".","locations":[{"line":1,"column":22}],"path":["ev"]}],"data":{"ev":null}},"done":false}
+F-32 control: isTypeOf present, number for object	{"errors":[{"message":"Expected value of type \"Obj\" but got: 42.","locations":[{"line":1,"column":3}],"path":["obj"]}],"data":{"obj":null}}
+S-01 deep AST via programmatic build	{"errors":[{"message":"Maximum call stack size exceeded"}],"data":null}
+F-61 nested include null	{"errors":[{"message":"Argument \"@include(if:)\" has invalid value: Expected variable \"$v\" provided to non-null type \"Boolean!\" not to be null.","locations":[{"line":1,"column":48}],"path":["o"]}],"data":{"o":null}}

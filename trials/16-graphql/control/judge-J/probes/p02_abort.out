@@ -1,0 +1,4 @@
+pre-aborted sync execute: THROWS synchronously: Error pre
+pre-aborted graphql(): rejected: Error pre
+mid abort: REJECTED with AbortedGraphQLExecutionError mid has abortedResult [ 'name', 'abortedResult' ]
+  abortedResult = {"errors":[{"message":"Aborted!","locations":[{"line":1,"column":5}],"path":["b"]}],"data":{"a":"A","b":null}}

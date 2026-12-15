@@ -1,0 +1,2 @@
+no isTypeOf: {"data":{"o1":{"name":null,"id":null},"o2":{"name":null,"id":null},"o3":{"name":null,"id":null},"o4":{"name":null,"id":null}}}
+with isTypeOf: {"errors":[{"message":"Expected value of type \"O\" but got: 42.","locations":[{"line":1,"column":3}],"path":["o"]}],"data":{"o":null}}

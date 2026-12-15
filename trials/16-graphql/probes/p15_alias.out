@@ -1,0 +1,5 @@
+X-15 alias __proto__ sync	{"valid":[],"r":{"keys":["__proto__","b"],"json":"{\"data\":{\"__proto__\":\"A\",\"b\":\"A\"}}"}}
+X-15 alias __proto__ async	{"keys":["__proto__","b"],"json":"{\"data\":{\"__proto__\":\"A\",\"b\":\"A\"}}"}
+X-15 alias __proto__ object async nested	{"keys":["o"],"json":"{\"data\":{\"o\":{\"__proto__\":\"X\",\"y\":\"X\"}}}"}
+X-15 alias constructor/toString async	{"keys":["constructor","toString","hasOwnProperty"],"json":"{\"data\":{\"constructor\":\"A\",\"toString\":\"A\",\"hasOwnProperty\":\"A\"}}"}
+X-15 alias __proto__ with error	{"keys":["__proto__"],"json":"{\"errors\":[{\"message\":\"e\",\"locations\":[{\"line\":1,\"column\":3}],\"path\":[\"__proto__\"]}],\"data\":{\"__proto__\":null}}","errors":["e"]}

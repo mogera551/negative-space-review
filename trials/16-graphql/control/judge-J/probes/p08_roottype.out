@@ -1,0 +1,4 @@
+validate mutation: [ 'The mutation operation is not supported by the schema.' ]
+execute mutation w/o Mutation type: {"errors":[{"message":"Schema is not configured to execute mutation operation.","locations":[{"line":1,"column":1}]}],"data":null}
+subscribe w/o Subscription type: {"errors":[{"message":"Schema is not configured to execute subscription operation.","locations":[{"line":1,"column":1}]}]}
+execute subscription op w/o Subscription type: {"errors":[{"message":"Schema is not configured to execute subscription operation.","locations":[{"line":1,"column":1}]}],"data":null}

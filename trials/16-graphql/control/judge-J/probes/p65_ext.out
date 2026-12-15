@@ -1,0 +1,1 @@
+graphql() with extensions:"not a map": {"data":{"a":"A"}} | info keys: fieldName,fieldNodes,returnType,parentType,path,schema,fragments,rootValue,operation,variableValues,getAbortSignal,getAsyncHelpers

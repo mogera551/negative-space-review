@@ -1,0 +1,6 @@
+undefined -> ["Abstract type \"U\" must resolve to an Object type at runtime for field \"Query.u\". Either the \"U\" type should provide a \"resolveType\" function or each possible type should provide an \"isTypeOf\" function."]
+42 -> ["Abstract type \"U\" must resolve to an Object type at runtime for field \"Query.u\" with value {}, received \"42\", which is not a valid Object type name."]
+"Nope" -> ["Abstract type \"U\" was resolved to a type \"Nope\" that does not exist inside the schema."]
+"In" -> ["Abstract type \"U\" was resolved to a non-object type \"In\"."]
+"B" -> ["Runtime Object type \"B\" is not a possible type for \"U\"."]
+"A" -> {"u":{"__typename":"A"}}

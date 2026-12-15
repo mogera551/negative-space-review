@@ -1,0 +1,7 @@
+X-05 disable error propagation directive	{"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":47}],"path":["a"]}],"data":{"a":null,"b":"B"}}
+X-05 control: without directive	{"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":9}],"path":["a"]}],"data":null}
+X-05 validate	["Unknown directive \"@experimental_disableErrorPropagation\"."]
+X-15 undefined variable ref (unvalidated)	{"data":{"echo":"{\"x\":9}"}}
+X-03 resolver returns Error inside list	{"errors":[{"message":"item-err","locations":[{"line":1,"column":3}],"path":["l",1]}],"data":{"l":["ok",null]}}
+X-16 parse depth RangeError escapes parse()	{"type":"RangeError","isGraphQLError":false}
+X-16 graphql() same	["Maximum call stack size exceeded"]

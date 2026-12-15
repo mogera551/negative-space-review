@@ -1,0 +1,2 @@
+results (3 next() requested concurrently): 0,1,2
+log: emit 0 | start 0 | end 0 | emit 1 | start 1 | end 1 | emit 2 | start 2 | end 2

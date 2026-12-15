@@ -1,0 +1,10 @@
+import { G, run, sleep, timeout } from './h.mjs';
+const { buildSchema, parse, execute, graphql } = G;
+const s = buildSchema('type Query { a: String!  b: String  echo(x: Int = 9): String }');
+await run('X-05 disable error propagation directive', () => execute({ schema: s, document: parse('query @experimental_disableErrorPropagation { a b }'), rootValue: { a: null, b: 'B' } }));
+await run('X-05 control: without directive', () => execute({ schema: s, document: parse('query { a b }'), rootValue: { a: null, b: 'B' } }));
+await run('X-05 validate', () => G.validate(s, parse('query @experimental_disableErrorPropagation { a b }')).map(e => e.message));
+await run('X-15 undefined variable ref (unvalidated)', () => execute({ schema: s, document: parse('{ echo(x: $nope) }'), rootValue: { echo: (a) => JSON.stringify(a) } }));
+await run('X-03 resolver returns Error inside list', () => execute({ schema: buildSchema('type Query { l: [String] }'), document: parse('{ l }'), rootValue: { l: ['ok', new Error('item-err')] } }));
+await run('X-16 parse depth RangeError escapes parse()', () => { try { parse('{ ' + 'a { '.repeat(30000) + 'b' + ' }'.repeat(30000) + ' }'); return 'parsed'; } catch (e) { return { type: e.constructor.name, isGraphQLError: e instanceof G.GraphQLError }; } });
+await run('X-16 graphql() same', async () => { const r = await graphql({ schema: s, source: '{ ' + 'a { '.repeat(30000) + 'b' + ' }'.repeat(30000) + ' }' }); return r.errors.map(e => e.message); });

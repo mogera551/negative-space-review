@@ -1,0 +1,4 @@
+parse threw: RangeError Maximum call stack size exceeded
+graphql(): {"errors":[{"message":"Maximum call stack size exceeded"}]}
+execute(AST): {"errors":[{"message":"Maximum call stack size exceeded"}],"data":null}
+process still alive

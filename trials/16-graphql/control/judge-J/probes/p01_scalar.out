@@ -1,0 +1,7 @@
+nan errors: 0 typeof data value: number json: {"data":{"nan":null}}
+inf errors: 0 typeof data value: number json: {"data":{"inf":null}}
+fn errors: 0 typeof data value: function json: {"data":{}}
+sym errors: 0 typeof data value: symbol json: {"data":{}}
+big errors: 0 typeof data value: bigint json: JSON.stringify threw: Do not know how to serialize a BigInt
+obj errors: 0 typeof data value: object json: {"data":{"obj":{"a":1}}}
+undef errors: 1 typeof data value: data=null json: {"errors":[{"message":"Cannot return null for non-nullable field Query.undef.","locations":[{"line":1,"column":3}],"path":["undef"]}],"data":null}

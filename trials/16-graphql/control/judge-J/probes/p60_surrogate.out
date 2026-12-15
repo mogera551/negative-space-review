@@ -1,0 +1,4 @@
+result: {"data":{"echo":"ok","out":"a\ud800b"}} errors: 0
+resolver received well-formed? false codeunits [ '7a', 'd800' ]
+out well-formed? false
+literal \uD800 -> Syntax Error: Invalid Unicode escape sequence: "\uD800".

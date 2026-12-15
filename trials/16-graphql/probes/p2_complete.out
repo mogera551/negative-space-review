@@ -1,0 +1,43 @@
+F-29 NN inner error count	{"errors":[{"message":"boom","locations":[{"line":1,"column":8}],"path":["oo","x"]}],"data":null}
+F-29 NN null count	{"errors":[{"message":"Cannot return null for non-nullable field O.x.","locations":[{"line":1,"column":8}],"path":["oo","x"]}],"data":null}
+F-30 NaN as Float	{"errors":[{"message":"Float cannot represent non numeric value: NaN","locations":[{"line":1,"column":3}],"path":["f"]}],"data":{"f":null}}
+F-30 undefined missing key	{"data":{"str":null}}
+F-31 string as list	{"errors":[{"message":"Expected Iterable, but did not find one for field \"Query.l\".","locations":[{"line":1,"column":3}],"path":["l"]}],"data":{"l":null}}
+F-31 Map as list	{"errors":[{"message":"String cannot represent value: [\"k\", \"v\"]","locations":[{"line":1,"column":3}],"path":["l",0]}],"data":{"l":[null]}}
+F-31 Set as list	{"data":{"l":["p","q"]}}
+F-32 number for object	{"data":{"obj":{"v":null}}}
+F-32 string for object	{"data":{"obj":{"v":null}}}
+F-35 scalar serialize throws	{"errors":[{"message":"ser","locations":[{"line":1,"column":3}],"path":["c"]}],"data":{"c":null}}
+C-09 scalar serialize returns undefined	{"errors":[{"message":"Expected `C.coerceOutputValue(1)` to return non-nullable value, returned: undefined","locations":[{"line":1,"column":3}],"path":["c"]}],"data":{"c":null}}
+C-09 scalar serialize returns null	{"errors":[{"message":"Expected `C.coerceOutputValue(1)` to return non-nullable value, returned: null","locations":[{"line":1,"column":3}],"path":["c"]}],"data":{"c":null}}
+C-09 control: serialize returns 1	{"data":{"c":1}}
+C-09 serialize returns object	{"data":{"c":{"a":1}}}
+F-36 enum unknown	{"errors":[{"message":"Enum \"E\" cannot represent value: \"Z\"","locations":[{"line":1,"column":3}],"path":["e"]}],"data":{"e":null}}
+C-21 scalar promise value	{"data":{"str":"x"}}
+C-21 Int gets promise inside list	{"data":{"ll":[[1,2]]}}
+C-21 String gets object w promise (serialize)	{"errors":[{"message":"String cannot represent value: { then: undefined, toString: [function toString] }","locations":[{"line":1,"column":3}],"path":["str"]}],"data":{"str":null}}
+F-34 empty subselection (unvalidated)	{"data":{"obj":{}}}
+F-27 unknown field exec (unvalidated)	{"data":{"str":"S"}}
+V-13 unknown field order	{"data":{"i":1,"str":"S"}}
+F-28 __typename	{"data":{"__typename":"Query","obj":{"__typename":"Obj"}}}
+F-42 multiple list item errors	{"errors":[{"message":"Cannot return null for non-nullable field Query.lnn.","locations":[{"line":1,"column":3}],"path":["lnn",0]}],"data":{"lnn":null}}
+F-42 multiple errors nullable list item	{"errors":[{"message":"e0","locations":[{"line":1,"column":10}],"path":["list",0,"v"]},{"message":"e1","locations":[{"line":1,"column":10}],"path":["list",1,"v"]}],"data":{"list":[{"v":null},{"v":null}]}}
+V-16 sibling error after nn item null (sync)	{"errors":[{"message":"Cannot return null for non-nullable field Query.lnn.","locations":[{"line":1,"column":3}],"path":["lnn",0]}],"data":{"lnn":null}}
+V-16 async: item0 null, item1 later error deeper	{"errors":[{"message":"later","locations":[{"line":1,"column":17}],"path":["list",1,"self","v"]}],"data":{"list":[{"self":null},{"self":{"v":null}}]}}
+F-41 root NN propagated	{"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":3}],"path":["a"]}],"data":null}
+F-43 data null with errors	{"errors":[{"message":"Cannot return null for non-nullable field Query.a.","locations":[{"line":1,"column":3}],"path":["a"]}],"data":null}
+N-09/V-14 propagation error count	{"errors":[{"message":"Cannot return null for non-nullable field Nested.nn.","locations":[{"line":1,"column":20}],"path":["nested","inner","nn"]}],"data":{"nested":{"inner":null}}}
+N-09 NN chain	{"errors":[{"message":"Cannot return null for non-nullable field Q.r.","locations":[{"line":1,"column":11}],"path":["p","q","r"]}],"data":{"p":null}}
+S-21 empty NN list	{"data":{"lnnn":[]}}
+F-44 internal exception (getter throws in resolver result)	{"errors":[{"message":"internal","locations":[{"line":1,"column":9}],"path":["obj","v"]}],"data":{"obj":{"v":null}}}
+F-64 message has stack?	{"msg":"secret-detail","keys":["message","locations","path"]}
+C-01 sync throw	{"errors":[{"message":"sync","locations":[{"line":1,"column":3}],"path":["str"]}],"data":{"str":null,"i":1}}
+W-02 reject	{"errors":[{"message":"rej","locations":[{"line":1,"column":3}],"path":["str"]}],"data":{"str":null,"i":1}}
+W-02 reject non-Error	{"errors":[{"message":"Unexpected error value: \"plain string\"","locations":[{"line":1,"column":3}],"path":["str"]}],"data":{"str":null}}
+W-02 return Error instance	{"errors":[{"message":"returned","locations":[{"line":1,"column":3}],"path":["str"]}],"data":{"str":null}}
+S-10 Infinity Float	{"errors":[{"message":"Float cannot represent non numeric value: Infinity","locations":[{"line":1,"column":3}],"path":["f"]}],"data":{"f":null}}
+S-11 Int above 2^31	{"errors":[{"message":"Int cannot represent non 32-bit signed integer value: 2147483648","locations":[{"line":1,"column":3}],"path":["i"]}],"data":{"i":null}}
+S-05 cyclic nested list	{"errors":[{"message":"Int cannot represent non-integer value: [[Circular]]","locations":[{"line":1,"column":3}],"path":["ll",0,0]}],"data":{"ll":[[null]]}}
+S-05 cyclic object w selection	{"data":{"obj":{"self":{"self":{"v":"x"}}}}}
+S-22 infinite iterator (sync generator) w timeout	{"syncReturned":true,"len":2000002,"ms":439}
+S-22 infinite async iterator exit?	{"before":"TIMEOUT","afterAbort":"rejected:stop"}

@@ -1,0 +1,4 @@
+mutation { ...F m1 } fragment F on Mutation { m3 } -> order m3,m1 {"m3":"three","m1":"one"}
+fragment F on Mutation { m2 } mutation { m1 ...F } -> order m1,m2 {"m1":"one","m2":"two"}
+m2 m1(null, String!) m3 -> called m2,m1 {"errors":[{"message":"Cannot return null for non-nullable field Mutation.m1.","locations":[{"line":1,"column":15}],"path":["m1"]}],"data":null}
+m2 mn(nullable error) m3 -> called m2,mn,m3 {"errors":[{"message":"nullable fail","locations":[{"line":1,"column":15}],"path":["mn"]}],"data":{"m2":"two","mn":null,"m3":"three"}}

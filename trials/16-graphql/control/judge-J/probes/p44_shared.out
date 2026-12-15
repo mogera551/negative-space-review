@@ -1,0 +1,3 @@
+rs1 {"data":{"s":"e1"}} rs2 {"data":{"s":"e2"}}
+after rs1.return(): shared.return,shared.return | rs2.next(): {"settled":"PENDING after 50ms"}
+shared async generator: b.next() after a.return(): {"settled":"resolved","v":{"done":true}}

@@ -1,0 +1,3 @@
+execute THROWS: The provided schema unexpectedly contains experimental directives (@defer or @st
+graphql REJECTS: The provided schema unexpectedly contains experimental directives (@defer or @st
+executeSync: {"data":{"a":"A"}}

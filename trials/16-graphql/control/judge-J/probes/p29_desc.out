@@ -1,0 +1,7 @@
+plain maxTokens:4 -> parsed
+desc maxTokens:4 -> Syntax Error: Document contains more than 4 tokens. Parsing aborted.
+comment maxTokens:4 -> parsed
+"query Q(\n  $v: Int!\n) { a(x: $v) }" -> [[{"line":2,"column":3}]]
+"query Q(\n  \"the v\" $v: Int!\n) { a(x: $v) }" -> [[{"line":2,"column":3}]]
+op with description, mutation on schema without Mutation (validation error location): [["The mutation operation is not supported by the schema.",[{"line":1,"column":1}]]]
+execute (no validation) op with description: [[{"line":1,"column":1}]] (mutation keyword is at column 11)

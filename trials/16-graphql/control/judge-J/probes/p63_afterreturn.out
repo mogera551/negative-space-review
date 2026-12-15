@@ -1,0 +1,2 @@
+return()     return: {"settled":"resolved","v":{"done":true}} | pending next: {"settled":"resolved","v":{"value":{"data":{"s":"late event"}},"done":false}} | resolver ran for first, source.return, resolver ran for late event, source.return
+abortSignal  return: - | pending next: {"settled":"rejected","e":"Error: stop"} | resolver ran for first, source.return

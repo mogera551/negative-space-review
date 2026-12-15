@@ -1,0 +1,6 @@
+validate old: []
+validate new: [
+  'Cannot query field "b" on type "Query". Did you mean "a" or "f"?',
+  'Unknown argument "x" on field "Query.f".'
+]
+execute new: {"data":{"a":"A","f":"{}"}}

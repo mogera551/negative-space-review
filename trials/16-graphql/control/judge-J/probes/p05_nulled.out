@@ -1,0 +1,6 @@
+b@20ms c@5ms cRan= true {"errors":[{"message":"c failed","locations":[{"line":1,"column":9}],"path":["a","c"]},{"message":"b failed","locations":[{"line":1,"column":7}],"path":["a","b"]}],"data":{"a":null}}
+b@5ms c@20ms cRan= false {"errors":[{"message":"b failed","locations":[{"line":1,"column":7}],"path":["a","b"]}],"data":{"a":null}}
+sync [String!] two nulls: {"errors":[{"message":"Cannot return null for non-nullable field Query.l.","locations":[{"line":1,"column":3}],"path":["l",1]}],"data":{"l":null}}
+async items two nulls: {"errors":[{"message":"Cannot return null for non-nullable field Query.l.","locations":[{"line":1,"column":3}],"path":["l",0]}],"data":{"l":null}}
+at response: cRan= false errors= 1
+40ms later: cRan= true (c executed, its error is not in the response)
