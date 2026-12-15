@@ -1,0 +1,9 @@
+---
+import Props from '../components/Props.astro';
+const o = { a: 1 }; o.self = o;
+const k = Astro.url.searchParams.get('k');
+---
+<html><head><title>fn</title></head><body>
+{k === 'fn' && <Props server:defer f={() => 1} keep="yes" />}
+{k === 'cyc' && <Props server:defer c={o} />}
+</body></html>

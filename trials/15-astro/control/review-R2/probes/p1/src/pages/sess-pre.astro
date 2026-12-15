@@ -1,0 +1,6 @@
+---
+export const prerender = true;
+const v = await Astro.session?.get('fromPage');
+Astro.session?.set('pre', 1);
+---
+<html><body><p id="r">session={typeof Astro.session} v={String(v)}</p></body></html>

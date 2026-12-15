@@ -1,0 +1,7 @@
+---
+import Avatar from '../components/Avatar.astro';
+const pol = Astro.url.searchParams.get('pol') ?? 'no-referrer';
+---
+<html><head><title>noref</title><meta name="referrer" content={pol} /></head><body>
+<Avatar server:defer />
+</body></html>

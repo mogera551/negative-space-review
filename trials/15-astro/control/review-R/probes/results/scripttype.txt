@@ -1,0 +1,2 @@
+direct load {"appjs":true,"textjs":true,"notype":true}
+via router  {"appjs":false,"textjs":true,"notype":true} /vt/t2

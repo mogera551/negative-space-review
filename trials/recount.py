@@ -124,6 +124,12 @@ def main():
            fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
            silent=lambda r: r["初期分類"] == "黙っている")
 
+    rows = tsv("15-astro/ledger-final.tsv")
+    report("15 Astro", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(15 は台帳を作る担当と照合する担当を別のサブエージェントにした。対照試験の数は 15-astro/record.md にある)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),

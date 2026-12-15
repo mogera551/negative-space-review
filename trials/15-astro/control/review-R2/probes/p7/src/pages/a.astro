@@ -1,0 +1,8 @@
+---
+import { ClientRouter } from 'astro:transitions';
+---
+<html><head><title>a</title><ClientRouter /></head><body><h1>a</h1><a id="go" href="/b" data-astro-prefetch="false">go</a>
+<script>
+  import { prefetch } from 'astro:prefetch';
+  (window as any).__prefetch = prefetch;
+</script></body></html>

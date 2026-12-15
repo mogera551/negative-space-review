@@ -1,0 +1,5 @@
+---
+import L from '../layouts/L.astro';
+Astro.response.headers.set('Cache-Control', 'max-age=60');
+---
+<L><h1 id="h">cache {Date.now()}</h1></L>

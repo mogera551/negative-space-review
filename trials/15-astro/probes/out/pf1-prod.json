@@ -1,0 +1,149 @@
+{
+ "[none] hover each link 300ms (ClientRouter page)": {
+  "initialAfterLoad": [
+   "/t8"
+  ],
+  "afterHover": [
+   "/t1",
+   "/t2",
+   "/t7",
+   "/logout",
+   "/redirx"
+  ]
+ },
+ "[none] hover each link 300ms (page without ClientRouter)": {
+  "afterHover": [],
+  "errs": []
+ },
+ "[none] scroll to bottom (viewport)": [
+  "/t9"
+ ],
+ "[true] hover each link 300ms (ClientRouter page)": {
+  "initialAfterLoad": [
+   "/t8"
+  ],
+  "afterHover": [
+   "/t1",
+   "/t2",
+   "/t7",
+   "/logout",
+   "/redirx"
+  ]
+ },
+ "[true] hover each link 300ms (page without ClientRouter)": {
+  "afterHover": [
+   "/t2"
+  ],
+  "errs": []
+ },
+ "[true] scroll to bottom (viewport)": [
+  "/t9"
+ ],
+ "[viewport] hover each link 300ms (ClientRouter page)": {
+  "initialAfterLoad": [
+   "/t8",
+   "/t1",
+   "/t2",
+   "/t7",
+   "/logout",
+   "/redirx"
+  ],
+  "afterHover": []
+ },
+ "[viewport] hover each link 300ms (page without ClientRouter)": {
+  "afterHover": [],
+  "errs": []
+ },
+ "[viewport] scroll to bottom (viewport)": [
+  "/t9"
+ ],
+ "[allfalse] hover each link 300ms (ClientRouter page)": {
+  "initialAfterLoad": [
+   "/t8"
+  ],
+  "afterHover": [
+   "/t2"
+  ]
+ },
+ "[allfalse] hover each link 300ms (page without ClientRouter)": {
+  "afterHover": [
+   "/t2"
+  ],
+  "errs": []
+ },
+ "[allfalse] scroll to bottom (viewport)": [
+  "/t9"
+ ],
+ "[false] hover each link 300ms (ClientRouter page)": {
+  "initialAfterLoad": [],
+  "afterHover": []
+ },
+ "[false] hover each link 300ms (page without ClientRouter)": {
+  "afterHover": [],
+  "errs": []
+ },
+ "[false] scroll to bottom (viewport)": [],
+ "F-62 quick hover 40ms vs 120ms (empty attr)": {
+  "quick40": [],
+  "dwell120": [
+   "/t2"
+  ]
+ },
+ "N-17 Tab focus passes quickly vs stays": {
+  "quickTabPastEmpty": [],
+  "focusStay": [
+   "/t2"
+  ]
+ },
+ "F-63 tap: mousedown triggers": {
+  "afterHoverOnly": [],
+  "afterDown": [
+   "/t6"
+  ]
+ },
+ "F-64 dynamically added link (viewport attr)": [
+  "/t9"
+ ],
+ "F-65 load strategy re-run after router nav": {
+  "afterReturn": []
+ },
+ "W-15 repeated hover same URL": [
+  "/t2"
+ ],
+ "F-67/F-66 slow connection emulation (CDP 2g)": {
+  "hasConnection": true,
+  "eff": "4g",
+  "saveData": false
+ },
+ "F-72/F-73/S-20 clientPrerender + prefetch() eagerness": {
+  "speculationSupported": true,
+  "scripts": [
+   "{\"prerender\":[{\"source\":\"list\",\"urls\":[\"/t1\"],\"eagerness\":\"bogus\"}],\"prefetch\":[{\"source\":\"list\",\"urls\":[\"/t1\"],\"eagerness\":\"bogus\"}]}",
+   "{\"prerender\":[{\"source\":\"list\",\"urls\":[\"/t2\"],\"eagerness\":\"conservative\"}],\"prefetch\":[{\"source\":\"list\",\"urls\":[\"/t2\"],\"eagerness\":\"conservative\"}]}",
+   "{\"prerender\":[{\"source\":\"list\",\"urls\":[\"/t3\"],\"eagerness\":\"immediate\"}],\"prefetch\":[{\"source\":\"list\",\"urls\":[\"/t3\"],\"eagerness\":\"immediate\"}]}"
+  ],
+  "requests": [
+   "/t3|prefetch"
+  ],
+  "errs": []
+ },
+ "S-18 prefetch() cross-origin & F-70ish": {
+  "links": [
+   "/t2"
+  ],
+  "req": [
+   "/t2"
+  ]
+ },
+ "W-14/F-74 router reuses prefetch (no cache headers)": [
+  "/t11|prefetch",
+  "/t11|"
+ ],
+ "W-14/F-74 control: page with Cache-Control max-age": [
+  "/cache|prefetch"
+ ],
+ "W-14 click immediately (prefetch in flight)": [
+  "/t11|prefetch",
+  "/t11|"
+ ]
+}

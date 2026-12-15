@@ -1,0 +1,1850 @@
+{
+ "recs": [
+  {
+   "arm": "L",
+   "orig": "F-04",
+   "jid": "J-01",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-01",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-09",
+   "jid": "J-02",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-02",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-19",
+   "jid": "J-03",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-03",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-21",
+   "jid": "J-04",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-04",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-43",
+   "jid": "J-05",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-05",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-23",
+   "jid": "J-06",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-06",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-1",
+   "jid": "J-07",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-07",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-28",
+   "jid": "J-08",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-08",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-20",
+   "jid": "J-09",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-09",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-41",
+   "jid": "J-10",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-10",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-11",
+   "jid": "J-11",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-11",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-24",
+   "jid": "J-12",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "G-12",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-20",
+   "jid": "J-13",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-13",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-4",
+   "jid": "J-14",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-14",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-05",
+   "jid": "J-15",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-15",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-14",
+   "jid": "J-16",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-09",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-25",
+   "jid": "J-17",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-16",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-12",
+   "jid": "J-18",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-17",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-03",
+   "jid": "J-19",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-07",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-07",
+   "jid": "J-20",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-18",
+   "wait": false,
+   "typ": "文書どうしの矛盾",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-42",
+   "jid": "J-21",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-19",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-35",
+   "jid": "J-22",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "G-20",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-13",
+   "jid": "J-23",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-21",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-32",
+   "jid": "J-24",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-22",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-27",
+   "jid": "J-25",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-04",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-34",
+   "jid": "J-26",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-23",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-22",
+   "jid": "J-27",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-24",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-40",
+   "jid": "J-28",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "G-25",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-02",
+   "jid": "J-29",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-26",
+   "wait": true,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-2",
+   "jid": "J-30",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-07",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-33",
+   "jid": "J-31",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "G-27",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-31",
+   "jid": "J-32",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-28",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-44",
+   "jid": "J-33",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-29",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-37",
+   "jid": "J-34",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-13",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-08",
+   "jid": "J-35",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-05",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-10",
+   "jid": "J-36",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-30",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-16",
+   "jid": "J-37",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-14",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-10",
+   "jid": "J-38",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-31",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-06",
+   "jid": "J-39",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-32",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-17",
+   "jid": "J-40",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-11",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-39",
+   "jid": "J-41",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-33",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-7",
+   "jid": "J-42",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-34",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-30",
+   "jid": "J-43",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "G-35",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-16",
+   "jid": "J-44",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-23",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-3",
+   "jid": "J-45",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-36",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-19",
+   "jid": "J-46",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-37",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-36",
+   "jid": "J-47",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-38",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-6",
+   "jid": "J-48",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-39",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-17",
+   "jid": "J-49",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-40",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-15",
+   "jid": "J-50",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-34",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-5",
+   "jid": "J-51",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-41",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-15",
+   "jid": "J-52",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-42",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-29",
+   "jid": "J-53",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-43",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-9",
+   "jid": "J-54",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-01",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-38",
+   "jid": "J-55",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-44",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-14",
+   "jid": "J-56",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-45",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-01",
+   "jid": "J-57",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-41",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-21",
+   "jid": "J-58",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-46",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-13",
+   "jid": "J-59",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-03",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-12",
+   "jid": "J-60",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-47",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-18",
+   "jid": "J-61",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-48",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-11",
+   "jid": "J-62",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "G-49",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J"
+  },
+  {
+   "arm": "R",
+   "orig": "F-8",
+   "jid": "J-63",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-50",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J"
+  },
+  {
+   "arm": "L",
+   "orig": "F-26",
+   "jid": "J-64",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-51",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-1",
+   "jid": "K-01",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-41",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-2",
+   "jid": "K-02",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-39",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-3",
+   "jid": "K-03",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-45",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-4",
+   "jid": "K-04",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-34",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-5",
+   "jid": "K-05",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-01",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-6",
+   "jid": "K-06",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-14",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-7",
+   "jid": "K-07",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-02",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-8",
+   "jid": "K-08",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-03",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-9",
+   "jid": "K-09",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-26",
+   "wait": true,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-10",
+   "jid": "K-10",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-17",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-11",
+   "jid": "K-11",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-06",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-12",
+   "jid": "K-12",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-30",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-13",
+   "jid": "K-13",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-33",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-14",
+   "jid": "K-14",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-04",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-15",
+   "jid": "K-15",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-37",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-16",
+   "jid": "K-16",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-42",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-17",
+   "jid": "K-17",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-05",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-18",
+   "jid": "K-18",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-09",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-19",
+   "jid": "K-19",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-06",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-20",
+   "jid": "K-20",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-48",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-21",
+   "jid": "K-21",
+   "val": "一部妥当",
+   "sev": "低",
+   "grp": "G-28",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-22",
+   "jid": "K-22",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-07",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-23",
+   "jid": "K-23",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-50",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-24",
+   "jid": "K-24",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-07",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-25",
+   "jid": "K-25",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-40",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-26",
+   "jid": "K-26",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-04",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-27",
+   "jid": "K-27",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-01",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-28",
+   "jid": "K-28",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "N-08",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-29",
+   "jid": "K-29",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-51",
+   "wait": false,
+   "typ": "文書どうしの矛盾",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-30",
+   "jid": "K-30",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-09",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-31",
+   "jid": "K-31",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "N-10",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-32",
+   "jid": "K-32",
+   "val": "妥当でない",
+   "sev": "-",
+   "grp": "N-24",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-33",
+   "jid": "K-33",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-23",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-34",
+   "jid": "K-34",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-23",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-35",
+   "jid": "K-35",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-11",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-36",
+   "jid": "K-36",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "N-12",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-37",
+   "jid": "K-37",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-13",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-38",
+   "jid": "K-38",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-14",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-39",
+   "jid": "K-39",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-15",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-40",
+   "jid": "K-40",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-16",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-41",
+   "jid": "K-41",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-17",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-42",
+   "jid": "K-42",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-22",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-43",
+   "jid": "K-43",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-11",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-44",
+   "jid": "K-44",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-18",
+   "wait": false,
+   "typ": "文書と実装の違い",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-45",
+   "jid": "K-45",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "N-19",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-46",
+   "jid": "K-46",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "G-01",
+   "wait": true,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-47",
+   "jid": "K-47",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "G-21",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-48",
+   "jid": "K-48",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-20",
+   "wait": false,
+   "typ": "文書が決めていない",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-49",
+   "jid": "K-49",
+   "val": "妥当",
+   "sev": "中",
+   "grp": "N-21",
+   "wait": true,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-50",
+   "jid": "K-50",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-22",
+   "wait": false,
+   "typ": "その他",
+   "judge": "J2"
+  },
+  {
+   "arm": "R2",
+   "orig": "F-51",
+   "jid": "K-51",
+   "val": "妥当",
+   "sev": "低",
+   "grp": "N-23",
+   "wait": false,
+   "typ": "実装の誤り",
+   "judge": "J2"
+  }
+ ],
+ "groups": {
+  "G-01": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-02": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-03": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-04": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-05": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-06": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-07": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-08": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-09": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-10": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-11": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-13": {
+   "arms": [
+    "L",
+    "R"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-14": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-15": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-16": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-17": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-18": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書どうしの矛盾"
+  },
+  "G-19": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-21": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-22": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-23": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-24": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": true,
+   "typ": "文書が決めていない"
+  },
+  "G-26": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "文書と実装の違い"
+  },
+  "G-28": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-29": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-30": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-31": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-32": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-33": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-34": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-36": {
+   "arms": [
+    "R"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-37": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-38": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-39": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-40": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-41": {
+   "arms": [
+    "L",
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-42": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "G-43": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-44": {
+   "arms": [
+    "L"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-45": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-46": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-47": {
+   "arms": [
+    "L"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "G-48": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-50": {
+   "arms": [
+    "R",
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "G-51": {
+   "arms": [
+    "L",
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "N-01": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-02": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-03": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-04": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-05": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-06": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-07": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-08": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-09": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-10": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "N-11": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "N-12": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-13": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-14": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "N-15": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "N-16": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-17": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-18": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書と実装の違い"
+  },
+  "N-19": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 2,
+   "wait": false,
+   "typ": "実装の誤り"
+  },
+  "N-20": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "文書が決めていない"
+  },
+  "N-21": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 2,
+   "wait": true,
+   "typ": "実装の誤り"
+  },
+  "N-22": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "その他"
+  },
+  "N-23": {
+   "arms": [
+    "R2"
+   ],
+   "sev": 1,
+   "wait": false,
+   "typ": "実装の誤り"
+  }
+ }
+}

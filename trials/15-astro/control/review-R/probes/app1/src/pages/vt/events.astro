@@ -1,0 +1,21 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="Events">
+<h1 id="page">events</h1>
+<a id="go" href="/vt/b">go</a>
+<script is:inline>
+window.__ev = [];
+document.addEventListener('astro:before-swap', (e) => {
+  const r = {};
+  for (const k of ['direction','from','navigationType','info','sourceElement']) {
+    const before = e[k];
+    try { e[k] = 'CHANGED'; } catch (err) { r[k+'_err'] = String(err); }
+    r[k] = e[k] === 'CHANGED' ? 'writable' : 'readonly';
+    try { e[k] = before; } catch {}
+  }
+  window.__ev.push(r);
+  sessionStorage.setItem('ev', JSON.stringify(r));
+}, { once: true });
+</script>
+</Layout>

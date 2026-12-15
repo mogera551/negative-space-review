@@ -1,0 +1,9 @@
+---
+import Url from '../../components/Url.astro';
+import Boom from '../../components/Boom.astro';
+---
+<html><head><title>misc</title></head><body>
+<div id="w1"><Url server:defer><p slot="fallback">url-loading</p></Url></div>
+<div id="w2"><Boom server:defer><p slot="fallback">boom-loading</p></Boom></div>
+<div id="w3"><Url server:defer big={'x'.repeat(3000)}><p slot="fallback">big-loading</p></Url></div>
+</body></html>

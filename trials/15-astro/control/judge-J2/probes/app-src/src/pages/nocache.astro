@@ -1,0 +1,5 @@
+---
+import L from '../layouts/L.astro';
+if ('nocache' === 'cached') Astro.response.headers.set('Cache-Control', 'max-age=60');
+---
+<L title="nocache"><h1 id="h">nocache</h1></L>

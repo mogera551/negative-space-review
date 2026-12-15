@@ -1,0 +1,11 @@
+session cookie astro-session=483cd0d6-40a8-4a50-bad3-59101e951d32
+== J01 concurrent push responses ["init","A"] ["init","B"] after: {"id":"483cd0d6-40a8-4a50-bad3-59101e951d32","entries":[["cart",["init","B"]]]}
+== J01 ctrl sequential after: {"id":"e456a2e1-8d6b-43d1-b58e-afd22663f00d","entries":[["cart",["init","A","B"]]]}
+== J54 after A(slow,read) B(fast) C: {"id":"8f901555-3575-417c-a8c9-9d062eb5e23d","entries":[["c",1],["init",1],["a",1]]}
+== J54 variant A not reading: {"id":"974852d8-5241-459d-8f00-75f36d069e1a","entries":[["a",1],["b",1],["init",1]]}
+== J45 delset same request: {"mode":"delset","sameRequest":["new"]} set-cookie: yes next request: {"id":"a0c4d6ac-dad7-4e07-a275-29761b50097a","entries":[]}
+== J45 deldestroyset same request: {"mode":"deldestroyset","sameRequest":["new"]} set-cookie: yes next request: {"id":"7fb37076-2c4c-4a88-b29b-d70e4e2a6d7b","entries":[]}
+== J45 setonly same request: {"mode":"setonly","sameRequest":["new"]} set-cookie: yes next request: {"id":"c4f20f6a-f01a-40ce-a018-88d86c12ded3","entries":[["cart",["new"]]]}
+== J45 loaddelset same request: {"mode":"loaddelset","sameRequest":["new"]} set-cookie: yes next request: {"id":"58d5f11b-1379-4dd2-94e0-5d840634e43b","entries":[["cart",["new"]]]}
+== J55 none {"id":"4f150168-e9fc-4cb3-a9f4-f3b1ac924706","entries":[["obj",{"n":0}]]}
+== J55 other {"id":"2b5cea25-08b9-405d-bf37-80f30e313a47","entries":[["obj",{"n":1}],["other",1]]}

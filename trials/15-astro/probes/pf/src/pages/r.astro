@@ -1,0 +1,24 @@
+---
+import L from '../layouts/L.astro';
+const router = !Astro.url.searchParams.has('norouter');
+---
+<L router={router}>
+<h1 id="h">r</h1>
+<p><a id="plain" href="/t1">plain</a></p>
+<p><a id="empty" href="/t2" data-astro-prefetch>empty</a></p>
+<p><a id="hovr" href="/t3" data-astro-prefetch="hovr">hovr</a></p>
+<p><a id="true" href="/t4" data-astro-prefetch="true">true</a></p>
+<p><a id="false" href="/t5" data-astro-prefetch="false">false</a></p>
+<p><a id="tap" href="/t6" data-astro-prefetch="tap">tap</a></p>
+<p><a id="reload" href="/t7" data-astro-reload>reload</a></p>
+<p><a id="logout" href="/logout">logout</a></p>
+<p><a id="redirx" href="/redirx">redirx</a></p>
+<p><a id="ext" href="https://example.invalid/x">ext</a></p>
+<p><a id="load" href="/t8" data-astro-prefetch="load">load</a></p>
+<div style="height:3000px"></div>
+<p><a id="vp" href="/t9" data-astro-prefetch="viewport">vp</a></p>
+<button id="add">add</button>
+<script>
+ document.getElementById('add')!.addEventListener('click', () => { const a = document.createElement('a'); a.id = 'dyn'; a.href = '/t10'; a.textContent = 'dyn'; a.setAttribute('data-astro-prefetch', 'viewport'); document.body.prepend(a); });
+</script>
+</L>

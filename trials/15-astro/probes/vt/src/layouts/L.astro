@@ -1,0 +1,27 @@
+---
+import { ClientRouter } from 'astro:transitions';
+const { title = 'T', router = true, fallback, htmlAttrs = {}, head } = Astro.props;
+---
+<html lang="en" {...htmlAttrs}>
+<head>
+<meta charset="utf-8" />
+{title !== null && <title>{title}</title>}
+{router && <ClientRouter fallback={fallback} />}
+<slot name="head" />
+<script>
+ import { navigate, supportsViewTransitions, transitionEnabledOnThisPage, swapFunctions } from 'astro:transitions/client';
+ (window as any).__navigate = navigate; (window as any).__sf = swapFunctions; (window as any).__svt = supportsViewTransitions;
+</script>
+<script is:inline>
+ window.__pl ??= 0; window.__events ??= [];
+ if (!window.__hooked) { window.__hooked = true;
+  for (const n of ['astro:before-preparation','astro:after-preparation','astro:before-swap','astro:after-swap','astro:page-load'])
+   document.addEventListener(n, (e) => window.__events.push(n.replace('astro:','') + ' ' + location.pathname));
+ }
+</script>
+</head>
+<body>
+<nav><a id="toA" href="/a">A</a> <a id="toB" href="/b">B</a></nav>
+<slot />
+</body>
+</html>

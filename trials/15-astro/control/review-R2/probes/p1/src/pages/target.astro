@@ -1,0 +1,6 @@
+---
+import Layout from '../components/Layout.astro';
+Astro.response.headers.set('Cache-Control','max-age=60');
+globalThis.__hits = (globalThis.__hits || 0) + 1;
+---
+<Layout title="target"><h1>target</h1></Layout>

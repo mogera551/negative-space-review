@@ -1,0 +1,7 @@
+---
+const out = {};
+for (const [k, v] of Object.entries(Astro.props)) {
+  out[k] = { type: typeof v, ctor: v?.constructor?.name ?? null, val: (() => { try { return JSON.stringify(v); } catch (e) { return String(v); } })() };
+}
+---
+<pre id="types">{JSON.stringify(out)}</pre>

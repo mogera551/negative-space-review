@@ -1,0 +1,5 @@
+---
+import L from '../layouts/L.astro';
+const href = Astro.url.searchParams.get('css') ?? '/missing.css';
+---
+<L title="withcss"><link slot="head" rel="stylesheet" href={href} /><h1 id="h">withcss</h1></L>

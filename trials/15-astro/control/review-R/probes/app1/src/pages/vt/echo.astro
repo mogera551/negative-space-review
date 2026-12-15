@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+globalThis.__echoLog ??= [];
+let body = '';
+if (Astro.request.method !== 'GET') body = await Astro.request.text();
+globalThis.__echoLog.push({ m: Astro.request.method, u: Astro.url.pathname + Astro.url.search, ct: Astro.request.headers.get('content-type'), body: body.slice(0,200) });
+---
+<Layout title="Echo">
+<h1 id="page">echo</h1>
+<pre id="method">{Astro.request.method}</pre>
+<pre id="search">{Astro.url.search}</pre>
+<pre id="body">{body}</pre>
+</Layout>

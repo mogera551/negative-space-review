@@ -1,0 +1,16 @@
+{
+ "V-10 user CSS vs transition:name": "astroname",
+ "V-11 user name equal to auto name": {
+  "autoName": "astro-o5jpbg2h-2",
+  "ready": "rejected:Transition was aborted because of invalid state. Snapshot ca",
+  "errs": [
+   "Unexpected duplicate view-transition-name: astro-o5jpbg2h-2"
+  ]
+ },
+ "F-46 data-astro-rerun without is:inline (TS syntax kept)": {
+  "errs": [
+   "Failed to execute 'replaceWith' on 'Element': Unexpected identifier 'as'"
+  ]
+ },
+ "F-53 bfcache restore": {}
+}

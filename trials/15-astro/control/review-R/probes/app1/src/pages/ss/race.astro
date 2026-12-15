@@ -1,0 +1,10 @@
+---
+const s = Astro.session!;
+const k = Astro.url.searchParams.get('k');
+const delay = Number(Astro.url.searchParams.get('d') ?? 0);
+const before = await s.get('list');
+await new Promise((r) => setTimeout(r, delay));
+s.set(k, true);
+const all = Object.fromEntries(await s.entries());
+---
+<pre id="out">{JSON.stringify({ k, all })}</pre>

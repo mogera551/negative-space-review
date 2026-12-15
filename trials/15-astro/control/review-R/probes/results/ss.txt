@@ -1,0 +1,22 @@
+--- delete then set (same request)
+<pre id="out">{&quot;mode&quot;:&quot;init&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;da58b032-d2c9-4cc0-a45d-4b6c8f71b660&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;da58b032-d2c9-4cc0-a45d-4b6c8f71b660&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;delset&quot;,&quot;cart&quot;:[&quot;new&quot;],&quot;id&quot;:&quot;da58b032-d2c9-4cc0-a45d-4b6c8f71b660&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;id&quot;:&quot;da58b032-d2c9-4cc0-a45d-4b6c8f71b660&quot;}</pre>
+--- control: set only
+<pre id="out">{&quot;mode&quot;:&quot;init&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;cc2da1f8-c04d-4b1f-a34f-c74a4ca7fab9&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;cc2da1f8-c04d-4b1f-a34f-c74a4ca7fab9&quot;}</pre>
+--- destroy then set
+<pre id="out">{&quot;mode&quot;:&quot;init&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;80c42543-07a9-4ffa-a315-c91b2d58053d&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;80c42543-07a9-4ffa-a315-c91b2d58053d&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;destroyset&quot;,&quot;cart&quot;:[&quot;afterdestroy&quot;],&quot;id&quot;:&quot;7ef25c5b-c6c2-4ed7-93f5-660c47083c52&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;cart&quot;:[&quot;afterdestroy&quot;],&quot;id&quot;:&quot;7ef25c5b-c6c2-4ed7-93f5-660c47083c52&quot;}</pre>
+--- delete, destroy, set
+<pre id="out">{&quot;mode&quot;:&quot;init&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;72bade37-b56d-486b-912c-29b509a9f527&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;cart&quot;:[&quot;old&quot;],&quot;id&quot;:&quot;72bade37-b56d-486b-912c-29b509a9f527&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;delsetdestroy&quot;,&quot;cart&quot;:[&quot;x&quot;],&quot;id&quot;:&quot;921bfd2c-463b-4133-a393-ab8df3de3d20&quot;}</pre>
+<pre id="out">{&quot;mode&quot;:&quot;read&quot;,&quot;id&quot;:&quot;921bfd2c-463b-4133-a393-ab8df3de3d20&quot;}</pre>
+--- concurrent: slow request A sets a, fast B sets b
+<pre id="out">{&quot;k&quot;:&quot;b&quot;,&quot;all&quot;:{&quot;cart&quot;:[&quot;old&quot;],&quot;b&quot;:true}}</pre>
+<pre id="out">{&quot;k&quot;:&quot;a&quot;,&quot;all&quot;:{&quot;cart&quot;:[&quot;old&quot;],&quot;a&quot;:true}}</pre>
+<pre id="out">{&quot;k&quot;:&quot;c&quot;,&quot;all&quot;:{&quot;cart&quot;:[&quot;old&quot;],&quot;a&quot;:true,&quot;c&quot;:true}}</pre>

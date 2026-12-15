@@ -1,0 +1,7 @@
+---
+import L from '../layouts/L.astro';
+import { navigate } from 'astro:transitions/client';
+let r = 'none';
+try { const x = await navigate('/b'); r = 'returned:' + String(x); } catch (e) { r = 'threw:' + e.message; }
+---
+<L title="navserver"><h1 id="h">navserver</h1><p id="r">{r}</p></L>

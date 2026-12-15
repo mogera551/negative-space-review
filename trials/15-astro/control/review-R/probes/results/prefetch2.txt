@@ -1,0 +1,3 @@
+dedupe ["/vt/a","http://127.0.0.1:4321/vt/a","./../vt/a"]
+saveData false {"afterLoad":["http://127.0.0.1:4321/vt/b?v=1"],"afterHover":["http://127.0.0.1:4321/vt/b?v=1","http://127.0.0.1:4321/vt/b?h=1"],"afterDown":["http://127.0.0.1:4321/vt/b?v=1","http://127.0.0.1:4321/vt/b?h=1"],"afterProg":["http://127.0.0.1:4321/vt/b?v=1","http://127.0.0.1:4321/vt/b?h=1","/vt/echo?prog=1"]}
+saveData true {"afterLoad":[],"afterHover":[],"afterDown":["http://127.0.0.1:4321/vt/b?h=1"],"afterProg":["http://127.0.0.1:4321/vt/b?h=1"]}

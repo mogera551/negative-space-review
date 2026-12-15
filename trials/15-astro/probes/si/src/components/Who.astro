@@ -1,0 +1,5 @@
+---
+const who = Astro.cookies.get('user')?.value ?? 'anon';
+Astro.response.headers.set('Cache-Control', 'public, max-age=60');
+---
+<p id="who">hello {who}</p>

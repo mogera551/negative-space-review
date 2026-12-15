@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="N1" fallback="none">
+<h1 id="page">N1</h1>
+<a id="link" href="/vt/n2">link to N2</a>
+<button id="nav">navigate to N2</button>
+<script>
+  import { navigate } from 'astro:transitions/client';
+  (window as any).__loadId = Math.random();
+  document.getElementById('nav')!.addEventListener('click', () => navigate('/vt/n2'));
+</script>
+</Layout>

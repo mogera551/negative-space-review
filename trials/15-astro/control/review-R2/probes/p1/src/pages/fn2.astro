@@ -1,0 +1,8 @@
+---
+import { ClientRouter } from 'astro:transitions';
+---
+<html><head><title>fn2</title><ClientRouter fallback="none" /></head><body><h1>fn2</h1><a id="tofn1" href="/fn1">fn1</a>
+<script>
+  import { navigate } from 'astro:transitions/client';
+  (window as any).__navigate = navigate;
+</script></body></html>

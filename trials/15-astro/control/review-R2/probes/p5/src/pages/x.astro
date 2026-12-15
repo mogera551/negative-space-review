@@ -1,0 +1,7 @@
+---
+import { ClientRouter } from 'astro:transitions';
+---
+<html><head><title>x</title><ClientRouter /></head><body><h1>x</h1><a id="go" href="/y">go</a>
+<script is:inline>(window.__ran ||= []).push('inline-x');</script>
+<script>(window as any).__ran ||= []; (window as any).__ran.push('bundled-x');</script>
+</body></html>

@@ -1,0 +1,6 @@
+---
+import PropsIsland from '../components/PropsIsland.astro';
+---
+<html><head><title>t</title></head><body>
+<PropsIsland server:defer m={new Map([['a',1]])} s={new Set([1])} r={/x/g} d={new Date(0)} u={new URL('http://e.com/')} ta={new Uint8Array([1,2])} inf={Infinity} f={() => 1} n={1} />
+</body></html>

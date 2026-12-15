@@ -1,0 +1,15 @@
+{
+ "F-64 dynamic link added, in viewport": [
+  "/t8",
+  "/t10"
+ ],
+ "N-05 redirect to other origin": {
+  "site": [
+   "/redirx|prefetch"
+  ],
+  "externalServer": [
+   "GET /elsewhere prefetch"
+  ]
+ },
+ "external link hover": "0 site reqs; links=[\"http://127.0.0.1:47388/t8\"]"
+}

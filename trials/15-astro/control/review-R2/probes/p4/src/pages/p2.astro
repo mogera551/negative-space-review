@@ -1,0 +1,8 @@
+---
+import L from '../components/L.astro';
+import Counter from '../components/Counter.jsx';
+---
+<L title="p2"><h1>p2</h1>
+<div id="a"><Counter client:load transition:persist="ca" label="page2" /></div>
+<div id="b"><Counter client:load transition:persist="cb" transition:persist-props label="page2" /></div>
+<a id="go" href="/p1">go</a></L>

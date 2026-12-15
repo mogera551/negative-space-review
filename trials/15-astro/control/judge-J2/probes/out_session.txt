@@ -1,0 +1,28 @@
+=== K-27
+first -> ["first"] cookie set-cookie attrs: astro-session=087e37c5-b04f-476d-b054-590c1e2bf258; Path=/; HttpOnly; Secure; SameSite=Lax
+A -> ["first","A"]  B -> ["first","B"]
+final read -> {"k1":null,"k2":null,"cart":["first","A"],"x":null}
+control sequential final -> {"k1":null,"k2":null,"cart":["first","A","B"],"x":null}
+=== K-28
+load user-42-session -> {"loaded":"user-42-session","sid":"user-42-session"} cookie: astro-session=user-42-session
+  next request -> {"x":null,"sid":"439d21e8-67ab-4d10-81d8-953bfa9c0f08"}
+  storage file exists for id: true
+load 3f1b2c4d-1111-4abc-8def-0123456789ab -> {"loaded":"3f1b2c4d-1111-4abc-8def-0123456789ab","sid":"3f1b2c4d-1111-4abc-8def-0123456789ab"} cookie: astro-session=3f1b2c4d-1111-4abc-8def-0123456789ab
+  next request -> {"x":"loaded:3f1b2c4d-1111-4abc-8def-0123456789ab","sid":"3f1b2c4d-1111-4abc-8def-0123456789ab"}
+  storage file exists for id: true
+=== K-37
+set-cookie: null
+set-cookie: null
+set-cookie: null
+files before 8 after 11
+newest content: [["Map"]]
+=== K-46
+read after first visit: {"k1":null,"k2":"yes","cart":null,"x":null}
+cookies: ["astro-session=07500ac4-4a51-4bab-9c56-67b75f6c91ff"]
+REQ GET /sess-two [document]
+REQ GET /_server-islands/SessSet?e=703D748A5CA9EA76E4A79CF667XESRfFAle6sMV19jj86Heb%2FCN73Gs%3D&p=9F0405A92EB6B7D3FEFDCD3CdIMiseeZ4aG82bEczcKhfGCd0U0PCslwBsY%3D&s= [other]
+REQ GET /_server-islands/SessSet?e=D9EABF22D753C5F46604EC61XQNB6thcmY9v9quuSLre9fxBKwdG6kU%3D&p=1E49E52E51194AF20A8D5AA6YYiRS9XRr8qAxbaIyAWurKbGyKCkvP5p%2Bq0%3D&s= [other]
+REQ GET /sess-read [document]
+=== K-32
+127.0.0.1 read back: {"x":"hello"} cookies: 1
+192.0.2.2 read back: {"x":null} cookies: 0

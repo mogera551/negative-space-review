@@ -1,0 +1,8 @@
+---
+import Isl from '../components/Isl.astro';
+import Fallback from '../components/Fallback.astro';
+---
+<html><body>
+<div id="wrap"><Isl server:defer x="1"><Fallback slot="fallback" /></Isl></div>
+<div id="wrap2"><Isl server:defer x="2"><span slot="fallback" class="fb2">plain fallback</span></Isl></div>
+</body></html>

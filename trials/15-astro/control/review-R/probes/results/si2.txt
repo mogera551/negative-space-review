@@ -1,0 +1,4 @@
+w1 {"url":"http://localhost:4321/_server-islands/Url?e=D39F087EE8C137568FA605E5mzMlIg5aCRaVC1DyB%2BwJfZHXdmECEDE%3D&p=&s=","req":"http://localhost:4321/_server-islands/Url?e=D39F087EE8C137568FA605E5mzMlIg5aCRaVC1DyB%2BwJfZHXdmECEDE%3D&p=&s=","ref":"http://127.0.0.1:4321/si/misc","method":"GET"}
+w2 boom-loading
+w3 {"url":"http://localhost:4321/_server-islands/Url","req":"http://localhost:4321/_server-islands/Url","ref":"http://127.0.0.1:4321/si/misc","method":"POST"}
+requests [["GET",200,"http://127.0.0.1:4321/_server-islands/Url"],["GET",500,"http://127.0.0.1:4321/_server-islands/Boom"],["POST",200,"http://127.0.0.1:4321/_server-islands/Url"]]

@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout title="nav"><h1>nav</h1>
+<script>
+  import { navigate } from 'astro:transitions/client';
+  (window as any).__navigate = navigate;
+</script>
+</Layout>

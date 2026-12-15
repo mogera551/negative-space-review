@@ -1,0 +1,11 @@
+== J03 click to hanging page (8s) {"url":"http://127.0.0.1:4321/vt/a","h":"A","ev":["before-preparation"],"after":{"url":"http://127.0.0.1:4321/vt/b","h":"B"},"errors":[]}
+== J03b loader never resolves (5s) {"url":"http://127.0.0.1:4321/vt/a","h":"A","ev":["before-preparation"]}
+== J59 hanging stylesheet (8s) {"url":"http://127.0.0.1:4321/vt/a","h":"A","ev":["before-preparation"]}
+== J59 ctrl ok stylesheet {"url":"http://127.0.0.1:4321/vt/okcss-page","h":"OKCSS","ev":["before-preparation","after-preparation","before-swap","after-swap","page-load"]}
+== J11/J40 persist name with quote {"url":"http://127.0.0.1:4321/vt/pq","title":"P2","h":"PQ","errors":["console.log: [astro] SyntaxError Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector. SyntaxError: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.\n    at c (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:1206)\n    at g (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:3263)\n    at x.swap (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:4416)\n    at w (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:5002)\n    at async X (http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:9154)\n    at async http://127.0.0.1:4321/_astro/client.G4Vu_VDf.js:1:11405","pageerror: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.","pageerror: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.","pageerror: Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector."]}
+== J11 ctrl a->b {"url":"http://127.0.0.1:4321/vt/b","title":"P2","h":"B","errors":[]}
+== J13/J34 history tob {"l0":3,"l1":4,"afterBack":"http://127.0.0.1:4321/vt/a"}
+== J13/J34 history topush {"l0":3,"l1":4,"afterBack":"http://127.0.0.1:4321/vt/a"}
+== J13/J34 history toauto {"l0":3,"l1":4,"afterBack":"http://127.0.0.1:4321/vt/a"}
+== J13/J34 history toreplace {"l0":3,"l1":3,"afterBack":"http://127.0.0.1:4321/vt/b"}
+== J13/J34 navigate() to non-transitionable URL (json) push vs auto {"push":{"url":"http://127.0.0.1:4321/pf/ext","l0":2,"l1":3},"auto":{"url":"http://127.0.0.1:4321/pf/ext","l0":4,"l1":5}}

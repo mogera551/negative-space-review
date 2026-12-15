@@ -1,0 +1,10 @@
+---
+import RedirIsl from '../components/RedirIsl.astro';
+import ErrIsl from '../components/ErrIsl.astro';
+import UrlIsl from '../components/UrlIsl.astro';
+---
+<html><head><title>misc</title></head><body>
+<div id="r"><RedirIsl server:defer><span slot="fallback">redir-fallback</span></RedirIsl></div>
+<div id="e"><ErrIsl server:defer><span slot="fallback">err-fallback</span></ErrIsl></div>
+<div id="u"><UrlIsl server:defer /></div>
+</body></html>

@@ -1,0 +1,16 @@
+---
+import L from '../layouts/L.astro';
+---
+<L title="P1">
+<h1 id="h">p1</h1>
+<div id="pa" transition:persist="pa" class="old" data-v="old"><input id="inp" value=""></div>
+<div id="box" transition:persist="box" style="height:100px;overflow:auto"><div style="height:1000px">x</div></div>
+<div id="gone" transition:persist="gone">gone</div>
+<div id="outer" transition:persist="outer"><span id="inner" transition:persist="inner">in-old</span></div>
+<section id="sec1"><div id="mv" transition:persist="mv">mv-old</div></section>
+<div id="anon" transition:persist>anon-old</div>
+<div id="pp" transition:persist-props>pp</div>
+<div id="both" transition:persist="a1" transition:name="b1">both</div>
+<input id="nonp" value="">
+<a id="top2" href="/p2">p2</a>
+</L>

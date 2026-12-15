@@ -1,0 +1,7 @@
+---
+import L from '../layouts/L.astro';
+import { fade } from 'astro:transitions';
+---
+<L title="anim2"><h1 id="h">anim2</h1>
+<div id="z" transition:animate={fade({ duration: 0 })}>zero2</div>
+</L>

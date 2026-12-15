@@ -1,0 +1,5 @@
+bigint page status 500
+11:06:04 [ERROR] TypeError: Do not know how to serialize a BigInt
+    at JSON.stringify (<anonymous>)
+    at ServerIslandComponent.getIslandContent (file:///home/user/arms/R/probes/app1/dist/server/chunks/server_vbYMF_5M.mjs:2007:100)
+    at async ServerIslandComponent.initImpl (file:///home/user/arms/R/probes/app1/dist/server/chunks/server_vbYMF_5M.mjs:1950:19)

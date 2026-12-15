@@ -1,0 +1,4 @@
+== J47 env check {"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36","moveBefore":"function"}
+== J47 persisted scroll without moveBefore {"mb":"undefined","after":0}
+== J24 cause: catch ready, then skip {"url":"http://127.0.0.1:4321/vt/b","unh":[],"errors":[]}
+== J24 cause: catch finished only, then skip {"url":"http://127.0.0.1:4321/vt/b","unh":["AbortError: Transition was skipped. skipTransition() called"]}

@@ -1,0 +1,8 @@
+---
+import L from '../../layouts/L.astro';
+import { slide, fade } from 'astro:transitions';
+---
+<L title="ANIM"><div id="s" transition:animate={slide({ duration: '2s' })}>slide</div>
+<div id="f" transition:animate={fade({ duration: '2s' })}>fade</div>
+<div id="z" transition:animate={fade({ duration: 0 })}>zero</div>
+<div id="n" transition:animate={fade({ duration: -5 })}>neg</div><a id="next" href="/vt/anim?x=1">next</a></L>

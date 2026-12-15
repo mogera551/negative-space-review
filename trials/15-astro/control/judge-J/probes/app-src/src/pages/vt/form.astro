@@ -1,0 +1,25 @@
+---
+import L from '../../layouts/L.astro';
+---
+<L title="FORM"><h1 id="h">FORM</h1>
+<form id="f1" action="/vt/echo" method="post"><input name="x" value="1"/>
+  <button id="b1-enc" formenctype="application/x-www-form-urlencoded">urlenc</button>
+  <button id="b1-plain">plain</button>
+  <button id="b1-GET" formmethod="GET">GETupper</button>
+  <button id="b1-get" formmethod="get">getlower</button>
+</form>
+<form id="f2" action="/vt/echo" method="post" enctype="application/x-www-form-urlencoded"><input name="x" value="1"/>
+  <button id="b2-mp" formenctype="multipart/form-data">multipart</button>
+</form>
+<form id="f2r" action="/vt/echo" method="post" enctype="application/x-www-form-urlencoded" data-astro-reload><input name="x" value="1"/>
+  <button id="b2r-mp" formenctype="multipart/form-data">multipart native</button>
+</form>
+<form id="f1r" action="/vt/echo" method="post" data-astro-reload><input name="x" value="1"/>
+  <button id="b1r-enc" formenctype="application/x-www-form-urlencoded">urlenc native</button>
+  <button id="b1r-GET" formmethod="GET">GETupper native</button>
+</form>
+<form id="fblank" action="/vt/echo" method="post" target="_blank"><input name="x" value="1"/><button id="bblank">blank</button></form>
+<form id="fjson" action="/vt/json" method="post"><input name="x" value="1"/><button id="bjson">json</button></form>
+<form id="fslow" action="/vt/echo2" method="post"><input name="x" value="1"/><button id="bslow">slow</button></form>
+<form id="fcut" action="/vt/cut" method="post"><input name="x" value="1"/><button id="bcut">cut</button></form>
+<form id="fslown" action="/vt/echo2" method="post" data-astro-reload><input name="x" value="1"/><button id="bslown">slow native</button></form></L>

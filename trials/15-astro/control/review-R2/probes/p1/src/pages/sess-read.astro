@@ -1,0 +1,5 @@
+---
+const a = await Astro.session?.get('fromComponent');
+const b = await Astro.session?.get('fromPage');
+---
+<html><body><p id="r">fromComponent={String(a)} fromPage={String(b)}</p></body></html>

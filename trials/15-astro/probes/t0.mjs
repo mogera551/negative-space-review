@@ -1,0 +1,12 @@
+import { chromium, startServer, sleep, log } from './lib.mjs';
+const mode = process.argv[2] || 'prod';
+const s = await startServer('/home/user/arms/L2/probes/vt', mode, 47321);
+const b = await chromium.launch();
+const pg = await b.newPage();
+pg.on('console', m => console.log('console:', m.text()));
+await pg.goto(s.base + '/a');
+await pg.click('#toB');
+await pg.waitForFunction(() => document.querySelector('#h')?.textContent === 'b');
+console.log(await pg.evaluate(() => window.__events));
+console.log(await log(s.base));
+await b.close(); s.stop();

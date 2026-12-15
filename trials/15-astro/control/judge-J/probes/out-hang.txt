@@ -1,0 +1,8 @@
+== J15 hang driver: request with session cookie (get), 8s timeout
+code=000 time=8.003136
+curl exit=28
+== J15 hang driver: request without cookie that only sets (persist at end), 8s
+code=000 time=8.003012
+curl exit=28
+== J15 other routes still respond while hung requests are pending:
+code=200 time=0.012057

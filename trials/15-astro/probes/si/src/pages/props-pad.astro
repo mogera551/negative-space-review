@@ -1,0 +1,5 @@
+---
+import Props from '../components/Props.astro';
+const pad = 'x'.repeat(Number(Astro.url.searchParams.get('pad') ?? 0));
+---
+<html><head><title>pad</title></head><body><Props server:defer pad={pad} /></body></html>

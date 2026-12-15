@@ -1,0 +1,5 @@
+---
+import Simple from '../components/Simple.astro';
+---
+<html><head><title>t</title></head><body><div id="wrap"><Simple server:defer><Fragment slot="fallback"><span id="fb1">FB-BEFORE</span><!-- note --><span id="fb2">FB-AFTER</span></Fragment></Simple></div>
+<div id="wrap2"><Simple server:defer><span slot="fallback" id="fbc">FB-CONTROL</span></Simple></div></body></html>

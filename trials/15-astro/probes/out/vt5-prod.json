@@ -1,0 +1,49 @@
+{
+ "X-11 persist name with double quote": {
+  "url": "/q1",
+  "h": "q1",
+  "title": "q2",
+  "events": [
+   "before-preparation /q1",
+   "after-preparation /q1",
+   "before-swap /q1",
+   "page-load /q1"
+  ],
+  "errs": [
+   "[astro] SyntaxError Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a val",
+   "Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.",
+   "Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.",
+   "Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector."
+  ]
+ },
+ "X-11 control: persist with quote, target page without it": {
+  "url": "/q1",
+  "h": "q1",
+  "title": "Page b",
+  "events": [
+   "before-preparation /q1",
+   "after-preparation /q1",
+   "before-swap /q1",
+   "page-load /q1"
+  ],
+  "errs": [
+   "[astro] SyntaxError Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a val",
+   "Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.",
+   "Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector.",
+   "Failed to execute 'querySelector' on 'Element': '[data-astro-transition-persist=\"a\"b\"]' is not a valid selector."
+  ]
+ },
+ "X-11 control2: plain pages": {
+  "url": "/b",
+  "h": "b",
+  "title": "Page b",
+  "events": [
+   "before-preparation /a",
+   "after-preparation /a",
+   "before-swap /a",
+   "after-swap /b",
+   "page-load /b"
+  ],
+  "errs": []
+ }
+}

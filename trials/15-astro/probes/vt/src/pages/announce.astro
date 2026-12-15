@@ -1,0 +1,5 @@
+---
+import L from '../layouts/L.astro';
+const k = Astro.url.searchParams.get('k');
+---
+{k === 'none' ? <L title={null}><p>no title</p></L> : <L title="   "><h1>H1 text</h1></L>}

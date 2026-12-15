@@ -1,0 +1,4 @@
+== J27 double submit 100ms bslow {"url":"http://127.0.0.1:4321/vt/echo2","h":"E2","echos":["echo2-start","echo2-start"]}
+  click2 err page.click: Timeout 2000ms exceeded.
+== J27 double submit 100ms bslown {"url":"http://127.0.0.1:4321/vt/echo2","h":"E2","echos":["echo2-start"]}
+== J37 cut {"url":"http://127.0.0.1:4321/vt/cut","h":"CUT GET","echos":[{"m":"POST","p":"cut","processed":true},{"m":"GET","p":"cut"}]}

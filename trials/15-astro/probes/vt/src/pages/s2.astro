@@ -1,0 +1,13 @@
+---
+import L from '../layouts/L.astro';
+---
+<L title="s2"><h1 id="h">s2</h1>
+<script is:inline>(window.__inl ??= 0); window.__inl++;</script>
+<script is:inline data-astro-rerun>(window.__rerun ??= 0); window.__rerun++;</script>
+<script>(window as any).__s2 = ((window as any).__s2 ?? 0) + 1;</script>
+<script is:inline src="/slowjs?ms=800&n=first"></script>
+<script is:inline src="/slowjs?ms=0&n=second"></script>
+<script is:inline async src="/slowjs?ms=400&n=async"></script>
+<script is:inline src="/missing.js"></script>
+<script is:inline>window.__afterthrow = 'before'; throw new Error('boom-inline');</script>
+<a id="go" href="/s1">s1</a></L>

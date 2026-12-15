@@ -1,0 +1,16 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="P1">
+<h1 id="page">P1</h1>
+<div id="pq" transition:persist='a"b'>persist with quote</div>
+<a id="top2" href="/vt/p2">to P2</a>
+<a id="tob" href="/vt/b">to B</a>
+<a id="to404" href="/vt/does-not-exist">to 404</a>
+<a id="toloader" href="/vt/b?loader=1">loader throws</a>
+<script is:inline>
+document.addEventListener('astro:before-preparation', (e) => {
+  if (e.to.searchParams.has('loader')) e.loader = async () => { throw new Error('loader failed'); };
+});
+</script>
+</Layout>

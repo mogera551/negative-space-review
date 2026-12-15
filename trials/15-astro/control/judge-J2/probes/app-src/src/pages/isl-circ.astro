@@ -1,0 +1,5 @@
+---
+import PropsIsland from '../components/PropsIsland.astro';
+const o: any = {}; o.self = o;
+---
+<html><head><title>t</title></head><body><p>page</p><PropsIsland server:defer o={o} /></body></html>

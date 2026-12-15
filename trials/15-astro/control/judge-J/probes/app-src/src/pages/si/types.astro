@@ -1,0 +1,11 @@
+---
+import Types from '../../components/Types.astro';
+---
+<html><body><h1>TYPES</h1>
+<Types server:defer
+  num={1} str="s" arr={[1,2]} obj={{a:1}}
+  map={new Map([['k', 1]])} set={new Set([1])} re={/ab+c/g} date={new Date(0)}
+  url={new URL('https://example.com/x')} u8={new Uint8Array([1,2])} u16={new Uint16Array([1])} u32={new Uint32Array([1])}
+  inf={Infinity} nan={NaN} negz={-0}
+/>
+</body></html>

@@ -1,0 +1,13 @@
+1 initial inlineCount 1
+1 after A->B->A inlineCount 1 page A
+1 after back,back inlineCount 1 page A
+2 getLower url http://127.0.0.1:4321/vt/echo?q=hello method GET server [{"m":"GET","u":"/vt/echo?q=hello","ct":null,"body":""}]
+2 getUpper url http://127.0.0.1:4321/vt/echo method POST server [{"m":"POST","u":"/vt/echo","ct":"multipart/form-data; boundary=----WebKitFormBoundaryKHKzBu6V5w443plE","body":"------WebKitFormBoundaryKHKzBu6V5w443plE\r\nContent-Disposition: form-data; name=\"q\"\r\n\r\nhello\r\n------WebKitFormBoundaryKHKzBu6V5w443plE--\r\n"}]
+2b native getUpper url http://127.0.0.1:4321/vt/echo?q=hello server [{"m":"GET","u":"/vt/echo?q=hello","ct":null,"body":""}]
+3 navfd url http://127.0.0.1:4321/vt/form err div REJECT:TypeError: Illegal invocation server [] pageerrors []
+3 navfd2 url http://127.0.0.1:4321/vt/form err div REJECT2:TypeError: Illegal invocation server [] pageerrors []
+5 tojson url http://127.0.0.1:4321/vt/json body <html><head><meta name="color-scheme" content="light dark"><meta charset="utf-8"></head><body><pre>{"ok":true,"method":"GET"}</pre><div class="json-formatter-container"></div></body></html> server [{"m":"POST","u":"/vt/json","body":"------WebKitFormBoundaryuzbAgJMe8ZeBcnfi\r\nContent-Disposition: form-data; name=\"q\"\r\n\r\njson\r\n------WebKitFormBoundaryuzbAgJMe8ZeBcnfi--\r\n"},{"m":"GET","u":"/vt/json","body":""}]
+6 urlenc server [["POST","application/x-www-form-urlencoded;charset=UTF-8"]]
+6 mp server [["POST","application/x-www-form-urlencoded;charset=UTF-8"]]
+6b native mp [["POST","multipart/form-data; boundary=----WebKitFormBoundaryQO8slAdbDl8tOpto"]]
+7 before-swap {"direction":"writable","from":"writable","navigationType":"writable","info":"writable","sourceElement":"writable"}

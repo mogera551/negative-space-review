@@ -1,0 +1,2 @@
+== J28 {"idRule":"usercss","order":["user@0","astro@1"],"clsPrepended":"astroname"}
+== J31 manual name equal to auto name {"autoName":"astro-kihlejfw-1","url":"http://127.0.0.1:4321/vt/anim?x=1","vt":["ready rejected: InvalidStateError Transition was aborted because of invalid state. Snapshot capture failed"],"errors":["console.error: Unexpected duplicate view-transition-name: astro-kihlejfw-1"]}

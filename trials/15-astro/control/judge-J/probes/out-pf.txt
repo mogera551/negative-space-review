@@ -1,0 +1,7 @@
+== J08 prefetch of same-origin URL redirecting cross-origin {"browserReqs":["http://127.0.0.1:4321/pf/redir","http://localhost:4321/pf/ext"],"server":["GET 127.0.0.1:4321 /pf/redir purpose=prefetch","GET localhost:4321 /pf/ext purpose=prefetch"]}
+== J32 prefetch then click (nocache vs maxage) ["GET 127.0.0.1:4321 /pf/nocache purpose=prefetch","GET 127.0.0.1:4321 /pf/maxage purpose=prefetch","GET 127.0.0.1:4321 /pf/nocache purpose="]
+== J43 hover data-astro-reload link ["GET 127.0.0.1:4321 /pf/reloadtarget purpose=prefetch"]
+== J53 hover /pf/logout (middleware session) {"server":["GET 127.0.0.1:4321 /pf/logout purpose=prefetch"],"cookies":["astro-session"]}
+== J36 dynamic load-link: direct open ["GET 127.0.0.1:4321 /pf/dyntarget?1797336429158 purpose=prefetch"]
+== J36 dynamic load-link: after router navigation {"viaRouter":"DYN","server":[]}
+== J61 prefetch() same URL different spellings {"links":["/vt/a","http://127.0.0.1:4321/vt/a","./../vt/a"],"server":["GET 127.0.0.1:4321 /vt/a purpose=prefetch"]}

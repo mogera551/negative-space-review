@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="L1">
+<h1 id="page">L1</h1>
+<a id="toloader" href="/vt/b?loader=1">loader throws</a>
+<a id="tob" href="/vt/b">to B</a>
+<script is:inline>
+document.addEventListener('astro:before-preparation', (e) => {
+  if (e.to.searchParams.has('loader')) e.loader = async () => { throw new Error('loader failed'); };
+});
+</script>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import L from '../layouts/L.astro';
+import { fade, slide } from 'astro:transitions';
+const anim = { forwards: { old: { name: 'nope' , duration: 0}, new: { name: 'nope2', duration: -5 } } };
+---
+<L title="names">
+<h1 id="h">names</h1>
+<div id="d1" transition:name="dup">1</div>
+<div id="d2" transition:name="dup">2</div>
+<div id="w1" transition:name="has space">w</div>
+<div id="w2" transition:name="1abc">w</div>
+<div id="w3" transition:name='a"b'>w</div>
+<div id="e1" transition:name="">e</div>
+<div id="u1" transition:animate="fdae">u</div>
+<div id="u2" transition:animate={anim}>u</div>
+<div id="u3" transition:animate={fade({duration: 500})}>u</div>
+<div id="u4" transition:animate={fade({duration: 0})}>u</div>
+<div id="u5" transition:animate={slide({duration: '2s'})}>u</div>
+<div id="u6" transition:animate={fade({duration: 2**31 + 5})}>u</div>
+</L>

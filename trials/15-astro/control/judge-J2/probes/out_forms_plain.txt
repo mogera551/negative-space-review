@@ -1,0 +1,23 @@
+=== K-03 control plain target=_blank
+[{"url":"/forms-plain","dlg":true},{"url":"/echo","m":"POST","b":"application/x-www-form-urlencoded | v=1"}]
+REQ GET /forms-plain [document]
+=== K-04 control plain formmethod=GET
+[{"url":"/echo?v=2","m":"GET","b":""}]
+REQ GET /forms-plain [document]
+REQ GET /echo?v=2 [document]
+=== K-04 control plain formmethod=DIALOG
+[{"url":"/forms-plain","dlg":false}]
+REQ GET /forms-plain [document]
+=== K-18 control plain formenctype
+[{"url":"/echo","m":"POST","b":"application/x-www-form-urlencoded | v=5"}]
+REQ GET /forms-plain [document]
+REQ POST /echo [document]
+=== K-18 control plain GET file
+[{"url":"/echo?up=hello.txt","m":"GET","b":""}]
+REQ GET /forms-plain [document]
+REQ GET /echo?up=hello.txt [document]
+=== K-01d link click + before-preparation sets formData
+[{"url":"/lnk"}]
+REQ GET /lnk [document]
+PAGEERROR Illegal invocation
+REQ GET /echo [other] purpose=prefetch

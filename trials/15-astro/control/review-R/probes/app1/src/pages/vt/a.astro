@@ -1,0 +1,10 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="A">
+<h1 id="page">A</h1>
+<script is:inline>window.inlineCount = (window.inlineCount||0)+1;</script>
+<a id="tob" href="/vt/b">to B</a>
+<a id="toecho" href="/vt/echo?x=1">echo</a>
+<a id="noattr" href="/vt/b?plain=1">plain</a>
+</Layout>

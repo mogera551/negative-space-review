@@ -1,0 +1,66 @@
+=== K-22 props types
+REQ GET /isl-types [document]
+REQ GET /_server-islands/PropsIsland?e=32F00F7B5ED961DCEE40AE157bskqN1In%2FaXlocbpipTBHi%2Bb0wDqtE%3D&p=F7D2353B00E82BD91835B269uU7QtSZgnznNp6YVuq9FwcEmxZHN23Rx0UnkRCmYWqDjOzAyS6%2B7ZQF9QYJvI%2BhDeOUDx0PQap1r926GT96sbfPb1Lg184N%2BQKvLclL43RHm5yHil3TvyiAvX14SRF2%2B5Uh1ZTZEz%2Ffr%2FyVtzQhiV55jzSE%2FOqPyqNRerzo%3D&s= [other]
+page status=200
+{"m":{"type":"[object Object]","json":"{}"},"s":{"type":"[object Object]","json":"{}"},"r":{"type":"[object Object]","json":"{}"},"d":{"type":"[object String]","json":"\"1970-01-01T00:00:00.000Z\""},"u":{"type":"[object String]","json":"\"http://e.com/\""},"ta":{"type":"[object Object]","json":"{\"0\":1,\"1\":2}"},"inf":{"type":"[object Null]","json":"null"},"n":{"type":"[object Number]","json":"1"}}
+=== K-22 BigInt
+REQ GET /isl-bigint [document]
+CONSOLE error Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+page status=500
+
+=== K-22 circular
+REQ GET /isl-circ [document]
+CONSOLE error Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+page status=500
+
+=== K-23 fallback with comment
+REQ GET /isl-comment [document]
+REQ GET /_server-islands/Simple?e=68CF8838F90BB72A52113CBExQcwpWEXmMP2WavlNfBGwlZAutkIKXI%3D&p=&s= [other]
+REQ GET /_server-islands/Simple?e=3C5D03E3A31BF0DE75396E2CrRg55bh1Z7FEKf%2FTEbICW5YS0lGZO2o%3D&p=&s= [other]
+page status=200
+wrap=<script/><span id="island-content">ISLAND</span>
+wrap2=<span id="island-content">ISLAND</span>
+=== K-25 island throws / redirects
+REQ GET /isl-fail [document]
+REQ GET /_server-islands/Thrower?e=9BD4E558A1A989A9D9D460CFZtZa%2FHUekaet9No%2FDaTcKiqXAbzJPzo%3D&p=&s= [other]
+REQ GET /_server-islands/Redir?e=4ABF6A1DB3A637658D1C19ADk3O3WT6wFxtGi8%2BuXXxRRhpwnZbCXuw%3D&p=&s= [other]
+CONSOLE error Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING
+CONSOLE error Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+page status=200
+w1=LOADING-T
+w2=LOADING-R
+=== K-36 island redirected by middleware
+REQ GET /isl-guard [document]
+REQ GET /_server-islands/Guarded?e=CD72E77D3B968DA4ED865BD7TG23Z5qBgV8Ot41YV5yAby2id58IfrU%3D&p=&s= [other]
+REQ GET /login [other]
+page status=200
+w3=<script data-astro-exec="">async function replaceServerIsland(id, r) { let s = document.querySelector(`script[data-island-id="${id}"]`); if (!s || !r || r.status !== 200 || r.headers.get('content-type')?.split(';')[0].trim() !== 'text/html') return; let html; try { html = await r.text(); } catch { return; } while (s.previousSibling && s.previousSibling.nodeType !== 8 && s.previousSibling.data !== '[if astro]>server-island-start<![endif]') s.previousSibling.remove(); s.previousSibling?.remove(); s.before(document.createRange().createContextualFragment(html)); s.remove(); }</script><meta charset
+titles=2 vt-meta=true loginScriptRan=true
+=== K-49 Referer: direct
+REQ GET /il2?direct=1 [document]
+REQ GET /_server-islands/RefIsland?e=B5D1245B56FEDE6514988F3Ct4gGJOL7BO5Dg7MmYmCEfNMSbOG9qeI%3D&p=&s= [other]
+page status=200
+referer=http://127.0.0.1:4321/il2?direct=1
+=== K-49 Referer: after ClientRouter nav
+REQ GET /il1?from=a [document]
+page status=200
+REQ GET /il2?nav=1 [fetch]
+REQ GET /_server-islands/RefIsland?e=93BC84D8FE0A56D49AF381FAFT8QG83KXVcNpcqBmEa9rtDpkU3E4FU%3D&p=&s= [other]
+referer=http://127.0.0.1:4321/il1?from=a
+=== K-50 island inside persist
+REQ GET /pi1 [document]
+REQ GET /_server-islands/RefIsland?e=4470982F8032B70F7C64F5EBy109PAEmEw8dl0%2F0sb%2BGJSkLBIDjgDw%3D&p=&s= [other]
+page status=200
+REQ GET /pi2 [fetch]
+REQ GET /_server-islands/RefIsland?e=4061D2FAD01C7A6A0A1EAB7CrXex3cb25j7cTRmUoB3dd5k8j1DU6vk%3D&p=&s= [other]
+island renders on server after nav: {"n":1}
+ref text=referer=http://127.0.0.1:4321/pi1
+=== K-24 island URL across two renders
+/_server-islands/Simple?e=269B12B128F0B644391414285rsg1WUPxiIOhlrIxsQVrW73yfqTDFI%3D&amp;p=3C7C0584CBC1FE8E31F2BDCAu7MWjOaWeCZWGxXezozI4%2BIA0jtb6d9MuMeS45I%3D&amp;s=
+/_server-islands/Simple?e=1A1A7B4799AA9F921842BBE3WtqG8Dy8cuh7XKUyCewWbgNblb2MTe0%3D&amp;p=4FCDE90B98D109AC00FC08A2Q1OQhNcAMYJ6nhlVU45B3YpFXUXBdtpjxhHBRX4%3D&amp;s=
+same=false
+=== K-51 POST bodies to island endpoint
+null -> 500
+{} -> 400
+"x" -> 400
+nope -> 400

@@ -1,0 +1,17 @@
+/anim old astro-becq4nwv-2 animation-duration: 1s, 3s; animation-name: a1, a2, a3;
+/anim new astro-becq4nwv-2 animation-name: n1;
+/anim old astro-jqdh6v5e-3 animation-duration: 90ms, 220ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1), cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both, both; animation-name: astroFadeOut, astroSlideToLeft;
+/anim new astro-jqdh6v5e-3 animation-duration: 210ms, 220ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1), cubic-bezier(0.76, 0, 0.24, 1); animation-delay: 30ms; animation-fill-mode: both, both; animation-name: astroFadeIn, astroSlideFromRight;
+/anim view-transition-name count: 3
+/a data-astro-transition-scope count: 0  view-transition-name count: 0
+/none ::view-transition-old(root) animation: none; opacity: 0; mix-blend-mode: normal;
+/none ::view-transition-new(root) animation: none; mix-blend-mode: normal;
+/none ::view-transition-group(root) animation: none
+/none ::view-transition-old(hdr) animation-duration: 180ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-name: astroFadeOut;
+/none ::view-transition-new(hdr) animation-duration: 180ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-name: astroFadeIn;
+/none [data-astro-transition=back]::view-transition-old(hdr) animation-duration: 180ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-name: astroFadeOut;
+/none [data-astro-transition=back]::view-transition-new(hdr) animation-duration: 180ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-name: astroFadeIn;
+/none ::view-transition-old(astro-4rfgtlof-3) animation-duration: 90ms, 220ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1), cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both, both; animation-name: astroFadeOut, astroSlideToLeft;
+/none ::view-transition-new(astro-4rfgtlof-3) animation-duration: 210ms, 220ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1), cubic-bezier(0.76, 0, 0.24, 1); animation-delay: 30ms; animation-fill-mode: both, both; animation-name: astroFadeIn, astroSlideFromRight;
+/none [data-astro-transition=back]::view-transition-old(astro-4rfgtlof-3) animation-name: astroFadeOut, astroSlideToRight;
+/none [data-astro-transition=back]::view-transition-new(astro-4rfgtlof-3) animation-name: astroFadeIn, astroSlideFromLeft;

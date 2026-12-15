@@ -1,0 +1,6 @@
+---
+import L from '../components/L.astro';
+import Counter from '../components/Counter.jsx';
+globalThis.__co = (globalThis.__co || 0) + 1;
+---
+<L title="co"><h1>co {Astro.request.method}</h1><Counter client:only="preact" label="only" /></L>

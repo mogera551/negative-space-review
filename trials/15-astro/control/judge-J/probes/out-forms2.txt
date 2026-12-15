@@ -1,0 +1,9 @@
+  browser sent POST http://127.0.0.1:4321/vt/echo?slow=1
+  browser sent POST http://127.0.0.1:4321/vt/echo?slow=1
+  failed POST http://127.0.0.1:4321/vt/echo?slow=1 net::ERR_ABORTED
+== J27 double submit gap 100 {"url":"http://127.0.0.1:4321/vt/echo?slow=1","echos":["POST ?slow=1"],"log":["POST","POST"]}
+  browser sent POST http://127.0.0.1:4321/vt/echo?slow=1
+  button gone at second click
+== J27 double submit gap 400 {"url":"http://127.0.0.1:4321/vt/echo?slow=1","echos":["POST ?slow=1"],"log":["POST"]}
+  server answered 403
+== J37 {"url":"http://127.0.0.1:4321/vt/cut","h":"CUT GET","echos":[{"m":"GET","p":"cut"}],"log":["GET"]}

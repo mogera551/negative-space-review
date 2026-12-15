@@ -1,0 +1,10 @@
+---
+import Layout from '../components/Layout.astro';
+import { slide, fade } from 'astro:transitions';
+const custom = { forwards: { old: [{ name: 'a1', duration: '1s' }, { name: 'a2' }, { name: 'a3', duration: '3s' }], new: { name: 'n1' } }, backwards: { old: { name: 'b1' }, new: { name: 'b2' } } };
+---
+<Layout title="anim">
+<div id="sl" transition:animate={slide({ duration: '2s' })}>slide</div>
+<div id="fd" transition:animate={fade({ duration: 0 })}>fade0</div>
+<div id="cu" transition:animate={custom}>custom</div>
+</Layout>

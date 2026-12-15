@@ -1,0 +1,4 @@
+== J48 fallback=none, VT API removed: link click {"url":"http://127.0.0.1:4321/vt/fn2","routerKeptWindow":false}
+== J48 fallback=none, VT API removed: navigate() {"r":"rejected: Cannot read properties of undefined (reading 'pathname')","url":"http://127.0.0.1:4321/vt/fn1","errors":[]}
+== J48 fallback=none, VT API present: link click {"url":"http://127.0.0.1:4321/vt/fn2","routerKeptWindow":true}
+== J48 fallback=none, VT API present: navigate() {"r":"resolved","url":"http://127.0.0.1:4321/vt/fn2","errors":[]}

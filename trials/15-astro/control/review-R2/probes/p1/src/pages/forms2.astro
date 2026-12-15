@@ -1,0 +1,7 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout title="forms2">
+<form id="f-fm" action="/echo" method="post"><input name="q" value="2"><button id="b-fm" formmethod="get">go</button></form>
+<form id="f-fa" action="/echo" method="get"><input name="q" value="3"><button id="b-fa" formaction="http://127.0.0.1:4321/echo">go</button></form>
+</Layout>

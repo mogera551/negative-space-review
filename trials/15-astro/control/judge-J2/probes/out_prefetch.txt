@@ -1,0 +1,56 @@
+=== K-12a focus on initial page (control)
+REQ GET /pf1 [document]
+REQ GET /z1 [other] purpose=prefetch
+links=["http://127.0.0.1:4321/z1"]
+=== K-12b focus after ClientRouter navigation
+REQ GET /pf1 [document]
+REQ GET /pf2 [fetch]
+REQ GET /z2 [other] purpose=prefetch
+links=["http://127.0.0.1:4321/z2"]
+=== K-12c hover after navigation (control)
+REQ GET /pf1 [document]
+REQ GET /pf2 [fetch]
+REQ GET /z2 [other] purpose=prefetch
+links=["http://127.0.0.1:4321/z2"]
+=== K-12d dynamic link (load strategy) on initial page (control)
+REQ GET /pf2 [document]
+REQ GET /z4 [other] purpose=prefetch
+links=["http://127.0.0.1:4321/z4"]
+=== K-12e dynamic link (load strategy) after navigation
+REQ GET /pf1 [document]
+REQ GET /pf2 [fetch]
+REQ GET /z2 [other] purpose=prefetch
+links=["http://127.0.0.1:4321/z2"]
+=== K-20 same URL different spellings
+REQ GET /pf1 [document]
+REQ GET /z [other] purpose=prefetch
+REQ GET /z [other] purpose=prefetch
+links=["/z","http://127.0.0.1:4321/z","./z","/z?"]
+=== K-35 svg <a data-astro-prefetch> hover
+REQ GET /a [document]
+links=[]
+=== K-39 load strategy timing
+REQ GET /loadpf [document]
+REQ GET /img [image]
+REQ GET /z3 [other] purpose=prefetch
+{"load":1531.199999999255,"pf":[39.799999999813735]}
+=== K-21 prefetch then navigate: nocache
+REQ GET /pfc [document]
+REQ GET /nocache [other] purpose=prefetch
+REQ GET /nocache [fetch]
+server hits: {"GET /nocache":2}
+=== K-21 prefetch then navigate: cached
+REQ GET /pfc [document]
+REQ GET /cached [other] purpose=prefetch
+REQ GET /cached [fetch]
+server hits: {"GET /cached":1}
+=== K-21 prefetch then navigate: nocache full-nav
+REQ GET /pfc [document]
+REQ GET /nocache [other] purpose=prefetch
+REQ GET /nocache [document]
+server hits: {"GET /nocache":2}
+=== K-21 prefetch then navigate: cached full-nav
+REQ GET /pfc [document]
+REQ GET /cached [other] purpose=prefetch
+REQ GET /cached [document]
+server hits: {"GET /cached":1}

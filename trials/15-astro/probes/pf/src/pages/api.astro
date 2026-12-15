@@ -1,0 +1,8 @@
+---
+import L from '../layouts/L.astro';
+---
+<L><h1 id="h">api</h1>
+<script>
+ import { prefetch } from 'astro:prefetch';
+ (window as any).__prefetch = prefetch;
+</script></L>

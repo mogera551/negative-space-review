@@ -1,0 +1,7 @@
+---
+import L from '../layouts/L.astro';
+const g = globalThis as any; g.__slowposts ??= 0;
+if (Astro.request.method === 'POST') { await Astro.request.text(); g.__slowposts++; await new Promise(r => setTimeout(r, 800)); }
+---
+<L title="slowpost"><h1 id="h">slowpost</h1><p id="n">{g.__slowposts}</p>
+<form method="post" action="/slowpost"><input name="x" value="1"><button id="sp">go</button></form></L>

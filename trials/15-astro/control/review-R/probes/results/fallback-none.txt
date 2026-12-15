@@ -1,0 +1,9 @@
+[removeVT=true] supports false
+  pageerror: TypeError: Cannot read properties of undefined (reading 'pathname')
+ after navigate(): url /vt/n1 h1 N1 marker same-document
+ after back:       url blank h1 (none) marker (full load)
+ link click:       url /vt/n2 h1 N2 marker (full load)
+[removeVT=false] supports true
+ after navigate(): url /vt/n2 h1 N2 marker same-document
+ after back:       url /vt/n1 h1 N1 marker same-document
+ link click:       url /vt/n2 h1 N2 marker same-document

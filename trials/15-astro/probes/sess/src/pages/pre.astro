@@ -1,0 +1,6 @@
+---
+export const prerender = true;
+let r = 'n/a';
+try { r = 'session is ' + typeof Astro.session; if (Astro.session) { await Astro.session.get('x'); r += ' get-ok'; } } catch (e) { r = 'threw:' + e.message; }
+---
+<p id="r">{r}</p>

@@ -1,0 +1,5 @@
+---
+import Ref from '../../../components/Ref.astro';
+const { policy } = Astro.params;
+---
+<html><head>{policy !== 'none' && <meta name="referrer" content={policy} />}</head><body><h1>REF</h1><Ref server:defer /></body></html>

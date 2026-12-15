@@ -1,0 +1,4 @@
+---
+import L from '../../layouts/L.astro';
+---
+<L title="DYN"><h1 id="h">DYN</h1><button id="add" onclick="const a=document.createElement('a');a.href='/pf/dyntarget?'+Date.now();a.dataset.astroPrefetch='load';a.textContent='dyn';document.getElementById('h').after(a);">add</button></L>

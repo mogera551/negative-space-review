@@ -1,0 +1,6 @@
+---
+import { ClientRouter } from 'astro:transitions';
+const { title = 'T', fallback = 'animate' } = Astro.props;
+---
+<html><head><title>{title}</title><ClientRouter fallback={fallback} /></head>
+<body><slot /></body></html>
