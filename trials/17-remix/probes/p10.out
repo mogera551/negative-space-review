@@ -1,0 +1,33 @@
+F-09 methodOverride before formData => OK 200 POST ctx.method=POST req.method=POST fd=[["_method","DELETE"]]
+F-09b methodOverride without formData => OK 200 POST ctx.method=POST req.method=POST fd=[]
+F-47 _method="GET" => OK 200 GET ctx.method=GET req.method=POST fd=[["_method","GET"]]
+F-47 _method="HEAD" => OK 200 HEAD ctx.method=HEAD req.method=POST fd=[["_method","HEAD"]]
+F-47 _method="FOO" => OK 200 POST ctx.method=POST req.method=POST fd=[["_method","FOO"]]
+F-47 _method="patch" => OK 200 PATCH ctx.method=PATCH req.method=POST fd=[["_method","patch"]]
+F-47 _method="PATCH " => OK 200 POST ctx.method=POST req.method=POST fd=[["_method","PATCH "]]
+F-47 _method="options" => OK 405 Method Not Allowed: OPTIONS
+F-47 _method="CONNECT" => OK 200 POST ctx.method=POST req.method=POST fd=[["_method","CONNECT"]]
+F-48 GET ?_method=DELETE => OK 200 GET ctx.method=GET req.method=GET fd=[]
+S-24 _method twice => OK 200 PUT ctx.method=PUT req.method=POST fd=[["_method","PUT"],["_method","DELETE"]]
+S-25 _method as file => OK 200 POST ctx.method=POST req.method=POST fd=[["_method","File"]]
+N-03 POST text/plain => OK 200 POST ctx.method=POST req.method=POST fd=[]
+N-03 POST application/json => OK 200 POST ctx.method=POST req.method=POST fd=[]
+N-03 POST null => OK 200 POST ctx.method=POST req.method=POST fd=[]
+V-06 urlencoded then request.text() => OK 200 text=THROW Body is unusable: Body has already been read used=true
+V-06 json then request.text() => OK 200 text={"a":1} used=true
+V-05 formData twice => OK 200 [["f","x"]]
+   upload handler calls 1
+V-17 replace FormData => OK 200 get=replaced,1 prop=replaced,1
+N-01 uploadHandler throws suppressErrors=false => THROW Error Error storage down 
+N-01 uploadHandler throws suppressErrors=true => OK 200 action ran; fields=[]
+N-01 control malformed suppressErrors=true => THROW TypeError TypeError Cannot read properties of null (reading 'status') 
+N-01 control: malformed (no closing) suppressErrors=true => OK 200 action ran, fields=0
+N-04 limit exceeded with suppressErrors => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 5 bytes 
+F-86 non-utf8 header via middleware suppress=false => THROW TypeError TypeError The encoded data was not valid for encoding utf-8 
+F-86 non-utf8 header via middleware suppress=true => OK 200 ran fields=0
+S-08 middleware maxFileSize=NaN, 30MiB file => OK 200 ran size=31457280
+S-08 control maxFileSize=10MiB, 30MiB file => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 10485760 bytes 
+V-12 future formData maxFileSize=5 => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 5 bytes 
+N-13 future no handler => OK 200 File 3
+C-25 uploadHandler arg count: 1
+V-04 GET + urlencoded body => OK 200 GET ctx.method=GET req.method=GET fd=[]

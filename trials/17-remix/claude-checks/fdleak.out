@@ -1,0 +1,4 @@
+mode staticFiles before 0
+after 20 disconnects, open fds on big.bin: 20
+mode control before 0
+after 20 disconnects, open fds on big.bin: 0

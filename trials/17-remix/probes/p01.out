@@ -1,0 +1,80 @@
+F-52/53 ct=text/plain => THROW FormDataParseError FormDataParseError Cannot parse form data 
+   bodyUsed after: false
+F-52/53 ct=application/json => THROW FormDataParseError FormDataParseError Cannot parse form data 
+   bodyUsed after: false
+F-52/53 ct=null => THROW FormDataParseError FormDataParseError Cannot parse form data 
+   bodyUsed after: false
+F-52/53 ct=MULTIPART/FORM-DATA; boundary=XBOUND => OK [ [ 'a', '1' ] ]
+   bodyUsed after: true
+F-51 multipart/mixed => OK [ [ 'a', '1' ] ]
+F-86 non-utf8 header => THROW TypeError TypeError The encoded data was not valid for encoding utf-8 
+   instanceof FormDataParseError: false
+N-11 text field > maxFileSize => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 10 bytes 
+S-08 maxFileSize=null (file 100B) => OK [ [ 'f', 'File(a.txt,application/octet-stream,100)' ] ]
+S-08 maxFileSize="10" (file 100B) => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 10 bytes 
+S-08 maxFileSize="abc" (file 100B) => OK [ [ 'f', 'File(a.txt,application/octet-stream,100)' ] ]
+S-08 maxFileSize=0 (file 100B) => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 0 bytes 
+S-08 maxFileSize=-1 (file 100B) => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of -1 bytes 
+S-08 maxFileSize=null (file 100B) => OK [ [ 'f', 'File(a.txt,application/octet-stream,100)' ] ]
+S-08 maxFiles=null (3 files) => OK [
+  [ 'f', 'File(a,application/octet-stream,1)' ],
+  [ 'f', 'File(b,application/octet-stream,1)' ],
+  [ 'f', 'File(c,application/octet-stream,1)' ]
+]
+S-08 maxFiles="abc" (3 files) => OK [
+  [ 'f', 'File(a,application/octet-stream,1)' ],
+  [ 'f', 'File(b,application/octet-stream,1)' ],
+  [ 'f', 'File(c,application/octet-stream,1)' ]
+]
+S-08 maxFiles=0 (3 files) => THROW MaxFilesExceededError MaxFilesExceededError Maximum number of files exceeded: 0 
+S-08 maxParts=null (3 fields) => OK [ [ 'a', '1' ], [ 'b', '2' ], [ 'c', '3' ] ]
+S-08 maxTotalSize=null (field 100B) => OK 1
+S-08 maxParts="abc" (3 fields) => OK [ [ 'a', '1' ], [ 'b', '2' ], [ 'c', '3' ] ]
+S-08 maxTotalSize="abc" (field 100B) => OK 1
+S-08 control maxFileSize=10 => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 10 bytes 
+S-08 typo maxFilesize=10 => OK [ [ 'f', 'File(a.txt,application/octet-stream,100)' ] ]
+V-13 maxFileSize=10, 1 field of 2MiB-ish => OK [ [ 'a', 'xxxxxxxxx' ] ]
+S-31 file w/o name => OK [ [ 'b', '1' ] ]
+   handler calls []
+S-06 no content-disposition => OK [ [ 'b', '1' ] ]
+S-31b no-name parts count toward maxParts => THROW MaxPartsExceededError MaxPartsExceededError Multipart part count exceeds maximum allowed count of 2 
+F-60 filename="" => OK [ [ 'f', 'File(,application/octet-stream,3)' ] ]
+S-30 file no content-type => OK [ [ 'f', 'File(a.bin,application/octet-stream,3)' ] ]
+F-60b text part with octet-stream => OK [ [ 't', 'File(file-upload,application/octet-stream,5)' ] ]
+F-62 handler returns undefined => OK [ [ 'x', 'y' ] ]
+C-13 handler returns 42 => OK [ [ 'f', '42' ] ]
+C-13 handler returns {} => OK [ [ 'f', '[object Object]' ] ]
+F-63 no handler => OK [ [ 'f', 'File(a.txt,text/plain,3)' ] ]
+C-16 handler throws => THROW Error Error disk full 
+   calls [ 'f' ]
+C-14 order [ 'start f', 'end f', 'start g', 'end g' ]
+F-56 dup content-disposition => OK [ [ 'b', 'File(evil.txt,application/octet-stream,1)' ] ]
+S-04 __proto__ header => OK [ [ 'x', 'y', null ] ]
+S-03 filename vs filename* => OK [ [ 'f', 'File(b../evil,application/octet-stream,1)' ] ]
+Failed to decode filename from charset X-UNKNOWN: RangeError [ERR_ENCODING_NOT_SUPPORTED]: The "X-UNKNOWN" encoding is not supported
+    at new TextDecoder (node:internal/encoding:437:13)
+    at decodeFilenameSplat (file:///home/user/arms17/L2/app/node_modules/@remix-run/headers/dist/lib/content-disposition.js:114:23)
+    at get preferredFilename (file:///home/user/arms17/L2/app/node_modules/@remix-run/headers/dist/lib/content-disposition.js:44:35)
+    at get filename (file:///home/user/arms17/L2/app/node_modules/@remix-run/multipart-parser/dist/lib/multipart.js:597:84)
+    at get isFile (file:///home/user/arms17/L2/app/node_modules/@remix-run/multipart-parser/dist/lib/multipart.js:582:21)
+    at parseFormData (file:///home/user/arms17/L2/app/node_modules/@remix-run/form-data-parser/dist/lib/form-data.js:197:18)
+    at async file:///home/user/arms17/L2/probes/p01-form-data-parser.mjs:73:57
+    at async tryit (file:///home/user/arms17/L2/probes/lib.mjs:13:17)
+    at async file:///home/user/arms17/L2/probes/p01-form-data-parser.mjs:73:1 {
+  code: 'ERR_ENCODING_NOT_SUPPORTED'
+}
+Failed to decode filename from charset X-UNKNOWN: RangeError [ERR_ENCODING_NOT_SUPPORTED]: The "X-UNKNOWN" encoding is not supported
+    at new TextDecoder (node:internal/encoding:437:13)
+    at decodeFilenameSplat (file:///home/user/arms17/L2/app/node_modules/@remix-run/headers/dist/lib/content-disposition.js:114:23)
+    at get preferredFilename (file:///home/user/arms17/L2/app/node_modules/@remix-run/headers/dist/lib/content-disposition.js:44:35)
+    at get filename (file:///home/user/arms17/L2/app/node_modules/@remix-run/multipart-parser/dist/lib/multipart.js:597:84)
+    at new FileUpload (file:///home/user/arms17/L2/app/node_modules/@remix-run/form-data-parser/dist/lib/form-data.js:36:34)
+    at parseFormData (file:///home/user/arms17/L2/app/node_modules/@remix-run/form-data-parser/dist/lib/form-data.js:201:45)
+    at async file:///home/user/arms17/L2/probes/p01-form-data-parser.mjs:73:57
+    at async tryit (file:///home/user/arms17/L2/probes/lib.mjs:13:17)
+    at async file:///home/user/arms17/L2/probes/p01-form-data-parser.mjs:73:1 {
+  code: 'ERR_ENCODING_NOT_SUPPORTED'
+}
+S-02 broken filename* => OK [ [ 'f', 'File(%zzã,application/octet-stream,1)' ] ]
+S-01 ../ name => OK [ [ 'f', 'File(../../etc/passwd,application/octet-stream,1)' ] ]
+F-40 dup names => OK [ [ 'a', '1' ], [ 'a', '2' ] ]

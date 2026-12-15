@@ -1,0 +1,6 @@
+[correct] 1st: 200 "<p>ééééééééééééééééééééééééééééééééééééééééééééééééééééHTTP/1.1 200 OK\r\nC
+[correct] 2nd (victim): 200 "<p>victim</p>"
+[stringLength] 1st: 200 "<p>éééééééééééééééééééééééééééééééééééééééééééééééééééé"
+[stringLength] 2nd (victim): 200 "<p>victim</p>"
+[pipelined correct] HTTP/1.1 200  body="<p>ééééééééééééééééééééééééééééééééééééééééééééééé  ||  HTTP/1.1 200  body="<p>victim</p>"
+[pipelined stringLength] HTTP/1.1 200  body="<p>ééééééééééééééééééééééééééééééééééééééééééééééé  ||  HTTP/1.1 200 OK body="INJECTED!</p>"  ||  HTTP/1.1 200  body="<p>victim</p>"

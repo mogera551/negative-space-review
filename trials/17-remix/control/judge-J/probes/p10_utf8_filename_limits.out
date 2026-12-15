@@ -1,0 +1,27 @@
+J10/17 stable ファイル名 0xE9 => throw TypeError: The encoded data was not valid for encoding utf-8
+J10/17 future ファイル名 0xE9 => throw TypeError: The encoded data was not valid for encoding utf-8
+J10/17 native ファイル名 0xE9 => [["f","File(caf�.txt)"]]
+J10/17 stable 欄の名前 0xE9 => throw TypeError: The encoded data was not valid for encoding utf-8
+J10/17 future 欄の名前 0xE9 => throw TypeError: The encoded data was not valid for encoding utf-8
+J10/17 native 欄の名前 0xE9 => [["n�","x"]]
+J10/17 stable テキスト欄の本文 0xFF => throw TypeError: The encoded data was not valid for encoding utf-8
+J10/17 future テキスト欄の本文 0xFF => throw FormDataParseError(FormDataParseError): Cannot parse form data / cause TypeError
+J10/17 native テキスト欄の本文 0xFF => [["t","ab�cd"]]
+J17 urlencoded 0xFF => [["a","b�c"]]
+J50/59 stable 20 ファイル: console.error 回数 0 名前の例 ["%zzÃ£abc.txt","%zzÃ£abc.txt"]
+J50/59 future 20 ファイル: console.error 回数 0
+J50 filename と filename* が両方あるとき part.filename = abc.txt
+J50 part.filename を 3 回読んで console.error 0 回
+J45/57 stable 5MiB ファイル maxFileSize:1000 => throw MaxFileSizeExceededError: File size exceeds maximum allowed size of 1000 bytes
+J45/57 stable 5MiB ファイル maxFileSize:NaN => accepted size=5242880
+J45/57 stable 5MiB ファイル maxFileSize:'abc' => accepted size=5242880
+J45/57 stable 5MiB ファイル maxFileSize:'1000' => throw MaxFileSizeExceededError: File size exceeds maximum allowed size of 1000 bytes
+J45/57 stable 5MiB ファイル maxFileSize:NaN,maxTotalSize:1000 => throw MaxTotalSizeExceededError: Multipart content size exceeds maximum allowed size of 1000 bytes
+J45/57 stable 5MiB ファイル maxFiles:NaN,maxFileSize:2MiB 既定 => throw MaxFileSizeExceededError: File size exceeds maximum allowed size of 2097152 bytes
+J45/57 stable 5MiB ファイル maxFilesize(綴り違い):1000 => throw MaxFileSizeExceededError: File size exceeds maximum allowed size of 2097152 bytes
+J45/57 stable 5MiB ファイル maxFileSize:-1 => throw MaxFileSizeExceededError: File size exceeds maximum allowed size of -1 bytes
+J45/57 future 5MiB maxFileSize:NaN => accepted size=5242880
+J45/57 30 ファイル maxFiles:NaN => 30 files accepted
+J45/57 30 ファイル maxParts:NaN maxFiles:100 => 30 parts accepted
+J45/57 30 ファイル maxParts:10 maxFiles:100 (対照) => throw MaxPartsExceededError: Multipart part count exceeds maximum allowed count of 10
+J55 MultipartParser の既定 maxTotalSize = 42991616 ( 41 MiB )

@@ -1,0 +1,98 @@
+---- J27 TE+CL
+HTTP/1.1 200 \r\n
+content-length: 5\r\n
+content-type: text/plain;charset=UTF-8\r\n
+transfer-encoding: chunked\r\n
+Connection: close\r\n
+\r\n
+5\r\n
+hello\r\n
+0\r\n
+\r\n
+
+<<closed>>
+---- J27 client Connection: close, response connection: keep-alive
+HTTP/1.1 200 \r\n
+connection: keep-alive\r\n
+content-type: text/plain;charset=UTF-8\r\n
+keep-alive: timeout=99\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+2\r\n
+hi\r\n
+0\r\n
+\r\n
+
+<<timeout, 接続は開いたまま>>
+---- J47/J52 /long1 then /next on same connection
+HTTP/1.1 200 \r\n
+content-length: 5\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+\r\n
+0123456789HTTP/1.1 200 \r\n
+content-type: text/plain;charset=UTF-8\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+4\r\n
+NEXT\r\n
+0\r\n
+\r\n
+
+<<timeout, 接続は開いたまま>>
+---- J47/J52 /long-stream1 then /next on same connection
+HTTP/1.1 200 \r\n
+content-length: 5\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+\r\n
+0123456789HTTP/1.1 200 \r\n
+content-type: text/plain;charset=UTF-8\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+4\r\n
+NEXT\r\n
+0\r\n
+\r\n
+
+<<timeout, 接続は開いたまま>>
+---- J47/J52 /long2 then /next on same connection
+HTTP/1.1 200 \r\n
+content-length: 5\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+\r\n
+01234HTTP/1.1 200 \r\n
+content-type: text/plain;charset=UTF-8\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+4\r\n
+NEXT\r\n
+0\r\n
+\r\n
+
+<<timeout, 接続は開いたまま>>
+---- J47/J52 /short then /next on same connection
+HTTP/1.1 200 \r\n
+content-length: 5\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+\r\n
+abHTTP/1.1 200 \r\n
+content-type: text/plain;charset=UTF-8\r\n
+Connection: keep-alive\r\n
+Keep-Alive: timeout=5\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+4\r\n
+NEXT\r\n
+0\r\n
+\r\n
+
+<<timeout, 接続は開いたまま>>

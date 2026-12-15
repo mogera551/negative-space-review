@@ -1,0 +1,28 @@
+== sync
+file:///home/user/arms17/J/app/node_modules/@remix-run/node-fetch-server/dist/lib/request-listener.js:119
+    return typeof value.then === 'function';
+                        ^
+
+TypeError: Cannot read properties of undefined (reading 'then')
+
+Node.js v24.24.0
+exit=1
+== null
+file:///home/user/arms17/J/app/node_modules/@remix-run/node-fetch-server/dist/lib/request-listener.js:119
+    return typeof value.then === 'function';
+                        ^
+
+TypeError: Cannot read properties of null (reading 'then')
+
+Node.js v24.24.0
+exit=1
+== async
+TypeError: Cannot read properties of undefined (reading 'headers')
+status 500
+process still alive
+exit=0
+== sync with uncaughtException handler
+uncaughtException: Cannot read properties of undefined (reading 'then')
+client timeout 2s (応答なし)
+process still alive
+client error ECONNRESET

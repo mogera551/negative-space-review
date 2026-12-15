@@ -1,0 +1,33 @@
+F-01 POST to GET-only route => OK 405 "Method Not Allowed: POST" allow=GET, HEAD
+F-89 HEAD to GET route => OK 200 "" allow=null
+F-50 404 body => OK 404 "Not Found: /%3Cscript%3Esecret-id-123" allow=null
+F-04 handler returns undefined (sync) => OK undefined undefined
+F-04 handler returns "str" (async) => OK string str
+F-05 router.fetch("not a url") => THROW TypeError TypeError Failed to parse URL from not a url cause=TypeError:Invalid URL
+F-05 router.fetch("/relative") => THROW TypeError TypeError Failed to parse URL from /relative cause=TypeError:Invalid URL
+F-06 URL input: method/aborted [ 'GET', false ]
+S-26 /only-get/ => OK 404 "Not Found: /only-get/" allow=null
+S-26 /ONLY-GET => OK 404 "Not Found: /ONLY-GET" allow=null
+S-26 //only-get => OK 404 "Not Found: //only-get" allow=null
+S-26 /only-get?x => OK 200 "g" allow=null
+S-26 /only%2Dget => OK 200 "g" allow=null
+S-27 /a/%2F => OK 200 "\"/\"" allow=null
+S-27 /a/%00 => OK 200 "\"\\u0000\"" allow=null
+S-27 /a/%E3 => OK 404 "Not Found: /a/%E3" allow=null
+S-27 /a/a%20b => OK 200 "\"a b\"" allow=null
+F-03 middleware returns undefined => THROW Error Error Middleware must return a Response or call next() 
+F-03 middleware returns str => THROW Error Error Middleware must return a Response or call next() 
+F-03 middleware returns null => THROW Error Error Middleware must return a Response or call next() 
+C-08 next() twice => THROW Error Error next() called multiple times 
+   handler runs 1
+C-09 next() not awaited => OK 200 "mine" allow=null
+   downstream finished later: true
+F-07 replace downstream response => OK 200 "replaced" allow=null
+   downstream body cancelled: false
+C-10 catch and recover => OK 503 "recovered" allow=null
+F-12/F-13 get unset; set twice => OK 200 "undefined / 2" allow=null
+F-14 same Request twice -> distinct contexts: true
+F-10 context.headers write => OK 200 "ctx=1 req=null" allow=null
+F-16 rewrap used body => THROW TypeError TypeError Response body object should not be disturbed or locked 
+F-17 rewrap 204 => OK 204 "" allow=null
+F-17 rewrap 304 => OK 304 "" allow=null

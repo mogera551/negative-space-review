@@ -1,0 +1,9 @@
+desync "HTTP/1.1 200 \r\ncontent-length: 5\r\ncontent-type: text/plain;charset=UTF-8\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\n\r\nAAAAAXXXXXHTTP/1.1 200 \r\ncontent-type: text/plain;charset=UTF-8\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nBBBBB\r\n0\r\n\r\n"
+desync-control "HTTP/1.1 200 \r\ncontent-length: 10\r\ncontent-type: text/plain;charset=UTF-8\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\n\r\nAAAAAXXXXXHTTP/1.1 200 \r\ncontent-type: text/plain;charset=UTF-8\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nBBBBB\r\n0\r\n\r\n"
+sync-undefined exit code 1
+file:///home/user/arms17/_app/node_modules/@remix-run/node-fetch-server/dist/lib/request-listener.js:119
+    return typeof value.then === 'function';
+                        ^
+TypeError: Cannot read properties of undefined (reading 'headers')
+async-undefined response "HTTP/1.1 500 \r\ncontent-type: text/plain\r"
+async-undefined exit code 0

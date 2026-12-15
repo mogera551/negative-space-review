@@ -1,0 +1,14 @@
+graphql version 16.15.0
+user=alice: default -> alice; literal -> alice
+user=bob: default -> alice; literal -> bob
+user=carol: default -> alice; literal -> carol
+list default: [1,2,3]
+list default: [1,2,3,4]
+list default: [1,2,3,4,5]
+input field default (variable {}): {"data":{"inp":"[\"t\"]"}}
+input field default (variable {}): {"data":{"inp":"[\"t\",\"t\"]"}}
+input field default (literal {}): {"data":{"inp":"[\"t\",\"t\",\"t\"]"}}
+input field default (literal {}): {"data":{"inp":"[\"t\",\"t\",\"t\",\"t\"]"}}
+programmatic default: [1,2,7]
+programmatic default: [1,2,7,7]
+printSchema after:   f(xs: [Int] = [1, 2, 7, 7]): String

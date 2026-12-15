@@ -1,0 +1,62 @@
+F-22/S-22 target http://other.example/x: end | HTTP/1.1 200  | "28\r\nok http://h.examplehttp//other.example/x\r\n0" url= http://h.examplehttp//other.example/x
+   console.error x0 
+F-22/S-22 target *: end | HTTP/1.1 200  | "15\r\nok http://h.example*/\r\n0" url= http://h.example*/
+   console.error x0 
+F-22/S-22 target //evil.example/x: end | HTTP/1.1 200  | "23\r\nok http://h.example//evil.example/x\r\n0" url= http://h.example//evil.example/x
+   console.error x0 
+F-22/S-22 target /a\b: end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request target: backslash in path
+F-22/S-22 target /a?x=\y: end | HTTP/1.1 200  | "1a\r\nok http://h.example/a?x=\\y\r\n0" url= http://h.example/a?x=\y
+   console.error x0 
+F-26 HTTP/1.0 no Host: end | HTTP/1.1 200  | "ok http://localhost/p" http://localhost/p
+   console.error x0 
+F-23 GET with body: end | HTTP/1.1 200  | "d\r\nok http://h/p\r\n0" hasBody= false
+S-15 Host "::1": end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request authority
+S-15 Host "[::1]:3000": end | HTTP/1.1 200  | "16\r\nok http://[::1]:3000/p\r\n0" url= http://[::1]:3000/p
+   console.error x0 
+S-15 Host "h.example:65536": end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request authority
+S-15 Host "h.example:": end | HTTP/1.1 200  | "15\r\nok http://h.example/p\r\n0" url= http://h.example/p
+   console.error x0 
+S-15 Host "h ex": end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request authority
+S-15 Host "a@b": end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request authority
+S-15 Host "h.example/p": end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request authority
+S-15 Host "": end | HTTP/1.1 400  | "b\r\nBad Request\r\n0" url= undefined
+   console.error x1 Error: Invalid request authority
+F-19 handler throw, onError->undefined: end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0"
+F-25 invalid host, onError->undefined: end | HTTP/1.1 400  | "b\r\nBad Request\r\n0"
+   console.error x0 
+N-18 default 500: end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0"
+   console.error x1 Error: boom secret
+F-20 onError given: end | HTTP/1.1 503  | "6\r\ncustom\r\n0"
+   console.error x0 
+C-01 onError throws: end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0" onError calls= 1
+   console.error x1 There was an error in the error handler: Error: oe
+C-02 onError async: end | HTTP/1.1 502  | "4\r\nlate\r\n0" onError calls= 1
+   console.error x0 
+C-03 onError returns string: end | (no bytes) | "" onError calls= 1
+   console.error x1 Failed to write the error response TypeError: response.headers is not iterable
+C-03 onError returns 404 number: end | (no bytes) | "" onError calls= 1
+   console.error x1 Failed to write the error response TypeError: response.headers is not iterable
+C-04 onError response stream errors: end | (no bytes) | "" onError calls= 1
+   console.error x1 Failed to write the error response Error: in onError body
+C-06 async resolve undefined: end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0"
+   console.error x1 TypeError: Cannot read properties of undefined (reading 'headers')
+C-06 async resolve "str": end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0"
+   console.error x1 TypeError: response.headers is not iterable
+C-06 sync return {}: end | HTTP/1.1 500  | "15\r\nInternal Server Error\r\n0"
+   console.error x1 TypeError: response.headers is not iterable
+   onError called with mid-stream
+F-21 mid-stream error: end "p-Alive: timeout=5\r\nTransfer-Encoding: chunked\r\n\r\n5\r\npart1\r\n"
+   console.error x0 
+W-11 stalled body (1.5s): timeout "g: chunked\r\n\r\n1\r\nx\r\n"
+W-13 after client close, body cancelled = true
+F-34 HTTP/1.1 hop headers: "HTTP/1.1 200 \r\nconnection: close, x-foo\r\ncontent-length: 5\r\ncontent-type: text/plain;charset=UTF-8\r\ntransfer-encoding: chunked\r\nx-foo: 1\r\nDate: Tue, 15 Dec 2026 14:49:41 GMT\r\n\r\n5\r\nhello\r\n0\r\n\r\n"
+   console.error x0 
+   sendResponse threw Cannot write headers after they are sent to the client
+F-35 headersSent: "HTTP/1.1 201 Created\r\na: b\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n6\r\nearly;\r\n"
+   console.error x0 
