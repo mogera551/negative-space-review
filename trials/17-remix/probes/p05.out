@@ -1,0 +1,12 @@
+[host option fixed.example] target "/x": end | HTTP/1.1 200  | "2\r\nok -> href=http://fixed.example/x host=fixed.example user=
+[host option fixed.example] target "@evil.example/x": end | HTTP/1.1 400 Bad Request -> undefined
+[host option fixed.example] target ":9999/x": end | HTTP/1.1 400 Bad Request -> undefined
+[host option fixed.example] target ".evil.example/x": end | HTTP/1.1 400 Bad Request -> undefined
+[host option fixed.example] target "evil/x": end | HTTP/1.1 400 Bad Request -> undefined
+[host option fixed.example] target "?q": end | HTTP/1.1 400 Bad Request -> undefined
+[host option fixed.example] target "#frag": end | HTTP/1.1 400 Bad Request -> undefined
+[no host option] target "/x": end | HTTP/1.1 200  | "2\r\nok -> href=http://h.example/x host=h.example
+[no host option] target "@evil.example/x": end | HTTP/1.1 400 Bad Request -> undefined
+[no host option] target ":9999/x": end | HTTP/1.1 400 Bad Request -> undefined
+[router] target "/x": end | HTTP/1.1 200  | "29\r\nroute /x matched; origin=http://h.example\r\n0"
+[router] target "@evil.example/x": end | HTTP/1.1 400 Bad Request | ""

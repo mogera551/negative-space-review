@@ -1,0 +1,7 @@
+F-24 :authority == Host | 200 url=http://a.example/ hdrs=content-type,x-bar | 
+F-24 :authority != Host | 400 Bad Request hdrs=content-type | Error: Host header does not match :authority
+F-24 mismatch but host option set | 400 Bad Request hdrs=content-type | Error: Host header does not match :authority
+S-16 :authority a.example:80 vs Host a.example (http) | 200 url=http://a.example/ hdrs=content-type,x-bar | 
+S-16 :authority a.example:443 vs Host a.example (http) | 400 Bad Request hdrs=content-type | Error: Host header does not match :authority
+S-16 same but protocol https option | 400 Bad Request hdrs=content-type | Error: Host header does not match :authority
+W-10 RST_STREAM(CANCEL), connection kept: slow handler done | client.closed= false 

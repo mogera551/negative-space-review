@@ -1,0 +1,15 @@
+== partial(既定)
+[204ms] stop() を呼ぶ (pendingRequests=0)
+[12208ms] 12000ms で終わらず
+[12209ms] stop(true) で終了
+== partial(headersTimeout 4000)
+[204ms] stop() を呼ぶ (pendingRequests=0)
+[9206ms] 9000ms で終わらず
+[9208ms] stop(true) で終了
+== dispose
+[208ms] await using のブロックを抜ける
+[5002ms] 5000ms 待っても dispose が終わらず
+== partial(既定) 100 秒まで待つ
+[203ms] stop() を呼ぶ (pendingRequests=0)
+[100274ms] 100000ms で終わらず
+[100275ms] stop(true) で終了

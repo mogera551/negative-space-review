@@ -1,0 +1,15 @@
+F-95 duplicate route => OK 200 first
+V-16 rewrite context.url => OK 200 other
+F-15 getContext outside request => THROW Error Error No request context found. Make sure the asyncContext middleware is installed. 
+F-15 getContext without asyncContext() => OK 200 THROW No request context found. Make sure the asyncContext middleware is installed.
+F-15 control with asyncContext() => OK 200 /
+S-28 href albumId="a/b" => OK /albums/a%2Fb/edit
+S-28 href albumId="a?b" => OK /albums/a%3Fb/edit
+S-28 href albumId="a#b" => OK /albums/a%23b/edit
+S-28 href albumId="" => THROW CreateHrefError CreateHrefError invalid pathname variable param: 'albumId' cannot be empty
+
+Pattern: /albums/:albumId/edit
+Value: "" 
+S-28 href albumId="é " => OK /albums/%C3%A9%20/edit
+C-07 1st: end | HTTP/1.1 200  | "b\r\nshared body\r\n0"
+C-07 2nd: end | (no bytes) | "" TypeError [ERR_INVALID_STATE]: Invalid state: ReadableStream is locked

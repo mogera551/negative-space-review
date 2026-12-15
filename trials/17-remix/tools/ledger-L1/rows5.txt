@@ -1,0 +1,9 @@
+W|09-forms-and-mutations.md#add-pending-feedback|ボタンは有効なままで、次の送信が前のハンドラーの signal を中止する|順序が入れ替わる: 2 回の送信がサーバーに逆の順で届いたとき(古い値が後で保存される)、サーバー側で古い送信を拒む仕組みはあるのか|黙っている|
+W|09-forms-and-mutations.md#redirect-after-saving|フラッシュは次の要求で使え、その後消える|期待外の出来事: 次の要求が静的ファイルや favicon の要求だったとき、フラッシュはそこで消費されるのか|黙っている|
+W|node-fetch-server.README.md#usage|serve() は Promise で FetchServer を返す|serve() の Promise が resolve する前に stop() を呼ぶ手段はあるのか。listen の途中で失敗したとき、どう伝わるのか|黙っている|
+S|form-data-parser.README.md#usage|urlencoded の maxTotalSize は生の本文の大きさを制限する|Content-Length が実際の本文より小さい、大きい、ないとき(chunked)、maxTotalSize は Content-Length を見て先に拒むのか、読んだバイトで数えるのか|黙っている|
+S|09-forms-and-mutations.md#use-other-http-methods|_method の隠し項目でメソッドを指定する|_method が 2 つ送られたとき、空白を含むとき("PATCH ")、どちらを使うのか|黙っている|
+S|09-forms-and-mutations.md#use-other-http-methods|_method を読む|multipart の本文で _method がファイルの部分として送られたとき、methodOverride は何をするのか|黙っている|
+N|09-forms-and-mutations.md#redirect-after-saving|Refreshing the resulting page repeats the GET instead of submitting the edit again|検証に失敗して 400 で直接描画したページを再読み込みしたとき、POST が再送されるのか(303 の約束は成功時だけか)|黙っている|
+C|form-data-middleware.README.md#custom-file-upload-handler|formData() に uploadHandler を渡す|ミドルウェアの uploadHandler が throw したとき、router.fetch は reject し既定の 500 になるのか|黙っている|
+C|form-data-middleware.README.md#custom-file-upload-handler|uploadHandler は upload ごとに呼ばれる|uploadHandler に要求の context(利用者、request.signal)は渡されるのか|黙っている|

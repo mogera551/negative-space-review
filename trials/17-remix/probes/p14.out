@@ -1,0 +1,23 @@
+N-16 trustProxy=false ignores XFH/XFF | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":58136} 
+N-24 trustProxy no headers | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":43142} 
+V-08 Forwarded proto=http vs XFP https | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":50304} 
+V-09 XFF a, b, c | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"1.1.1.1","family":"IPv4","port":51876} 
+V-09b two XFF headers | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"1.1.1.1","family":"IPv4","port":50180} 
+V-10 Forwarded for=unknown | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":33418} 
+V-10 Forwarded for=_hidden | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":34758} 
+V-10 XFF garbage | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":37828} 
+V-11 Forwarded for="[::1]:4711" | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"2001:db8::1","family":"IPv6","port":4711} 
+S-18 Forwarded multiple elements | end | HTTP/1.1 200  |  | url=http://a.example/p client={"address":"1.1.1.1","family":"IPv4","port":41674} 
+S-19 XFP "https, http" | end | HTTP/1.1 200  |  | url=https://h/p client={"address":"127.0.0.1","family":"IPv4","port":51836} 
+S-19 XFP javascript | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":50762} 
+S-19 XFP empty | end | HTTP/1.1 200  |  | url=http://h/p client={"address":"127.0.0.1","family":"IPv4","port":38378} 
+S-20 XFH with space | end | HTTP/1.1 400  |  | undefined Error: Invalid request authority
+S-20 XFH with @ | end | HTTP/1.1 400  |  | undefined Error: Invalid request authority
+S-20 XFH with path | end | HTTP/1.1 400  |  | undefined Error: Invalid request authority
+S-20 XFH multiple | end | HTTP/1.1 200  |  | url=http://a.example/p client={"address":"127.0.0.1","family":"IPv4","port":57168} 
+V-07 XFH differs from Host | end | HTTP/1.1 200  |  | url=http://other.example/p client={"address":"127.0.0.1","family":"IPv4","port":47478} 
+N-17 host fixed + XFF | end | HTTP/1.1 200  |  | url=http://fixed.example/p client={"address":"9.9.9.9","family":"IPv4","port":50148} 
+S-17 host option "http://x" | end | HTTP/1.1 400  |  | undefined Error: Invalid request authority
+S-17 host option "a b" | end | HTTP/1.1 400  |  | undefined Error: Invalid request authority
+S-17 host option "x.example:99999" | end | HTTP/1.1 400  |  | undefined Error: Invalid request authority
+F-27b createRequestListener protocol "https" (no colon) | end | HTTP/1.1 500  |  | undefined TypeError: Failed to parse URL from https//h/p

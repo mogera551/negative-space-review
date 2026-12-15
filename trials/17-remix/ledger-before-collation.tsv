@@ -1,0 +1,240 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	03-request-handling.md#the-web-request-response-contract	ルートが一致しなければ router は 404 を返す	ルートは一致したが、そのルートに要求のメソッドに合うアクションがないとき(例: GET だけのルートに POST)、404 を返すのか 405 を返すのか	黙っている									
+F-02	自由	03-request-handling.md#the-web-request-response-contract	ルートが一致しなければ router は 404 を返す	ルートが一致しないとき、ルーターミドルウェアはその 404 の前に走るのか(logger の表の「404s are logged」はそれを示すか)	根拠あり	03-request-handling.md#common-middleware(logger の Placement: early responses and 404s are logged)と #middleware-ordering(Router middleware runs before route matching)								
+F-03	自由	03-request-handling.md#the-web-request-response-contract	ミドルウェアやアクションが throw すると router.fetch は reject する	ミドルウェアが Response でない値(undefined、文字列、null)を返したとき、router.fetch は reject するのか、その値で resolve するのか	黙っている									
+F-04	自由	03-request-handling.md#the-web-request-response-contract	アクションは Response を返す	アクションが Response でない値を返したときに何が起きるか	黙っている									
+F-05	自由	03-request-handling.md#the-web-request-response-contract	router.fetch は URL か Request を受け取る	URL として解釈できない文字列を渡したとき、throw するのか reject するのか 404 か	黙っている									
+F-06	自由	03-request-handling.md#the-web-request-response-contract	router.fetch は URL か Request を受け取る	URL を渡したとき、メソッドは GET、シグナルは中止されないものになるのか	黙っている									
+F-07	自由	03-request-handling.md#middleware-ordering	next() を呼ばずに Response を返すとチェーンが止まる	ミドルウェアが next() を呼んだうえで、その応答を使わず別の Response を返したとき、下流の応答の本文は取り消されるのか放置されるのか	黙っている									
+F-08	自由	03-request-handling.md#middleware-ordering	Controller middleware does not flow into controllers mapped for nested route maps	入れ子のルートマップに対応づけたコントローラーの要求では、親のコントローラーミドルウェアは一切走らないのか(ルーターミドルウェアは走るのか)	根拠あり	03-request-handling.md#middleware-ordering(Controller middleware does not flow into ... nested route maps。ルーターミドルウェアは every request)								
+F-09	自由	03-request-handling.md#middleware-ordering	Put a provider before its consumer (formData() before methodOverride())	methodOverride() を formData() より前に置いたとき、エラーになるのか、_method を黙って無視するのか	黙っている									
+F-10	自由	03-request-handling.md#typed-request-context	context.headers は Headers の可変コピーである	context.headers を書き換えたとき、context.request.headers や下流の request.headers に反映されるのか	根拠あり	03-request-handling.md#typed-request-context(a mutable Headers copy。コピーなので元の request には及ばないと読める)								
+F-11	自由	03-request-handling.md#typed-request-context	context.method は実効メソッドである	methodOverride で context.method を変えたとき、context.request.method は元の POST のままか	黙っている									
+F-12	自由	03-request-handling.md#typed-request-context	context.get(key) で値を読む	context.set していないキーを context.get したとき、undefined を返すのか throw するのか	黙っている									
+F-13	自由	03-request-handling.md#typed-request-context	context.set(key, value) で値を足す	同じキーに 2 回 context.set したとき、後の値で上書きされるのか	黙っている									
+F-14	自由	03-request-handling.md#typed-request-context	Every middleware and action in one router.fetch call receives the same request context object	同じ Request オブジェクトで router.fetch を 2 回呼んだとき、context は共有されず別になるのか	黙っている									
+F-15	自由	03-request-handling.md#typed-request-context	asyncContext() を足せば getContext() で context が取れる	asyncContext() を入れていないとき、または要求の外で getContext() を呼んだとき、throw するのか undefined か	黙っている									
+F-16	自由	03-request-handling.md#custom-middleware	requestId の例は new Response(response.body, ...) で包み直す	下流の応答の本文がすでに読まれている(bodyUsed)とき、包み直しは throw するのか	黙っている									
+F-17	自由	03-request-handling.md#custom-middleware	requestId の例は status と statusText と headers を写して包み直す	101 や 204、304 など本文を持てない状態の応答を包み直したときに何が起きるか	黙っている									
+F-18	自由	03-request-handling.md#custom-middleware	requireJson の例は Content-Type を split(";")[0].trim().toLowerCase() で比べる	Content-Type がない、空文字、application/json の後ろに空白や引数があるとき、例の比較は 415 を返すのか	根拠あり	03-request-handling.md#custom-middleware(コード例。ない場合は undefined で 415、引数付きは split で落とすので通る)								
+F-19	自由	03-request-handling.md#createrequestlistener	onError は省略時に既定の 500 を返す	onError が undefined を返したとき、既定の 500 になるのか	根拠あり	03-request-handling.md#createrequestlistener(optionally return the Response ... instead of the default 500)								
+F-20	自由	03-request-handling.md#createrequestlistener	createRequestListener はエラーをログして既定で 500 を返す	onError を渡したとき、既定のログは出るのか(利用者のログと二重になるか)	黙っている									
+F-21	自由	03-request-handling.md#createrequestlistener	onError で 500 を返すのは応答のバイトが出る前	応答の本文を流している途中で本文のストリームが error になったとき、onError は呼ばれるのか、接続はどう閉じるのか	黙っている									
+F-22	自由	03-request-handling.md#createrequestlistener	Constructs the full request URL from the protocol, host, and incoming path	要求のパスが絶対形式(GET http://other/x HTTP/1.1)や * のとき、request.url はどうなるのか	黙っている									
+F-23	自由	03-request-handling.md#createrequestlistener	Exposes the incoming headers and body through a Web Request	GET や HEAD の要求に本文がついて届いたとき、request.body は null か、本文を読むのか	黙っている									
+F-24	自由	node-fetch-server.README.md#custom-node-js-servers	:authority と Host の両方があれば、どちらも正しく同じホストを指さなければならない	両方あって食い違うとき、createRequestListener は 400 を返すのか(host オプションで上書きしていても)	根拠あり	node-fetch-server.README.md#custom-node-js-servers(each must be valid and identify the same host, even when deployment options override。Invalid URL hosts ... defaults to 400)								
+F-25	自由	node-fetch-server.README.md#custom-node-js-servers	Invalid URL hosts make createRequest() throw; createRequestListener() calls onError and defaults to 400	onError を渡していて onError が undefined を返したとき、無効なホストは 400 か 500 か	根拠あり	node-fetch-server.README.md#custom-node-js-servers(defaults to 400 when it returns no response)								
+F-26	自由	node-fetch-server.README.md#custom-node-js-servers	Host もなく :authority もないとき localhost になる	HTTP/1.0 で Host がない要求の request.url の host は localhost になるのか	根拠あり	node-fetch-server.README.md#trusted-proxy-headers(... Host, and finally localhost)								
+F-27	自由	node-fetch-server.README.md#usage	serve() の protocol は 'https' でも 'https:' でもよい	protocol に 'ftp' や 'HTTPS' や空文字を渡したとき、検査して throw するのか、そのまま URL に使うのか	黙っている									
+F-28	自由	node-fetch-server.README.md#graceful-shutdown	stop() は新しい接続を止め、待機中の接続を閉じ、処理中の要求が終わるのを待つ	keep-alive の接続で処理中の要求が終わった後、その接続は閉じられるのか、次の要求を受け付けるのか	黙っている									
+F-29	自由	node-fetch-server.README.md#graceful-shutdown	stop(true) は進行中の穏やかな停止を強める	stop() を 2 回(true なしで)呼んだとき、2 回目は同じ待ちを返すのか、エラーか	黙っている									
+F-30	自由	node-fetch-server.README.md#graceful-shutdown	stop() は停止を待つ	stop() の後に ref() や closeIdleConnections() を呼んだとき何が起きるか	黙っている									
+F-31	自由	node-fetch-server.README.md#usage	port は既定 3000、0 なら一時ポート	ポートが使用中のとき、serve() の Promise は reject するのか	黙っている									
+F-32	自由	node-fetch-server.README.md#usage	FetchServer は pendingRequests を公開する	pendingRequests は処理関数が終わった時点で減るのか、本文を送り終えた時点で減るのか	黙っている									
+F-33	自由	node-fetch-server.README.md#custom-node-js-servers	HTTP/2 の応答では接続固有のヘッダーを除く	Fetch の応答の Connection ヘッダーが名指しするヘッダー(例 Connection: x-foo)は HTTP/2 で x-foo も除かれるのか	根拠あり	node-fetch-server.README.md#custom-node-js-servers(A Connection value in the Fetch response applies to that response's headers)								
+F-34	自由	node-fetch-server.README.md#custom-node-js-servers	HTTP/2 の応答では接続固有のヘッダーを除く	HTTP/1.1 の応答では Connection や Transfer-Encoding を Fetch の応答から受け取ってそのまま書くのか	黙っている									
+F-35	自由	node-fetch-server.README.md#low-level-api	sendResponse(res, response) は Response を書く	res.headersSent がすでに true のとき(Node のミドルウェアが先に書いたとき)、sendResponse は何をするのか	黙っている									
+F-36	自由	node-fetch-server.README.md#low-level-api	sendResponse は Promise を返す(await されている)	sendResponse の Promise は、クライアントが途中で切断したとき resolve するのか reject するのか	黙っている									
+F-37	自由	node-fetch-server.README.md#working-with-request-data	request.json() で JSON を読む例	本文がすでに読まれた要求で再び request.json() を呼んだとき(formData() ミドルウェアの後など)何が起きるか	黙っている									
+F-38	自由	09-forms-and-mutations.md#parse-and-save-the-submitted-form	parseSafe の失敗時は 400 で再描画する	アルバムが 400 の再描画前の検索で消えていたとき 404 を返す(例のとおり)	根拠あり	09-forms-and-mutations.md#parse-and-save-the-submitted-form(コード例の album === null で 404)								
+F-39	自由	09-forms-and-mutations.md#parse-and-save-the-submitted-form	成功時は db.update して 303 で詳細へ	db.update が 0 行を更新した(アルバムが検証の後に消えていた)とき、例は 303 を返すのか 404 か	黙っている									
+F-40	自由	09-forms-and-mutations.md#parse-and-save-the-submitted-form	readText は欠けた項目やファイルを空文字にする	同じ名前の項目が 2 つ来たとき、readText と parseSafe はどちらの値を使うのか	黙っている									
+F-41	自由	09-forms-and-mutations.md#parse-and-save-the-submitted-form	albumYear は正の整数に変換する	year が 1e3、" 12 "、"0x10"、大きすぎる値(1e309)のとき、変換と検証はどうなるのか	黙っている									
+F-42	自由	09-forms-and-mutations.md#parse-and-save-the-submitted-form	title と artist は trim して空なら拒む	title にファイルが送られたとき(multipart)、f.field は失敗として issues に入れるのか throw するのか	黙っている									
+F-43	自由	09-forms-and-mutations.md#return-validation-failures-with-the-form	各項目は最初の issue を表示する(issue.path?.[0] === name)	path を持たない issue(フォーム全体の issue)はどこにも表示されないのか	黙っている									
+F-44	自由	09-forms-and-mutations.md#add-pending-feedback	finished は描画と遷移の完了で resolve、失敗で reject、取り消しで中止されたシグナルで resolve	リダイレクト先の GET が失敗したとき(500 など)、finished は reject するのか resolve するのか	黙っている									
+F-45	自由	09-forms-and-mutations.md#add-pending-feedback	finished は失敗で reject する	アクションが 500 を返したとき、それは「失敗」として reject になるのか、描画されて「完了」になるのか	黙っている									
+F-46	自由	09-forms-and-mutations.md#add-pending-feedback	次の送信がその前のハンドラーのシグナルを中止する	最初の送信のサーバー側の処理(db.update)は、ブラウザーの中止で止まるのか、続いて保存されるのか	黙っている									
+F-47	自由	09-forms-and-mutations.md#use-other-http-methods	methodOverride は _method を読んで context.method を変える	_method が GET、HEAD、未知の語(FOO)、小文字の patch のとき、何が起きるのか	黙っている									
+F-48	自由	09-forms-and-mutations.md#use-other-http-methods	methodOverride は POST のフォームで使う	GET の要求のクエリに _method があるとき、メソッドは変わるのか	黙っている									
+F-49	自由	09-forms-and-mutations.md#redirect-after-saving	フラッシュは次の要求で使え、その後消える	303 の後の GET が届く前に別のタブの要求が先に来たとき、フラッシュはそちらで消費されるのか	黙っている									
+F-50	自由	12-errors-and-cancellation.md#not-found-and-404-responses	公開のエラー本文に内部の識別子や例外の詳細を入れない	既定の 404 応答の本文は要求のパスを含むのか	黙っている									
+F-51	自由	form-data-parser.README.md#usage	multipart/* と application/x-www-form-urlencoded を大文字小文字を区別せずに受け付ける	multipart/mixed や multipart/related(form-data 以外の multipart)を parseFormData に渡したとき、form-data として解析するのか	黙っている									
+F-52	自由	form-data-parser.README.md#usage	ほかのメディア型は本文を読む前に FormDataParseError を投げる	Content-Type ヘッダーがない要求では FormDataParseError になるのか	黙っている									
+F-53	自由	form-data-parser.README.md#features	ほかのフォーム要求には native request.formData() を使う(Smart fallback)	Usage の「ほかのメディア型は FormDataParseError」と、Features の「ほかのフォーム要求は native request.formData() を使う」はどちらが正しいのか	根拠あり	form-data-parser.README.md#features と #usage(二つの記述が食い違って見える)								
+F-54	自由	multipart-parser.README.md#usage	parseMultipartRequest は multipart/form-data であることを確かめる	Features の「すべての multipart/* に対応」と、parseMultipartRequest の「multipart/form-data であることを確かめる」で、multipart/mixed の要求は拒まれるのか	根拠あり	multipart-parser.README.md#features と #usage(記述が食い違って見える)								
+F-55	自由	multipart-parser.README.md#usage	boundary を Content-Type から取り出す	Content-Type に boundary 引数がない、空、引用符付き、70 文字を超えるとき何が起きるのか	黙っている									
+F-56	自由	multipart-parser.README.md#part-headers	繰り返すヘッダーは ", " で結合する	Content-Disposition が 2 回ある部分で、結合した値から name と filename はどう取り出されるのか	黙っている									
+F-57	自由	multipart-parser.README.md#low-level-api	Empty multipart messages yield no parts	本文が 0 バイト(終端の区切りさえない)のとき、エラーか、部分なしで正常終了か	黙っている									
+F-58	自由	multipart-parser.README.md#low-level-api	finish() は EOF で完了を検査する	finish() を呼ばなかったとき、閉じの区切りがない本文は黙って受け入れられるのか	根拠あり	multipart-parser.README.md#low-level-api(call finish() at EOF to validate completion。呼ばなければ検査されないと読める)								
+F-59	自由	multipart-parser.README.md#low-level-api	write() は両方の閉じのハイフンが届くと最後の部分を返す	閉じの区切りの後ろにさらにデータ(epilogue)があるとき、無視されるのか、エラーか	黙っている									
+F-60	自由	multipart-parser.README.md#usage	part.isFile で項目とファイルを分ける	filename="" (空のファイル名)の部分は isFile が true か false か	黙っている									
+F-61	自由	multipart-parser.README.md#usage	part.mediaType で Content-Type を得る	部分に Content-Type がないとき mediaType は何を返すのか	黙っている									
+F-62	自由	form-data-parser.README.md#usage	アップロード処理関数の戻り値が FormData の値になる	処理関数が undefined を返したとき(例の「Ignore unrecognized fields」)、その項目は FormData に入らないのか、File として入るのか	黙っている									
+F-63	自由	form-data-parser.README.md#future-api	future 版では処理関数が読まずに返すか、処理関数がなければ File に読み込む	stable 版で処理関数を渡さないとき、ファイルは File として FormData に入るのか	黙っている									
+F-64	自由	form-data-parser.README.md#usage	maxTotalSize の既定は maxFiles * maxFileSize + 1 MiB	maxFileSize の既定値はいくつか(文書に既定値が書かれていない)	黙っている									
+F-65	自由	12-errors-and-cancellation.md#streaming-render-errors	render() では根と blocking の描画の失敗で router.fetch が reject する。render() より前のミドルウェアだけがその reject を見る	render() より後ろのミドルウェア(例: アクションのミドルウェア)は描画の失敗をまったく見ないのか、next() は resolve した Response を返すのか	黙っている									
+F-66	自由	12-errors-and-cancellation.md#streaming-render-errors	本文を描画の後に置き換えたり変換したりする応答では、エラーは onError に報告されるだけ	compression() で包んだ応答で根の描画が失敗したとき、router.fetch は reject するのか、途中で切れた圧縮済みの本文が送られるのか	黙っている									
+F-67	自由	12-errors-and-cancellation.md#streaming-render-errors	後の非ブロッキングのフレームの失敗は報告され、描画済みの代替が残る	onError を renderToStream に渡さなかったとき、非ブロッキングのフレームの失敗はどこにも報告されないのか	黙っている									
+F-68	自由	12-errors-and-cancellation.md#frame-resolution-errors	resolveFrame は失敗の表し方を決める。reject してもよい	resolveFrame が終わらないとき、ストリームの描画に出口はあるのか	黙っている									
+F-69	自由	12-errors-and-cancellation.md#error-boundaries	run() の戻り値は error イベントを出す。一度だけ聞く	error の聞き手を 1 つも付けないとき、error はどこへ行くのか(未処理として投げられるのか、黙って消えるのか)	黙っている									
+F-70	自由	03-request-handling.md#common-middleware	staticFiles() は GET と HEAD を配る	静的ファイルのパスに POST が来たとき、staticFiles は next() に渡すのか 405 を返すのか	黙っている									
+F-71	自由	03-request-handling.md#common-middleware	staticFiles() はディレクトリーから配る	要求のパスに ../ や %2e%2e が含まれるとき、public/ の外のファイルを配らないのか	黙っている									
+F-72	自由	03-request-handling.md#common-middleware	formData() は form 以外の要求に空の FormData を与える	この表の「Non-form requests receive empty FormData」と、parseFormData の「ほかのメディア型は FormDataParseError」は、JSON の POST でどちらになるのか	黙っている									
+F-73	自由	03-request-handling.md#the-node-server-entry	createRequestListener(router.fetch) のように router.fetch を束縛せずに渡す	router.fetch は this に依存せず、取り出して渡しても動く(例のとおり)	根拠あり	03-request-handling.md#the-node-server-entry と #alternate-runtimes(Deno.serve(..., router.fetch))のコード例								
+F-74	自由	03-request-handling.md#alternate-runtimes-bun-deno-workers	Deno.serve(router.fetch) は第 2 引数に接続の情報を渡す。createRequestListener も第 2 引数に client を渡す	router.fetch は第 2 引数を受け取ったとき、無視するのか、何かに使うのか	黙っている									
+F-75	自由	011-cooperative-request-aborts.md#what-the-router-does-now	router.fetch は中止の理由で reject する	request.signal が理由なしで中止されたとき(abort() に引数なし)、reject の値は AbortError の DOMException か。node-fetch-server はどんな理由で中止するのか	黙っている									
+F-76	自由	011-cooperative-request-aborts.md#what-the-router-does-now	作業が自分のエラーで失敗しても中止の理由で reject する	そのとき作業自身のエラーは捨てられるのか、cause などに残るのか	黙っている									
+F-77	自由	12-errors-and-cancellation.md#aborts-request-signal-and-the-router	signal をアップロードの作業に渡す	formData() ミドルウェアは request.signal をアップロード処理関数に渡すのか、中止で解析を止めるのか	黙っている									
+F-78	自由	node-fetch-server.README.md#usage	hostname を省くと全インターフェースで待ち受け、server.hostname は 'localhost' と報告する	hostname に '::' や '0.0.0.0' を渡したとき、server.url はそのアドレスを含むのか	黙っている									
+F-79	自由	node-fetch-server.README.md#usage	FetchServer は Symbol.asyncDispose を持つ	await using で破棄するとき、stop() と stop(true) のどちらが呼ばれるのか	黙っている									
+F-80	自由	node-fetch-server.README.md#https-support	tls を渡すと node:https で配る	tls の鍵や証明書が不正なとき、serve() は reject するのか、同期で throw するのか	黙っている									
+F-81	自由	node-fetch-server.README.md#low-level-api	createRequest(req, res, options) は res も受け取る	createRequest に渡した res の close でシグナルを中止するのか。res を渡さないとき、request.signal は中止されないのか	黙っている									
+F-82	自由	multipart-parser.README.md#size-limits	上限のエラーは instanceof で区別できる	MaxFileSizeExceededError などは MultipartParseError の子なのか(例が Max* を先に調べる順序は子であることを示すか)	黙っている									
+F-83	自由	form-data-parser.README.md#usage	既知の上限のエラーは直接投げ、ほかの失敗は FormDataParseError で包む	上限のエラーは FormDataParseError の instance でもあるのか(例の分岐の順序に依存するのか)	黙っている									
+F-84	自由	multipart-parser.README.md#low-level-api	write() が返す部分をチャンクごとにすべて消費する	write() が返した部分を消費しないまま次の write() を呼んだとき、何が起きるのか	黙っている									
+F-85	自由	multipart-parser.README.md#node-js-bindings	node 版の parseMultipartRequest(req) は IncomingMessage を受け取る	node 版に上限の設定を渡せるのか、既定の上限は Fetch 版と同じか	根拠あり	multipart-parser.README.md#size-limits(例が remix/multipart-parser/node から import して limits を渡している)								
+F-86	自由	multipart-parser.README.md#part-headers	部分のヘッダーはデコードされる	部分のヘッダーに UTF-8 でないバイトがあるとき、どうデコードされるのか	黙っている									
+F-87	自由	form-data-parser.README.md#future-api	future の FileUpload の size は内容を読むまで throw する	処理関数の中で size を調べて大きすぎるファイルを拒もうとすると throw する。maxFileSize を超えたとき、どの時点で処理関数に伝わるのか	黙っている									
+F-88	自由	09-forms-and-mutations.md#use-other-http-methods	methodOverride で PATCH にしたアクションも 303 で返す	PATCH として扱ったアクションの 303 応答で、ブラウザーは元の POST を基準に GET するのか(フレーム遷移も同じか)	黙っている									
+F-89	自由	09-forms-and-mutations.md#start-with-a-native-form	index は GET、action は POST を同じ URL で扱う	同じ URL に HEAD が来たとき、GET の index が走るのか、404 か	黙っている									
+F-90	自由	03-request-handling.md#common-middleware	render() は context.render を入れる	render() を入れていないルートで context.render を呼んだとき、型の上では弾かれるが、実行時は何が起きるのか	黙っている									
+F-91	自由	03-request-handling.md#common-middleware	logger() は要求と下流の応答をログする	下流が throw して router.fetch が reject したとき、logger() はその要求をログするのか	黙っている									
+F-92	自由	03-request-handling.md#common-middleware	compression() は適した下流の応答を圧縮する	「適した」とは何か。HEAD、206 の範囲応答、すでに Content-Encoding を持つ応答、Cache-Control: no-transform の応答は圧縮されるのか	黙っている									
+F-93	自由	03-request-handling.md#common-middleware	staticFiles() は条件付き要求と範囲要求に対応する	満たせない範囲(bytes=999999-)や複数の範囲、壊れた Range ヘッダーのとき、416 か 200 か	黙っている									
+F-94	自由	03-request-handling.md#common-middleware	staticFiles() は public/ の下のファイルをそのまま配る	public/ の下のシンボリックリンクが外を指すとき、配るのか	黙っている									
+F-95	自由	03-request-handling.md#middleware-ordering	router.map で routes とコントローラーを結ぶ	同じルートに 2 回 router.map したとき、後が勝つのか、エラーか	黙っている									
+F-96	自由	011-cooperative-request-aborts.md#when-to-revisit	要求の締め切りは利用者が入れるタイムアウトのミドルウェアで扱う	現在そのようなタイムアウトのミドルウェアは提供されているのか	黙っている									
+F-97	自由	12-errors-and-cancellation.md#streaming-render-errors	After body bytes are sent, the server cannot replace the response	本文を送り始めた後の失敗で、node-fetch-server はクライアントに失敗を知らせる(接続を途中で切る)のか、正常に終わったように閉じるのか	黙っている									
+F-98	自由	09-forms-and-mutations.md#add-pending-feedback	ボタンが取り除かれると前のハンドラーの signal を中止する	フォーム全体が描画で置き換わったとき(400 の再描画で同じボタンが再マウントされるとき)、signal は中止されるのか	黙っている									
+W-01	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	中止の後、作業中のミドルウェアや処理関数が終わるのを待ってから中止の理由で reject する	期待した出来事: 処理関数がシグナルを見て reject する。このとき router.fetch は処理関数自身のエラーではなく中止の理由で reject するのか	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(3. even if the work failed with its own error)								
+W-02	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	処理関数が終わるまで router.fetch は待つ	何も起きない: 中止の後も処理関数が永遠に終わらないとき、router.fetch に出口はあるのか	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(A handler that never settles ... now router.fetch() waits for it。出口はない)								
+W-03	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	処理関数が終わるまで router.fetch は待つ	何も起きない: 中止されない要求で処理関数が終わらないとき、node-fetch-server や router に締め切り(タイムアウト)はあるのか	黙っている									
+W-04	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	中止の後に届いた Response の本文は取り消す	期待外の出来事: 中止の後に処理関数が resolve した Response の本文を取り消すとき、本文の cancel() が reject したり終わらなかったりしたら router.fetch はどうなるのか	黙っている									
+W-05	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	中止の後に同期のミドルウェアだけなら競争しない	期待外の出来事: 同期の処理関数が Response を返したが、その時点で request.signal がすでに中止されていたとき、Response は返るのか、中止の理由で reject か	黙っている									
+W-06	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	Before each middleware and the handler run, it stops the chain if the request has aborted	中止が next() の呼び出しの後、次のミドルウェアが始まる前に起きたとき、next() の Promise はすぐ reject するのか	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(2. stops the chain)								
+W-07	待ち	03-request-handling.md#the-node-server-entry	request.signal はクライアントが去ったときに中止される	期待外の出来事: 応答をすべて送り終えた後で接続が閉じたとき、request.signal は中止されるのか(終わった後の abort イベントが届くのか)	黙っている									
+W-08	待ち	03-request-handling.md#createrequestlistener	クライアントが切断すると request.signal を中止する	期待外の出来事: 要求の本文を読んでいる途中で切断したとき、request.body の読み取りは reject するのか、終わらないまま待つのか	黙っている									
+W-09	待ち	03-request-handling.md#createrequestlistener	クライアントが切断すると request.signal を中止する	何も起きない: クライアントが接続を開いたまま本文を送らない(slowloris)とき、本文の読み取り(formData())に出口はあるのか	黙っている									
+W-10	待ち	03-request-handling.md#createrequestlistener	クライアントが切断すると request.signal を中止する	期待外の出来事: HTTP/2 でストリームだけが RST_STREAM で取り消され、接続は残るとき、request.signal は中止されるのか	黙っている									
+W-11	待ち	03-request-handling.md#createrequestlistener	返った応答を流して書く	何も起きない: 応答の本文のストリームが enqueue も close もしないまま止まったとき、応答の書き込みに出口はあるのか	黙っている									
+W-12	待ち	03-request-handling.md#createrequestlistener	返った応答を流して書く	期待外の出来事: クライアントが読まずに受信を止めた(背圧)とき、本文のストリームの読み取りは止まるのか、メモリーにためるのか	黙っている									
+W-13	待ち	03-request-handling.md#createrequestlistener	返った応答を流して書く	期待外の出来事: 本文を流している途中で切断したとき、応答の本文の ReadableStream は cancel されるのか	黙っている									
+W-14	待ち	node-fetch-server.README.md#graceful-shutdown	stop() は処理中の要求が終わるのを待つ	何も起きない: 処理中の要求が終わらない(長い SSE など)とき、stop() に出口はあるのか(README の例は自分で 30 秒のタイマーを置いている)	根拠あり	node-fetch-server.README.md#graceful-shutdown(コード例が外のタイマーで stop(true) にしている。stop() 自体に締め切りの記述はない)								
+W-15	待ち	node-fetch-server.README.md#graceful-shutdown	stop() は新しい接続を受け付けない	期待外の出来事: stop() の途中で、既存の keep-alive 接続に新しい要求が届いたとき、受け付けるのか拒むのか	黙っている									
+W-16	待ち	node-fetch-server.README.md#graceful-shutdown	stop() は処理中の要求を待つ	stop(true) で接続を閉じたとき、処理中の要求の request.signal は中止されるのか	黙っている									
+W-17	待ち	12-errors-and-cancellation.md#aborts-request-signal-and-the-router	Node アダプターはクライアント切断後の応答を捨て、想定内の中止をサーバーの失敗としてログしない	router.fetch が中止の理由で reject したとき、createRequestListener は onError を呼ぶのか呼ばないのか	黙っている									
+W-18	待ち	12-errors-and-cancellation.md#aborts-request-signal-and-the-router	想定内の中止をログしない	要求が中止された後に処理関数が中止とは無関係のエラーで reject したとき、そのエラーはログされるのか(router は中止の理由で置き換える)	黙っている									
+W-19	待ち	form-data-parser.README.md#future-api	future 版の FileUpload は処理関数が動いている間だけ読める	処理関数が終わった後に、取っておいた FileUpload を読んだとき、throw するのか空を返すのか	黙っている									
+W-20	待ち	form-data-parser.README.md#future-api	future 版は処理関数に FileUpload を渡す	処理関数が終わらないとき(保存先が応答しない)、parseFormData に出口はあるのか	黙っている									
+W-21	待ち	multipart-parser.README.md#future-api	ループを break すると要求の本文を取り消す	ループの中で例外を投げて抜けたとき、本文は取り消されるのか	黙っている									
+W-22	待ち	multipart-parser.README.md#future-api	読まなかった内容は次へ進むときに捨てる	部分の body を読み始めて途中でやめ、次の部分へ進んだとき、残りは捨てられるのか、エラーか	黙っている									
+W-23	待ち	multipart-parser.README.md#future-api	各部分は一度だけ読む	part.text() を 2 回呼んだとき、2 回目は throw するのか空を返すのか	黙っている									
+W-24	待ち	09-forms-and-mutations.md#add-pending-feedback	ボタンは有効なままで、次の送信が前のハンドラーの signal を中止する	順序が入れ替わる: 2 回の送信がサーバーに逆の順で届いたとき(古い値が後で保存される)、サーバー側で古い送信を拒む仕組みはあるのか	黙っている									
+W-25	待ち	09-forms-and-mutations.md#redirect-after-saving	フラッシュは次の要求で使え、その後消える	期待外の出来事: 次の要求が静的ファイルや favicon の要求だったとき、フラッシュはそこで消費されるのか	黙っている									
+W-26	待ち	node-fetch-server.README.md#usage	serve() は Promise で FetchServer を返す	serve() の Promise が resolve する前に stop() を呼ぶ手段はあるのか。listen の途中で失敗したとき、どう伝わるのか	黙っている									
+W-27	待ち	node-fetch-server.README.md#graceful-shutdown	stop() は待機中の接続と投機的な(0 バイトの)接続をすぐ閉じる	何も起きない: ヘッダーを途中まで送ってそれ以上送らない接続は、0 バイトでも処理中でもない。stop() はそれを待ち続けるのか	黙っている									
+W-28	待ち	node-fetch-server.README.md#graceful-shutdown	stop() の後に closeIdleConnections() を呼べる	処理中の要求を待っている間に、要求が終わって待機に戻った keep-alive の接続は、すぐ閉じられるのか	黙っている									
+W-29	待ち	multipart-parser.README.md#future-api	future 版は部分のヘッダーが届いたらすぐ返す	maxParts や maxTotalSize の超過は、前の部分をすでに返して利用者が保存した後で投げられるのか	黙っている									
+W-30	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	中止の後に届いた Response の本文は取り消す(cancels the body of any Response that arrived or would have been passed on)	期待外の出来事: 中止の後に届いた Response の本文が、ほかの要求と共有する ReadableStream(tee していない共有の本文)のとき、取り消しはほかの要求にも及ぶのか	黙っている									
+W-31	待ち	011-cooperative-request-aborts.md#what-the-router-does-now	中止の後、各ミドルウェアの await next() は中止の理由で reject する	繰り返し: 3 層の非同期ミドルウェアがあるとき、中止の理由での reject と本文の取り消しは各層で 1 回ずつ起きるのか、取り消しが重複して呼ばれるのか	黙っている									
+W-32	待ち	011-cooperative-request-aborts.md#what-racing-did	トランザクションのミドルウェアは next() の reject で巻き戻す	中止の後、処理関数が db の書き込みを終えて resolve したとき、ミドルウェアの next() は reject する。書き込みは完了しているのに巻き戻されるのか、確定するのか(処理関数は成功したと思っている)	黙っている									
+P-01	相手側	03-request-handling.md#createrequestlistener	クライアントが切断すると request.signal を中止する	要求の本文が届き終える前(処理関数が始まる前)にクライアントが切断したとき、処理関数は呼ばれるのか、最初から中止されたシグナルで呼ばれるのか	黙っている									
+P-02	相手側	011-cooperative-request-aborts.md#what-the-router-does-now	Before it starts, router.fetch() rejects with the abort reason if the request has already aborted	処理関数に届く前にシグナルが中止されていたとき、router.fetch は中止の理由で reject し、ミドルウェアは 1 つも走らない	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(1)								
+P-03	相手側	09-forms-and-mutations.md#parse-and-save-the-submitted-form	db.update が終われば 303 を返す	db.update は終えたが、クライアントが切断して 303 が届かなかったとき、ユーザーが再送すると二重に更新されるのか(冪等か)	黙っている									
+P-04	相手側	09-forms-and-mutations.md#parse-and-save-the-submitted-form	db.update が失敗すれば 500 を返す	db.update の途中で要求が中止されたとき、更新は続くのか止まるのか(例はシグナルを渡していない)	黙っている									
+P-05	相手側	form-data-parser.README.md#usage	処理関数がファイルを保存し名前を返す	処理関数がファイルを保存した後で、後ろの部分の解析が上限超過や解析失敗で失敗したとき、すでに保存したファイルは誰が消すのか	黙っている									
+P-06	相手側	form-data-parser.README.md#usage	処理関数がファイルを保存し名前を返す	処理関数が保存している途中で要求が中止されたとき、処理関数に中止は伝わるのか(シグナルが渡されるのか)	黙っている									
+P-07	相手側	node-fetch-server.README.md#graceful-shutdown	stop() は処理中の要求を待つ	処理関数は応答を返し終えたが、本文の送信が終わっていない要求は「処理中」に数えるのか	黙っている									
+P-08	相手側	09-forms-and-mutations.md#add-pending-feedback	フレームの遷移で送信を扱う	フレームの遷移の要求がサーバーで処理の途中にネットワークが切れたとき、finished は reject するのか(失敗と表示するが、実際には保存済みのことがある)	黙っている									
+V-01	値	03-request-handling.md#typed-request-context	context.method は methodOverride が書き、ルート照合と statics が読む	methodOverride で POST を GET に変えたとき、staticFiles(GET と HEAD を配る)がそれを読んで静的ファイルを返すのか(順序が staticFiles の後なら影響しないか)	黙っている									
+V-02	値	09-forms-and-mutations.md#use-other-http-methods	context.method は methodOverride が書き、ルート照合が読む	methodOverride で DELETE に変えたとき、CSRF の検査(フォームのトークン)は元のメソッドと新しいメソッドのどちらで判断するのか	黙っている									
+V-03	値	03-request-handling.md#typed-request-context	context.formData は formData() が書き、methodOverride と CSRF とアクションが読む	suppressErrors で解析失敗を空の FormData にしたとき、CSRF のトークン検査は「トークンなし」として拒むのか(順序で失敗が隠れないか)	黙っている									
+V-04	値	form-data-middleware.README.md#usage	context.formData は formData() が書く。GET と HEAD は空の FormData	GET の要求で methodOverride が見る _method はクエリ文字列からは読まれないので、空の FormData から読むことになるのか	黙っている									
+V-05	値	form-data-middleware.README.md#usage	formData() は本文を一度だけ解析する	formData() をルーターとアクションの両方に入れたとき、2 回目は解析をやり直すのか、1 回目の値を使うのか	黙っている									
+V-06	値	form-data-middleware.README.md#usage	formData() は request.body を読む	formData() の後でアクションが context.request.formData() や request.text() を呼んだとき、本文はすでに消費されているのか	黙っている									
+V-07	値	03-request-handling.md#createrequestlistener	request.url は protocol、host、パスから作られる(host、protocol、trustProxy)	trustProxy で X-Forwarded-Host を読んで作った url.host を、静的ファイルやリダイレクトの絶対 URL が読むとき、ホストの検査(:authority と Host の一致)は X-Forwarded-Host にも適用されるのか	黙っている									
+V-08	値	node-fetch-server.README.md#trusted-proxy-headers	Forwarded が X-Forwarded-Host より優先	Forwarded と X-Forwarded-Proto が食い違うとき、protocol も Forwarded が優先か	黙っている									
+V-09	値	node-fetch-server.README.md#accessing-client-information	trustProxy のとき client.address は Forwarded for や X-Forwarded-For を使う	X-Forwarded-For が複数の値(a, b, c)を持つとき、どれを client.address にするのか(左端か右端か)	黙っている									
+V-10	値	node-fetch-server.README.md#accessing-client-information	client.address を使って速度制限する例	trustProxy のとき Forwarded for が "unknown" や不明なトークン(_hidden)のとき client.address は何になるのか	黙っている									
+V-11	値	node-fetch-server.README.md#accessing-client-information	client は address、family、port を持つ	trustProxy で address を X-Forwarded-For から取ったとき、family と port はプロキシの値か、元のクライアントの値か	黙っている									
+V-12	値	form-data-middleware.README.md#limit-multipart-growth	formData() は上限の設定を parseFormData() に渡す	future 版の formData() にも同じ上限の設定(maxFiles など)が渡されるのか	黙っている									
+V-13	値	form-data-parser.README.md#usage	maxTotalSize の既定は maxFiles * maxFileSize + 1 MiB	maxFiles か maxFileSize だけを指定したとき、maxTotalSize の既定は指定した値から計算し直されるのか	黙っている									
+V-14	値	form-data-parser.README.md#usage	urlencoded では maxTotalSize は生の本文の大きさを、multipart では部分の内容の合計を制限する	multipart で部分のヘッダーや区切りの大きさは maxTotalSize に数えるのか(内容だけなら、ヘッダーだらけの本文は無制限に読まれるのか)	黙っている									
+V-15	値	form-data-parser.README.md#usage	maxParts は multipart の部分の数を制限する	maxParts はファイルと項目の両方を数えるのか、maxFiles と別に数えるのか	根拠あり	form-data-parser.README.md#usage(エラーの例: more than 25 form fields or multipart parts)								
+V-16	値	03-request-handling.md#typed-request-context	context.url は要求から解析される。methodOverride は context.method を書く	ミドルウェアが context.url を書き換えられるのか、書き換えたときルート照合は新しい url を読むのか	黙っている									
+V-17	値	form-data-middleware.README.md#usage	context.formData と context.get(FormData) は同じ値	ミドルウェアが context.set(FormData, ...) で置き換えたとき、context.formData も変わるのか	黙っている									
+V-18	値	form-data-middleware.README.md#custom-file-upload-handler	処理関数が返した path が context.formData の値になる。アクションも formData.get で読む	処理関数が返した値(文字列)と、ふつうのテキスト項目の値は区別できない。利用者が同じ名前のテキスト項目でファイルの path を偽れるのか	黙っている									
+V-19	値	09-forms-and-mutations.md#parse-and-save-the-submitted-form	context.params.albumId は URL から読み、update と再描画の find の両方が使う	フォームの action URL の albumId と、ページに表示した album.id が食い違うとき(URL を書き換えた送信)、どちらのアルバムが更新されるのか、認可はどこで確かめるのか	根拠あり	09-forms-and-mutations.md#parse-and-save-the-submitted-form(update は context.params.albumId。認可は Before saving, also check that the current user may edit this album と書くだけで方法は auth の章)								
+S-01	入力の構造	form-data-middleware.README.md#custom-file-upload-handler	upload.name とファイル名は信頼できない入力で、消毒されていない	ファイル名に ../ や / や NUL や \ を含むとき、File.name にそのまま入るのか	根拠あり	form-data-parser.README.md#usage(Filenames are not sanitized ... including on files returned in FormData)								
+S-02	入力の構造	multipart-parser.README.md#usage	filename* の値はデコードされる	filename* の文字コードの指定が不正(未知の charset、壊れた %xx)のとき、throw するのか、filename に戻るのか	黙っている									
+S-03	入力の構造	multipart-parser.README.md#usage	filename と filename* の両方を受け付ける	filename と filename* の両方があり食い違うとき、どちらを使うのか	黙っている									
+S-04	入力の構造	multipart-parser.README.md#part-headers	ヘッダー名は小文字のキーになる	部分のヘッダー名が __proto__ や constructor のとき、part.headers のふるまいはどうなるのか	黙っている									
+S-05	入力の構造	multipart-parser.README.md#usage	part.name はフィールド名	Content-Disposition に name がない部分は、エラーか、name が空か undefined の部分になるのか	黙っている									
+S-06	入力の構造	multipart-parser.README.md#usage	Content-Disposition から name を取る	部分に Content-Disposition がまったくないとき、何が起きるのか	黙っている									
+S-07	入力の構造	multipart-parser.README.md#usage	boundary で区切る	本文の中に boundary と同じ並びが部分の中身として現れたとき(クライアントの誤り)、どう区切られるのか	黙っている									
+S-08	入力の構造	form-data-parser.README.md#usage	maxFiles などの上限は数値	上限に 0、負の数、NaN、Infinity、小数を渡したとき、検査して throw するのか、そのまま使うのか	黙っている									
+S-09	入力の構造	form-data-parser.README.md#usage	maxFileSize などは数値	maxFileSize に 2^53 を超える数を渡したとき、maxTotalSize の既定の計算はどうなるのか	黙っている									
+S-10	入力の構造	multipart-parser.README.md#size-limits	maxHeaderSize は部分のヘッダーの大きさを制限する	maxHeaderSize は 1 つのヘッダー行か、部分のヘッダー全体か	黙っている									
+S-11	入力の構造	form-data-parser.README.md#usage	urlencoded の maxParts は項目の数を制限する	urlencoded の本文に空の組(a=1&&&&b=2)があるとき、空の組は maxParts に数えるのか	黙っている									
+S-12	入力の構造	form-data-parser.README.md#usage	urlencoded の本文を解析する	urlencoded の本文に壊れた %xx(%zz、%E3%81)があるとき、FormDataParseError になるのか、そのまま値になるのか	黙っている									
+S-13	入力の構造	form-data-parser.README.md#usage	メディア型は大文字小文字を区別せず照合する	Content-Type に charset=Shift_JIS が付いた urlencoded の本文は、その文字コードで解釈されるのか UTF-8 か	黙っている									
+S-14	入力の構造	09-forms-and-mutations.md#return-validation-failures-with-the-form	issue.path?.[0] === name で項目と結びつける	path の最初の要素が数値(配列の位置)の issue は、どの項目にも結びつかないのか	黙っている									
+S-15	入力の構造	node-fetch-server.README.md#custom-node-js-servers	IPv6 は [::1]:3000 のように角括弧で書く	Host に角括弧のない IPv6(::1)、ポートが 65536 以上、ポートが空(host:)のとき、400 になるのか	黙っている									
+S-16	入力の構造	node-fetch-server.README.md#custom-node-js-servers	ホスト名と既定のポートを正規化してから比べる	:authority が example.com:443 で Host が example.com のとき、http でも https でも同じとみなすのか(既定のポートは protocol で決まる)	黙っている									
+S-17	入力の構造	node-fetch-server.README.md#custom-node-js-servers	host オプションで request.url の host を上書きする	host オプションに不正な値(スキームつき、空白)を渡したとき、起動時に throw するのか、要求ごとに 400 か	黙っている									
+S-18	入力の構造	node-fetch-server.README.md#trusted-proxy-headers	Forwarded から host と proto を読む	Forwarded に複数の要素(Forwarded: for=a, for=b)や引用符付きの値があるとき、どれを使うのか	黙っている									
+S-19	入力の構造	node-fetch-server.README.md#trusted-proxy-headers	X-Forwarded-Proto から proto を読む	X-Forwarded-Proto が "https, http" や "javascript" や空のとき、request.url の protocol はどうなるのか	黙っている									
+S-20	入力の構造	node-fetch-server.README.md#trusted-proxy-headers	X-Forwarded-Host から host を読む	X-Forwarded-Host が無効なホスト(空白、@ を含む、パスを含む)のとき、400 になるのか、Host に戻るのか	黙っている									
+S-21	入力の構造	03-request-handling.md#the-node-server-entry	PORT 環境変数を Number.parseInt で読む	PORT が "abc" のとき parseInt は NaN になり、server.listen(NaN) が何をするか(例の書き間違いが黙って通るか)	黙っている									
+S-22	入力の構造	03-request-handling.md#createrequestlistener	incoming path から URL を作る	パスに // で始まる値(//evil.example/x)が来たとき、URL のホストが入れ替わるのか	黙っている									
+S-23	入力の構造	form-data-parser.README.md#usage	urlencoded の maxTotalSize は生の本文の大きさを制限する	Content-Length が実際の本文より小さい、大きい、ないとき(chunked)、maxTotalSize は Content-Length を見て先に拒むのか、読んだバイトで数えるのか	黙っている									
+S-24	入力の構造	09-forms-and-mutations.md#use-other-http-methods	_method の隠し項目でメソッドを指定する	_method が 2 つ送られたとき、空白を含むとき("PATCH ")、どちらを使うのか	黙っている									
+S-25	入力の構造	09-forms-and-mutations.md#use-other-http-methods	_method を読む	multipart の本文で _method がファイルの部分として送られたとき、methodOverride は何をするのか	黙っている									
+S-26	入力の構造	03-request-handling.md#the-web-request-response-contract	context.method と context.url をルートと照合する	パスの末尾の / の有無(/albums/thriller/)、大文字小文字の違い、// の重なりで、同じルートに一致するのか	黙っている									
+S-27	入力の構造	03-request-handling.md#typed-request-context	params は一致したルートから取る	パスの値に %2F や %00 や壊れた %xx(%E3)があるとき、params はデコードされるのか、照合は失敗するのか、throw するのか	黙っている									
+S-28	入力の構造	09-forms-and-mutations.md#start-with-a-native-form	routes.albums.edit.action.href({ albumId }) で URL を作る	albumId に / や ? や # や空文字が入るとき、href はエスケープするのか、throw するのか	黙っている									
+S-29	入力の構造	09-forms-and-mutations.md#return-validation-failures-with-the-form	defaultValue は values?.[name] ?? String(album[name])	album の year が null や undefined のとき、入力欄に "null" や "undefined" が表示されるのか	黙っている									
+S-30	入力の構造	form-data-parser.README.md#usage	FileUpload.type は信頼できない入力	部分に Content-Type がないとき FileUpload.type は空文字か application/octet-stream か	黙っている									
+S-31	入力の構造	form-data-parser.README.md#usage	fileUpload.fieldName でどの項目かを見分ける	name のないファイルの部分で fieldName は何か、処理関数は呼ばれるのか	黙っている									
+N-01	否定形の言い切り	form-data-middleware.README.md#suppress-parse-errors	上限の違反は決して suppressErrors で抑えない	suppressErrors のとき、アップロード処理関数が投げたエラーは抑えられるのか、そのまま投げられるのか	黙っている									
+N-02	否定形の言い切り	form-data-middleware.README.md#suppress-parse-errors	suppressErrors のとき malformed-body の解析エラーは空の FormData になる	suppressErrors のとき、対応しないメディア型(text/plain の POST)は FormDataParseError を抑えて空になるのか、そもそも空の FormData なのか	黙っている									
+N-03	否定形の言い切り	form-data-middleware.README.md#usage	form 本文を持たない要求(GET、HEAD を含む)は空の FormData を受け取る	application/json の POST は「form 本文を持たない要求」として空の FormData になるのか、parseFormData の「ほかのメディア型は FormDataParseError」が投げられるのか	黙っている									
+N-04	否定形の言い切り	form-data-middleware.README.md#usage	When formData() runs successfully it always provides a FormData value	formData() が失敗(上限超過)したとき、router.fetch は reject し 500 になるのか、413 などを返す手段はあるのか	黙っている									
+N-05	否定形の言い切り	form-data-parser.README.md#why-you-need-this	native request.formData() と違い、DoS を防ぐ	urlencoded 以外のフォーム要求で native request.formData() に任せる場合(Features の Smart fallback)、上限は効かず全部をメモリーに読むのか	黙っている									
+N-06	否定形の言い切り	form-data-parser.README.md#usage	Errors thrown or rejected by your uploadHandler are not wrapped	処理関数のエラーが FormDataParseError の instance だったとき、利用者は解析失敗と区別できるのか(suppressErrors で抑えられるのか)	黙っている									
+N-07	否定形の言い切り	form-data-parser.README.md#usage	ほかのメディア型は本文を読む前に投げる	本文を読まずに投げたとき、Node の接続に読まれない本文が残り、keep-alive の次の要求に影響するのか	黙っている									
+N-08	否定形の言い切り	multipart-parser.README.md#size-limits	multipart-parser は各上限に有限の既定値を置く	parseMultipart(低水準)や MultipartParser にも既定の上限は効くのか	黙っている									
+N-09	否定形の言い切り	multipart-parser.README.md#features	Header, per-part, part-count, aggregate-size limits to prevent abuse	部分のヘッダーの数(1 つの部分にヘッダー行を大量に置く)は maxHeaderSize で止まるのか、ヘッダーの数そのものに上限はあるのか	黙っている									
+N-10	否定形の言い切り	multipart-parser.README.md#size-limits	maxFileSize limits each part	maxFileSize はファイルでない項目(テキスト)にも効くのか	根拠あり	multipart-parser.README.md#size-limits(Use maxFileSize to limit each part)								
+N-11	否定形の言い切り	form-data-parser.README.md#usage	maxFileSize は既定で有限(maxTotalSize の式に使われる)	form-data-parser で maxFileSize はテキスト項目にも効くのか、ファイルだけか	黙っている									
+N-12	否定形の言い切り	multipart-parser.README.md#future-api	large files are never buffered in memory	future 版で、処理関数が読まずに FileUpload を返したとき(または処理関数がないとき)、File に読み込むので大きなファイルがメモリーにためられる。このとき maxFileSize は効くのか	黙っている									
+N-13	否定形の言い切り	form-data-middleware.README.md#future-api	future 版の formData() はアップロードを処理関数へ流し、メモリーにためない	future 版の formData() で uploadHandler を渡さなかったとき、すべてのファイルは File としてメモリーに読まれるのか	根拠あり	form-data-middleware.README.md#future-api(uploads the handler returns unread are read into a regular File)と form-data-parser.README.md#future-api(or you don't pass an upload handler)								
+N-14	否定形の言い切り	multipart-parser.README.md#low-level-api	Processing a part does not guarantee that the entire message is valid	最後の部分を処理(保存)した後に finish() が throw したとき、保存済みの内容を取り消すのは誰か(form-data-parser の処理関数は不正な本文でも呼ばれるのか)	黙っている									
+N-15	否定形の言い切り	011-cooperative-request-aborts.md#what-the-router-does-now	router はもう進行中の作業と競争しない	中止の後でも、同期の処理関数が返した Response の本文は取り消されるのか	黙っている									
+N-16	否定形の言い切り	03-request-handling.md#createrequestlistener	Only enable trustProxy when clients cannot reach the app server without going through a proxy	trustProxy が false のとき、Forwarded や X-Forwarded-* は request.url と client.address に一切使われないのか	根拠あり	node-fetch-server.README.md#trusted-proxy-headers(Opt in。Enable trustProxy to use)								
+N-17	否定形の言い切り	node-fetch-server.README.md#trusted-proxy-headers	protocol や host を固定すると、信頼したプロキシのヘッダーより優先する	host を固定したとき、X-Forwarded-For による client.address は引き続き使われるのか	黙っている									
+N-18	否定形の言い切り	12-errors-and-cancellation.md#not-found-and-404-responses	公開のエラー本文に例外の詳細を入れない	createRequestListener の既定の 500 の本文に、例外のメッセージやスタックは含まれないのか	黙っている									
+N-19	否定形の言い切り	12-errors-and-cancellation.md#uncaught-server-errors	応答のバイトが出る前に一般的な 500 を返す	render() で描画を始めた後(ヘッダーを書いた後)の失敗では 500 は送れない。そのとき onError は呼ばれるのか、接続は途中で切られるのか	黙っている									
+N-20	否定形の言い切り	09-forms-and-mutations.md#parse-and-save-the-submitted-form	These values never become the database update	parsed.value には schema にない項目(例えば id)は入らないのか(f.object は未知の項目を捨てるのか)	黙っている									
+N-21	否定形の言い切り	09-forms-and-mutations.md#parse-and-save-the-submitted-form	500 の応答でデータベースの詳細を漏らさない	context.render の 400 応答で、values に入れた送信値はそのまま HTML に出る。エスケープされるのか	黙っている									
+N-22	否定形の言い切り	09-forms-and-mutations.md#redirect-after-saving	Refreshing the resulting page repeats the GET instead of submitting the edit again	検証に失敗して 400 で直接描画したページを再読み込みしたとき、POST が再送されるのか(303 の約束は成功時だけか)	黙っている									
+N-23	否定形の言い切り	multipart-parser.README.md#usage	parseMultipartRequest は multipart/form-data であることを確かめる	multipart でない要求を渡したとき、MultipartParseError を投げるのか、別の型のエラーか、本文を読む前か	黙っている									
+N-24	否定形の言い切り	node-fetch-server.README.md#trusted-proxy-headers	trustProxy のとき Forwarded for や X-Forwarded-For を client.address に使う(when present)	trustProxy のとき、それらのヘッダーがなければ client.address はソケットのアドレスになるのか	根拠あり	node-fetch-server.README.md#accessing-client-information(uses trusted ... values when present)								
+N-25	否定形の言い切り	node-fetch-server.README.md#usage	serve() に serverOptions を渡せる	serverOptions と tls に同じ設定があるとき、どちらが優先するのか	黙っている									
+C-01	コールバック	03-request-handling.md#createrequestlistener	onError はエラーをログし、返した Response を送る	onError 自身が throw したとき、何が送られるのか(プロセスは落ちるのか)	黙っている									
+C-02	コールバック	03-request-handling.md#createrequestlistener	onError は Response を返してよい	onError が Promise<Response> を返したとき、それを待つのか	黙っている									
+C-03	コールバック	03-request-handling.md#createrequestlistener	onError は Response を返してよい	onError が Response でない値(文字列、数値)を返したとき、何が送られるのか	黙っている									
+C-04	コールバック	node-fetch-server.README.md#usage	onError は要求の組み立てか処理関数のエラーに使う	onError が返した Response の本文のストリームが error になったとき、再び onError が呼ばれるのか(再入)	黙っている									
+C-05	コールバック	node-fetch-server.README.md#usage	fetch は (request, client) => Response または Promise<Response> を返す関数	処理関数が同期で throw したとき、onError に渡されるのか(非同期の reject と同じ扱いか)	黙っている									
+C-06	コールバック	node-fetch-server.README.md#usage	fetch は Response を返す	処理関数が undefined や Response でない値で resolve したとき、onError に渡すのか、500 か	黙っている									
+C-07	コールバック	node-fetch-server.README.md#usage	fetch は Response を返す	処理関数が同じ Response オブジェクトを 2 つの要求に返したとき(本文は一度しか読めない)、2 回目は何を送るのか	黙っている									
+C-08	コールバック	03-request-handling.md#middleware-ordering	ミドルウェアは next() を呼んで下流を走らせる	ミドルウェアが next() を 2 回呼んだとき、下流は 2 回走るのか、エラーか	黙っている									
+C-09	コールバック	03-request-handling.md#middleware-ordering	ミドルウェアは next() を呼んで下流を走らせる	ミドルウェアが next() を呼んで await せずに自分の Response を返したとき、下流の処理関数は走り続けるのか、その結果はどうなるのか	黙っている									
+C-10	コールバック	03-request-handling.md#middleware-ordering	ミドルウェアは next() の結果を調べて置き換えられる	next() が reject したのを catch して別の Response を返したとき、router.fetch はその Response で resolve するのか	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(a middleware's catch around next() sees it。中止のときは 3 により中止の理由で reject するので置き換わらないと読める。中止でないときは明記なし)								
+C-11	コールバック	011-cooperative-request-aborts.md#what-the-router-does-now	中止の後に settle した非同期のミドルウェアは中止の理由で reject する	中止の後で、ミドルウェアが next() の reject を catch して自分の Response を返したとき、その Response は捨てられて中止の理由で reject するのか、本文は取り消されるのか	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(3. When an async middleware ... settles after the request aborted, it rejects with the abort reason ... cancels the body of any Response that arrived)								
+C-12	コールバック	form-data-parser.README.md#usage	アップロード処理関数はファイルごとに呼ばれる	ファイルでない項目(テキスト)では処理関数は呼ばれないのか	黙っている									
+C-13	コールバック	form-data-parser.README.md#usage	アップロード処理関数は値を返す	処理関数が File や Blob を返したとき、それが FormData の値になるのか。数値やオブジェクトを返したとき、文字列に変えるのか	黙っている									
+C-14	コールバック	form-data-parser.README.md#usage	アップロード処理関数はファイルごとに呼ばれる	処理関数は 1 つずつ順に呼ばれるのか、並行して呼ばれるのか(stable 版で前の処理関数を待たずに次へ進むのか)	黙っている									
+C-15	コールバック	form-data-parser.README.md#usage	処理関数の例は fileUpload.arrayBuffer() を読む	stable 版で処理関数の中で arrayBuffer() を 2 回呼んだり、終わった後に読んだりしてよいのか	黙っている									
+C-16	コールバック	form-data-parser.README.md#usage	uploadHandler のエラーは包まない	処理関数が throw したとき、解析は止まり残りの本文は読まれずに捨てられるのか、後の処理関数は呼ばれないのか	黙っている									
+C-17	コールバック	form-data-parser.README.md#usage	parseFormData(request, uploadHandler) と parseFormData(request, options) の両方の形	上限の設定と処理関数を同時に渡す呼び方(第 3 引数か)はあるのか	黙っている									
+C-18	コールバック	09-forms-and-mutations.md#add-pending-feedback	rmx:navigation のハンドラーは送信ごとに呼ばれる	同じボタンで素早く 2 回送信したとき、1 回目のハンドラーの signal は中止され、2 回目のハンドラーだけが saving を戻す(例のとおり)	根拠あり	09-forms-and-mutations.md#add-pending-feedback(The next submission ... aborts the earlier handler's signal)								
+C-19	コールバック	09-forms-and-mutations.md#add-pending-feedback	ネイティブの submit で送信を取り消す	submit で preventDefault したとき、rmx:navigation のハンドラーは呼ばれないのか	根拠あり	09-forms-and-mutations.md#add-pending-feedback(rmx:navigation reports a navigation Remix has accepted. Cancel a submission in native submit)								
+C-20	コールバック	09-forms-and-mutations.md#add-pending-feedback	rmx:navigation のハンドラーは async 関数	ハンドラーが throw したとき(handle.update が失敗したとき)、どこに報告されるのか	黙っている									
+C-21	コールバック	03-request-handling.md#custom-middleware	context.get(RequestId) は string として読める	型の上では string だが、requestId() より前のミドルウェアで context.get(RequestId) を呼んだとき、実際の値は何か	黙っている									
+C-22	コールバック	03-request-handling.md#custom-middleware	ミドルウェアは (context, next) を受け取り Response を返す	ミドルウェアが永遠に終わらない Promise を返したとき、中止されても router.fetch は待ち続けるのか	根拠あり	011-cooperative-request-aborts.md#what-the-router-does-now(A handler that never settles ... waits for it。ミドルウェアにも当てはまると読めるが、明記は handler のみ)								
+C-23	コールバック	12-errors-and-cancellation.md#streaming-render-errors	renderToStream に onError を渡す	renderToStream の onError が throw したとき、ストリームはどうなるのか	黙っている									
+C-24	コールバック	form-data-middleware.README.md#custom-file-upload-handler	formData() に uploadHandler を渡す	ミドルウェアの uploadHandler が throw したとき、router.fetch は reject し既定の 500 になるのか	黙っている									
+C-25	コールバック	form-data-middleware.README.md#custom-file-upload-handler	uploadHandler は upload ごとに呼ばれる	uploadHandler に要求の context(利用者、request.signal)は渡されるのか	黙っている									
+C-26	コールバック	09-forms-and-mutations.md#add-pending-feedback	finished は AbortSignal で resolve する	finished を待たずにハンドラーが返ったとき、遷移は続くのか	黙っている									

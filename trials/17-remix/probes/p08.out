@@ -1,0 +1,19 @@
+P-02 pre-aborted; middleware ran= => REJECT AbortError:This operation was aborted (=== signal.reason)
+   middleware ran 0
+F-75 reason: AbortError true
+W-01/F-76 own error after abort => client gone cause= undefined own error kept anywhere: false
+W-02 never-settling handler, aborted => PENDING after 500ms
+C-22 never-settling middleware, aborted => PENDING after 500ms
+W-04 late body cancel reject => REJECT AbortError:This operation was aborted
+W-04 late body cancel hang => REJECT AbortError:This operation was aborted
+W-05 sync handler aborts during run => REJECT AbortError:This operation was aborted
+   N-15 body cancelled: true
+   W-06 next rejected with AbortError
+W-06 abort before 2nd middleware => REJECT AbortError:This operation was aborted
+   2nd middleware ran: false
+C-11 middleware recovers after abort => REJECT AbortError:This operation was aborted
+   recovery body cancelled: true
+W-31 three layers => REJECT AbortError:This operation was aborted
+   rejections seen by layers: 3 cancel calls: 1
+W-32 handler wrote then abort => REJECT AbortError:This operation was aborted
+   handler committed: true  middleware saw: rejected -> would roll back

@@ -1,0 +1,11 @@
+F-18 null 415
+F-18 "" 415
+F-18 "application/json" 200
+F-18 "application/json ; charset=utf-8" 200
+F-18 "APPLICATION/JSON" 200
+F-18 " application/json" 200
+F-18 "application/json-patch+json" 415
+F-49 POST /save 303  setCookie=yes
+W-25 GET /favicon.ico (404) 404 Not Found: /favicon.ico setCookie=yes
+W-25 GET /album 200 flash=undefined setCookie=no
+control: GET /album directly 200 flash=Album saved setCookie=yes | again 200 flash=undefined setCookie=no

@@ -1,0 +1,3 @@
+file part  : [ [ 'user-avatar', '/uploads/d363847f-95e8-4581-9720-a2e20a635a9d' ] ]
+text part  : [ [ 'user-avatar', '/uploads/someone-elses-file' ] ]
+urlencoded : [ [ 'user-avatar', '/uploads/someone-elses-file' ] ]

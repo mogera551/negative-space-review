@@ -1,0 +1,4 @@
+J21 HTTP/2 GET を RST_STREAM で取り消す: 処理関数が終わるまで中止されず
+J21 HTTP/2 GET でセッションごと壊す: 処理関数が終わるまで中止されず
+J21 HTTP/2 POST 本文の途中で RST_STREAM (対照): 中止 199ms
+J21 HTTP/1.1 GET の切断 (対照): 中止 200ms

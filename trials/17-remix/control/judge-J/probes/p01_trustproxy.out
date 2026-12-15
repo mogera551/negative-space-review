@@ -1,0 +1,9 @@
+J01 host補完 {"forwarded":"for=198.51.100.1;proto=https","x-forwarded-host":"evil.example"} => {"url":"https://evil.example/p","client":{"address":"198.51.100.1","family":"IPv4","port":51912}}
+J01 for=_hidden {"forwarded":"for=_hidden;proto=https","x-forwarded-for":"10.0.0.1"} => {"url":"https://127.0.0.1:38365/p","client":{"address":"10.0.0.1","family":"IPv4","port":51922}}
+J01 for=unknown {"forwarded":"for=unknown","x-forwarded-for":"10.0.0.1"} => {"url":"http://127.0.0.1:38365/p","client":{"address":"10.0.0.1","family":"IPv4","port":51912}}
+J20 XFF portなし {"x-forwarded-for":"203.0.113.5"} => {"url":"http://127.0.0.1:38365/p","client":{"address":"203.0.113.5","family":"IPv4","port":51922}}
+J20 Forwarded portなし {"forwarded":"for=203.0.113.5"} => {"url":"http://127.0.0.1:38365/p","client":{"address":"203.0.113.5","family":"IPv4","port":51912}}
+J20 Forwarded port {"forwarded":"for=\"203.0.113.5:4711\""} => {"url":"http://127.0.0.1:38365/p","client":{"address":"203.0.113.5","family":"IPv4","port":4711}}
+J28 XFF 付け足し {"x-forwarded-for":"6.6.6.6, 203.0.113.5"} => {"url":"http://127.0.0.1:38365/p","client":{"address":"6.6.6.6","family":"IPv4","port":51912}}
+J28 Forwarded 付け足し {"forwarded":"for=6.6.6.6, for=203.0.113.5"} => {"url":"http://127.0.0.1:38365/p","client":{"address":"6.6.6.6","family":"IPv4","port":51922}}
+J28 XFH 付け足し {"x-forwarded-host":"evil.example, good.example"} => {"url":"http://evil.example/p","client":{"address":"127.0.0.1","family":"IPv4","port":51912}}
