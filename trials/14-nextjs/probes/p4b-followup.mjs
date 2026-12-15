@@ -13,4 +13,7 @@ const OUT = process.argv[2] || 'results/p4b-prod.json'
 // F-52/F-86 が効くか
 { const a = await p('tagged', { tag: 'px-t' }); await get('/px/revalidate'); const b = await p('tagged', { tag: 'px-t' }); await sleep(300); const c = await p('tagged', { tag: 'px-t' }); rec('F-52 effect', { a: a.v, b: b.v, c: c.v }) }
 { const V = async () => (await get('/rp/a')).text.match(/T=(?:<!-- -->)?(\d+)/)?.[1]; const a = await V(); await get('/px/revalidatePath'); const b = await V(); await sleep(500); const c = await V(); rec('F-86 effect', { a, b, c }) }
+// F-120 対照: '/about/:path*' でなく '/about'
+rec('F-120', { about: (await get('/about')).headers['x-px-ran'], team: (await get('/about/team')).headers['x-px-ran'] })
+rec('F-121', { public: (await get('/public')).headers['x-px-ran'], publicx: (await get('/public/x')).headers['x-px-ran'] })
 save(OUT)

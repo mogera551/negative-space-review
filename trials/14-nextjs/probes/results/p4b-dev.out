@@ -5,3 +5,5 @@ F-126 control {"resp":"resp-hdr","page":"{&quot;xfp&quot;:null,&quot;xresp&quot;
 V-03/V-04 no header copy {"setcookie":"b=set-by-proxy; Path=/","page":"{&quot;xfp&quot;:null,&quot;xresp&quot;:null,&quot;a&quot;:&quot;1&quot;,&quot;b&quot;:&quot;set-by-proxy&quot;,&quot;rawCookie&quot;:&quot;a=1; c=3; b=set-by-proxy&quot;}"}
 F-52 effect {"a":{"n":1,"t":1797321529438},"b":{"n":1,"t":1797321529438},"c":{"n":1,"t":1797321529438}}
 F-86 effect {"a":"1797321529841","b":"1797321529841","c":"1797321529841"}
+F-120 {"about":"1"}
+F-121 {"publicx":"1"}
