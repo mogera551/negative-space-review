@@ -1,0 +1,14 @@
+first /ok: end | HTTP/1.1 200  | "2\r\nok\r\n0"
+file:///home/user/arms17/L2/app/node_modules/@remix-run/node-fetch-server/dist/lib/request-listener.js:119
+    return typeof value.then === 'function';
+                        ^
+
+TypeError: Cannot read properties of undefined (reading 'then')
+    at isPromiseLike (file:///home/user/arms17/L2/app/node_modules/@remix-run/node-fetch-server/dist/lib/request-listener.js:119:25)
+    at Server.<anonymous> (file:///home/user/arms17/L2/app/node_modules/@remix-run/node-fetch-server/dist/lib/request-listener.js:37:13)
+    at Server.emit (node:events:514:28)
+    at parserOnIncoming (node:_http_server:1375:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+Node.js v24.24.0
+exit=1

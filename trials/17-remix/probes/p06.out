@@ -1,0 +1,7 @@
+Host h.example target http://h.example/x: end | HTTP/1.1 200  | "2\r -> host=h.examplehttp path=//h.example/x 
+Host h.example target http://other.example/x: end | HTTP/1.1 200  | "2\r -> host=h.examplehttp path=//other.example/x 
+Host h.example:8080 target http://h.example:8080/x: end | HTTP/1.1 500  | "15\ -> undefined TypeError: Failed to parse URL from http://h.example:8080http://h.example:8080/x
+Host h.example target https://a@evil.example/x: end | HTTP/1.1 200  | "2\r -> host=h.examplehttps path=//a@evil.example/x 
+Host h.example target x:@evil.example/: end | HTTP/1.1 400 Bad Req -> undefined 
+Host h.example target mailto:a@evil.example/: end | HTTP/1.1 400 Bad Req -> undefined 
+Host h.example target *: end | HTTP/1.1 200  | "2\r -> host=h.example* path=/ 

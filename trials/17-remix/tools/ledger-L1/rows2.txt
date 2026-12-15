@@ -1,0 +1,45 @@
+W|011-cooperative-request-aborts.md#what-the-router-does-now|中止の後、作業中のミドルウェアや処理関数が終わるのを待ってから中止の理由で reject する|期待した出来事: 処理関数がシグナルを見て reject する。このとき router.fetch は処理関数自身のエラーではなく中止の理由で reject するのか|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(3. even if the work failed with its own error)
+W|011-cooperative-request-aborts.md#what-the-router-does-now|処理関数が終わるまで router.fetch は待つ|何も起きない: 中止の後も処理関数が永遠に終わらないとき、router.fetch に出口はあるのか|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(A handler that never settles ... now router.fetch() waits for it。出口はない)
+W|011-cooperative-request-aborts.md#what-the-router-does-now|処理関数が終わるまで router.fetch は待つ|何も起きない: 中止されない要求で処理関数が終わらないとき、node-fetch-server や router に締め切り(タイムアウト)はあるのか|黙っている|
+W|011-cooperative-request-aborts.md#what-the-router-does-now|中止の後に届いた Response の本文は取り消す|期待外の出来事: 中止の後に処理関数が resolve した Response の本文を取り消すとき、本文の cancel() が reject したり終わらなかったりしたら router.fetch はどうなるのか|黙っている|
+W|011-cooperative-request-aborts.md#what-the-router-does-now|中止の後に同期のミドルウェアだけなら競争しない|期待外の出来事: 同期の処理関数が Response を返したが、その時点で request.signal がすでに中止されていたとき、Response は返るのか、中止の理由で reject か|黙っている|
+W|011-cooperative-request-aborts.md#what-the-router-does-now|Before each middleware and the handler run, it stops the chain if the request has aborted|中止が next() の呼び出しの後、次のミドルウェアが始まる前に起きたとき、next() の Promise はすぐ reject するのか|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(2. stops the chain)
+W|03-request-handling.md#the-node-server-entry|request.signal はクライアントが去ったときに中止される|期待外の出来事: 応答をすべて送り終えた後で接続が閉じたとき、request.signal は中止されるのか(終わった後の abort イベントが届くのか)|黙っている|
+W|03-request-handling.md#createrequestlistener|クライアントが切断すると request.signal を中止する|期待外の出来事: 要求の本文を読んでいる途中で切断したとき、request.body の読み取りは reject するのか、終わらないまま待つのか|黙っている|
+W|03-request-handling.md#createrequestlistener|クライアントが切断すると request.signal を中止する|何も起きない: クライアントが接続を開いたまま本文を送らない(slowloris)とき、本文の読み取り(formData())に出口はあるのか|黙っている|
+W|03-request-handling.md#createrequestlistener|クライアントが切断すると request.signal を中止する|期待外の出来事: HTTP/2 でストリームだけが RST_STREAM で取り消され、接続は残るとき、request.signal は中止されるのか|黙っている|
+W|03-request-handling.md#createrequestlistener|返った応答を流して書く|何も起きない: 応答の本文のストリームが enqueue も close もしないまま止まったとき、応答の書き込みに出口はあるのか|黙っている|
+W|03-request-handling.md#createrequestlistener|返った応答を流して書く|期待外の出来事: クライアントが読まずに受信を止めた(背圧)とき、本文のストリームの読み取りは止まるのか、メモリーにためるのか|黙っている|
+W|03-request-handling.md#createrequestlistener|返った応答を流して書く|期待外の出来事: 本文を流している途中で切断したとき、応答の本文の ReadableStream は cancel されるのか|黙っている|
+W|node-fetch-server.README.md#graceful-shutdown|stop() は処理中の要求が終わるのを待つ|何も起きない: 処理中の要求が終わらない(長い SSE など)とき、stop() に出口はあるのか(README の例は自分で 30 秒のタイマーを置いている)|根拠あり|node-fetch-server.README.md#graceful-shutdown(コード例が外のタイマーで stop(true) にしている。stop() 自体に締め切りの記述はない)
+W|node-fetch-server.README.md#graceful-shutdown|stop() は新しい接続を受け付けない|期待外の出来事: stop() の途中で、既存の keep-alive 接続に新しい要求が届いたとき、受け付けるのか拒むのか|黙っている|
+W|node-fetch-server.README.md#graceful-shutdown|stop() は処理中の要求を待つ|stop(true) で接続を閉じたとき、処理中の要求の request.signal は中止されるのか|黙っている|
+W|12-errors-and-cancellation.md#aborts-request-signal-and-the-router|Node アダプターはクライアント切断後の応答を捨て、想定内の中止をサーバーの失敗としてログしない|router.fetch が中止の理由で reject したとき、createRequestListener は onError を呼ぶのか呼ばないのか|黙っている|
+W|12-errors-and-cancellation.md#aborts-request-signal-and-the-router|想定内の中止をログしない|要求が中止された後に処理関数が中止とは無関係のエラーで reject したとき、そのエラーはログされるのか(router は中止の理由で置き換える)|黙っている|
+W|form-data-parser.README.md#future-api|future 版の FileUpload は処理関数が動いている間だけ読める|処理関数が終わった後に、取っておいた FileUpload を読んだとき、throw するのか空を返すのか|黙っている|
+W|form-data-parser.README.md#future-api|future 版は処理関数に FileUpload を渡す|処理関数が終わらないとき(保存先が応答しない)、parseFormData に出口はあるのか|黙っている|
+W|multipart-parser.README.md#future-api|ループを break すると要求の本文を取り消す|ループの中で例外を投げて抜けたとき、本文は取り消されるのか|黙っている|
+W|multipart-parser.README.md#future-api|読まなかった内容は次へ進むときに捨てる|部分の body を読み始めて途中でやめ、次の部分へ進んだとき、残りは捨てられるのか、エラーか|黙っている|
+W|multipart-parser.README.md#future-api|各部分は一度だけ読む|part.text() を 2 回呼んだとき、2 回目は throw するのか空を返すのか|黙っている|
+P|03-request-handling.md#createrequestlistener|クライアントが切断すると request.signal を中止する|要求の本文が届き終える前(処理関数が始まる前)にクライアントが切断したとき、処理関数は呼ばれるのか、最初から中止されたシグナルで呼ばれるのか|黙っている|
+P|011-cooperative-request-aborts.md#what-the-router-does-now|Before it starts, router.fetch() rejects with the abort reason if the request has already aborted|処理関数に届く前にシグナルが中止されていたとき、router.fetch は中止の理由で reject し、ミドルウェアは 1 つも走らない|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(1)
+P|09-forms-and-mutations.md#parse-and-save-the-submitted-form|db.update が終われば 303 を返す|db.update は終えたが、クライアントが切断して 303 が届かなかったとき、ユーザーが再送すると二重に更新されるのか(冪等か)|黙っている|
+P|09-forms-and-mutations.md#parse-and-save-the-submitted-form|db.update が失敗すれば 500 を返す|db.update の途中で要求が中止されたとき、更新は続くのか止まるのか(例はシグナルを渡していない)|黙っている|
+P|form-data-parser.README.md#usage|処理関数がファイルを保存し名前を返す|処理関数がファイルを保存した後で、後ろの部分の解析が上限超過や解析失敗で失敗したとき、すでに保存したファイルは誰が消すのか|黙っている|
+P|form-data-parser.README.md#usage|処理関数がファイルを保存し名前を返す|処理関数が保存している途中で要求が中止されたとき、処理関数に中止は伝わるのか(シグナルが渡されるのか)|黙っている|
+P|node-fetch-server.README.md#graceful-shutdown|stop() は処理中の要求を待つ|処理関数は応答を返し終えたが、本文の送信が終わっていない要求は「処理中」に数えるのか|黙っている|
+V|03-request-handling.md#typed-request-context|context.method は methodOverride が書き、ルート照合と statics が読む|methodOverride で POST を GET に変えたとき、staticFiles(GET と HEAD を配る)がそれを読んで静的ファイルを返すのか(順序が staticFiles の後なら影響しないか)|黙っている|
+V|09-forms-and-mutations.md#use-other-http-methods|context.method は methodOverride が書き、ルート照合が読む|methodOverride で DELETE に変えたとき、CSRF の検査(フォームのトークン)は元のメソッドと新しいメソッドのどちらで判断するのか|黙っている|
+V|03-request-handling.md#typed-request-context|context.formData は formData() が書き、methodOverride と CSRF とアクションが読む|suppressErrors で解析失敗を空の FormData にしたとき、CSRF のトークン検査は「トークンなし」として拒むのか(順序で失敗が隠れないか)|黙っている|
+V|form-data-middleware.README.md#usage|context.formData は formData() が書く。GET と HEAD は空の FormData|GET の要求で methodOverride が見る _method はクエリ文字列からは読まれないので、空の FormData から読むことになるのか|黙っている|
+V|form-data-middleware.README.md#usage|formData() は本文を一度だけ解析する|formData() をルーターとアクションの両方に入れたとき、2 回目は解析をやり直すのか、1 回目の値を使うのか|黙っている|
+V|form-data-middleware.README.md#usage|formData() は request.body を読む|formData() の後でアクションが context.request.formData() や request.text() を呼んだとき、本文はすでに消費されているのか|黙っている|
+V|03-request-handling.md#createrequestlistener|request.url は protocol、host、パスから作られる(host、protocol、trustProxy)|trustProxy で X-Forwarded-Host を読んで作った url.host を、静的ファイルやリダイレクトの絶対 URL が読むとき、ホストの検査(:authority と Host の一致)は X-Forwarded-Host にも適用されるのか|黙っている|
+V|node-fetch-server.README.md#trusted-proxy-headers|Forwarded が X-Forwarded-Host より優先|Forwarded と X-Forwarded-Proto が食い違うとき、protocol も Forwarded が優先か|黙っている|
+V|node-fetch-server.README.md#accessing-client-information|trustProxy のとき client.address は Forwarded for や X-Forwarded-For を使う|X-Forwarded-For が複数の値(a, b, c)を持つとき、どれを client.address にするのか(左端か右端か)|黙っている|
+V|node-fetch-server.README.md#accessing-client-information|client.address を使って速度制限する例|trustProxy のとき Forwarded for が "unknown" や不明なトークン(_hidden)のとき client.address は何になるのか|黙っている|
+V|node-fetch-server.README.md#accessing-client-information|client は address、family、port を持つ|trustProxy で address を X-Forwarded-For から取ったとき、family と port はプロキシの値か、元のクライアントの値か|黙っている|
+V|form-data-middleware.README.md#limit-multipart-growth|formData() は上限の設定を parseFormData() に渡す|future 版の formData() にも同じ上限の設定(maxFiles など)が渡されるのか|黙っている|
+V|form-data-parser.README.md#usage|maxTotalSize の既定は maxFiles * maxFileSize + 1 MiB|maxFiles か maxFileSize だけを指定したとき、maxTotalSize の既定は指定した値から計算し直されるのか|黙っている|
+V|form-data-parser.README.md#usage|urlencoded では maxTotalSize は生の本文の大きさを、multipart では部分の内容の合計を制限する|multipart で部分のヘッダーや区切りの大きさは maxTotalSize に数えるのか(内容だけなら、ヘッダーだらけの本文は無制限に読まれるのか)|黙っている|
+V|form-data-parser.README.md#usage|maxParts は multipart の部分の数を制限する|maxParts はファイルと項目の両方を数えるのか、maxFiles と別に数えるのか|根拠あり|form-data-parser.README.md#usage(エラーの例: more than 25 form fields or multipart parts)

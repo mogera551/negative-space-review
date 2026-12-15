@@ -1,0 +1,29 @@
+F|12-errors-and-cancellation.md#streaming-render-errors|render() では根と blocking の描画の失敗で router.fetch が reject する。render() より前のミドルウェアだけがその reject を見る|render() より後ろのミドルウェア(例: アクションのミドルウェア)は描画の失敗をまったく見ないのか、next() は resolve した Response を返すのか|黙っている|
+F|12-errors-and-cancellation.md#streaming-render-errors|本文を描画の後に置き換えたり変換したりする応答では、エラーは onError に報告されるだけ|compression() で包んだ応答で根の描画が失敗したとき、router.fetch は reject するのか、途中で切れた圧縮済みの本文が送られるのか|黙っている|
+F|12-errors-and-cancellation.md#streaming-render-errors|後の非ブロッキングのフレームの失敗は報告され、描画済みの代替が残る|onError を renderToStream に渡さなかったとき、非ブロッキングのフレームの失敗はどこにも報告されないのか|黙っている|
+F|12-errors-and-cancellation.md#frame-resolution-errors|resolveFrame は失敗の表し方を決める。reject してもよい|resolveFrame が終わらないとき、ストリームの描画に出口はあるのか|黙っている|
+F|12-errors-and-cancellation.md#error-boundaries|run() の戻り値は error イベントを出す。一度だけ聞く|error の聞き手を 1 つも付けないとき、error はどこへ行くのか(未処理として投げられるのか、黙って消えるのか)|黙っている|
+F|03-request-handling.md#common-middleware|staticFiles() は GET と HEAD を配る|静的ファイルのパスに POST が来たとき、staticFiles は next() に渡すのか 405 を返すのか|黙っている|
+F|03-request-handling.md#common-middleware|staticFiles() はディレクトリーから配る|要求のパスに ../ や %2e%2e が含まれるとき、public/ の外のファイルを配らないのか|黙っている|
+F|03-request-handling.md#common-middleware|formData() は form 以外の要求に空の FormData を与える|この表の「Non-form requests receive empty FormData」と、parseFormData の「ほかのメディア型は FormDataParseError」は、JSON の POST でどちらになるのか|黙っている|
+F|03-request-handling.md#the-node-server-entry|createRequestListener(router.fetch) のように router.fetch を束縛せずに渡す|router.fetch は this に依存せず、取り出して渡しても動く(例のとおり)|根拠あり|03-request-handling.md#the-node-server-entry と #alternate-runtimes(Deno.serve(..., router.fetch))のコード例
+F|03-request-handling.md#alternate-runtimes-bun-deno-workers|Deno.serve(router.fetch) は第 2 引数に接続の情報を渡す。createRequestListener も第 2 引数に client を渡す|router.fetch は第 2 引数を受け取ったとき、無視するのか、何かに使うのか|黙っている|
+F|011-cooperative-request-aborts.md#what-the-router-does-now|router.fetch は中止の理由で reject する|request.signal が理由なしで中止されたとき(abort() に引数なし)、reject の値は AbortError の DOMException か。node-fetch-server はどんな理由で中止するのか|黙っている|
+F|011-cooperative-request-aborts.md#what-the-router-does-now|作業が自分のエラーで失敗しても中止の理由で reject する|そのとき作業自身のエラーは捨てられるのか、cause などに残るのか|黙っている|
+F|12-errors-and-cancellation.md#aborts-request-signal-and-the-router|signal をアップロードの作業に渡す|formData() ミドルウェアは request.signal をアップロード処理関数に渡すのか、中止で解析を止めるのか|黙っている|
+F|node-fetch-server.README.md#usage|hostname を省くと全インターフェースで待ち受け、server.hostname は 'localhost' と報告する|hostname に '::' や '0.0.0.0' を渡したとき、server.url はそのアドレスを含むのか|黙っている|
+F|node-fetch-server.README.md#usage|FetchServer は Symbol.asyncDispose を持つ|await using で破棄するとき、stop() と stop(true) のどちらが呼ばれるのか|黙っている|
+F|node-fetch-server.README.md#https-support|tls を渡すと node:https で配る|tls の鍵や証明書が不正なとき、serve() は reject するのか、同期で throw するのか|黙っている|
+F|node-fetch-server.README.md#low-level-api|createRequest(req, res, options) は res も受け取る|createRequest に渡した res の close でシグナルを中止するのか。res を渡さないとき、request.signal は中止されないのか|黙っている|
+F|multipart-parser.README.md#size-limits|上限のエラーは instanceof で区別できる|MaxFileSizeExceededError などは MultipartParseError の子なのか(例が Max* を先に調べる順序は子であることを示すか)|黙っている|
+F|form-data-parser.README.md#usage|既知の上限のエラーは直接投げ、ほかの失敗は FormDataParseError で包む|上限のエラーは FormDataParseError の instance でもあるのか(例の分岐の順序に依存するのか)|黙っている|
+F|multipart-parser.README.md#low-level-api|write() が返す部分をチャンクごとにすべて消費する|write() が返した部分を消費しないまま次の write() を呼んだとき、何が起きるのか|黙っている|
+F|multipart-parser.README.md#node-js-bindings|node 版の parseMultipartRequest(req) は IncomingMessage を受け取る|node 版に上限の設定を渡せるのか、既定の上限は Fetch 版と同じか|根拠あり|multipart-parser.README.md#size-limits(例が remix/multipart-parser/node から import して limits を渡している)
+F|multipart-parser.README.md#part-headers|部分のヘッダーはデコードされる|部分のヘッダーに UTF-8 でないバイトがあるとき、どうデコードされるのか|黙っている|
+F|form-data-parser.README.md#future-api|future の FileUpload の size は内容を読むまで throw する|処理関数の中で size を調べて大きすぎるファイルを拒もうとすると throw する。maxFileSize を超えたとき、どの時点で処理関数に伝わるのか|黙っている|
+F|09-forms-and-mutations.md#use-other-http-methods|methodOverride で PATCH にしたアクションも 303 で返す|PATCH として扱ったアクションの 303 応答で、ブラウザーは元の POST を基準に GET するのか(フレーム遷移も同じか)|黙っている|
+F|09-forms-and-mutations.md#start-with-a-native-form|index は GET、action は POST を同じ URL で扱う|同じ URL に HEAD が来たとき、GET の index が走るのか、404 か|黙っている|
+C|03-request-handling.md#custom-middleware|ミドルウェアは (context, next) を受け取り Response を返す|ミドルウェアが永遠に終わらない Promise を返したとき、中止されても router.fetch は待ち続けるのか|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(A handler that never settles ... waits for it。ミドルウェアにも当てはまると読めるが、明記は handler のみ)
+C|12-errors-and-cancellation.md#streaming-render-errors|renderToStream に onError を渡す|renderToStream の onError が throw したとき、ストリームはどうなるのか|黙っている|
+V|03-request-handling.md#typed-request-context|context.url は要求から解析される。methodOverride は context.method を書く|ミドルウェアが context.url を書き換えられるのか、書き換えたときルート照合は新しい url を読むのか|黙っている|
+V|form-data-middleware.README.md#usage|context.formData と context.get(FormData) は同じ値|ミドルウェアが context.set(FormData, ...) で置き換えたとき、context.formData も変わるのか|黙っている|

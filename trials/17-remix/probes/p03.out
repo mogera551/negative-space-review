@@ -1,0 +1,18 @@
+none 200000 [ 'a:skip', 'b:two' ]
+all 200000 [ 'a:200000', 'b:two' ]
+Warning: Detected unsettled top-level await at file:///home/user/arms17/L2/probes/p03-future-partial.mjs:24
+try { console.log(mode, size, await Promise.race([run(), timeout(3000)])) } catch (e) { console.log(mode, size, 'ERR', e.message) }
+                              ^
+
+
+
+reader-cancel 200000 [ 'a:200000', 'b:two' ]
+forawait-break 200000 [ 'a:200000', 'b:two' ]
+Warning: Detected unsettled top-level await at file:///home/user/arms17/L2/probes/p03-future-partial.mjs:24
+try { console.log(mode, size, await Promise.race([run(), timeout(3000)])) } catch (e) { console.log(mode, size, 'ERR', e.message) }
+                              ^
+
+
+
+handler-release 200000 [ 'b:two' ]
+handler-release [ 'a', 'b' ]

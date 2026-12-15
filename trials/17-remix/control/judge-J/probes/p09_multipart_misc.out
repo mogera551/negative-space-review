@@ -1,0 +1,24 @@
+J04/14 parseMultipartRequest multipart/mixed => [ 'a', '(nameなし)' ]
+J04/14 parseFormData multipart/mixed => [ [ 'a', 'A' ] ]
+J04/14 parseMultipartRequest multipart/x-anything => [ 'a', '(nameなし)' ]
+J04/14 parseFormData multipart/x-anything => [ [ 'a', 'A' ] ]
+J06/16 node 版に Web Request => throw MultipartParseError: Request is not a multipart request
+J06/16 対照 Web 版 => [ 'a' ]
+J13/32 parseMultipart(空の Uint8Array) => 0 parts
+J13/32 parseMultipart([]) => throw MultipartParseError: Multipart stream not finished
+J13/32 parseMultipartStream(空) => throw MultipartParseError: Multipart stream not finished
+J13/32 future parseMultipartStream(空) => throw MultipartParseError: Multipart stream not finished
+J13/32 new MultipartParser().finish() => throw MultipartParseError: Multipart stream not finished
+J13/32 0 バイトの要求 (parseMultipartRequest) => throw MultipartParseError: Multipart stream not finished
+J13/32 閉じ区切りだけ parseMultipart => 0 parts
+J13/32 閉じ区切りだけ future => 0 parts
+J18 2 つ目の write の部分 => []
+J18 finish() => finish ok
+J18 1 つ目の generator を後から読む => throw MultipartParseError: Unexpected data after end of stream
+J18 対照 毎回読む => [ 'a', 'b' ]
+J51 uploadHandler 呼び出し: [ 'f', 't' ]
+J51 parseFormData f File name=a.png type="image/png,"
+J51 parseFormData t File name=file-upload type="application/octet-stream"
+J51 native f File name=a.png type="text/html"
+J51 native t string hello
+J51 maxFiles:0 でテキスト欄だけ(octet-stream) => throw MaxFilesExceededError: Maximum number of files exceeded: 0

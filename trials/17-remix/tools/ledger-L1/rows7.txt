@@ -1,0 +1,9 @@
+W|011-cooperative-request-aborts.md#what-the-router-does-now|中止の後に届いた Response の本文は取り消す(cancels the body of any Response that arrived or would have been passed on)|期待外の出来事: 中止の後に届いた Response の本文が、ほかの要求と共有する ReadableStream(tee していない共有の本文)のとき、取り消しはほかの要求にも及ぶのか|黙っている|
+W|011-cooperative-request-aborts.md#what-the-router-does-now|中止の後、各ミドルウェアの await next() は中止の理由で reject する|繰り返し: 3 層の非同期ミドルウェアがあるとき、中止の理由での reject と本文の取り消しは各層で 1 回ずつ起きるのか、取り消しが重複して呼ばれるのか|黙っている|
+W|011-cooperative-request-aborts.md#what-racing-did|トランザクションのミドルウェアは next() の reject で巻き戻す|中止の後、処理関数が db の書き込みを終えて resolve したとき、ミドルウェアの next() は reject する。書き込みは完了しているのに巻き戻されるのか、確定するのか(処理関数は成功したと思っている)|黙っている|
+F|011-cooperative-request-aborts.md#when-to-revisit|要求の締め切りは利用者が入れるタイムアウトのミドルウェアで扱う|現在そのようなタイムアウトのミドルウェアは提供されているのか|黙っている|
+F|12-errors-and-cancellation.md#streaming-render-errors|After body bytes are sent, the server cannot replace the response|本文を送り始めた後の失敗で、node-fetch-server はクライアントに失敗を知らせる(接続を途中で切る)のか、正常に終わったように閉じるのか|黙っている|
+F|09-forms-and-mutations.md#add-pending-feedback|ボタンが取り除かれると前のハンドラーの signal を中止する|フォーム全体が描画で置き換わったとき(400 の再描画で同じボタンが再マウントされるとき)、signal は中止されるのか|黙っている|
+C|09-forms-and-mutations.md#add-pending-feedback|finished は AbortSignal で resolve する|finished を待たずにハンドラーが返ったとき、遷移は続くのか|黙っている|
+P|09-forms-and-mutations.md#add-pending-feedback|フレームの遷移で送信を扱う|フレームの遷移の要求がサーバーで処理の途中にネットワークが切れたとき、finished は reject するのか(失敗と表示するが、実際には保存済みのことがある)|黙っている|
+V|09-forms-and-mutations.md#parse-and-save-the-submitted-form|context.params.albumId は URL から読み、update と再描画の find の両方が使う|フォームの action URL の albumId と、ページに表示した album.id が食い違うとき(URL を書き換えた送信)、どちらのアルバムが更新されるのか、認可はどこで確かめるのか|根拠あり|09-forms-and-mutations.md#parse-and-save-the-submitted-form(update は context.params.albumId。認可は Before saving, also check that the current user may edit this album と書くだけで方法は auth の章)

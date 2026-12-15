@@ -1,0 +1,19 @@
+S|03-request-handling.md#the-web-request-response-contract|context.method と context.url をルートと照合する|パスの末尾の / の有無(/albums/thriller/)、大文字小文字の違い、// の重なりで、同じルートに一致するのか|黙っている|
+S|03-request-handling.md#typed-request-context|params は一致したルートから取る|パスの値に %2F や %00 や壊れた %xx(%E3)があるとき、params はデコードされるのか、照合は失敗するのか、throw するのか|黙っている|
+S|09-forms-and-mutations.md#start-with-a-native-form|routes.albums.edit.action.href({ albumId }) で URL を作る|albumId に / や ? や # や空文字が入るとき、href はエスケープするのか、throw するのか|黙っている|
+S|09-forms-and-mutations.md#return-validation-failures-with-the-form|defaultValue は values?.[name] ?? String(album[name])|album の year が null や undefined のとき、入力欄に "null" や "undefined" が表示されるのか|黙っている|
+F|03-request-handling.md#common-middleware|render() は context.render を入れる|render() を入れていないルートで context.render を呼んだとき、型の上では弾かれるが、実行時は何が起きるのか|黙っている|
+F|03-request-handling.md#common-middleware|logger() は要求と下流の応答をログする|下流が throw して router.fetch が reject したとき、logger() はその要求をログするのか|黙っている|
+F|03-request-handling.md#common-middleware|compression() は適した下流の応答を圧縮する|「適した」とは何か。HEAD、206 の範囲応答、すでに Content-Encoding を持つ応答、Cache-Control: no-transform の応答は圧縮されるのか|黙っている|
+F|03-request-handling.md#common-middleware|staticFiles() は条件付き要求と範囲要求に対応する|満たせない範囲(bytes=999999-)や複数の範囲、壊れた Range ヘッダーのとき、416 か 200 か|黙っている|
+F|03-request-handling.md#common-middleware|staticFiles() は public/ の下のファイルをそのまま配る|public/ の下のシンボリックリンクが外を指すとき、配るのか|黙っている|
+F|03-request-handling.md#middleware-ordering|router.map で routes とコントローラーを結ぶ|同じルートに 2 回 router.map したとき、後が勝つのか、エラーか|黙っている|
+W|node-fetch-server.README.md#graceful-shutdown|stop() は待機中の接続と投機的な(0 バイトの)接続をすぐ閉じる|何も起きない: ヘッダーを途中まで送ってそれ以上送らない接続は、0 バイトでも処理中でもない。stop() はそれを待ち続けるのか|黙っている|
+W|node-fetch-server.README.md#graceful-shutdown|stop() の後に closeIdleConnections() を呼べる|処理中の要求を待っている間に、要求が終わって待機に戻った keep-alive の接続は、すぐ閉じられるのか|黙っている|
+W|multipart-parser.README.md#future-api|future 版は部分のヘッダーが届いたらすぐ返す|maxParts や maxTotalSize の超過は、前の部分をすでに返して利用者が保存した後で投げられるのか|黙っている|
+S|form-data-parser.README.md#usage|FileUpload.type は信頼できない入力|部分に Content-Type がないとき FileUpload.type は空文字か application/octet-stream か|黙っている|
+S|form-data-parser.README.md#usage|fileUpload.fieldName でどの項目かを見分ける|name のないファイルの部分で fieldName は何か、処理関数は呼ばれるのか|黙っている|
+N|multipart-parser.README.md#usage|parseMultipartRequest は multipart/form-data であることを確かめる|multipart でない要求を渡したとき、MultipartParseError を投げるのか、別の型のエラーか、本文を読む前か|黙っている|
+N|node-fetch-server.README.md#trusted-proxy-headers|trustProxy のとき Forwarded for や X-Forwarded-For を client.address に使う(when present)|trustProxy のとき、それらのヘッダーがなければ client.address はソケットのアドレスになるのか|根拠あり|node-fetch-server.README.md#accessing-client-information(uses trusted ... values when present)
+N|node-fetch-server.README.md#usage|serve() に serverOptions を渡せる|serverOptions と tls に同じ設定があるとき、どちらが優先するのか|黙っている|
+V|form-data-middleware.README.md#custom-file-upload-handler|処理関数が返した path が context.formData の値になる。アクションも formData.get で読む|処理関数が返した値(文字列)と、ふつうのテキスト項目の値は区別できない。利用者が同じ名前のテキスト項目でファイルの path を偽れるのか|黙っている|

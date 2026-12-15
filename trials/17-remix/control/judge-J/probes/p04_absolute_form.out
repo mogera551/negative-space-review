@@ -1,0 +1,6 @@
+J26 既定 http://other.example/x => HTTP/1.1 200  | url=http://h.examplehttp//other.example/x host=h.examplehttp path=//other.example/x | log: 
+J26 Hostにポート http://other.example/x => HTTP/1.1 500  |  | log: TypeError: Failed to parse URL from http://h.example:8080http://other.example/x
+J61 hostオプション固定 http://app.example/abs => HTTP/1.1 200  | url=http://app.examplehttp//app.example/abs host=app.examplehttp path=//app.example/abs | log: 
+J61 OPTIONS * * => HTTP/1.1 200  | url=http://good.example*/ host=good.example* path=/ | log: 
+J26 @入り http://a@evil.example/x => HTTP/1.1 200  | url=http://h.examplehttp//a@evil.example/x host=h.examplehttp path=//a@evil.example/x | log: 
+J61 router => HTTP/1.1 404  | 

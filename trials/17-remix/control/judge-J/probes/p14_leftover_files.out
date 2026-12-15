@@ -1,0 +1,6 @@
+J11/15 stable 2 つ目が maxFileSize 超過: throw MaxFileSizeExceededError; error に保存先の情報: ["name"] | uploadHandler 呼び出し ["a"] | 残ったファイル 1
+J11/15 stable 本文が途中で切れる: throw FormDataParseError; error に保存先の情報: ["name"] | uploadHandler 呼び出し ["a"] | 残ったファイル 1
+J11/15 stable 閉じ区切りが壊れている: throw FormDataParseError; error に保存先の情報: ["name"] | uploadHandler 呼び出し [] | 残ったファイル 0
+J11/15 future 2 つ目が maxFileSize 超過: throw MaxFileSizeExceededError; error に保存先の情報: ["name"] | uploadHandler 呼び出し ["a","b"] | 残ったファイル 1
+J11/15 future 本文が途中で切れる: throw FormDataParseError; error に保存先の情報: ["name"] | uploadHandler 呼び出し ["a","b"] | 残ったファイル 1
+J11/15 future 閉じ区切りが壊れている: throw FormDataParseError; error に保存先の情報: ["name"] | uploadHandler 呼び出し ["a"] | 残ったファイル 0

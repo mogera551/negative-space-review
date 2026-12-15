@@ -1,0 +1,21 @@
+W-19 read FileUpload after handler => OK THROW TypeError The contents of a file upload are not available after the upload handler returns. Read them in the upload handler instead.
+F-87 size in handler before read => OK [
+  [
+    'f',
+    'size THROW The size of a file upload is not known until its contents have been read. Use the maxFileSize option to limit the size of uploads.'
+  ]
+]
+N-12 return unread, maxFileSize=5, 10B => THROW MaxFileSizeExceededError MaxFileSizeExceededError File size exceeds maximum allowed size of 5 bytes 
+W-29 maxParts=2, 3 files => THROW MaxPartsExceededError MaxPartsExceededError Multipart part count exceeds maximum allowed count of 2 
+   handlers that already saved: [ 'a', 'b' ]
+W-20 handler never settles => THROW Error Error PENDING 1500ms 
+W-22b handler touches stream() but does not read => OK [ [ 'f', 'k' ], [ 'b', 'two' ] ]
+W-22b control: handler does not touch => OK [ [ 'f', 'k' ], [ 'b', 'two' ] ]
+W-22c handler reads 1 chunk then releaseLock => THROW Error Error PENDING 1500ms 
+W-22d handler returns FileUpload after touching stream() => OK [ [ 'f', 'File(a.bin,application/octet-stream,3)' ] ]
+C-16 future handler throws => THROW Error Error h 
+   body cancelled: true
+C-16 stable handler throws (open body) => THROW Error Error h 
+   stable body cancelled: false
+N-07 stable maxFiles exceeded (open body) => THROW Error Error PENDING 1500ms 
+   stable body cancelled: false

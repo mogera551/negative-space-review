@@ -1,0 +1,64 @@
+S|form-data-middleware.README.md#custom-file-upload-handler|upload.name とファイル名は信頼できない入力で、消毒されていない|ファイル名に ../ や / や NUL や \ を含むとき、File.name にそのまま入るのか|根拠あり|form-data-parser.README.md#usage(Filenames are not sanitized ... including on files returned in FormData)
+S|multipart-parser.README.md#usage|filename* の値はデコードされる|filename* の文字コードの指定が不正(未知の charset、壊れた %xx)のとき、throw するのか、filename に戻るのか|黙っている|
+S|multipart-parser.README.md#usage|filename と filename* の両方を受け付ける|filename と filename* の両方があり食い違うとき、どちらを使うのか|黙っている|
+S|multipart-parser.README.md#part-headers|ヘッダー名は小文字のキーになる|部分のヘッダー名が __proto__ や constructor のとき、part.headers のふるまいはどうなるのか|黙っている|
+S|multipart-parser.README.md#usage|part.name はフィールド名|Content-Disposition に name がない部分は、エラーか、name が空か undefined の部分になるのか|黙っている|
+S|multipart-parser.README.md#usage|Content-Disposition から name を取る|部分に Content-Disposition がまったくないとき、何が起きるのか|黙っている|
+S|multipart-parser.README.md#usage|boundary で区切る|本文の中に boundary と同じ並びが部分の中身として現れたとき(クライアントの誤り)、どう区切られるのか|黙っている|
+S|form-data-parser.README.md#usage|maxFiles などの上限は数値|上限に 0、負の数、NaN、Infinity、小数を渡したとき、検査して throw するのか、そのまま使うのか|黙っている|
+S|form-data-parser.README.md#usage|maxFileSize などは数値|maxFileSize に 2^53 を超える数を渡したとき、maxTotalSize の既定の計算はどうなるのか|黙っている|
+S|multipart-parser.README.md#size-limits|maxHeaderSize は部分のヘッダーの大きさを制限する|maxHeaderSize は 1 つのヘッダー行か、部分のヘッダー全体か|黙っている|
+S|form-data-parser.README.md#usage|urlencoded の maxParts は項目の数を制限する|urlencoded の本文に空の組(a=1&&&&b=2)があるとき、空の組は maxParts に数えるのか|黙っている|
+S|form-data-parser.README.md#usage|urlencoded の本文を解析する|urlencoded の本文に壊れた %xx(%zz、%E3%81)があるとき、FormDataParseError になるのか、そのまま値になるのか|黙っている|
+S|form-data-parser.README.md#usage|メディア型は大文字小文字を区別せず照合する|Content-Type に charset=Shift_JIS が付いた urlencoded の本文は、その文字コードで解釈されるのか UTF-8 か|黙っている|
+S|09-forms-and-mutations.md#return-validation-failures-with-the-form|issue.path?.[0] === name で項目と結びつける|path の最初の要素が数値(配列の位置)の issue は、どの項目にも結びつかないのか|黙っている|
+S|node-fetch-server.README.md#custom-node-js-servers|IPv6 は [::1]:3000 のように角括弧で書く|Host に角括弧のない IPv6(::1)、ポートが 65536 以上、ポートが空(host:)のとき、400 になるのか|黙っている|
+S|node-fetch-server.README.md#custom-node-js-servers|ホスト名と既定のポートを正規化してから比べる|:authority が example.com:443 で Host が example.com のとき、http でも https でも同じとみなすのか(既定のポートは protocol で決まる)|黙っている|
+S|node-fetch-server.README.md#custom-node-js-servers|host オプションで request.url の host を上書きする|host オプションに不正な値(スキームつき、空白)を渡したとき、起動時に throw するのか、要求ごとに 400 か|黙っている|
+S|node-fetch-server.README.md#trusted-proxy-headers|Forwarded から host と proto を読む|Forwarded に複数の要素(Forwarded: for=a, for=b)や引用符付きの値があるとき、どれを使うのか|黙っている|
+S|node-fetch-server.README.md#trusted-proxy-headers|X-Forwarded-Proto から proto を読む|X-Forwarded-Proto が "https, http" や "javascript" や空のとき、request.url の protocol はどうなるのか|黙っている|
+S|node-fetch-server.README.md#trusted-proxy-headers|X-Forwarded-Host から host を読む|X-Forwarded-Host が無効なホスト(空白、@ を含む、パスを含む)のとき、400 になるのか、Host に戻るのか|黙っている|
+S|03-request-handling.md#the-node-server-entry|PORT 環境変数を Number.parseInt で読む|PORT が "abc" のとき parseInt は NaN になり、server.listen(NaN) が何をするか(例の書き間違いが黙って通るか)|黙っている|
+S|03-request-handling.md#createrequestlistener|incoming path から URL を作る|パスに // で始まる値(//evil.example/x)が来たとき、URL のホストが入れ替わるのか|黙っている|
+N|form-data-middleware.README.md#suppress-parse-errors|上限の違反は決して suppressErrors で抑えない|suppressErrors のとき、アップロード処理関数が投げたエラーは抑えられるのか、そのまま投げられるのか|黙っている|
+N|form-data-middleware.README.md#suppress-parse-errors|suppressErrors のとき malformed-body の解析エラーは空の FormData になる|suppressErrors のとき、対応しないメディア型(text/plain の POST)は FormDataParseError を抑えて空になるのか、そもそも空の FormData なのか|黙っている|
+N|form-data-middleware.README.md#usage|form 本文を持たない要求(GET、HEAD を含む)は空の FormData を受け取る|application/json の POST は「form 本文を持たない要求」として空の FormData になるのか、parseFormData の「ほかのメディア型は FormDataParseError」が投げられるのか|黙っている|
+N|form-data-middleware.README.md#usage|When formData() runs successfully it always provides a FormData value|formData() が失敗(上限超過)したとき、router.fetch は reject し 500 になるのか、413 などを返す手段はあるのか|黙っている|
+N|form-data-parser.README.md#why-you-need-this|native request.formData() と違い、DoS を防ぐ|urlencoded 以外のフォーム要求で native request.formData() に任せる場合(Features の Smart fallback)、上限は効かず全部をメモリーに読むのか|黙っている|
+N|form-data-parser.README.md#usage|Errors thrown or rejected by your uploadHandler are not wrapped|処理関数のエラーが FormDataParseError の instance だったとき、利用者は解析失敗と区別できるのか(suppressErrors で抑えられるのか)|黙っている|
+N|form-data-parser.README.md#usage|ほかのメディア型は本文を読む前に投げる|本文を読まずに投げたとき、Node の接続に読まれない本文が残り、keep-alive の次の要求に影響するのか|黙っている|
+N|multipart-parser.README.md#size-limits|multipart-parser は各上限に有限の既定値を置く|parseMultipart(低水準)や MultipartParser にも既定の上限は効くのか|黙っている|
+N|multipart-parser.README.md#features|Header, per-part, part-count, aggregate-size limits to prevent abuse|部分のヘッダーの数(1 つの部分にヘッダー行を大量に置く)は maxHeaderSize で止まるのか、ヘッダーの数そのものに上限はあるのか|黙っている|
+N|multipart-parser.README.md#size-limits|maxFileSize limits each part|maxFileSize はファイルでない項目(テキスト)にも効くのか|根拠あり|multipart-parser.README.md#size-limits(Use maxFileSize to limit each part)
+N|form-data-parser.README.md#usage|maxFileSize は既定で有限(maxTotalSize の式に使われる)|form-data-parser で maxFileSize はテキスト項目にも効くのか、ファイルだけか|黙っている|
+N|multipart-parser.README.md#future-api|large files are never buffered in memory|future 版で、処理関数が読まずに FileUpload を返したとき(または処理関数がないとき)、File に読み込むので大きなファイルがメモリーにためられる。このとき maxFileSize は効くのか|黙っている|
+N|form-data-middleware.README.md#future-api|future 版の formData() はアップロードを処理関数へ流し、メモリーにためない|future 版の formData() で uploadHandler を渡さなかったとき、すべてのファイルは File としてメモリーに読まれるのか|根拠あり|form-data-middleware.README.md#future-api(uploads the handler returns unread are read into a regular File)と form-data-parser.README.md#future-api(or you don't pass an upload handler)
+N|multipart-parser.README.md#low-level-api|Processing a part does not guarantee that the entire message is valid|最後の部分を処理(保存)した後に finish() が throw したとき、保存済みの内容を取り消すのは誰か(form-data-parser の処理関数は不正な本文でも呼ばれるのか)|黙っている|
+N|011-cooperative-request-aborts.md#what-the-router-does-now|router はもう進行中の作業と競争しない|中止の後でも、同期の処理関数が返した Response の本文は取り消されるのか|黙っている|
+N|03-request-handling.md#createrequestlistener|Only enable trustProxy when clients cannot reach the app server without going through a proxy|trustProxy が false のとき、Forwarded や X-Forwarded-* は request.url と client.address に一切使われないのか|根拠あり|node-fetch-server.README.md#trusted-proxy-headers(Opt in。Enable trustProxy to use)
+N|node-fetch-server.README.md#trusted-proxy-headers|protocol や host を固定すると、信頼したプロキシのヘッダーより優先する|host を固定したとき、X-Forwarded-For による client.address は引き続き使われるのか|黙っている|
+N|12-errors-and-cancellation.md#not-found-and-404-responses|公開のエラー本文に例外の詳細を入れない|createRequestListener の既定の 500 の本文に、例外のメッセージやスタックは含まれないのか|黙っている|
+N|12-errors-and-cancellation.md#uncaught-server-errors|応答のバイトが出る前に一般的な 500 を返す|render() で描画を始めた後(ヘッダーを書いた後)の失敗では 500 は送れない。そのとき onError は呼ばれるのか、接続は途中で切られるのか|黙っている|
+N|09-forms-and-mutations.md#parse-and-save-the-submitted-form|These values never become the database update|parsed.value には schema にない項目(例えば id)は入らないのか(f.object は未知の項目を捨てるのか)|黙っている|
+N|09-forms-and-mutations.md#parse-and-save-the-submitted-form|500 の応答でデータベースの詳細を漏らさない|context.render の 400 応答で、values に入れた送信値はそのまま HTML に出る。エスケープされるのか|黙っている|
+C|03-request-handling.md#createrequestlistener|onError はエラーをログし、返した Response を送る|onError 自身が throw したとき、何が送られるのか(プロセスは落ちるのか)|黙っている|
+C|03-request-handling.md#createrequestlistener|onError は Response を返してよい|onError が Promise<Response> を返したとき、それを待つのか|黙っている|
+C|03-request-handling.md#createrequestlistener|onError は Response を返してよい|onError が Response でない値(文字列、数値)を返したとき、何が送られるのか|黙っている|
+C|node-fetch-server.README.md#usage|onError は要求の組み立てか処理関数のエラーに使う|onError が返した Response の本文のストリームが error になったとき、再び onError が呼ばれるのか(再入)|黙っている|
+C|node-fetch-server.README.md#usage|fetch は (request, client) => Response または Promise<Response> を返す関数|処理関数が同期で throw したとき、onError に渡されるのか(非同期の reject と同じ扱いか)|黙っている|
+C|node-fetch-server.README.md#usage|fetch は Response を返す|処理関数が undefined や Response でない値で resolve したとき、onError に渡すのか、500 か|黙っている|
+C|node-fetch-server.README.md#usage|fetch は Response を返す|処理関数が同じ Response オブジェクトを 2 つの要求に返したとき(本文は一度しか読めない)、2 回目は何を送るのか|黙っている|
+C|03-request-handling.md#middleware-ordering|ミドルウェアは next() を呼んで下流を走らせる|ミドルウェアが next() を 2 回呼んだとき、下流は 2 回走るのか、エラーか|黙っている|
+C|03-request-handling.md#middleware-ordering|ミドルウェアは next() を呼んで下流を走らせる|ミドルウェアが next() を呼んで await せずに自分の Response を返したとき、下流の処理関数は走り続けるのか、その結果はどうなるのか|黙っている|
+C|03-request-handling.md#middleware-ordering|ミドルウェアは next() の結果を調べて置き換えられる|next() が reject したのを catch して別の Response を返したとき、router.fetch はその Response で resolve するのか|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(a middleware's catch around next() sees it。中止のときは 3 により中止の理由で reject するので置き換わらないと読める。中止でないときは明記なし)
+C|011-cooperative-request-aborts.md#what-the-router-does-now|中止の後に settle した非同期のミドルウェアは中止の理由で reject する|中止の後で、ミドルウェアが next() の reject を catch して自分の Response を返したとき、その Response は捨てられて中止の理由で reject するのか、本文は取り消されるのか|根拠あり|011-cooperative-request-aborts.md#what-the-router-does-now(3. When an async middleware ... settles after the request aborted, it rejects with the abort reason ... cancels the body of any Response that arrived)
+C|form-data-parser.README.md#usage|アップロード処理関数はファイルごとに呼ばれる|ファイルでない項目(テキスト)では処理関数は呼ばれないのか|黙っている|
+C|form-data-parser.README.md#usage|アップロード処理関数は値を返す|処理関数が File や Blob を返したとき、それが FormData の値になるのか。数値やオブジェクトを返したとき、文字列に変えるのか|黙っている|
+C|form-data-parser.README.md#usage|アップロード処理関数はファイルごとに呼ばれる|処理関数は 1 つずつ順に呼ばれるのか、並行して呼ばれるのか(stable 版で前の処理関数を待たずに次へ進むのか)|黙っている|
+C|form-data-parser.README.md#usage|処理関数の例は fileUpload.arrayBuffer() を読む|stable 版で処理関数の中で arrayBuffer() を 2 回呼んだり、終わった後に読んだりしてよいのか|黙っている|
+C|form-data-parser.README.md#usage|uploadHandler のエラーは包まない|処理関数が throw したとき、解析は止まり残りの本文は読まれずに捨てられるのか、後の処理関数は呼ばれないのか|黙っている|
+C|form-data-parser.README.md#usage|parseFormData(request, uploadHandler) と parseFormData(request, options) の両方の形|上限の設定と処理関数を同時に渡す呼び方(第 3 引数か)はあるのか|黙っている|
+C|09-forms-and-mutations.md#add-pending-feedback|rmx:navigation のハンドラーは送信ごとに呼ばれる|同じボタンで素早く 2 回送信したとき、1 回目のハンドラーの signal は中止され、2 回目のハンドラーだけが saving を戻す(例のとおり)|根拠あり|09-forms-and-mutations.md#add-pending-feedback(The next submission ... aborts the earlier handler's signal)
+C|09-forms-and-mutations.md#add-pending-feedback|ネイティブの submit で送信を取り消す|submit で preventDefault したとき、rmx:navigation のハンドラーは呼ばれないのか|根拠あり|09-forms-and-mutations.md#add-pending-feedback(rmx:navigation reports a navigation Remix has accepted. Cancel a submission in native submit)
+C|09-forms-and-mutations.md#add-pending-feedback|rmx:navigation のハンドラーは async 関数|ハンドラーが throw したとき(handle.update が失敗したとき)、どこに報告されるのか|黙っている|
+C|03-request-handling.md#custom-middleware|context.get(RequestId) は string として読める|型の上では string だが、requestId() より前のミドルウェアで context.get(RequestId) を呼んだとき、実際の値は何か|黙っている|

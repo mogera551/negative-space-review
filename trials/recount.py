@@ -136,6 +136,12 @@ def main():
            silent=lambda r: r["初期分類"] == "黙っている")
     print("(16 は 15 と同じ分け方で、両群の持ち時間をそろえた。対照試験の数は 16-graphql/record.md にある)\n")
 
+    rows = tsv("17-remix/ledger-final.tsv")
+    report("17 Remix", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(17 は 16 と同じ分け方で、L1 の実測に合わせて L2 の持ち時間を先に決めた。対照試験の数は 17-remix/record.md にある)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),

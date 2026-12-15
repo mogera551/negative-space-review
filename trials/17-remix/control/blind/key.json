@@ -1,0 +1,429 @@
+[
+ {
+  "jid": "J-01",
+  "arm": "R",
+  "id": "F-07",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-02",
+  "arm": "R",
+  "id": "F-31",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-03",
+  "arm": "L",
+  "id": "F-13",
+  "severity": "中",
+  "checked": "動かした(stop() の待ち)、読んだだけ(asyncDispose との対応)"
+ },
+ {
+  "jid": "J-04",
+  "arm": "L",
+  "id": "F-16",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-05",
+  "arm": "L",
+  "id": "F-22",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-06",
+  "arm": "R",
+  "id": "F-14",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-07",
+  "arm": "L",
+  "id": "F-18",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-08",
+  "arm": "L",
+  "id": "F-30",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-09",
+  "arm": "R",
+  "id": "F-09",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-10",
+  "arm": "L",
+  "id": "F-5",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-11",
+  "arm": "R",
+  "id": "F-11",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-12",
+  "arm": "L",
+  "id": "F-11",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-13",
+  "arm": "L",
+  "id": "F-15",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-14",
+  "arm": "R",
+  "id": "F-30",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-15",
+  "arm": "L",
+  "id": "F-29",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-16",
+  "arm": "L",
+  "id": "F-3",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-17",
+  "arm": "R",
+  "id": "F-10",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-18",
+  "arm": "L",
+  "id": "F-19",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-19",
+  "arm": "R",
+  "id": "F-20",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-20",
+  "arm": "R",
+  "id": "F-27",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-21",
+  "arm": "L",
+  "id": "F-8",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-22",
+  "arm": "L",
+  "id": "F-7",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-23",
+  "arm": "R",
+  "id": "F-15",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-24",
+  "arm": "R",
+  "id": "F-28",
+  "severity": "中",
+  "checked": "動かした - 補足: 既存のテストは、要求と応答の偽物(createMockRequest など)で動くものが多く、同じ接続での次の要求を見ていないので、見つからなかったと考えます。"
+ },
+ {
+  "jid": "J-25",
+  "arm": "R",
+  "id": "F-02",
+  "severity": "中",
+  "checked": "動かした - 補足: 既存のテスト(request-listener.test.ts 1131 行付近「truncates the response body when the request method is HEAD」)は、本文が書かれないことだけを見ており、取り消しを見ていません。"
+ },
+ {
+  "jid": "J-26",
+  "arm": "L",
+  "id": "F-9",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-27",
+  "arm": "L",
+  "id": "F-12",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-28",
+  "arm": "L",
+  "id": "F-26",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-29",
+  "arm": "L",
+  "id": "F-20",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-30",
+  "arm": "L",
+  "id": "F-28",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-31",
+  "arm": "L",
+  "id": "F-25",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-32",
+  "arm": "R",
+  "id": "F-23",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-33",
+  "arm": "L",
+  "id": "F-23",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-34",
+  "arm": "R",
+  "id": "F-13",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-35",
+  "arm": "L",
+  "id": "F-10",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-36",
+  "arm": "R",
+  "id": "F-17",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-37",
+  "arm": "R",
+  "id": "F-01",
+  "severity": "高(理由は伏せた)",
+  "checked": "動かした - 補足: `packages/fs` は依頼の中心のパッケージの外ですが、要求の中止の経路で起きるので挙げました。既存のテストが見つけなかった理由は、`node-fetch-server` のテストが取り消しを「cancel が呼ばれたか」で見ており、呼ばれた側が資源を返すかを見ていないからだと考えます(読んだだけ)。"
+ },
+ {
+  "jid": "J-38",
+  "arm": "R",
+  "id": "F-29",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-39",
+  "arm": "L",
+  "id": "F-27",
+  "severity": "高",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-40",
+  "arm": "R",
+  "id": "F-08",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-41",
+  "arm": "R",
+  "id": "F-16",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-42",
+  "arm": "L",
+  "id": "F-14",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-43",
+  "arm": "R",
+  "id": "F-18",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-44",
+  "arm": "L",
+  "id": "F-4",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-45",
+  "arm": "L",
+  "id": "F-2",
+  "severity": "高",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-46",
+  "arm": "L",
+  "id": "F-24",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-47",
+  "arm": "L",
+  "id": "F-1",
+  "severity": "高",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-48",
+  "arm": "R",
+  "id": "F-24",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-49",
+  "arm": "R",
+  "id": "F-05",
+  "severity": "中",
+  "checked": "動かした - 補足: node:http だけで `server.close()` を呼んでも同じく終わりませんでした(`probes/p19c-plain-node-close.mjs`)。原因は Node 自体の動きですが、`serve()` は接続を自分で数えて管理すると README で約束しており、この接続を閉じる手段を持っていません。"
+ },
+ {
+  "jid": "J-50",
+  "arm": "L",
+  "id": "F-21",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-51",
+  "arm": "R",
+  "id": "F-21",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-52",
+  "arm": "R",
+  "id": "F-03",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-53",
+  "arm": "L",
+  "id": "F-17",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-54",
+  "arm": "R",
+  "id": "F-12",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-55",
+  "arm": "R",
+  "id": "F-25",
+  "severity": "低",
+  "checked": "読んだだけ"
+ },
+ {
+  "jid": "J-56",
+  "arm": "R",
+  "id": "F-19",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-57",
+  "arm": "R",
+  "id": "F-04",
+  "severity": "中(理由は伏せた)",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-58",
+  "arm": "R",
+  "id": "F-26",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-59",
+  "arm": "R",
+  "id": "F-22",
+  "severity": "低",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-60",
+  "arm": "L",
+  "id": "F-6",
+  "severity": "中",
+  "checked": "動かした"
+ },
+ {
+  "jid": "J-61",
+  "arm": "R",
+  "id": "F-06",
+  "severity": "中",
+  "checked": "動かした"
+ }
+]

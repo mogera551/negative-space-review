@@ -1,0 +1,4 @@
+V-02 POST _method=GET without token => OK 403 Forbidden: missing CSRF token
+V-02 POST _method=DELETE without token => OK 403 Forbidden: missing CSRF token
+V-02 control: real GET => OK 200 GET handler ran
+V-03 malformed multipart + suppressErrors, no token header => OK 403 Forbidden: missing CSRF token
