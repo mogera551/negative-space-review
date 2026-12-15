@@ -1,0 +1,90 @@
+{
+ "F-14 class": {
+  "a": {
+   "ok": true,
+   "v": {
+    "name": "undefined",
+    "n": 2
+   }
+  },
+  "b": {
+   "ok": true,
+   "v": {
+    "name": "undefined",
+    "n": 2
+   }
+  }
+ },
+ "F-14 plain": {
+  "a": {
+   "ok": true,
+   "v": {
+    "name": "alice",
+    "n": 3
+   }
+  },
+  "b": {
+   "ok": true,
+   "v": {
+    "name": "bob",
+    "n": 4
+   }
+  }
+ },
+ "S-10 pair": {
+  "r": {
+   "ok": true,
+   "v": "called"
+  },
+  "before": {
+   "s10-good": 2,
+   "s10-bad": 1,
+   "s10-max": 1
+  },
+  "after1": {
+   "s10-good": 3,
+   "s10-bad": 1,
+   "s10-max": 1
+  },
+  "after2": {
+   "s10-good": 3,
+   "s10-bad": 1,
+   "s10-max": 1
+  }
+ },
+ "S-10 alone": {
+  "before": 2,
+  "after": 3
+ },
+ "S-10 max alone": {
+  "before": 1,
+  "a1": 1,
+  "a2": 2
+ },
+ "F-81 seq": [
+  {
+   "up": 1,
+   "gen": 7
+  },
+  {
+   "up": 1,
+   "gen": 8
+  },
+  {
+   "up": 2,
+   "gen": 9
+  },
+  {
+   "up": 2,
+   "gen": 10
+  },
+  {
+   "up": 2,
+   "gen": 11
+  },
+  {
+   "up": 2,
+   "gen": 12
+  }
+ ]
+}

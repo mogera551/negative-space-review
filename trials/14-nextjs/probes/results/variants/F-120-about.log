@@ -1,0 +1,35 @@
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 22ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1747ms
+  Running TypeScript ...
+  Finished TypeScript in 1376ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/7) ...
+  Generating static pages using 3 workers (1/7) 
+  Generating static pages using 3 workers (3/7) 
+  Generating static pages using 3 workers (5/7) 
+✓ Generating static pages using 3 workers (7/7) in 143ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /about/team
+├ ○ /public
+└ ○ /public/x
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)  prerendered as static content
+
+exit=0
+F-120-about /about status=200 ran=x-px-ran: 1
+F-120-about /about/ status=308 ran=
+F-120-about /about/team status=200 ran=
+F-120-about /public status=200 ran=
+F-120-about /public/ status=308 ran=
+F-120-about /public/x status=200 ran=

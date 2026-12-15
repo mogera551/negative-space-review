@@ -1,0 +1,39 @@
+{
+ "W-13": "actSlow:ok:\"A\":1519\nactSlow:ok:\"B\":1453",
+ "F-35": {
+  "a": "{\"x\":\"c\",\"n\":1,\"pid\":10474}",
+  "b": "{\"x\":\"c\",\"n\":1,\"pid\":10474}"
+ },
+ "F-95 client": "actThrow:err:Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.:4088232897:13",
+ "C-12/F-96 client": "actReturnMap:ok:[\"Map\",[[\"a\",1]]]:12\nactReturnClass:err:Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.:379385704:13\nactReturnFn:err:Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.:1819319974:13",
+ "W-14": {
+  "out": ""
+ },
+ "W-12": {
+  "url": "/",
+  "body": "home(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = [])).push({\"otherChunks\":[\"static/chunks/"
+ },
+ "P-02": "actNothing:err:Failed to fetch::13",
+ "P-01": {
+  "out": "actWriteAndCount:err:Failed to fetch::29",
+  "postsSeenByBrowser": 1,
+  "writesOnServer": 1
+ },
+ "F-26 seen": [
+  {
+   "url": "/act",
+   "status": 200,
+   "stale": "300"
+  },
+  {
+   "url": "/",
+   "status": 200,
+   "stale": "300"
+  },
+  {
+   "url": "/act",
+   "status": 200,
+   "stale": "300"
+  }
+ ]
+}

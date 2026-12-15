@@ -1,0 +1,18 @@
+▲ Next.js 16.5.1 (Turbopack)
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.mjs took 16ms
+- Cache Components enabled
+
+
+> Build error occurred
+Error: Both middleware file "./middleware.ts" and proxy file "./proxy.ts" are detected. Please use "./proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+    at /home/user/negative-space-review/work/nextjs/variants/F-115/node_modules/next/dist/build/index.js:758:27
+    at async Span.traceAsyncFn (/home/user/negative-space-review/work/nextjs/variants/F-115/node_modules/next/dist/trace/trace.js:168:20)
+    at async build (/home/user/negative-space-review/work/nextjs/variants/F-115/node_modules/next/dist/build/index.js:491:16)
+exit=1

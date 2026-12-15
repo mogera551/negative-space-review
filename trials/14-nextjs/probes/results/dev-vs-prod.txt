@@ -1,0 +1,213 @@
+## p1 F-07
+ P {"a":{"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"},"b":{"ok":false,"name":"Error","message":"An error occurred in the Server 
+ D {"a":{"ok":false,"name":"Error","message":"boom 1","digest,"isMyErr":false,"ctor":"Error"},"b":{"ok":false,"name":"Error","message":"boom 2","digest,"isMyErr":false,"ctor":"Error"},"state":2}
+## p1 F-08/F-10
+ P {"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"}
+ D {"ok":false,"name":"Error","message":"custom-msg","digest,"isMyErr":false,"ctor":"Error"}
+## p1 F-15
+ P {"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"}
+ D {"ok":false,"name":"Error","message":"Only plain objects, and a few built-ins, can be passed to Client Components from Server Components. Classes or null prototypes are not supported.\n  {}","digest,"isMyErr":false,"ctor":"Error"}
+## p1 W-05
+ P {"ok":true,"v":{"r":["rejected:An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"rejected:An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking s
+ D {"ok":true,"v":{"r":["rejected:slowThrow 1","rejected:slowThrow 1"],"third":{"ok":false,"name":"Error","message":"slowThrow 2","digest,"isMyErr":false,"ctor":"Error"},"count":2}}
+## p1 F-19
+ P {"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"}
+ D {"ok":false,"name":"Error","message":"Route \"/api/p/[name]\": `cookies()` can't be read inside `\"use cache\"`. Read it outside the cached function and pass what you need as an argument.\nLearn more: https://nextjs.org/docs/messages/next-request-in-use-cache","digest,"isMyErr":false,"ctor":"Error"}
+## p1 F-20
+ P {"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"}
+ D {"ok":false,"name":"Error","message":"Route \"/api/p/[name]\": `headers()` can't be read inside `\"use cache\"`. Read it outside the cached function and pass what you need as an argument.\nLearn more: https://nextjs.org/docs/messages/next-request-in-use-cache","digest,"isMyErr":false,"ctor":"Error"}
+## p1 N-01
+ P {"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"}
+ D {"ok":false,"name":"Error","message":"Route \"/api/p/[name]\": `connection()` can't be called inside `\"use cache\"` because cached functions may run during prerendering, without an incoming request. Call it outside the cached function.\nLearn more: https://nextjs.org/docs/messages/next-request-in-u
+## p1 F-23
+ P {"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"}
+ D {"ok":false,"name":"Error","message":"Route \"/api/p/[name]\": `draftMode().enable()` can't be called inside `\"use cache\"`. Draft mode can be read inside a cached function, but enabling or disabling it must happen outside.\nLearn more: https://nextjs.org/docs/messages/next-request-in-use-cache","d
+## p1 F-30
+ P {"a":{"ok":true,"v":{"n":1}},"b":{"ok":true,"v":{"n":2}},"c":{"ok":true,"v":{"n":2}}}
+ D {"a":{"ok":true,"v":{"n":1}},"b":{"ok":true,"v":{"n":1}},"c":{"ok":true,"v":{"n":2}}}
+## p1 N-16
+ P {"nf":{"ok":false,"name":"Error","message":"An error occurred in the Server Components render. The specific message is omitted in MODE builds to avoid leaking sensitive details. A digest,"digest,"isMyErr":false,"ctor":"Error"},"rd":{"ok":false,"name":"Error","message":"An error occurred in the Serve
+ D {"nf":{"ok":false,"name":"Error","message":"NEXT_HTTP_ERROR_FALLBACK;404","digest,"isMyErr":false,"ctor":"Error"},"rd":{"ok":false,"name":"Error","message":"NEXT_REDIRECT","digest,"isMyErr":false,"ctor":"Error"}}
+## p1 V-07
+ P {"a":{"ok":true,"v":{"o":1,"up":2}},"b":{"ok":true,"v":{"o":2,"up":1}},"c":{"ok":true,"v":{"o":2,"up":1}}}
+ D {"a":{"ok":true,"v":{"o":1,"up":1}},"b":{"ok":true,"v":{"o":2,"up":2}},"c":{"ok":true,"v":{"o":2,"up":2}}}
+## p1 F-62
+ P {"a":{"ok":true,"v":{"n":2}},"b":{"ok":true,"v":{"n":2}},"c":{"ok":true,"v":{"n":1}}}
+ D {"a":{"ok":true,"v":{"n":1}},"b":{"ok":true,"v":{"n":1}},"c":{"ok":true,"v":{"n":2}}}
+## p1 S-27
+ P {"a":{"ok":true,"v":{"n":1,"t":T}},"b":{"ok":true,"v":{"n":2,"t":T}},"c":{"ok":true,"v":{"n":3,"t":T}}}
+ D {"a":{"ok":true,"v":{"n":1,"t":T}},"b":{"ok":true,"v":{"n":1,"t":T}},"c":{"ok":true,"v":{"n":2,"t":T}}}
+## p1 S-28
+ P {"a":{"ok":true,"v":{"n":1,"t":T}},"b":{"ok":true,"v":{"n":2,"t":T}},"c":{"ok":true,"v":{"n":3,"t":T}}}
+ D {"a":{"ok":true,"v":{"n":1,"t":T}},"b":{"ok":true,"v":{"n":1,"t":T}},"c":{"ok":true,"v":{"n":2,"t":T}}}
+## p2 W-09
+ P {"a":1,"b":2,"c":2}
+ D {"a":1,"b":1,"c":2}
+## p2 W-10
+ P {"a":1,"b":2}
+ D {"a":1,"b":1}
+## p2 F-68
+ P {"status":200,"hasPage":true,"len":3498}
+ D {"status":200,"hasPage":true,"len":5835}
+## p2 F-68-control
+ P {"status":200,"hasPage":false,"len":71}
+ D {"status":200,"hasPage":false,"len":68}
+## p2 F-60
+ P {"status":200,"hasPage":false,"len":68}
+ D {"status":200,"hasPage":false,"len":65}
+## p2 F-88
+ P {"a":2,"b":2,"status":200,"hasPage":true}
+ D {"a":1,"b":1,"status":200,"hasPage":true}
+## p2 F-90
+ P {"status":200,"hasPage":true,"text":"2:\"$Sreact.fragment\"\n3:\"/_next/static/chunks/3-tnfsmfboyis.js\"\n4:I[39756,[\"$3\"],\"default\"]\n5:I[37457,[\"$3\"],\"default\"]\n9:\"$Sreact.suspense\"\nb:I[97367,[\"$3\"],\"OutletBoundary\"]\nd:\"ViewportBoundary\"\ne:I["}
+ D {"status":200,"hasPage":true,"text":"3:\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\"\n4:\"/_next/static/chunks/node_modules_next_dist_11z0esw1whiw4._.js\"\n5:\"/_next/static/"}
+## p2 F-72
+ P {"a":1,"b":2,"status":500,"hasPage":true,"text":"2:\"$Sreact.fragment\"\n3:\"/_next/static/chunks/3-tnfsmfboyis.js\"\n4:I[39756,[\"$3\"],\"default\"]\n5:I[37457,[\"$3\"],\"default\"]\n9:\"$Sreact.suspense\"\nb:I[97367,[\"$3\"],\"OutletBoundary\"]\nd:\"ViewportBoundary\"\ne:I[97367,[\"$3\"],\"$d\"]\n
+ D {"a":1,"b":2,"status":500,"hasPage":true,"text":"3:\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\"\n4:\"/_next/static/chunks/node_modules_next_dist_11z0esw1whiw4._.js\"\n5:\"/_next/static/chunks/_1t8c94nk7eb51._.js\"\n6:I[\"$3\",[\"
+## p2 N-06
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:\"err:Route \\\"/act\\\": `updateTag(\\\"u06\\\")` can't be called inside a cached function. Call it from a Server Action or Route Handler instead.\\nLearn more: https://nextjs.org/docs/messages/revalid
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:\"err:Route \\\"/act\\\": `updateTag(\\\"u06\\\")` can't be called inside a cached function. Call it from a Server Action or Route Handler instead.\\nLearn more: https://nextjs.org/docs/messages/revalidate-in-
+## p2 C-19
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:\"caught:NEXT_REDIRECT;push;/;307;\"\n"}
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:\"caught:NEXT_REDIRECT;push;/;307;\"\n"}
+## p2 F-95
+ P {"status":500,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:E{\"digest}\n"}
+ D {"status":500,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:E{\"digest,\"name\":\"Error\",\"message\":\"Unauthorized\",\"stack\":[[\"actThrow\",\"/home/user/negative-space-review/work/nextjs/appA/.next/dev/server/chunks/ssr/[root-of-the-server]__11m4drvnjchk8._.js\",31
+## p2 F-96a
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:E{\"digest}\n"}
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:E{\"digest,\"name\":\"Error\",\"message\":\"Only plain objects, and a few built-ins, can be passed to Client Components from Server Components. Classes or null prototypes are not supported.\\n  {}\",\"stack\":
+## p2 F-96b
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:E{\"digest}\n"}
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:E{\"digest,\"name\":\"Error\",\"message\":\"Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with \\\"use server\\\". Or maybe you meant to call this funct
+## p2 C-12
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n2:[[\"a\",_]\n1:\"$Q2\"\n"}
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n2:[[\"a\",_]\n1:D\"$3\"\n1:\"$Q2\"\n"}
+## p2 F-93
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:\"arrow-ok\"\n"}
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:\"arrow-ok\"\n"}
+## p2c W-09 r2 e600
+ P {"a":1,"b":2,"c":2,"bAge":_}
+ D {"a":1,"b":1,"c":2,"bAge":_}
+## p2c W-09 r2 e600 stale60
+ P {"a":1,"b":2,"c":2,"bAge":_}
+ D {"a":1,"b":1,"c":2,"bAge":_}
+## p3 V-05 /rp/a after RP(/rp/a)
+ P ["PAGE=rp/a N=1 SHARED=1 T=T ST=T","PAGE=rp/a N=1 SHARED=1 T=T ST=T"]
+ D ["PAGE=rp/a N=2 SHARED=2 T=T ST=T","PAGE=rp/a N=2 SHARED=2 T=T ST=T"]
+## p3 F-75 /blog/x
+ P ["BLOG slug=x N=1 T=T","BLOG slug=x N=1 T=T"]
+ D ["BLOG slug=x N=2 T=T","BLOG slug=x N=2 T=T"]
+## p3 F-76 /blog/x
+ P ["BLOG slug=x N=2 T=T","BLOG slug=x N=2 T=T"]
+ D ["BLOG slug=x N=3 T=T","BLOG slug=x N=3 T=T"]
+## p3 F-76 /blog/x/y
+ P ["AUTH x/y N=1 T=T","AUTH x/y N=1 T=T"]
+ D ["AUTH x/y N=2 T=T","AUTH x/y N=2 T=T"]
+## p3 F-73 /blog/x
+ P ["BLOG slug=x N=2 T=T","BLOG slug=x N=2 T=T"]
+ D ["BLOG slug=x N=3 T=T","BLOG slug=x N=3 T=T"]
+## p3 F-74 /blog/x
+ P ["BLOG slug=x N=2 T=T","BLOG slug=x N=2 T=T"]
+ D ["BLOG slug=x N=3 T=T","BLOG slug=x N=3 T=T"]
+## p3 F-78 /news after RP(/news)
+ P ["PAGE=news N=1 SHARED=2 T=T ST=T","PAGE=news N=1 SHARED=2 T=T ST=T"]
+ D ["PAGE=news N=2 SHARED=3 T=T ST=T","PAGE=news N=2 SHARED=3 T=T ST=T"]
+## p3 S-16
+ P {"r":{"ok":true},"v":["GRP g N=1 T=T","GRP g N=1 T=T"]}
+ D {"r":{"ok":true},"v":["GRP g N=2 T=T","GRP g N=2 T=T"]}
+## p3 S-45
+ P {"r":{"ok":true},"v":["DOCS a/b N=1 T=T","DOCS a/b N=1 T=T"]}
+ D {"r":{"ok":true},"v":["DOCS a/b N=2 T=T","DOCS a/b N=2 T=T"]}
+## p3 S-11
+ P {"r":{"ok":true},"v":["PAGE=news N=1 SHARED=2 T=T ST=T","PAGE=news N=1 SHARED=2 T=T ST=T"]}
+ D {"r":{"ok":true},"v":["PAGE=news N=2 SHARED=3 T=T ST=T","PAGE=news N=2 SHARED=3 T=T ST=T"]}
+## p3 S-12
+ P {"r":{"ok":true},"v":["PAGE=news N=2 SHARED=3 T=T ST=T","PAGE=news N=2 SHARED=3 T=T ST=T"]}
+ D {"r":{"ok":true},"v":["PAGE=news N=3 SHARED=4 T=T ST=T","PAGE=news N=3 SHARED=4 T=T ST=T"]}
+## p3 S-14
+ P {"r":{"ok":true},"v":["PAGE=news N=2 SHARED=3 T=T ST=T","PAGE=news N=2 SHARED=3 T=T ST=T"]}
+ D {"r":{"ok":true},"v":["PAGE=news N=3 SHARED=4 T=T ST=T","PAGE=news N=3 SHARED=4 T=T ST=T"]}
+## p3 S-17
+ P {"r":{"ok":true},"v":["BLOG slug=x N=2 T=T","BLOG slug=x N=2 T=T"]}
+ D {"r":{"ok":true},"v":["BLOG slug=x N=3 T=T","BLOG slug=x N=3 T=T"]}
+## p3 F-81
+ P {"a":{"up":1,"gen":2},"b":{"up":1,"gen":2},"c":{"up":1,"gen":2}}
+ D {"a":{"up":1,"gen":1},"b":{"up":1,"gen":2},"c":{"up":2,"gen":3}}
+## p3 F-80 after
+ P {"news":["PAGE=news N=3 SHARED=4 T=T ST=T","PAGE=news N=3 SHARED=4 T=T ST=T"],"rpb":["PAGE=rp/b N=1 SHARED=4 T=T ST=T","PAGE=rp/b N=1 SHARED=4 T=T ST=T"],"blog":["AUTH x/y N=2 T=T","AUTH x/y N=2 T=T"]}
+ D {"news":["PAGE=news N=4 SHARED=5 T=T ST=T","PAGE=news N=4 SHARED=5 T=T ST=T"],"rpb":["PAGE=rp/b N=2 SHARED=5 T=T ST=T","PAGE=rp/b N=2 SHARED=5 T=T ST=T"],"blog":["AUTH x/y N=3 T=T","AUTH x/y N=3 T=T"]}
+## p3 F-38
+ P {"a":["LAY=<!-- -->1","PG=<!-- -->1"],"b":["LAY=<!-- -->1","PG=<!-- -->2"]}
+ D {"a":["LAY=<!-- -->1","PG=<!-- -->1"],"b":["LAY=<!-- -->1","PG=<!-- -->3"]}
+## p3 C-13
+ P {"status":200,"v":"DIRECT \\\",\\\"1\\\"]}]\\n\"])"}
+ D {"status":200,"v":"DIRECT \\\",\\\"1\\\"]},\\\"$46\\\",\\\"$81\\\",_]\\n\"])"}
+## p3 N-17/N-18
+ P {"a":["CALL=\\\",\\\"err:Attempted to call a temporary Client Reference from the server but it is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.\\\"]}],\\\"$L15\\\",[\\\"$\\\",\\\"span\\\"
+ D {"a":["CALL=\\\",\\\"err:Attempted to call a temporary Client Reference from the server but it is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.\\\"]},\\\"$46\\\",\\\"$8b\\\",_],\\\"$L8c\\
+## p4 F-111
+ P {"status":200,"ms":_,"logs":[["afterduration start",_],["afterduration start",_],["afterduration end",_],["afterduration end",_]}
+ D {"status":200,"ms":_,"logs":[["afterduration start",_],["afterduration end",_]}
+## p4 C-06
+ P {"status":500,"body":"Internal Server Error","hdr":{},"ms":_,"logs":["proxy GET /px/throw raw=http://H/px/throw"]}
+ D {"status":500,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><n","hdr":{},"ms":_,"logs":["proxy GET /px/throw raw=http://H/px/thr
+## p4 C-07
+ P {"status":500,"body":"Internal Server Error","hdr":{},"ms":_,"logs":["proxy GET /px/reject raw=http://H/px/reject"]}
+ D {"status":500,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><n","hdr":{},"ms":_,"logs":["proxy GET /px/reject raw=http://H/px/re
+## p4 F-131a
+ P {"status":500,"body":"Internal Server Error","hdr":{},"ms":_,"logs":["proxy GET /px/string raw=http://H/px/string"]}
+ D {"status":500,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><n","hdr":{},"ms":_,"logs":["proxy GET /px/string raw=http://H/px/st
+## p4 F-131b
+ P {"status":500,"body":"Internal Server Error","hdr":{},"ms":_,"logs":["proxy GET /px/object raw=http://H/px/object"]}
+ D {"status":500,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><n","hdr":{},"ms":_,"logs":["proxy GET /px/object raw=http://H/px/ob
+## p4 F-133
+ P {"status":500,"body":"Internal Server Error","hdr":{},"ms":_,"logs":["proxy GET /px/redirect-rel raw=http://H/px/redirect-rel"]}
+ D {"status":500,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><style data-next-hide-fouc=\"true\">body{display:none}</style><n","hdr":{},"ms":_,"logs":["proxy GET /px/redirect-rel raw=http://H
+## p4 F-126/V-02/V-03/V-04
+ P {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"cfg":"1","resp":"resp-hdr","setcookie":"b=set-by-proxy;
+ D {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"cfg":"1","resp":"resp-hdr","setcookie":"b=set-by-proxy;
+## p4 V-03/V-04 no header copy
+ P {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"cfg":"1","setcookie":"b=set-by-proxy; Path=/"},"ms":_,"
+ D {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"cfg":"1","setcookie":"b=set-by-proxy; Path=/"},"ms":_,"
+## p4 N-04
+ P {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET /cachep
+ D {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET /cachep
+## p4 N-05
+ P {"status":200,"body":"{\"n\":1,\"pid\":14277}","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/serverfn raw=http://H/px/serverfn"]}
+ D {"status":200,"body":"{\"n\":1,\"pid\":14455}","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/serverfn raw=http://H/px/serverfn"]}
+## p4 F-145
+ P [{"status":200,"body":"{\"globalCount\":1,\"pid\":14277}","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/global raw=http://H/px/global"]},{"status":200,"body":"{\"globalCount\":2,\"pid\":14277}","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/global raw=http://H/px/global"]}]
+ D [{"status":200,"body":"{\"globalCount\":1,\"pid\":14455}","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/global raw=http://H/px/global"]},{"status":200,"body":"{\"globalCount\":2,\"pid\":14455}","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/global raw=http://H/px/global"]}]
+## p4 F-129
+ P {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/undefined raw=h
+ D {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"cfg":"1"},"ms":_,"logs":["proxy GET /px/undefined raw=h
+## p4 F-119
+ P {"a":{"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET /m
+ D {"a":{"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET /m
+## p4 F-120
+ P {"about":{"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GE
+ D {"about":{"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GE
+## p4 F-121
+ P {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"cfg":"1"},"ms":_,"logs":[]}
+ D {"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"cfg":"1"},"ms":_,"logs":[]}
+## p4 S-23
+ P {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET /%61bou
+ D {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET /%61bou
+## p4 S-24
+ P {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"cfg":"1"},"ms":_,"logs":[]}
+ D {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"cfg":"1"},"ms":_,"logs":[]}
+## p4 S-23b
+ P {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"cfg":"1"},"ms":_,"logs":[]}
+ D {"status":404,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"cfg":"1"},"ms":_,"logs":[]}
+## p4 N-10
+ P {"with":{"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/0u","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET
+ D {"with":{"status":200,"body":"<!DOCTYPE html><html><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5","hdr":{"pxran":"1","cfg":"1"},"ms":_,"logs":["proxy GET
+## p4 V-02 action
+ P {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"b\":\"cSI2KOhehLAYTcDLfMQG5\"}\n1:\"req-hdr\"\n","logs":["proxy POST /px/hdr raw=http://H/px/hdr","proxy POST /act raw=http://H/act"]}
+ D {"status":200,"text":"0:{\"a\":\"$@1\",\"q\":\"\",\"i\":true,\"b\":\"MODE\"}\n1:D\"$2\"\n1:\"req-hdr\"\n","logs":["proxy POST /px/hdr raw=http://H/px/hdr","proxy POST /act raw=http://H/act"]}
+## p4b F-100 runtime
+ P ["afterstatic after pid=14277 argv=/home/user/negative-space-review/work/nextjs/appA/node_modules/.bin/next start","afterstatic after pid=14277 argv=/home/user/negative-space-review/work/nextjs/appA/node_modules/.bin/next start"]
+ D ["afterstatic after pid=14455 argv=/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/start-server.js","afterstatic after pid=14455 argv=/home/user/negative-space-review/work/nextjs/appA/node_modules/next/dist/server/lib/start-server.js"]
+## p4b F-100 static route runtime
+ P []
+ D ["afterduration start"]

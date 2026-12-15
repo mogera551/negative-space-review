@@ -1,0 +1,39 @@
+▲ Next.js 16.5.1 (Turbopack)
+⚠ `cacheComponents` is enabled without a corresponding `partialPrefetching` option. Set `partialPrefetching` to either `true` or `false`.
+
+The only reason to set `partialPrefetching` to `false` is if you're migrating an older Cache Components app. The initial release of Cache Components did not include Partial Prefetching. New projects should enable both Cache Components and Partial Prefetching.
+
+Both Cache Components and Partial Prefetching will be enabled everywhere in the next major release, and the old configurations will be removed.
+
+Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching
+✓ Running next.config.mjs took 16ms
+- Cache Components enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.1s
+  Running TypeScript ...
+  Finished TypeScript in 1355ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/3) ...
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Route "/": A nested `"use cache"` with a short `expire` (under 5 minutes) is inside an outer `"use cache"` that has no `cacheLife()`. Add `cacheLife()` to the outer one to choose whether to prerender it with a longer `expire` or keep it dynamic with a short `expire`.
+Learn more: https://nextjs.org/docs/messages/nested-use-cache-no-explicit-cachelife
+    at async (app/page.tsx:4:48)
+  2 | async function inner() { 'use cache'; cacheLife('seconds'); return Date.now() }
+  3 | async function outer() { 'use cache'; return inner() }
+> 4 | export default async function P() { return <p>{await outer()}</p> }
+    |                                                ^
+  5 | {
+  digest: '1149641378',
+  [cause]: Nested dynamic "use cache": This "use cache" has a dynamic cache life that was propagated to its parent.
+      at <unknown> (app/page.tsx:2:1)
+      at i (app/page.tsx:2:16)
+    1 | import { cacheLife } from 'next/cache'
+  > 2 | async function inner() { 'use cache'; cacheLife('seconds'); return Date.now() }
+      | ^
+    3 | async function outer() { 'use cache'; return inner() }
+    4 | export default async function P() { return <p>{await outer()}</p> }
+    5 |
+}
+Export encountered an error on /page: /, exiting the build.
+exit=1
