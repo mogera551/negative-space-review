@@ -1,0 +1,4 @@
+ Test Files  184 passed | 1 skipped (185)
+      Tests  4375 passed | 6 skipped (4381)
+   Duration  27.65s (transform 8.30s, setup 1.14s, import 29.96s, tests 12.22s, environment 19.00s)
+node v22.23.5, pnpm 12.25.1, vitest --project 'unit*', v3.5.47 4d464dc

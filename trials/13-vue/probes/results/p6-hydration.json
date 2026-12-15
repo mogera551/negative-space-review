@@ -1,0 +1,370 @@
+[
+ {
+  "id": "W-30",
+  "dev": {
+   "r": {
+    "hasRIC": "undefined",
+    "r": {
+     "hydrated": [
+      "mounted"
+     ]
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hasRIC": "undefined",
+    "r": {
+     "hydrated": [
+      "mounted"
+     ]
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-98",
+  "dev": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ],
+    "passedTimeout": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ],
+    "passedTimeout": null
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-99",
+  "dev": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ],
+    "handlerCalls": 1,
+    "text": "1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ],
+    "handlerCalls": 1,
+    "text": "1"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-100",
+  "dev": {
+   "r": {
+    "handlerCalls": 2,
+    "text": "2"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "handlerCalls": 2,
+    "text": "2"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-32",
+  "dev": {
+   "r": {
+    "handlerCalls": 0,
+    "text": "0"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "handlerCalls": 0,
+    "text": "0"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-101",
+  "dev": {
+   "r": {
+    "log": [
+     "strategy called",
+     "teardown"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "strategy called",
+     "teardown"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-25",
+  "dev": {
+   "r": {
+    "log": [
+     "teardown",
+     "late hydrate call"
+    ],
+    "hydrated": [],
+    "html": "<!---->"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "teardown",
+     "late hydrate call"
+    ],
+    "hydrated": [],
+    "html": "<!---->"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-101b",
+  "dev": {
+   "r": {
+    "afterHydrate": [],
+    "afterUnmount": [
+     "teardown"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterHydrate": [],
+    "afterUnmount": [
+     "teardown"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-102",
+  "dev": {
+   "r": {
+    "strategyCalled": 0,
+    "text": "CLIENT"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "strategyCalled": 0,
+    "text": "CLIENT"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-103",
+  "dev": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-37",
+  "dev": {
+   "r": {
+    "hydrated": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hydrated": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-31",
+  "dev": {
+   "r": {
+    "log": [
+     "observer created",
+     "observe",
+     "disconnect"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "observer created",
+     "observe",
+     "disconnect"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-36",
+  "dev": {
+   "r": {
+    "hydrated": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hydrated": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-32",
+  "dev": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hydrated": [
+     "mounted"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-23",
+  "dev": {
+   "r": {
+    "mounted": 2,
+    "threw": null,
+    "html": "<button>0</button>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "mounted": 2,
+    "threw": null,
+    "html": "<button>0</button>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-24",
+  "dev": {
+   "r": {
+    "threw": null,
+    "errs": [],
+    "html": "<button>0</button>"
+   },
+   "warn": [],
+   "unc": [
+    "unhandledRejection: strategy"
+   ]
+  },
+  "prod": {
+   "r": {
+    "threw": null,
+    "errs": [],
+    "html": "<button>0</button>"
+   },
+   "warn": [],
+   "unc": [
+    "unhandledRejection: strategy"
+   ]
+  },
+  "same": true
+ }
+]

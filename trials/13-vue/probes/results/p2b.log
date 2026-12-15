@@ -1,0 +1,5 @@
+C-18c-scopeDispose  {"log":["handler: dispose","B watch fired","handler: Cannot read properties of null (reading 'parentNode')"],"afterHide":"<div>a<i>b</i></div>","afterShow":"<div>a<i>b</i></div>"} 
+C-18c-unmounted  {"log":["A second dispose","B unmounted","handler: unmounted","A unmounted"],"afterHide":"<p>gone</p>","afterShow":"<div>a<i>b</i></div>"} 
+C-18c-beforeUnmount  {"log":["handler: bum","A second dispose","B unmounted","A unmounted"],"afterHide":"<p>gone</p>","afterShow":"<div>a<i>b</i></div>"} 
+C-18c-watchCleanup  {"log":["handler: cleanup","A second dispose","B unmounted","A unmounted"],"afterHide":"<p>gone</p>","afterShow":"<div>a<i>b</i></div>"} 
+C-18c-none  {"log":["A second dispose","B unmounted","A unmounted"],"afterHide":"<p>gone</p>","afterShow":"<div>a<i>b</i></div>"} 

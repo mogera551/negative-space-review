@@ -1,0 +1,86 @@
+[
+ {
+  "id": "W-26b-asyncSetup",
+  "dev": {
+   "r": {
+    "afterRemove": "FALLBACK",
+    "afterSettle": "ROOT",
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterRemove": "FALLBACK",
+    "afterSettle": "ROOT",
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-26b-asyncComp",
+  "dev": {
+   "r": {
+    "afterRemove": "FALLBACK",
+    "afterSettle": "ROOT",
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterRemove": "FALLBACK",
+    "afterSettle": "ROOT",
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-26b-control",
+  "dev": {
+   "r": {
+    "afterRemove": "FALLBACK",
+    "afterSettle": "ROOTC",
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterRemove": "FALLBACK",
+    "afterSettle": "ROOTC",
+    "ev": [
+     "resolve"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

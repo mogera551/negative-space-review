@@ -1,0 +1,716 @@
+[
+ {
+  "id": "F-95",
+  "dev": {
+   "r": {
+    "pending": "FALLBACK",
+    "after": "INNER"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "pending": "FALLBACK",
+    "after": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-96",
+  "dev": {
+   "r": {
+    "at20": "FALLBACK",
+    "at60": "INNER"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "FALLBACK",
+    "at60": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-97",
+  "dev": {
+   "r": {
+    "at5": "LOADCOMP",
+    "at45": "INNER"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at5": "LOADCOMP",
+    "at45": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-104",
+  "dev": {
+   "r": {
+    "pending": "FALLBACK",
+    "after": "A"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "pending": "FALLBACK",
+    "after": "A"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-105",
+  "dev": {
+   "r": {
+    "text": "SYNC",
+    "fallbackRendered": 1
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "SYNC",
+    "fallbackRendered": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-106",
+  "dev": {
+   "r": {
+    "during": "ROOT",
+    "after": "ROOTDEEP"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "ROOT",
+    "after": "ROOTDEEP"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-107",
+  "dev": {
+   "r": {
+    "during": "OLD",
+    "after": "NEW"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "OLD",
+    "after": "NEW"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-108",
+  "dev": {
+   "r": {
+    "during": "FALLBACK",
+    "after": "NEW"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "FALLBACK",
+    "after": "NEW"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-109",
+  "dev": {
+   "r": {
+    "ev": [
+     "pending",
+     "fallback",
+     "resolve"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "ev": [
+     "pending",
+     "fallback",
+     "resolve"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-111",
+  "dev": {
+   "r": {
+    "ev": [
+     "inner pending",
+     "outer pending",
+     "outer resolve",
+     "inner resolve"
+    ],
+    "text": "I"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "ev": [
+     "inner pending",
+     "outer pending",
+     "outer resolve",
+     "inner resolve"
+    ],
+    "text": "I"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-21",
+  "dev": {
+   "r": {
+    "text": "FALLBACK"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "FALLBACK"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-22",
+  "dev": {
+   "r": {
+    "got": [
+     "setup-reject"
+    ],
+    "html": "<!---->"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "setup-reject"
+    ],
+    "html": "<!---->"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-22b",
+  "dev": {
+   "r": {
+    "got": [
+     "setup-reject"
+    ],
+    "html": "<div><!----><i>SIBLING</i></div>"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "setup-reject"
+    ],
+    "html": "<div><!----><i>SIBLING</i></div>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-23",
+  "dev": {
+   "r": {
+    "before": "<div><!----></div>",
+    "after": "<div><!----></div>",
+    "warns": [
+     "warn: [Vue warn]: Component <Anonymous>: setup function returned a promise, but no <Suspense> boundary was found in the parent component tre"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Component <Anonymous>: setup function returned a promise, but no <Suspense> boundary was found in the parent component tree. A component with async setup() must be nested in a <Suspense> in order to be rendered. \n  at <Anonymous> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "before": "<div><!----></div>",
+    "after": "<div><!----></div>",
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "W-24",
+  "dev": {
+   "r": {
+    "text": "OLD"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "OLD"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-25",
+  "dev": {
+   "r": {
+    "log": [],
+    "html": "<p>gone</p>"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change.",
+    "warn: [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [],
+    "html": "<p>gone</p>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-26",
+  "dev": {
+   "r": {
+    "ev": [],
+    "text": "FALLBACK"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "ev": [],
+    "text": "FALLBACK"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-27",
+  "dev": {
+   "r": {
+    "during": "A",
+    "afterB": "A",
+    "afterC": "C",
+    "ev": [
+     "resolve:A",
+     "resolve:C"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "A",
+    "afterB": "A",
+    "afterC": "C",
+    "ev": [
+     "resolve:A",
+     "resolve:C"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-28",
+  "dev": {
+   "r": {
+    "p1": "FALLBACK",
+    "back": "XA"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "p1": "FALLBACK",
+    "back": "XA"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-05",
+  "dev": {
+   "r": {
+    "log": [
+     "setup continued"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [
+     "setup continued"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-06",
+  "dev": {
+   "r": {
+    "during": "FALLBACK",
+    "after": "NEW"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "FALLBACK",
+    "after": "NEW"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-21",
+  "dev": {
+   "r": {
+    "during": "FALLBACK"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "FALLBACK"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-22",
+  "dev": {
+   "r": {
+    "-1": "OLD",
+    "NaN": "OLD"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change.",
+    "warn: [Vue warn]: Suspense timeout is NaN - the duration expression might be incorrect. \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "-1": "OLD",
+    "NaN": "OLD"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-23",
+  "dev": {
+   "r": {
+    "during": "FALLBACK"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "FALLBACK"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-24",
+  "dev": {
+   "r": {
+    "html": "<!---->",
+    "warns": [
+     "warn: [Vue warn]: <Suspense> slots expect a single root node. \n  at <App>",
+     "info: <Suspense> is an experimental feature and its API will likely change."
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: <Suspense> slots expect a single root node. \n  at <App>",
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "html": "<!---->",
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-25",
+  "dev": {
+   "r": {
+    "html": "<!---->",
+    "warns": [
+     "warn: [Vue warn]: <Suspense> slots expect a single root node. \n  at <App>",
+     "info: <Suspense> is an experimental feature and its API will likely change."
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: <Suspense> slots expect a single root node. \n  at <App>",
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "html": "<!---->",
+    "warns": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-49",
+  "dev": {
+   "r": {
+    "html": "<!---->",
+    "ev": [
+     "resolve",
+     "pending",
+     "resolve"
+    ]
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "html": "<!---->",
+    "ev": [
+     "resolve",
+     "pending",
+     "resolve"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-05",
+  "dev": {
+   "r": {
+    "loaderCalls": 2,
+    "text": "INNER"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 2,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-06",
+  "dev": {
+   "r": {
+    "got": [
+     "Error: deep-fail"
+    ],
+    "ev": [],
+    "text": "ROOT"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "Error: deep-fail"
+    ],
+    "ev": [],
+    "text": "ROOT"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "V-06",
+  "dev": {
+   "r": {
+    "during": "OLD"
+   },
+   "warn": [
+    "info: <Suspense> is an experimental feature and its API will likely change."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "during": "OLD"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

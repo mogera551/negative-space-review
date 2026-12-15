@@ -1,0 +1,46 @@
+[
+ {
+  "id": "C-23b-x1",
+  "dev": {
+   "r": {
+    "mounted": 1,
+    "clicks": 1,
+    "html": "<button>1</button>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "mounted": 1,
+    "clicks": 1,
+    "html": "<button>1</button>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-23b-x2",
+  "dev": {
+   "r": {
+    "mounted": 2,
+    "clicks": 1,
+    "html": "<button>1</button>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "mounted": 2,
+    "clicks": 1,
+    "html": "<button>1</button>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]

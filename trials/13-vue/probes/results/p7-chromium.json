@@ -1,0 +1,64 @@
+[
+ {
+  "mode": "dev",
+  "r": {
+   "S-28c-1e5": {
+    "at25": "",
+    "at85": "INNER",
+    "errs": []
+   },
+   "S-27(2^31)": {
+    "at25": "ERROR",
+    "at85": "INNER",
+    "errs": [
+     "Async component timed out after 2147483648ms."
+    ]
+   },
+   "S-28(Infinity)": {
+    "at25": "ERROR",
+    "at85": "INNER",
+    "errs": [
+     "Async component timed out after Infinityms."
+    ]
+   },
+   "F-98 hasRIC": "function",
+   "S-37 matchMedia": {
+    "media": "((broken)",
+    "matches": false
+   },
+   "S-37 hydrated": 0,
+   "S-32 rIC(2^31) fired within 100ms": true
+  }
+ },
+ {
+  "mode": "prod",
+  "r": {
+   "S-28c-1e5": {
+    "at25": "",
+    "at85": "INNER",
+    "errs": []
+   },
+   "S-27(2^31)": {
+    "at25": "ERROR",
+    "at85": "INNER",
+    "errs": [
+     "Async component timed out after 2147483648ms."
+    ]
+   },
+   "S-28(Infinity)": {
+    "at25": "ERROR",
+    "at85": "INNER",
+    "errs": [
+     "Async component timed out after Infinityms."
+    ]
+   },
+   "F-98 hasRIC": "function",
+   "S-37 matchMedia": {
+    "media": "((broken)",
+    "matches": false
+   },
+   "S-37 hydrated": 0,
+   "S-32 rIC(2^31) fired within 100ms": true
+  }
+ }
+]

@@ -1,0 +1,17 @@
+W-30  {"hasRIC":"undefined","r":{"hydrated":["mounted"]}} 
+F-98  {"hydrated":["mounted"],"passedTimeout":null} 
+F-99  {"hydrated":["mounted"],"handlerCalls":1,"text":"1"} 
+F-100  {"handlerCalls":2,"text":"2"} 
+W-32  {"handlerCalls":0,"text":"0"} 
+F-101  {"log":["strategy called","teardown"]} 
+C-25  {"log":["teardown","late hydrate call"],"hydrated":[],"html":"<!---->"} 
+F-101b  {"afterHydrate":[],"afterUnmount":["teardown"]} 
+F-102  {"strategyCalled":0,"text":"CLIENT"} 
+F-103  {"hydrated":["mounted"]} 
+S-37  {"hydrated":[]} 
+W-31  {"log":["observer created","observe","disconnect"]} 
+S-36  {"hydrated":[]} 
+S-32  {"hydrated":["mounted"]} 
+C-23  {"mounted":2,"threw":null,"html":"<button>0</button>"} 
+C-24  {"threw":null,"errs":[],"html":"<button>0</button>"} 
+   uncaught: ["unhandledRejection: strategy"] ["unhandledRejection: strategy"]

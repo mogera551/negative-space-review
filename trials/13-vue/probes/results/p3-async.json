@@ -1,0 +1,1015 @@
+[
+ {
+  "id": "F-81",
+  "dev": {
+   "r": {
+    "loaderCalls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 0
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-82",
+  "dev": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNERINNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNERINNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-83",
+  "dev": {
+   "r": {
+    "loaderCalls": 2,
+    "t1": "ERROR:Error: net",
+    "t2": "INNER"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Error: net)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 2,
+    "t1": "ERROR:Error: net",
+    "t2": "INNER"
+   },
+   "warn": [
+    "error: Error(Error: net)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-84",
+  "dev": {
+   "r": {
+    "at100": "",
+    "at250": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at100": "",
+    "at250": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-85",
+  "dev": {
+   "r": {
+    "text": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-86",
+  "dev": {
+   "r": {
+    "text": "",
+    "html": "<div><!----></div>",
+    "got": [
+     "Async component timed out after 20ms."
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "",
+    "html": "<div><!----></div>",
+    "got": [
+     "Async component timed out after 20ms."
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-87",
+  "dev": {
+   "r": {
+    "html": "<div><!----></div>",
+    "got": [
+     "Error: net/async component loader"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "html": "<div><!----></div>",
+    "got": [
+     "Error: net/https://vuejs.org/error-reference/#runtime-13"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "F-88",
+  "dev": {
+   "r": {
+    "text": "FROM-DEFAULT"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "FROM-DEFAULT"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-88b",
+  "dev": {
+   "r": {
+    "text": "MODULE-TAG"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "MODULE-TAG"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-89",
+  "dev": {
+   "r": {
+    "loadingSeen": false,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loadingSeen": false,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-90",
+  "dev": {
+   "r": {
+    "sync": "LOADING",
+    "after1ms": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "sync": "LOADING",
+    "after1ms": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-91",
+  "dev": {
+   "r": {
+    "text": "PS"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "PS"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-92",
+  "dev": {
+   "r": {
+    "hasHello": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "hasHello": true
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-93",
+  "dev": {
+   "r": {
+    "got": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": 1
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "F-94",
+  "dev": {
+   "r": {
+    "text": "ERROR:Error: net"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Error: net)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "ERROR:Error: net"
+   },
+   "warn": [
+    "error: Error(Error: net)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-10",
+  "dev": {
+   "r": {
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-11",
+  "dev": {
+   "r": {
+    "text": "ERROR:Error: net"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Error: net)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "ERROR:Error: net"
+   },
+   "warn": [
+    "error: Error(Error: net)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-12",
+  "dev": {
+   "r": {
+    "before": "",
+    "after": "ERROR:Async component timed out after 30ms."
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 30ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "before": "",
+    "after": "ERROR:Async component timed out after 30ms."
+   },
+   "warn": [
+    "error: Error(Async component timed out after 30ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-13",
+  "dev": {
+   "r": {
+    "afterTimeout": "ERROR:Async component timed out after 20ms.",
+    "afterResolve": "INNER"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 20ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "afterTimeout": "ERROR:Async component timed out after 20ms.",
+    "afterResolve": "INNER"
+   },
+   "warn": [
+    "error: Error(Async component timed out after 20ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-14",
+  "dev": {
+   "r": {
+    "got": [
+     "captured Async component timed out after 20ms.",
+     "onError Error: late #1",
+     "captured Error: late"
+    ],
+    "text": "ERROR:Error: late"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "got": [
+     "captured Async component timed out after 20ms.",
+     "onError Error: late #1",
+     "captured Error: late"
+    ],
+    "text": "ERROR:Error: late"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-15",
+  "dev": {
+   "r": {
+    "log": [],
+    "html": "<p>gone</p>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [],
+    "html": "<p>gone</p>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-16",
+  "dev": {
+   "r": {
+    "log": [],
+    "html": "<p>gone</p>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [],
+    "html": "<p>gone</p>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-17",
+  "dev": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNERINNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNERINNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-18",
+  "dev": {
+   "r": {
+    "loaderCalls": 20000,
+    "setTimeout0FiredAfterLoaderCalls": 20000
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 20000,
+    "setTimeout0FiredAfterLoaderCalls": 20000
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-19",
+  "dev": {
+   "r": {
+    "text": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "W-20",
+  "dev": {
+   "r": {
+    "log": [],
+    "loaderCalls": 1,
+    "afterTimeout": "ERROR:Async component timed out after 20ms.",
+    "afterRetry": "ERROR:Async component timed out after 20ms."
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 20ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "log": [],
+    "loaderCalls": 1,
+    "afterTimeout": "ERROR:Async component timed out after 20ms.",
+    "afterRetry": "ERROR:Async component timed out after 20ms."
+   },
+   "warn": [
+    "error: Error(Async component timed out after 20ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-01",
+  "dev": {
+   "r": {
+    "attempts": [
+     1,
+     2
+    ],
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "attempts": [
+     1,
+     2
+    ],
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-02",
+  "dev": {
+   "r": {
+    "loaderArgCount": 0
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 10ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderArgCount": 0
+   },
+   "warn": [
+    "error: Error(Async component timed out after 10ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-03",
+  "dev": {
+   "r": {
+    "loaderCalls": 2,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 2,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "P-07",
+  "dev": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNER"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 20ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNER"
+   },
+   "warn": [
+    "error: Error(Async component timed out after 20ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-26",
+  "dev": {
+   "r": {
+    "text": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "LOADING"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-27",
+  "dev": {
+   "r": {
+    "at20": "ERROR:Async component timed out after 2147483648ms.",
+    "at60": "INNER"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 2147483648ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "ERROR:Async component timed out after 2147483648ms.",
+    "at60": "INNER"
+   },
+   "warn": [
+    "error: Error(Async component timed out after 2147483648ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-28",
+  "dev": {
+   "r": {
+    "at20": "ERROR:Async component timed out after Infinityms.",
+    "at60": "INNER"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after Infinityms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at20": "ERROR:Async component timed out after Infinityms.",
+    "at60": "INNER"
+   },
+   "warn": [
+    "error: Error(Async component timed out after Infinityms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-29",
+  "dev": {
+   "r": {
+    "at5": "ERROR:Async component timed out after 0ms.",
+    "at45": "INNER"
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after 0ms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "at5": "ERROR:Async component timed out after 0ms.",
+    "at45": "INNER"
+   },
+   "warn": [
+    "error: Error(Async component timed out after 0ms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-30",
+  "dev": {
+   "r": {
+    "-1": {
+     "sync": "",
+     "at5": "LOADING"
+    },
+    "NaN": {
+     "sync": "LOADING",
+     "at5": "LOADING"
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "-1": {
+     "sync": "",
+     "at5": "LOADING"
+    },
+    "NaN": {
+     "sync": "LOADING",
+     "at5": "LOADING"
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-31",
+  "dev": {
+   "r": {
+    "-1": {
+     "at5": "ERROR:Async component timed out after -1ms.",
+     "at35": "INNER"
+    },
+    "NaN": {
+     "at5": "ERROR:Async component timed out after NaNms.",
+     "at35": "INNER"
+    }
+   },
+   "warn": [
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after -1ms.)",
+    "warn: [Vue warn]: Unhandled error during execution of async component loader \n  at <AsyncComponentWrapper> \n  at <App>",
+    "error: Error(Async component timed out after NaNms.)"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "-1": {
+     "at5": "ERROR:Async component timed out after -1ms.",
+     "at35": "INNER"
+    },
+    "NaN": {
+     "at5": "ERROR:Async component timed out after NaNms.",
+     "at35": "INNER"
+    }
+   },
+   "warn": [
+    "error: Error(Async component timed out after -1ms.)",
+    "error: Error(Async component timed out after NaNms.)"
+   ],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "S-33",
+  "dev": {
+   "r": {
+    "undef": {
+     "html": "<div><!----></div>",
+     "errs": []
+    },
+    "str": {
+     "html": "<div><!----></div>",
+     "errs": [
+      "Invalid async component load result: not-a-component"
+     ]
+    }
+   },
+   "warn": [
+    "warn: [Vue warn]: Async component loader resolved to undefined. If you are using retry(), make sure to return its return value."
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "undef": {
+     "html": "<div><!----></div>",
+     "errs": []
+    },
+    "str": {
+     "html": "<div><not-a-component></not-a-component></div>",
+     "errs": []
+    }
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-34",
+  "dev": {
+   "r": {
+    "html": "<div><!----></div>",
+    "errs": [
+     "loader(...).catch is not a function"
+    ]
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {\"name\":\"AsyncComponentWrapper\"} \n  at <AsyncComponentWrapper> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "html": "<div><!----></div>",
+    "errs": [
+     "n(...).catch is not a function"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "S-35",
+  "dev": {
+   "r": {
+    "threw": null,
+    "errs": [
+     "loader is not a function"
+    ],
+    "html": "<div><!----></div>"
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {\"name\":\"AsyncComponentWrapper\"} \n  at <AsyncComponentWrapper> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "threw": null,
+    "errs": [
+     "n is not a function"
+    ],
+    "html": "<div><!----></div>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-19",
+  "dev": {
+   "r": {
+    "errs": [
+     "sync-throw/setup function"
+    ],
+    "html": "<div><!----></div>"
+   },
+   "warn": [
+    "warn: [Vue warn]: Component is missing template or render function:  {\"name\":\"AsyncComponentWrapper\"} \n  at <AsyncComponentWrapper> \n  at <App>"
+   ],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "errs": [
+     "sync-throw/https://vuejs.org/error-reference/#runtime-0"
+    ],
+    "html": "<div><!----></div>"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": false
+ },
+ {
+  "id": "C-20",
+  "dev": {
+   "r": {
+    "loaderCalls": 3,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 3,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-21",
+  "dev": {
+   "r": {
+    "loaderCalls": 2,
+    "text": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 2,
+    "text": "INNER",
+    "errs": []
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "C-22",
+  "dev": {
+   "r": {
+    "text": "ERROR:onError-throw",
+    "errs": [
+     "onError-throw"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "text": "ERROR:onError-throw",
+    "errs": [
+     "onError-throw"
+    ]
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ },
+ {
+  "id": "N-17",
+  "dev": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "prod": {
+   "r": {
+    "loaderCalls": 1,
+    "text": "INNER"
+   },
+   "warn": [],
+   "unc": []
+  },
+  "same": true
+ }
+]
