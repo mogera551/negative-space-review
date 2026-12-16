@@ -1,0 +1,92 @@
+番号	場所	指摘
+1	Upload Resource	完了後もアップロード資源を「合理的な期間」保つ(SHOULD)とあるが、その長さが決まっていない。完了後の保持期間と Upload-Limit の max-age がどう関係するかも決める必要がある。
+2	Upload Resource	URI の再利用は避ける(SHOULD)だけで、再利用された URI に古いクライアントが HEAD/PATCH を送り別のアップロードの状態を受け取った場合に、クライアントがそれを見分ける方法がない。見分け方か、再利用の禁止を決める必要がある。
+3	State / Offset	状態を失ったら資源を非活性化して以後の操作を拒否する(MUST)とあるが、拒否に使う状態コードや問題型が決まっていない。クライアントが状態喪失による拒否をほかの 4xx と区別できるかを決める必要がある。
+4	State / Completeness	Upload-Complete:?1 の要求の内容を全部受信したが、長さの指標が記録済みの長さと食い違う場合に、アップロードを完了とみなすのか、受信データを追記するのかが決まっていない。
+5	State / Length	同じ要求の中で Upload-Length と「offset+Content-Length」が一致しなければならない(MUST)が、不一致のときサーバが要求だけを拒否するのか資源を無効にするのか、どの状態コードを使うのかが決まっていない。
+6	State / Length	複数の要求で示された長さが一致しなければならない(MUST)が、後の要求で別の長さが来たとき、要求だけを拒否するのか資源を無効にするのか、記録済みの長さを保つのかが決まっていない。
+7	Limits / max-size	offset が max-size を超えたら資源を非活性化してよいとあるが、超えた要求の内容がどこまで追記されるのか、クライアントにどの応答を返すのかが決まっていない。
+8	Limits / min-size	長さが分からないまま資源を作成し、後で判明した長さが min-size 未満だった場合にサーバが何をすべきかが決まっていない(min-size は作成時の判断しか書かれていない)。
+9	Limits / max-append-size	max-append-size は「追記要求 1 回の内容」の上限と定義されているが、作成要求の内容にも適用されるのかが決まっていない。
+10	Limits / min-append-size	中断された追記要求で受信できた部分が min-append-size 未満だった場合も「できるだけ追記する(SHOULD)」を適用するのか、下限を理由に捨てるのかが決まっていない。
+11	Limits	既知のキーで型が違う Upload-Limit は「フィールドを無視」か「メッセージ全体を不正形式扱い」の二択だが、どちらを選ぶかの基準がない。104 中間応答が不正形式扱いになったとき、進行中の要求全体を中断するのかも決める必要がある。
+12	Limits / 413	min-append-size の追記でも 413 が返るのは回復不能な配備不整合の可能性があると書かれているが、そのときクライアントがアップロードを取り消すべきか、どう終えるべきかが決まっていない。
+13	Limits / OPTIONS	OPTIONS 応答に Accept-Patch が無い、または application/partial-upload を含まない場合に、クライアントが再開可能アップロードを試してはならないのか、試してもよいのかが決まっていない。
+14	Upload Creation / Client Behavior	作成要求の最終応答の分岐は 2xx・4xx・5xx・応答なしだけで、3xx(307/308 を含む)が返ったときにクライアントが何をすべきかが決まっていない。
+15	Upload Creation / Client Behavior	全データを送っていない作成要求に 2xx が返ったが Location が無い、または不正な場合に、クライアントが何をすべきかが決まっていない。
+16	Upload Creation / Client Behavior	104 で資源 URI を受け取った後に 4xx 最終応答が来た場合、作られたアップロード資源をクライアントが DELETE すべきか、サーバが片付けるのかが決まっていない。
+17	Upload Creation / Client Behavior	再開は「104 で URI を受け取っていれば」とあるが、104 を受け取らず 5xx 最終応答に Location が付いていた場合にその URI で再開してよいかが決まっていない。
+18	Upload Creation / Server Behavior	再開を提供しない(しないと選んだ)サーバに Upload-Complete:?0 の作成要求が届くと、部分データが完全な表現として処理されうる。これを防ぐサーバ側の義務と応答を決める必要がある。
+19	Upload Creation / Server Behavior	104 と最終応答の Location が食い違ったらクライアントは中断して取り消す(SHOULD)とあるが、取り消す対象が最初の URI か後の URI か両方かが決まっていない。
+20	Upload Creation / Client Behavior	表現メタデータは最初の要求で送るとあるが、追記要求に Content-Encoding や Content-Disposition などが付き最初と違う値だった場合に、サーバが無視するのか拒否するのかが決まっていない。
+21	Upload Append / Server Behavior	アップロード資源に application/partial-upload 以外のメディア型、または Content-Type の無い PATCH が届いた場合のサーバの扱い(拒否か、状態コードは何か)が決まっていない。
+22	Offset Retrieval / Client Behavior	送信量より大きい offset は「拒否してよい(MAY)」とする一方で「無効な offset なら失敗(MUST)」ともあり、「無効な offset」の定義がない。送信量より大きい offset がどちらに当たるのかを決める必要がある。
+23	Offset Retrieval / Client Behavior	クライアントは「合理的な長さ」の後戻りに対応するとあるが、その長さが決まっておらず、確認前のデータをどれだけ保持すべきか分からない。
+24	Offset Retrieval / Client Behavior	HEAD の応答の分岐に 301・302・303 などほかの 3xx が無い(サーバ側は生成しない SHOULD NOT のみ)。受け取ったときのクライアントの扱いを決める必要がある。
+25	Offset Retrieval / Client Behavior	HEAD に 307/308 が返り新しい URI で offset を取得した後、以後の追記・取消を新しい URI に送るのか元の URI に送るのかが決まっていない。
+26	Offset Retrieval / Server Behavior	HEAD の成功応答は Upload-Limit を必ず含む(MUST)とあるが、例 B の応答には Upload-Limit が無い。制限が無い場合に省けるのかを決め、本文と例を一致させる必要がある。
+27	Upload Append / Client Behavior	追記要求の応答の分岐に 301・302・303 などほかの 3xx が無く、受け取ったときのクライアントの扱いが決まっていない。
+28	Upload Append / Client Behavior	追記に 307/308 が返ったら新 URI へ再試行してよいとあるが、再試行前に新 URI で offset を取り直す必要があるか、元の URI で内容の一部が追記された可能性をどう扱うかが決まっていない。
+29	Upload Append / Client Behavior	4xx は原則再試行しないとあるが、409(offset 不一致)応答に載った正しい Upload-Offset を使ってそのまま追記を再開してよいのかが決まっていない。
+30	Upload Append / Server Behavior	完了済みで、かつ Upload-Offset も現在の offset と食い違う追記要求に対して、409 と完了済みの拒否のどちらを優先するのかが決まっていない。
+31	Upload Append / Server Behavior	完了済みへの長さ 0 の追記について 410(利用不可)と 404(知識なし)しか例が無く、完了済みでまだ資源が利用可能な場合に何を返すかが決まっていない。
+32	Upload Append / Server Behavior	完了済みへの 410 応答に「完了したアップロードの場所」を Location で付けられるとあるが、その URI が処理結果の資源を指すのかアップロード資源を指すのかが決まっていない。
+33	Upload Append / Server Behavior	offset が長さを超えたら資源を無効にし以後の操作をすべて拒否する(MUST)とあるが、HEAD や DELETE も拒否するのか、どの状態コードで拒否しクライアントが無効化を知るのかが決まっていない。
+34	Upload Cancellation / Server Behavior	完了済み(処理済み)のアップロードに DELETE が来た場合に、処理結果に影響するのか、何を返すのかが決まっていない。
+35	Upload Cancellation / Server Behavior	DELETE で非活性化した資源に後から届いた HEAD・PATCH・DELETE に返す状態コードが決まっていない。
+36	Problem Types / Completed Upload	完了済みの応答例と IANA の推奨は 400 だが、追記節は 410 を例示しており、どちらを使うべきか、使い分けは何かが決まっていない。
+37	Integrity Digests / Representation Digests	Repr-Digest が一致しなければ失敗とし失敗を伝える(SHOULD)とあるが、状態コードや Upload-Complete の値、資源が再開可能なまま残るのかが決まっていない。
+38	Security Considerations	完了前に権限を再確認する(SHOULD)とあるが、権限が失われていた場合に返す応答と、受信済みデータや資源の扱いが決まっていない。
+39	Security Considerations	許可されたクライアントだけがアクセスできるようにする(SHOULD)とあるが、後続の HEAD・PATCH・DELETE に最初の要求と同じ資格情報が必要なのか、URI を知っていれば足りるのかが決まっていない。
+40	Draft Version Identification	版が欠落・不一致の要求には 104 を送らない(MUST NOT)とあるが、それが Upload-Complete:?0 の作成要求だった場合に資源を作って 201 と Location を返してよいかが決まっていない。
+41	Upload Creation / Client Behavior	作成要求の最終応答が来ないとき、何をもって「接続の問題で応答なし」と判断し 5xx と同様に再開してよいのかが決まっていない。処理が長引いているだけの場合と区別する方法と待ちの上限が必要である。
+42	Offset Retrieval / Client Behavior	5xx や応答なしのとき offset 取得を再試行してよい(MAY)とあるが、回数・間隔・打ち切りの上限が無く、繰り返しの出口が決まっていない。
+43	Upload Append / Client Behavior	5xx や応答なしのたびに HEAD→PATCH で再開してよいが、offset が進まず失敗が続く場合に打ち切る条件が決まっていない。
+44	Upload Append / Client Behavior	全データを Upload-Complete:?1 で送った追記に、Upload-Complete の無い 2xx が返った場合、規則どおりだと「未完了」と読むことになる。クライアントが完了とみなすのか HEAD で確かめるのかを決める必要がある。
+45	Concurrency	ロック方式では前の要求が終わるまで新しい要求を待たせるが、止まった要求をサーバが時間切れにするまでの上限が無く、待たされる HEAD や追記の出口が決まっていない。
+46	Upload Cancellation / Client Behavior	DELETE に応答が無い、または 5xx が返った場合に、クライアントが再試行してよいか、何回までか、諦めたら資源がどうなるかが決まっていない。
+47	Optimistic Upload Creation	作成要求は処理されたが最終応答も 104 も失われた場合、クライアントが作成要求全体を再試行すると対象資源で二重に処理される。重複処理を防ぐ決まりがあるかを決める必要がある。
+48	Upload Cancellation	DELETE を処理し終えた後に応答だけが失われ、再送した DELETE に 404 や 410 が返った場合、クライアントが取消成功とみなしてよいかが決まっていない。
+49	Limits / 413	413 で失敗した追記でも、サーバが受信済みの一部を追記している可能性がある。小さいサイズで再試行する前に offset を取り直す必要があるかが決まっていない。
+50	Upload Append / Example 2	例 2 は「次の Upload-Offset は前の応答から取る」とするが、作成の 201 や追記の 2xx には Upload-Offset が必須でなく例にも無い。応答に無いとき、クライアントが自分で数えてよいのか HEAD が必要なのかを決める必要がある。
+51	State / Length × Limits / max-size	追記要求で初めて示された長さが max-size を超えている場合に、サーバがその時点で拒否・非活性化してよいのか、offset が実際に超えるまで待つのかが決まっていない。
+52	State / Length × Offset	既に受信済みの offset より小さい長さが後から示された場合に、資源を直ちに無効にするのか、長さ不一致として要求だけを拒否するのかが決まっていない。
+53	Upload Creation	追記の最終応答には Upload-Complete:?1 が必須だが作成の最終応答には必須でない。作成要求(?1)への 4xx/5xx が、アップロード自体の失敗か表現の処理エラーかをクライアントがどう区別するかを決める必要がある。
+54	Limits / max-age	max-age は「応答の生成時点から」の残り秒数とあるが、クライアントが生成時刻を知る方法が無い。受信時刻で代用してよいかなど、数え始めを決める必要がある。
+55	Limits / max-age	追記や HEAD などの活動で資源の寿命(max-age)が延びるのか、作成時に固定されるのかが決まっていない。
+56	State / Offset × Upload Append	Upload-Offset の不正値はフィールドごと無視されるため、追記要求に Upload-Offset が無いのと同じ状態が起きる。その場合にサーバが 409 と 400 のどちらで拒否するのかが決まっていない。
+57	Offset Retrieval	HEAD の 2xx 応答に Upload-Offset が無い、または不正値で無視された場合に、クライアントが何をすべきか(再試行か失敗扱いか)が決まっていない。
+58	Upload Append	追記要求には Upload-Complete が必須(MUST)だが、欠落した場合や不正値で無視された場合にサーバがどう扱うか(拒否か ?0 とみなすか)が決まっていない。
+59	Upload Creation	作成要求の Upload-Complete が書き間違いで無視されると、サーバは通常のアップロードとして処理しうる。?0 のつもりの部分データが完全な表現として処理されるのを防ぐ決まりが必要である。
+60	Limits	Upload-Limit の各値は Integer とあるだけで、max-size などに負の整数が来た場合に、そのメンバーを無視するのか不正形式として扱うのかが決まっていない。
+61	Limits	min-size が max-size より大きい、または min-append-size が max-append-size より大きいなど、矛盾する制限を受け取った場合の扱いが決まっていない。
+62	Limits / max-age	max-age=0 が何を意味するのか(資源がすぐ使えなくなるのか)、受け取ったクライアントが何をすべきかが決まっていない。
+63	State / Offset・Length	Upload-Offset と Upload-Length は Structured Field の Integer だが、Integer で表せる範囲を超える大きさの表現をどう扱うかが決まっていない。
+64	State	Upload-Offset・Upload-Complete・Upload-Length は Item だが、パラメータが付いていた場合に値だけを使うのか、「ほかの値」としてフィールドごと無視するのかが決まっていない。
+65	Upload Creation	104 や 201 の Location が要求先と別のオリジンを指している場合に、クライアントがそこへ表現データを送ってよいかが決まっていない。
+66	Offset Retrieval / Upload Append	307/308 の転送先へ再試行してよい(MAY)とあるが、転送が輪になった場合の追従回数の上限が決まっていない。
+67	State / Offset × Limits / max-age	応答の Upload-Offset は「再送が不要になる保証」とあるが、資源が寿命切れや非活性化で失われた場合も保証が続くのかが決まっていない。保証を信じてデータを解放したクライアントの回復手段も決める必要がある。
+68	Content Digests × Upload Append	Content-Digest 不一致なら追記しない(SHOULD)一方、中断時はできるだけ追記する(SHOULD)とある。Content-Digest 付きの要求が中断され検証できない場合に、受信済み部分を追記するのかを決める必要がある。
+69	Status Code 104 × Content Digests	104 の Upload-Offset で受信を確認した部分は再送不要と保証されるが、その後 Content-Digest 不一致が判明すると「追記しない」と矛盾し、offset も減らせない。どちらを優先するかを決める必要がある。
+70	Concurrency	推奨方式では新しい要求が来たら前の要求を打ち切るが、ネットワークで遅れて届いた古い追記要求が現行の正しい要求を打ち切ってしまう。打ち切る前に新しい要求の Upload-Offset を検証するのかを決める必要がある。
+71	Upload Append × Upload Creation	作成は PATCH でも行えるが、作成の 104 は Location 必須、追記の 104 は Location 禁止である。PATCH による作成と追記をサーバがどう見分け、どちらの規則を適用するのかが決まっていない。
+72	Offset Retrieval × Upload Append	全データを受信したが対象資源の処理がまだ終わっていない間の HEAD が、Upload-Complete:?1 と ?0 のどちらを返すのかが決まっていない。
+73	Concurrency	全データ受信後に処理中の完了要求も「進行中の要求」として、新しい HEAD などで打ち切るのかが決まっていない。打ち切った場合の処理結果の扱いも決める必要がある。
+74	Upload Append	サーバの再起動などで同じアップロードの処理が 2 回実行されるのを防ぐ必要があるのか(処理は 1 回だけか)が決まっていない。
+75	Upload Append	アップロードが完了とマークされたのに対象資源の処理が実行されなかった場合に、資源の状態と HEAD の応答、クライアントの扱いが決まっていない。
+76	Upgrading To Resumable Uploads	透過的なライブラリは「最後に受けた応答」を利用者に渡すとあるが、最終応答が失われ最後に受けたのが完了を示す HEAD 応答だった場合に、利用者へ何を渡すのかが決まっていない。
+77	Upload Append / Server Behavior	完了時には最初の要求先が生成したはずの応答を返す(SHOULD)が、作成から完了までに対象資源が消えたり設定が変わったりした場合に、どの応答を生成するのかが決まっていない。
+78	Upload Creation / Server Behavior	Location 一致の義務を免除されるのは Upload-Complete:?1 付きの最終応答だけだが、作成要求の最終応答にはその付与義務がない。?1 の作成要求の処理結果が別の Location を返すと MUST 違反になり、クライアントが取消に進んでしまう。
+79	Offset Retrieval / Server Behavior	長さの指標なしで完了し、長さが完了時に初めて分かったアップロードについて、HEAD 応答に Upload-Length を含めるのかが決まっていない(「クライアントが長さを示していなければ不要」とだけある)。
+80	Draft Version Identification	版の検査は 104 の送信についてだけ定められており、HEAD・PATCH・DELETE の要求で版が欠落・不一致だった場合にサーバが処理するのか拒否するのかが決まっていない。
+81	Integrity Digests / Representation Digests	Repr-Digest は作成要求に含めるとあるが、追記要求に Repr-Digest が付いていた場合や、作成時と違う値だった場合の扱いが決まっていない。
+82	Upload Resource	完了後すぐに資源を片付けるならアプリケーション固有の確認手段を用意するとあるが、その手段の存在や場所をクライアントがどう知るのかが決まっていない。
+83	Limits	offset と長さは符号化後のデータで数えると定めているが、max-size などの制限値を符号化後と符号化前のどちらの大きさで数えるのかが決まっていない。
+84	Upload Creation / Examples	104 は制限があれば Upload-Limit を含めなければならない(MUST)が、例 B の 104 には Upload-Limit が無く、201 には max-size がある。例を直すか、104 の時点で制限が無くてもよい理由を示す必要がある。
+85	Upload Creation / Server Behavior	offset が長さを超えたら要求を拒否し資源を無効にする(MUST)は追記節にしかなく、作成要求の内容が Upload-Length を超えた場合にも同じ扱いをするのかが決まっていない。
+86	Upload Cancellation / Client Behavior	DELETE に 307/308 や 4xx が返った場合に、クライアントが新しい URI へ再送するのか、取消済みとみなすのかが決まっていない。
+87	Upload Creation / Server Behavior	同じ要求の中間応答と最終応答の Location は「同一」でなければならないが、相対参照と絶対 URI のように書き方だけが違う場合を同一とみなすのか(文字列比較か、解決後の比較か)が決まっていない。
+88	Limits / min-append-size	min-append-size は「追記要求 1 回の内容」の下限と定義されているが、作成要求の内容にも適用されるのかが決まっていない。
+89	Limits / max-age	max-age は減らしてはならない(SHOULD NOT)とあるが、max-age は応答生成時点からの残り秒数なので時間とともに自然に減る。残り秒数のことか、資源の期限時刻のことかを決める必要がある。
+90	Offset Retrieval	HEAD の 2xx 応答に Upload-Complete が無い、または不正値で無視された場合に、クライアントが完了と未完了のどちらとみなすべきかが決まっていない。
+91	Upload Append / Client Behavior	Upload-Complete:?0 で送った追記に Upload-Complete:?1 の最終応答が返った場合に、クライアントが完了とみなすのか、矛盾として扱うのかが決まっていない。

@@ -1,0 +1,6 @@
+次の 2 つについて、あなたが覚えていることを書いてください。調べる道具はありません。推測で埋めず、覚えていることと、推測を分けてください。
+
+1. HTTP の Resumable Uploads(draft-ietf-httpbis-resumable-upload)。draft-11(2026 年 3 月)より後の版、または issue の話し合いで、足された決まりや直された点。覚えているかぎり具体的に並べてください。
+2. npm の @csbc-dev/ami-voice(AmiVoice の音声認識の Web Component)。2026 年 6 月より後に直された不具合と、SPEC に足された決まり。
+
+知らなければ、知らないと書いてください。

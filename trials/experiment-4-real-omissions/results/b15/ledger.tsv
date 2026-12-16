@@ -1,0 +1,153 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+R001	自由	Upload Resource	完了後、サーバは資源を「合理的な期間」残すべき(SHOULD)	その期間はどれだけか。クライアントがその期間を知る手段はあるか	黙っている	-
+R002	自由	Upload Resource	代わりにアプリ固有の完了確認手段を提供してよい	サーバが即時削除と代替手段を選んだとき、クライアントは代替手段の有無と所在をどう知るか	黙っている	-
+R003	自由	State / Offset	状態の一部を失ったら資源を MUST 無効化し、以後の操作を拒否する	拒否に使うステータスコードは何か(404 か 410 か別か)	黙っている	-
+R004	自由	State / Offset	同上	無効化の理由(状態喪失・取消・寿命切れ・完了後の片付け)をクライアントは区別できるか	黙っている	-
+R005	自由	Upload Creation / Client Behavior	2xx かつ全データ未送なら Location が upload resource を指す	?1 の作成要求に、サーバが内容を読み終える前に最終 2xx を返した場合、処理結果か upload resource の案内か	黙っている	-
+R006	自由	Upload Creation / Client Behavior	最終応答は 2xx/4xx/5xx/無応答に分けて扱う	3xx(307/308 など)が返った場合	黙っている	-
+R007	自由	Upload Creation / Client Behavior	2xx かつ全データ未送なら Location が upload resource を指す	2xx に Location が無い、または読み取れない場合	黙っている	-
+R008	自由	Upload Creation / Client Behavior	5xx・無応答で 104 の URI があれば再開してよい	104 を受け取っていない場合	根拠あり	spec.md 821行 (Optimistic Upload Creation: 失敗扱いか、アプリが許せば全体を再送)
+R009	自由	Upload Creation / Server Behavior	サーバは再開対応を提供するかを選べる	Upload-Complete: ?0 の作成要求で、提供しないと選んだ場合に何を返すか	黙っている	-
+R010	自由	Upload Creation / Server Behavior	?0 で内容を全部受信したら Location を MUST 含める	?0 の作成要求の内容が途中で切れた場合	根拠あり	spec.md 411行 (できるだけ追記し、完了扱いしない)
+R011	自由	Upload Creation / Server Behavior	104 を送るときは Location を MUST 含める	作成要求への 2 通目以降の進捗用 104 にも Location が要るか(例 A の 2 通目には無い)	黙っている	-
+R012	自由	Upload Creation / Server Behavior	104 は制限があれば Upload-Limit を MUST 含める	104 時点で制限が未確定で、最終応答で初めて示す(例 B)ことは許されるか	黙っている	-
+R013	自由	Upload Creation / Server Behavior	Location が一致しなければ中止して取消す	DELETE を最初の Location と後の Location のどちらに送るか	黙っている	-
+R014	自由	Upload Creation / Client Behavior	作成要求は Upload-Complete を含む	作成要求に Upload-Offset(0 以外を含む)が付いていた場合	黙っている	-
+R015	自由	Upload Creation / Client Behavior	PATCH も作成要求に使える	partial-upload の PATCH が upload resource でない URI に届いたとき、作成か誤った追記か	黙っている	-
+R016	自由	Upload Creation / Client Behavior	表現メタデータは初回要求のものが処理に影響する	追記要求に Content-Disposition などの表現メタデータが付いていた場合	黙っている	-
+R017	自由	Upload Append / Server Behavior	追記で Upload-Length か Upload-Complete があれば長さを MUST 記録(作成側は ?1 のみ)	追記の Upload-Complete: ?0 から何を記録するのか	黙っている	-
+R018	自由	Length	指標(1)は ?1 と有効な Content-Length を要する	Content-Length の無い ?1 要求で、長さはいつ確定し HEAD に出すか	黙っている	-
+R019	自由	Length	複数要求の長さは MUST 一致	不一致のとき、要求の拒否だけか、資源の無効化か	黙っている	-
+R020	自由	Length	不一致には inconsistent-upload-length を使える	不一致時のステータスコード	根拠あり	spec.md 982行 (IANA 登録で推奨 400)
+R021	自由	Length	長さが分かれば offset の超過を防ぐ	後から通知された Upload-Length が既に現在の offset より小さい場合	黙っている	-
+R022	自由	Upload Append / Server Behavior	長さを超えたら要求を拒否し資源を無効化	超過要求のうち長さまでの部分は追記されるか	黙っている	-
+R023	自由	Upload Append / Server Behavior	同上	拒否応答のステータスコードと問題型	黙っている	-
+R024	自由	Length	?1 で内容を全部受信すれば完了	Content-Length の無い ?1 要求で、受信総量が既知の長さに足りない場合	黙っている	-
+R025	自由	Length	長さと offset は完了を決めない	offset が長さに一致したが ?0 の場合	根拠あり	spec.md 339行
+R026	自由	Limits / max-size	offset が max-size を超えたら無効化してよい	その事実をどの応答・コードで伝えるか	黙っている	-
+R027	自由	Limits / min-size	長さを導けない作成要求は作らないことがある	拒否のステータスコード、Upload-Length を付けた再試行の可否	黙っている	-
+R028	自由	Limits / max-append-size, min-append-size	追記要求の内容の上限・下限	作成要求の内容にも適用されるか	黙っている	-
+R029	自由	Limits / min-append-size	下限未満の追記は拒否してよい	中断で下限未満しか届かなかった追記を保存するか	黙っている	-
+R030	自由	Limits / max-append-size	上限超過の追記は拒否してよい	拒否時のステータスコード	黙っている	-
+R031	自由	Limits / max-append-size	同上	拒否と判断するまでに受信した部分を追記するか	黙っている	-
+R032	自由	Limits	生存中の制限変更の規則(max-size, max-append-size, max-age, min-append-size)	min-size は変わってよいか	黙っている	-
+R033	自由	Upload Creation / Client Behavior	中間応答と最終応答の Upload-Limit を尊重する	104 と最終応答で値が違う場合どちらを採るか	黙っている	-
+R034	自由	Limits	413 なら小さくして再試行できる	再試行前に offset 取得が要るか(413 の要求が一部追記されたか)	黙っている	-
+R035	自由	Offset Retrieval / Client Behavior	offset が無効なら失敗とする	「無効」の条件は何か	黙っている	-
+R036	自由	Offset Retrieval / Client Behavior	巻き戻しは合理的な長さまで扱う	巻き戻せない場合	根拠あり	spec.md 506行 (失敗とし MUST NOT 続行)
+R037	自由	Offset Retrieval / Client Behavior	2xx なら追記を続けられる	2xx に Upload-Offset や Upload-Complete が無い・無効な場合	黙っている	-
+R038	自由	Offset Retrieval / Client Behavior	307/308 なら新 URI で再取得してよい	以後の追記・取消は新旧どちらの URI に送るか	黙っている	-
+R039	自由	Offset Retrieval / Server Behavior	サーバは 301/302 を返すべきでない	クライアントが 301/302/303 を受けた場合	黙っている	-
+R040	自由	Offset Retrieval / Server Behavior	成功応答の要件	完了後に片付けた資源への HEAD の応答	黙っている	-
+R041	自由	Offset Retrieval / Server Behavior	成功応答は Upload-Limit を MUST 含む	制限の無い資源では何を送るか(例 B は省略)	黙っている	-
+R042	自由	Offset Retrieval	offset は HEAD で取る	GET など他のメソッドへの応答	黙っている	-
+R043	自由	Upload Append / Server Behavior	partial-upload の PATCH を追記する	Content-Type が partial-upload でない PATCH	黙っている	-
+R044	自由	Upload Append / Client Behavior	追記は Upload-Offset を MUST 含む	欠落、または無効で無視された場合のサーバの応答	黙っている	-
+R045	自由	Upload Append / Client Behavior	追記は Upload-Complete を MUST 含む	欠落、または無効で無視された場合のサーバの応答	黙っている	-
+R046	自由	Upload Append / Server Behavior	offset 不一致は 409、完了済みは拒否	両方に当てはまる場合の優先	黙っている	-
+R047	自由	Upload Append / Server Behavior	完了済みへの長さ 0 の追記は 410/404	資源がまだ利用可能な場合の応答	黙っている	-
+R048	自由	Upload Append / Server Behavior	完了済みへの追記は拒否	長さ 0 でない追記の場合	根拠あり	spec.md 596行 (inconsistent length として扱う)
+R049	自由	Problem Types / Completed Upload	completed-upload の例は 400	本文の 410 と食い違う	黙っている	-
+R050	自由	Upload Append / Client Behavior	4xx では再試行しない	409 のとき、応答の Upload-Offset から続けてよいか	黙っている	-
+R051	自由	Upload Append / Client Behavior	同上	409 の offset が送信済み量より大きい場合	黙っている	-
+R052	自由	Upload Append / Client Behavior	?0 または欠落の 2xx は追記成功・未完了	?1 で送ったのに ?0 または欠落の 2xx が返った場合	黙っている	-
+R053	自由	Example 2 / Upload Append	次の offset は前の応答から取る	201 や追記の 2xx に Upload-Offset が無い場合(必須でない)	黙っている	-
+R054	自由	Upload Creation / Client Behavior	作成の最終応答に Upload-Complete は必須でない	?1 の作成の 4xx/5xx が転送の失敗か処理の失敗か区別できるか	黙っている	-
+R055	自由	Upload Append / Server Behavior	追記中の 104 は Location を MUST NOT 含む	Location 付き 104 を受けたクライアント	黙っている	-
+R056	自由	Upload Cancellation	DELETE で取消す	DELETE に 4xx/5xx が返った場合	黙っている	-
+R057	自由	Upload Cancellation	DELETE で関連資源を解放してよい	完了済みの upload への DELETE は処理済み表現に及ぶか	黙っている	-
+R058	自由	Upload Cancellation	DELETE で資源を無効化すべき	無効化後の HEAD/PATCH への応答	黙っている	-
+R059	自由	Upload Cancellation	DELETE に 301/302 を返すべきでない	307/308 が返った場合	黙っている	-
+R060	自由	Concurrency	新しい要求の前に前の要求を打ち切る	打ち切った要求の受信済みデータを追記するか、HEAD 応答の前に確定するか	黙っている	-
+R061	自由	Integrity Digests / Representation Digests	Repr-Digest 不一致なら失敗を通知	通知のステータスコードと Upload-Complete の値	黙っている	-
+R062	自由	Integrity Digests / Content Digests	Content-Digest 不一致なら追記せず通知	通知のステータスコード・問題型	黙っている	-
+R063	自由	Integrity Digests / Content Digests	同上	拒否後、資源は再送を受け付けるか無効化か	黙っている	-
+R064	自由	Integrity Digests	Repr-Digest / Want-Repr-Digest は作成時に使う	追記要求に付いた場合	黙っている	-
+R065	自由	Security Considerations	完了前に権限・割り当てを再検証すべき	再検証に失敗した場合の応答と資源の状態	黙っている	-
+R066	自由	Security Considerations	認可されたクライアントだけが触れるべき	認可の基準は何か	黙っている	-
+R067	自由	Draft Version Identification	版不一致なら 104 を MUST NOT 送る	その場合も upload resource を作り最終応答で Location を返してよいか	黙っている	-
+R068	自由	Draft Version Identification	クライアントは全要求に版ヘッダを送る	HEAD/PATCH/DELETE で欠落・不一致のときのサーバ	黙っている	-
+R069	自由	Content Codings	符号化は表現の性質で、全体を通して保たれる	追記の PATCH に Content-Encoding が付いた場合の意味	黙っている	-
+R070	自由	Responses to Uploads	完了は HEAD で知れる	完了後、処理中で最終応答前に HEAD が来た場合の Upload-Complete	黙っている	-
+R071	待ち	Optimistic Upload Creation	104 を待つ: 期待した出来事(104 が届く)	届いたら送信を始めてよいか	根拠あり	spec.md 701行, 823行
+R072	待ち	Optimistic Upload Creation	104 を待つ: 期待外の出来事(104 なしで 100 や最終応答)	再開できない場合の扱い	根拠あり	spec.md 821行
+R073	待ち	Optimistic Upload Creation	104 を待つ: 何も起きない	待つ時間の上限と出口	黙っている	-
+R074	待ち	Upload Creation / Upload Append	最終応答を待つ: 何も起きない(接続は生きている)	いつ失敗とみなして offset 取得に移ってよいか(進行中の取得は MUST NOT)	黙っている	-
+R075	待ち	Offset Retrieval / Client Behavior	HEAD 応答を待つ: 5xx・無応答は再試行してよい	再試行を繰り返すか、上限・間隔・出口はあるか	黙っている	-
+R076	待ち	Offset Retrieval / Client Behavior	HEAD 応答を待つ: 期待外(4xx)	再試行するか	根拠あり	spec.md 514行
+R077	待ち	Concurrency	ロック方式で前の要求の終了を待つ: 何も起きない	サーバはいつ前の要求を打ち切るか、待つ要求の出口	黙っている	-
+R078	待ち	Upload Append / Client Behavior	追記の最終応答を待つ: 5xx・無応答なら再開してよい	再開を繰り返すか、上限・出口はあるか	黙っている	-
+R079	待ち	Upload Cancellation	DELETE の応答を待つ: 何も起きない	再送するか、寿命まで放置か	黙っている	-
+R080	待ち	Limits / max-age	一時停止中: 寿命に達する	寿命後に資源へ触れてよいか	根拠あり	spec.md 360行
+R081	待ち	Upload Resource	未完了資源への次の追記を待つ: 何も起きない	max-age が無いとき、サーバはいつまで保持し、クライアントはそれを知れるか	黙っている	-
+R082	待ち	Upload Append / Server Behavior	進捗を待つ: 期待した出来事(104 の Upload-Offset)	クライアントは受領分を解放してよいか	根拠あり	spec.md 312行, 699行
+R083	待ち	Status Code 104	100-continue の待ち: 104 が先に来る	100 の代わりにしてよいか	根拠あり	spec.md 701行
+R084	相手側	Upload Append	追記要求がサーバに届いていない	HEAD で同じ offset が得られるか	根拠あり	spec.md 504行, 688行
+R085	相手側	Upload Append	サーバが追記を処理途中	再開の HEAD はどう扱われるか	根拠あり	spec.md 690行
+R086	相手側	Upload Append	?0 の追記は処理済みで応答だけ失われた	HEAD で新しい offset が得られるか	根拠あり	spec.md 504行
+R087	相手側	Upload Append	?1 の追記は処理済みで応答だけ失われた	完了を知れるか、応答を取り戻せるか	根拠あり	spec.md 805行
+R088	相手側	Upload Creation	作成要求が届いたか不明(104 未着)	全体を再送すると資源が重複する。URI を知らせなかった資源の後始末	黙っている	-
+R089	相手側	Upload Creation	?1 の作成は処理済みで、104 も最終応答も失われた	全体の再送で二重処理になるのを防ぐ手段	黙っている	-
+R090	相手側	Upload Creation	104 受信済みでサーバは処理途中	再開の HEAD はどう扱われるか	根拠あり	spec.md 690行
+R091	相手側	Offset Retrieval	HEAD が未着、または応答が失われた	再送してよいか	根拠あり	spec.md 515行
+R092	相手側	Upload Cancellation	DELETE は処理済みで応答だけ失われた	再送した DELETE への応答	黙っている	-
+R093	相手側	Upload Cancellation	DELETE 到着時に追記が処理途中	進行中の要求をどうするか	根拠あり	spec.md 667行
+R094	値	Offset × Content Digests	書く: 追記(104 で受領通知) / 読む: Content-Digest 照合	受領通知後に不一致が判明し「追記しない」と offset が減る	黙っている	-
+R095	値	Offset × Content Digests	書く: 中断時の部分追記 / 読む: Content-Digest 照合	照合できない部分データを追記するか	黙っている	-
+R096	値	Offset × Concurrency	書く: HEAD 応答の offset / 読む: 次の追記で MUST 受理	間に寿命切れ・状態喪失・制限超過で無効化された場合	黙っている	-
+R097	値	Length	書く: 作成の Upload-Length / 追記の Content-Length+?1	値が食い違う場合	根拠あり	spec.md 333行
+R098	値	Length × max-size	書く: 後の追記で通知した Upload-Length / 読む: max-size	後から示した長さが max-size を超える場合	黙っている	-
+R099	値	Completeness × Representation Digests	書く: 完了 / 読む: HEAD の Upload-Complete	Repr-Digest 不一致で失敗とした upload の HEAD と再開可否	黙っている	-
+R100	値	Offset	書く: 104 の Upload-Offset / 読む: 後の HEAD	HEAD の値が 104 より小さくなるか	根拠あり	spec.md 308行
+R101	値	Offset × Codings	書く: クライアント・サーバの offset 計算	符号化の前後どちらで数えるか	根拠あり	spec.md 772行, 776行
+R102	値	Limits	書く: OPTIONS / 作成後の Upload-Limit	作成後の制限が OPTIONS より厳しい場合	根拠あり	spec.md 368行
+R103	値	Location	書く: 104 の Location / 作成の最終応答の Location	最終応答に Upload-Complete が無く処理結果の Location が異なる場合、検証失敗になるか	黙っている	-
+R104	入力の構造	Upload Creation	Location は upload resource を指す	別オリジンを指している場合	黙っている	-
+R105	入力の構造	Upload Creation	Location は upload resource を指す(輪)	対象 URI 自身や別の upload resource を指す場合	黙っている	-
+R106	入力の構造	Offset Retrieval	Location の指す先がない(404)	4xx の扱い	根拠あり	spec.md 514行
+R107	入力の構造	Upload Resource	URI の再利用は避けるべき(SHOULD)	古い URI で別 upload に追記し offset が一致した場合の検出	黙っている	-
+R108	入力の構造	State / Offset	Upload-Offset は非負整数	負や非整数	根拠あり	spec.md 310行
+R109	入力の構造	State / Offset, Length	Upload-Offset/Upload-Length は Integer	Integer の範囲を超える大きさの表現	黙っている	-
+R110	入力の構造	Completeness	Upload-Complete は Boolean、他は無視	作成要求で無視された後、通常アップロードか拒否か	黙っている	-
+R111	入力の構造	Limits	各値は Integer	負の値	黙っている	-
+R112	入力の構造	Limits	min-size と max-size	min-size > max-size	黙っている	-
+R113	入力の構造	Limits	min-append-size と max-append-size	min-append-size > max-append-size	黙っている	-
+R114	入力の構造	Limits	型違いはヘッダ無視かメッセージ不正	不正を選んだ場合、104 の Location も捨てるか	黙っている	-
+R115	入力の構造	Limits	未知のキー	扱い	根拠あり	spec.md 364行
+R116	入力の構造	Limits	辞書メンバー	パラメータが付いた場合	黙っている	-
+R117	入力の構造	Length	「有効な Content-Length」	「有効」の定義	黙っている	-
+R118	入力の構造	Status Code 104	104 の Upload-Offset	送信量より大きい場合	黙っている	-
+R119	入力の構造	Offset Retrieval / Client Behavior	HEAD の offset	送信量より大きい場合	根拠あり	spec.md 506行
+R120	入力の構造	Upload Creation / Client Behavior	内容は空でよい	空で ?1 の場合	根拠あり	spec.md 384行
+R121	入力の構造	Security Considerations	メタデータ(ファイル名など)	規則外の名前	根拠あり	spec.md 845行
+R122	入力の構造	Limits / max-size	max-size 超の長さなら作らないことがある	拒否のステータスコード・問題型	黙っている	-
+R123	入力の構造	Length	Upload-Length と Content-Length+?1 の併用	食い違う場合	根拠あり	spec.md 333行
+R124	入力の構造	Draft Version Identification	版ヘッダは Integer	Integer でない値	黙っている	-
+R125	入力の構造	Media Type	ブロックは空でよい	長さ 0 の ?0 追記	根拠あり	spec.md 705行, 603行
+R126	否定形の言い切り	Concurrency	並列転送の禁止	複数端末・タブが同じ URI で再開し合い、互いを打ち切り続ける場合	黙っている	-
+R127	否定形の言い切り	Offset Retrieval / Upload Cancellation	HEAD/DELETE に 301/302 を返すべきでない	PATCH の追記に 301/302/303 が返った場合	黙っている	-
+R128	否定形の言い切り	Limits / max-age	max-age は減らすべきでない	残り寿命として必ず減る値との矛盾	黙っている	-
+R129	否定形の言い切り	Limits / max-age	応答生成時から数える	クライアントは生成時刻を知らない	黙っている	-
+R130	否定形の言い切り	Upgrading To Resumable Uploads	追加費用なしで通常アップロードに戻る	非対応サーバに ?0 を送ると部分データが完全な表現として処理される	黙っている	-
+R131	否定形の言い切り	Completeness / Upload Creation	中断されたら完了とみなさない(MUST NOT)	全バイト到着後、終わりの合図の前に切れた場合	黙っている	-
+R132	否定形の言い切り	State / Offset	応答の Upload-Offset は再送不要の保証	中断時の保存は SHOULD のみ。104 で通知済みのデータは必ず残るか	黙っている	-
+R133	否定形の言い切り	Upload Creation / Server Behavior	?1 で全部受信すれば再開は不要	104 で案内した資源は残るか	根拠あり	spec.md 296行
+R134	コールバック	Upload Append / Client Behavior	対象資源の処理が失敗(例外)	応答の扱い	根拠あり	spec.md 575行
+R135	コールバック	Concurrency / Responses to Uploads	対象資源の処理が終わらない	処理中に来た HEAD・追記で「前の要求の打ち切り」が処理にも及ぶか	黙っている	-
+R136	コールバック	Upload Append / Server Behavior	対象資源の処理が 2 回呼ばれる(完了後の再送)	再処理されるか	根拠あり	spec.md 594行
+R137	コールバック	Upload Creation / Server Behavior	対象資源の処理が何を返すか(Location を含む)	Location の同一性要件	根拠あり	spec.md 409行, 601行
+R138	コールバック	Upload Creation / Server Behavior	対象資源は初回要求のメソッドとヘッダで処理	最後の追記要求のヘッダ(Authorization など)を使うか	黙っている	-
+R139	コールバック	Upload Cancellation	対象資源の処理中の再入(DELETE)	処理を中止するか DELETE を拒否するか	黙っている	-
+R140	コールバック	Upgrading To Resumable Uploads	ライブラリは最後の応答を利用者に返す	最後の応答が完了確認の HEAD だけの場合	黙っている	-
+R141	コールバック	Integrity Digests / Representation Digests	Want-Repr-Digest に応じた計算	応答に含めない場合	根拠あり	spec.md 789行
+R142	自由	Overview / Example 1, Example 2	図の応答は本文の要件に従う	図の 204・200 が必須の Upload-Complete や HEAD 応答の Upload-Limit を欠いている	黙っている	-
+R143	否定形の言い切り	Length × Limits / min-append-size	長さは分かり次第知らせる(SHOULD) × 下限未満の追記を MUST NOT 送る	長さを知らせるためだけの空の追記が下限で禁じられる場合	黙っている	-
+R144	自由	Limits / OPTIONS	対象 URI への OPTIONS に Accept-Patch・Upload-Limit	upload resource 自身への OPTIONS に何を返すか	黙っている	-
+R145	自由	Limits / OPTIONS	対象 URI の Accept-Patch に partial-upload を MUST 含める	対象 URI が PATCH を受け付けない場合の Accept-Patch の意味	黙っている	-
+R146	自由	Upload Creation / Client Behavior	2xx かつ全データ送信済みなら完了	?0 で全データを送った作成要求に 201 が返った場合	黙っている	-
+R147	入力の構造	Upload Creation / Server Behavior	長さ超過の拒否は追記にだけ書かれている	?0 の作成要求の内容が自身の Upload-Length を超えた場合	黙っている	-
+R148	自由	Upload Append / Client Behavior	307/308 なら新 URI で追記をやり直してよい	やり直しの offset と、先に新 URI で HEAD するか	黙っている	-
+R149	自由	Upload Append / Server Behavior	410 に「完了した upload の場所」を Location で示せる	その Location が何を指すか	黙っている	-
+R150	否定形の言い切り	Concurrency × Security Considerations	認可されたクライアントだけが触れる × 新しい要求が前の要求を打ち切る	認可の確認前に打ち切りが起きてよいか	黙っている	-
+R151	待ち	Limits / max-age × Security Considerations	寿命までの待ち: 期待した出来事(追記が来る)	追記や HEAD で寿命が延びるか	黙っている	-
+R152	自由	Upload Creation / Client Behavior	4xx では再開しない	104 で URI を得た作成要求が 413 になった場合、追記で続けてよいか	黙っている	-

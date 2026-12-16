@@ -1,0 +1,120 @@
+番号	場所	指摘
+1	§5 Component model	既定以外のタグ名で要素を登録する方法がない。同じページに複数の <ami-voice> を置けるかどうかも書かれていない。
+2	§6 Source of truth / §16 Shell responsibilities	リモートモードで、Shell が制御チャネルと音声チャネルの接続先 URL をどの属性やプロパティから受け取るかが書かれていない。
+3	§6 Source of truth / §11 Transport contract	Core インスタンスの単位が決まっていない(制御接続ごとか、要素ごとか、共有か)。1 本の制御接続で複数のセッションを扱えるかも書かれていない。
+4	§7 Public contract	`ami-voice:<name>-changed` と `ami-voice:error` のイベントの detail に何が入るか(新しい値だけか、ほかの情報も含むか)が書かれていない。
+5	§7.1 Properties	各プロパティの初期値が書かれていない(transcript、interim、segments、speakers、confidence、error、level、loading など)。特に、確定結果がまだないときの confidence の値(0、NaN、null など)が決まっていない。
+6	§7.1 Properties / §8	confidence(セグメントとトークンの両方)の値の範囲と尺度(0〜1 かどうか)が書かれていない。
+7	§7.1 Properties (level)	level の値の範囲と単位(0〜1 の線形な値か、dB か、ピークか RMS か)が書かれていない。キャプチャしていないときの値も決まっていない。
+8	§7.1 Properties (mode)	mode が "local" と "remote" のどちらになるかを決める方法(属性、接続先の有無など)が書かれていない。実行中に切り替えられるかも決まっていない。
+9	§7.1 Properties (loading)	start のとき loading が true になる区間の終わりが決まっていない(s の ack まで、connected まで、マイク開始まで、のどれか)。
+10	§7.1 Properties / §10 step 2	recognizing が true になる時点が、s の ack を受けた時点か、音声チャネルの認証とマイク開始が終わった時点かがはっきりしない。
+11	§7.1 Properties / §18	stop() のあと e の ack を待っている間、recognizing と connected が true のままかどうかが書かれていない。false になる順序も決まっていない。
+12	§7.1 Properties (transcript/segments)	長いセッションで transcript、segments、speakers が増え続けたときの上限や切り詰め方が書かれていない。毎回全体を送るのかどうかも決まっていない。
+13	§7.2 Inputs	codec 以外の入力(engine、resultUpdatedInterval、keepFillerToken、noLog など)の既定値が書かれていない。
+14	§7.2 Inputs / §15	入力値の検証規則(使える engine 名、resultUpdatedInterval の範囲、文字列の長さなど)が書かれていない。不正な値のとき setWithAck を失敗させるのか error に出すのかも決まっていない。
+15	§7.2 Inputs	setWithAck で反映しなければならない「Security-relevant inputs」がどの入力を指すのか挙げられていない。
+16	§7.2 Inputs	認識中に入力を変えたときの扱い(次の start から使う、拒否する、無視する、のどれか)が書かれていない。
+17	§7.2 Inputs	各入力に対応する HTML 属性名(大文字小文字、ケバブケースかどうか)と、boolean 属性の読み方が書かれていない。
+18	§7.2 Inputs / §12	profileWords や segmenterProperties の値に空白、`=`、引用符が入っているとき、s コマンドの `<key>=<value>` でどうクォートやエスケープをするかが書かれていない。
+19	§7.2 Inputs / §12	値が空文字列の入力や設定されていない入力を、s コマンドに入れるのか省くのかが書かれていない。
+20	§7.2 Inputs	表にない AmiVoice のパラメータを渡す手段があるのか、わざと渡せないようにしているのかが書かれていない。
+21	§7.2 Inputs / §19	ファイル認識にどの入力が使われるか(engine、profileId、profileWords、codec、noLog など)が書かれていない。
+22	§7.3 Commands (start)	認識中や start の処理中に、もう一度 start() が呼ばれたときの動作(無視、エラー、やり直し)が書かれていない。
+23	§7.3 Commands (stop/abort)	セッションがないときに stop() や abort() を呼んだときの動作(何もしないか、エラーか)が書かれていない。
+24	§7.3 Commands (start) / §10 step 2	start() の Promise がいつ解決し、何を返すかが書かれていない。「session id を返す」とあるが、要素の start() が利用者に session id を返すのかもはっきりしない。
+25	§7.3 Commands (stop)	stop() の Promise がいつ解決し、何を返すかが書かれていない。e の ack を受けて終わったのか、フォールバックのタイムアウトで終わったのかを利用者が見分けられるかも決まっていない。
+26	§7.3 Commands (reset)	reset が消すものの中に speakers が入っていない。segments を消したあと speakers を残すのかどうか決める必要がある。
+27	§7.3 Commands (reset)	reset のあとの loading、level、recognizing、connected の値と、消したあとの confidence の値が書かれていない。
+28	§8 Recognition result model	確定セグメントのテキストを transcript に足すときの区切り(空白、改行、なし)が書かれていない。言語によって変えるのかも決まっていない。
+29	§8 Recognition result model	テキストが空の A イベントを受けたとき、segments や speakers に足すのか、confidence を変えるのか、interim を消すのかが書かれていない。
+30	§8 Recognition result model	starttime と endtime の単位と基準点(セッション開始か音声の先頭か)が書かれていない。もう一度 start したときやファイル認識で時間軸を 0 に戻すのかも決まっていない。
+31	§8 RecognitionToken / RecognitionSegment	セグメントの text や transcript に、トークンの written と spoken のどちらを使うのか(または AmiVoice の text をそのまま使うのか)が書かれていない。
+32	§8 InterimResult	InterimResult(tokens を含む)を出すプロパティがなく、interim は string しかない。InterimResult を外に出すのか内部だけの型なのかが書かれていない。
+33	§8 Recognition result model	1 つの A 結果で segments、speakers、transcript、confidence、interim が変わるとき、変更イベントの順序と、まとめて届くかどうかが書かれていない。
+34	§8 RecognitionSegment	utteranceid がいつ入り、いつ省かれるのか、何に使うものなのかが書かれていない。
+35	§8 RecognitionToken	language の値の形式(言語コードの種類など)が書かれていない。
+36	§8 / §12 / §15	Core が S、E、C、G イベントを受けたときにどうするか(公開する状態に反映するか、無視するか)が書かれていない。
+37	§10 Realtime session lifecycle / §2	上流の接続とマイク取得のどちらを先にするかが書かれていない。サーバの処理を待ってから getUserMedia を呼んだ場合にユーザー操作の条件を満たせるかについても書かれていない。
+38	§10 Realtime session lifecycle	マイクの許可が拒否されたときや、getUserMedia、AudioWorklet が失敗したときのエラーコードが書かれていない。そのとき開いていた上流セッションを閉じるかどうかも決まっていない。
+39	§10 Realtime session lifecycle	start のあと音声チャネルがつながらない、または認証されないときのタイムアウトと、上流セッションの扱いが書かれていない。
+40	§10 Realtime session lifecycle	s の ack より前、または音声チャネルの認証より前に届いた音声フレームを、ためておくのか捨てるのかが書かれていない。
+41	§10 Realtime session lifecycle / §17	s にエラーの応答が返ったときの connected、recognizing、loading の変わり方(connected をいったん true にするかなど)が書かれていない。
+42	§10 Realtime session lifecycle	ブラウザ側のチャネルが切れて Core が後始末するとき、error を出すかどうかが書かれていない。利用者がその切断をどうやって知るのかも決まっていない。
+43	§10 / §11.1	制御チャネル(@wc-bindable/remote の WebSocket)が切れたあとに再接続するかどうかが書かれていない。再接続したあと transcript などの状態を引き継ぐのかも決まっていない。
+44	§10 Realtime session lifecycle / §17	AmiVoice 側のセッションの長さの上限や、無音・音声なしの上限(`$` client-audio timeout)に達したとき、利用者にどう見えるか(§10.1 の upstream か、別のコードか)が書かれていない。
+45	§10.1 Upstream drop	上流が切れたとき残すものとして transcript、segments、confidence が挙がっているが、speakers を残すかどうかが書かれていない。
+46	§10.1 Upstream drop	上流が切れたとき、Shell がマイクのキャプチャと音声チャネルを止めて解放するかどうかが書かれていない。
+47	§10.1 Upstream drop	上流が切れたとき interim を消すかどうかが「may be dropped」となっていて、消すのか残すのか決まっていない。
+48	§10.1 Upstream drop / §19	もう一度 start したあとやファイル認識の結果を、それまでの transcript に足すとき、セッションの境目に区切りを入れるかどうかが書かれていない。
+49	§11.3 Session correlation	session id と音声チャネルの認証に使うトークンが同じものか別に発行されるものかが書かれていない。Shell がトークンを受け取る方法も決まっていない。
+50	§11.3 Session correlation	session id とトークンの形式、有効期限、一度しか使えないのか何度も使えるのかが書かれていない。
+51	§11.3 Session correlation	Sec-WebSocket-Protocol にトークンを入れるときの文字列の形式(接頭辞、ほかのサブプロトコルとの並べ方)と、サーバが応答で返すサブプロトコルが書かれていない。
+52	§11.2 Binary audio channel / §12	音声フレーム 1 つの大きさ(何ミリ秒分か、何バイトか)と、音声チャネルのメッセージを p フレームにどう分けるか合わせるかが書かれていない。
+53	§11.2 Binary audio channel / §14 checklist 4	バックプレッシャーは「Shell-side (§11.2 / Q10)」で扱うとあるが、§11.2 には何も書かれていない。フレームを捨てるのか、どこまでためるのかが決まっていない。
+54	§11.2 / §11.3	サーバが音声フレームや音声チャネルを拒否するとき、WebSocket の close code や reason で何を返すかが書かれていない。拒否されたことを Shell がどう知り、どう error に出すかも決まっていない。
+55	§11.4 Direct mode	direct モードでは Core が上流につながらないので、connected の意味がはっきりしない。ブラウザが受けた U や A の結果が transcript など Core の状態にどう反映され、誰が出すのかも書かれていない。
+56	§11.4 Direct mode	ワンタイム APPKEY の有効期間(epi)の値、NAT 配下での「より短い epi」の値、それぞれの設定方法が書かれていない。
+57	§11.4 Direct mode / §14 checklist 5	プロキシの後ろにいるとき、ipa に入れるピアのアドレスをどう決めるか(X-Forwarded-For などを信じるか)が書かれていない。
+58	§11.4 Direct mode	ワンタイム APPKEY の発行に失敗したときや、WSS につなぐ前に期限が切れたときのエラーコードと、やり直すかどうかが書かれていない。
+59	§11.4 Direct mode / §10.1	direct モードで上流が切れてもう一度 start するとき、新しいワンタイム APPKEY を発行するのかなど、§10.1 をどう当てはめるかが書かれていない。
+60	§11.4 / §16	transport は要素の属性でも指定できるのに、§16 では Shell が transport choice を持たないとしている。誰が transport を決めるのか、属性とサーバの設定が違うときにどうするのかが書かれていない。
+61	§11.4 Transport modes	実行中(認識中を含む)に transport 属性を変えたときの扱いが書かれていない。
+62	§22 Non-goals / §14 invariant 5 / §11.4 / §23	§22 は v1 で browser-direct をやらないとし、§14 は「future」としているのに、§11.4 と §23 は direct を実装済みとしている。direct が v1 の対象かどうか決める必要がある。
+63	§12 Upstream protocol	知らない種類のイベントや、解析できない U・A の JSON を受けたときの扱いが書かれていない。
+64	§12 Upstream protocol	p コマンドにエラーの応答(`p <error>`)が返ったとき、セッションを終わらせるのか続けるのかが書かれていない。
+65	§12 Upstream protocol / §18	stop() のとき e にエラーの応答(`e <error>`)が返った場合、error として出すのか、正常に終わった扱いにするのかが書かれていない。
+66	§13 Audio format	マイクのサンプルレートが 16 kHz より低く、アップサンプリングを断る場合に、どのエラーコードで start がどうなるかが書かれていない。
+67	§13 Audio format / §16	マイク取得の条件が書かれていない(モノラルへのまとめ方、echoCancellation、noiseSuppression、autoGainControl、使うマイクの選び方)。
+68	§13 Audio format	codec は「Core decision」とされているが、Core の許可リストと Shell の canEncodeCodec がどう関係するのか、どこで比べるのかが書かれていない。拒否するのが setWithAck のときか start のときだけか、大文字小文字を区別せずに比べるのかも決まっていない。
+69	§14 invariant 2 / §6	ローカル(開発用)モードで、ページ内の Core が AmiVoice の認証に使う資格情報をどう渡すのかが書かれていない。APPKEY をブラウザに出さないという原則との関係もはっきりしない。
+70	§14 invariant 2	ローカルモードを本番で使わせないための仕組み(見つける方法、拒否する方法)があるのかどうかが書かれていない。
+71	§14 Security invariants	制御と音声の WebSocket で Origin を確かめること(クロスサイトの WebSocket 乗っ取りへの対策)が要件として書かれていない。
+72	§14 checklist 4	制御メッセージの頻度、payload の大きさ、同時セッション数の上限の目安や既定値が書かれていない。上限を超えたときの動作とエラーコードも決まっていない。
+73	§14 checklist 6	logger のインターフェイス(メソッド、ログレベル、レコードの形式)が書かれていない。認識したテキスト(個人情報になりうる)をログに出してよいかも決まっていない。
+74	§17 Error contract	1 文字の結果コードをどのメッセージから読むのか(s や e の応答か、U や A の JSON の code か)が書かれていない。A の JSON にエラーの code があったときの扱いも決まっていない。
+75	§17 Error contract	AmiVoiceErrorCode の値(upstream と unsupported-format 以外)と、1 文字のコードとの対応表が書かれていない。
+76	§17 Error contract	`>` が「recognizer send の失敗(upstream)」と「client-error(やり直せない)」の両方に入っていて、どちらとして扱うか決める必要がある。
+77	§17 Error contract	`o`(below-threshold)を error として出すのか、空の結果として扱うのかが書かれていない。
+78	§17 Error contract	やり直せるエラーかどうかを利用者がどう知るのか(error のどのフィールドか)が書かれていない。
+79	§17 Error contract / §7.1	ネットワーク越しには { name, message, stack? } しか届かないとあるので、正規化した code がブラウザ側の error のどこに入るのか(name か、別のフィールドか)がはっきりしない。
+80	§17 Error contract / §7.1	Shell のエラー(マイクの拒否、音声チャネルの失敗、unsupported-format)と Core のエラーが同じ error プロパティに入るとき、どちらを優先し、どう上書きするかが書かれていない。
+81	§17 Error contract / §7.1	error がいつ null に戻るか(次の start が成功したときか、reset のときだけか)が書かれていない。
+82	§17 Error contract	コマンドが失敗しても Promise を reject しない場合、その Promise が何で解決するのか、成功と失敗を見分けられるのかが書かれていない。
+83	§17 Error contract	stack を消すべき「untrusted boundaries」をどう判断するのか、誰が決めるのかが書かれていない。
+84	§17 Error contract	同期的に throw してよい「プログラマエラー」が例 1 つしかなく、範囲がはっきりしない(不正な入力値や引数の型の誤りが入るかなど)。
+85	§18 Cancellation contract	stop() のフォールバックタイムアウトが「~5 s, configurable」としか書かれておらず、正確な既定値と設定方法(オプション名、どこで設定するか)が決まっていない。
+86	§18 Cancellation contract	stop() が e の ack を待っている間に、abort()、もう一度の stop()、start() が呼ばれたときの動作が書かれていない。
+87	§18 Cancellation contract	start() の処理中(s の ack やワンタイム APPKEY の発行を待っている間)に stop() や abort() が呼ばれたときの動作が書かれていない。
+88	§18 Cancellation contract	stop() や abort() のあと interim を消すかどうかが書かれていない(消すことが決まっているのは確定結果を受けたときだけ)。
+89	§18 / §10.1	e の ack を待っている間に上流が切れた場合、§10.1 の upstream エラーにするのか、stop が正常に終わった扱いにするのかが書かれていない。
+90	§18 / §16	要素を DOM から外してすぐに戻した場合(移動など)、セッションを止めるのか、つなぎ直すのかが書かれていない。
+91	§19 File mode	recognizeFile の引数(ファイル名、MIME 型、オプション)、戻り値、Promise が解決する時点(ジョブを入れたときか、終わったときか)が書かれていない。
+92	§19 File mode / §7.3 / §9	リモートモードで、JSON しか運べない制御チャネルから、ブラウザの File や Blob をどう Core に渡すのか(「server entry」の中身)が書かれていない。
+93	§19 File mode	ファイルの大きさの上限、使える音声形式、ファイルの audio_format をどう指定するかが書かれていない。
+94	§19 File mode	ポーリングの最初の間隔、バックオフの倍率と上限、デッドラインの値と、それぞれの設定方法が書かれていない。
+95	§19 File mode	デッドラインを過ぎたときや、ジョブの状態が error のときのエラーコードが書かれていない。サーバ側に残ったジョブをどうするかも決まっていない。
+96	§19 File mode / §7.3	実行中の recognizeFile を取り消す方法がない。abort()、reset()、要素を DOM から外すことがファイル認識に影響するのかも書かれていない。
+97	§19 File mode / §7.1	ファイル認識中の loading、recognizing、connected の値が書かれていない。進み具合(queued、processing など)を外に出すかも決まっていない。
+98	§19 File mode / §8	ファイル認識の結果で confidence や speakers を更新するのか、interim を使うのかが書かれていない(§8 では A イベントの場合しか決めていない)。
+99	§19 File mode	リアルタイム認識中に recognizeFile を呼べるか、recognizeFile を同時に何回も呼べるかが書かれていない。そのとき transcript と segments にどの順で足すのかも決まっていない。
+100	§19 File mode / §7.2	noLog をファイル認識(async v2)でどう実現するのか(ログを残さないエンドポイントやパラメータ)が書かれていない。
+101	§6 Source of truth	ローカルモードで、ページ内の Core を要素に渡す「target injection」のやり方(API、プロパティ名、渡す時期)が書かれていない。
+102	§7.2 Inputs (engine)	engine は grammar_file_names に対応するが、複数の文法名を指定できるのか、できるならどう書くのか(区切り文字など)が書かれていない。
+103	§7.2 Inputs / §11.1	setWithAck を使わずに set した入力が、続けて呼んだ start() より前に Core に反映される保証があるか(順序の保証)が書かれていない。
+104	§7.3 Commands (abort)	abort は非同期ではないとされているが、リモートモードでは invoke でサーバに届くまで時間がかかる。recognizing などの状態がいつ変わるのか、呼んだ側が終わりをどう知るのかが書かれていない。
+105	§10.1 / §17	`!`、`>`、`<`、`#` の recognizer 接続・送受信・解析の失敗が、上流の切断と同じ正規化コード `upstream` になるのか、別のコードになるのかが書かれていない。
+106	§11.3 / §14 checklist 3	§11.3 ではサーバが同じ認証済みピアのセッション以外の音声フレームを拒否しなければならないとあるのに、チェックリスト 3 では helper はトークンだけを確かめ、ピアが同じかの確認は運用者の責任としている。どちらが確かめるのか決める必要がある。
+107	§11.3 Session correlation	同じセッション(同じトークン)に 2 本目の音声チャネルがつながってきたとき、受け入れるのか、拒否するのか、前の接続を切るのかが書かれていない。
+108	§11.4 Direct mode	direct モードでブラウザが送る mint 要求の中身と、サーバが制御チャネルで返す内容(ワンタイム APPKEY、承認済みの s パラメータ、エンドポイント)の形式が書かれていない。
+109	§12 Upstream protocol (file mode)	async v2 に POST するときの APPKEY の渡し方(ヘッダかフォーム項目か)と、一緒に送るパラメータ(engine など)の形式が書かれていない。
+110	§12 Upstream protocol (file mode)	legacy v1 の /v1/recognitions を使う場面があるのか、名前を挙げているだけで使わないのかが書かれていない。
+111	§14 invariant 1 / §17	AMIVOICE_APPKEY が設定されていないことを、起動時に見つけるのか最初の start のときに見つけるのか、そのとき throw するのか error に出すのかが書かれていない。
+112	§14 Security invariants / checklist 6	ワンタイム APPKEY をログに出してよいか、ブラウザ側でどこに持ってよいか(公開状態やエラーメッセージに入れないことなど)が書かれていない。
+113	§14 Deployment security profile	handleControlConnection と handleAudioConnection の引数が書かれておらず、認証したピアの情報(principal、IP アドレス)を helper にどう渡すのかが決まっていない。
+114	§15 Core responsibilities	feedAudio() の引数(型、1 回で渡す大きさ)と、セッションがないときや s の ack より前に呼ばれたときの動作が書かれていない。
+115	§16 Shell responsibilities	disconnectedCallback では、チャネルを閉じて proxy を捨てたあとに Core を abort する順番になっている。リモートモードでその abort がどうやって Core に届くのか(サーバ側の切断処理に任せるのか)がはっきりしない。
+116	§17 Error contract	エラーを出すとき loading を false にすることは決まっているが、recognizing と connected をどうするか(上流の切断以外の場合)が書かれていない。
+117	§21 Compatibility and evolution	プロパティなどを足すだけの変更も破壊的変更に数えるのか、そのとき wcBindable の version を上げるのかが書かれていない。
+118	§16 Shell responsibilities / §17	安全でないコンテキスト(http)や AudioWorklet がない環境など、マイクを使えない環境で start() がどうなるのか(エラーコードなど)が書かれていない。
+119	§10 Realtime session lifecycle	認識中にマイクが外れたり MediaStream のトラックが終わったりしたときに、セッションを止めるのか、error を出すのか、どのコードにするのかが書かれていない。

@@ -1,0 +1,22 @@
+条項	決まりの中身	問い
+H1	#3312:上限のせいで 413 を返すとき Upload-Limit を SHOULD 含める。#3466:制限違反で拒否する応答は、そのアップロードの全制限を載せた Upload-Limit を可能なら SHOULD 含める	サーバーが制限違反を理由に要求を拒否するとき、応答に何を載せるか
+H2	max-append-size / min-append-size を「upload append or upload creation request」に広げ、知っているクライアントはそれを超える・下回る作成要求も MUST NOT 送らない	アップロード作成要求の内容の大きさに、1 回の追記ごとの上限・下限はかかるか
+H3	変更の推奨の一覧に「min-size と min-append-size は SHOULD NOT 増やす」を足した	アップロードの途中で min-size の値を変えてよいか
+H4	問い合わせ用の OPTIONS は Upload-Complete を付けないものとし、Upload-Limit を MUST 含める対象を「Upload-Complete のない OPTIONS」に限った	Upload-Complete を付けた OPTIONS 要求を受けたとき、対応・制限の問い合わせとして扱うか、アップロード作成として扱うか
+H5	min-size は再開可能アップロードを提供する下限で、下回る要求も再開なしで受け付けられうる。下回ると分かっているクライアントは再開を期待できず、1 回の要求(Upload-Complete: ?1 か従来のアップロード)で送ってよい	表現データが min-size より小さいとき、サーバーは要求を拒むのか、クライアントはどうするか
+H7	?1 の要求では長さ=現在のオフセット+要求内容の長さ(Content-Length は告知手段の一つにすぎない)とし、長さは後続の要求を通して MUST 一貫する	Upload-Complete: ?1 の要求に Content-Length がない(chunked など)とき、表現の長さをどう決め、記録済みの長さと食い違えばどうするか
+H8	GET も HEAD と同様にオフセット取得として扱い、同じヘッダーを返す。クライアントは HEAD を RECOMMENDED。GET の応答内容の意味はこの仕様では定めない	アップロードリソースに GET 要求が来たとき、どう応答するか
+H10	クライアントは失敗とみなす前の再試行回数を SHOULD 制限する	再試行・再開を繰り返しても失敗し続けるとき、いつまで続けるか
+H11	再試行を打ち切ったあと、まだ届くならアップロードを SHOULD 取り消す	再試行をあきらめてアップロードを失敗とみなしたとき、サーバー上のアップロードリソースをどうするか
+H12	#3472:Upload-Complete: ?0 と 301/302/303 の組み合わせを SHOULD NOT。#3571:3xx 全般と ?0 の組み合わせを SHOULD NOT(アップロードリソースの URI は変わらない前提のため)	アップロード作成要求(まだ完了しない)への応答として、サーバーはリダイレクトを返してよいか
+H15	作成・追記の中間応答と、2xx 以外で Upload-Complete: ?0 の最終応答は Upload-Offset を含められ、クライアントはそこから現在のオフセットを知る	作成・追記が 2xx 以外で失敗し、まだ完了していないとき、その応答からオフセットを知ることができるか
+H16	2xx かつ Upload-Complete: ?0 の追記応答は内容全体の受信を示し、オフセットはその長さだけ増える。Upload-Offset があるなら、この推定値と MUST 一致する	追記の 2xx 応答に、送った量から計算した値と違う Upload-Offset が付いていたとき、どう扱うか
+H19	有効な Upload-Offset がある 2xx のときだけ追記を続ける。ない 2xx は 4xx/5xx と同じく、オフセット取得を MAY 再試行する	オフセット取得の 2xx 応答に有効な Upload-Offset がないとき、クライアントはどうするか
+H21	新節 Different Origins:Location をたどるときオリジンの変化を考慮し、資格情報などのオリジンごとの状態はアップロードリソースに当てはまるとは限らない。URI を別オリジンに渡すと操作の権限が漏れうる	最初の要求先とアップロードリソースのオリジンが違うとき、資格情報などをどう扱うか
+H23	欠けている・無効なら 400 (Bad Request) で SHOULD 応答する(#3593 で Upload-Complete: ?0 を付けることも加えた)	追記要求に Upload-Offset か Upload-Complete が欠けている、または無効なとき、サーバーはどう応答するか
+H25	「if existing / if any」を加え、制限があるときだけ Upload-Limit を示せばよいとした	制限を何もかけていないサーバーは、オフセット取得の応答で Upload-Limit をどうするか
+H26	追記要求は Content-Encoding を MUST NOT 含める(コーディングは作成要求でだけ告げる)。含まれていたら、サーバーは 415 と Upload-Complete: ?0 で SHOULD 応答する	追記要求に Content-Encoding が付いていたとき、どうするか
+H27	この仕様はパラメータを定めず、未知のパラメータは MUST 無視する(Upload-Limit のメンバー値も同じ)	Upload-Offset / Upload-Complete / Upload-Length や Upload-Limit のメンバー値に未知のパラメータが付いていたとき、どうするか
+H28	max-size と max-append-size は 0 より大きく、min-size・min-append-size・max-age は 0 以上とした。範囲外のメンバーは型違いと同じく、ヘッダーごと MUST 無視するかメッセージを不正とする	Upload-Limit の値が負、または上限値が 0 だったとき、受け手はどうするか
+H29	min-size は max-size を、min-append-size は max-append-size と max-size を MUST NOT 超える。組み合わせとして無効なら、ヘッダーごと無視するかメッセージを不正とする	下限の制限が対応する上限の制限を超える組み合わせを送ってよいか、受け取ったらどうするか
+H30	どちらも 0 以上の整数とした	mismatching-upload-offset の応答の expected-offset / provided-offset に、どんな値を入れるか
