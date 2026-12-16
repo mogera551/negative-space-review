@@ -1,0 +1,13 @@
+L1-r1 launch 06:27:46 return ~06:33:20 (agent-recorded 06:28:03-06:30:19+)
+06:36:02
+L1-r2 launch 06:36:02 return 06:39:54 (agent 06:36:22-06:38:35)
+06:40:47
+L1-r3 launch 06:40:47 return 06:45:29 (agent 06:41:07-06:44:27)
+06:47:04
+L2-r1 launch 06:47:04 return ~06:59 (agent 06:47:46-06:58:20); R-r1 launch 06:47:04 return ~06:59 (agent 06:47:46-06:57:42)
+07:05:04
+L2-r2 launch 07:05:04 (agent 07:05:51-07:13:44); R-r2 launch 07:05:04 (agent 07:05:53-07:19:18); both returned by ~07:20 (parallel call; individual return times not separable)
+07:24:51 L2-r3 launch / R-r3 launch
+L2-r3 (agent 07:25:39-07:29:21); R-r3 (agent 07:25:39-07:31:57); both returned ~07:32:30 (parallel)
+07:35:27 J-r1 launch
+J-r1 (agent 07:35:48-07:41:04) returned ~07:42

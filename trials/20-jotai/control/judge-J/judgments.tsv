@@ -1,0 +1,96 @@
+J番号	妥当性	種類	重さ	グループ	待ち・応答なし・重なり	確かめ方	観測と理由
+B-01	妥当	文書が決めていない	中	G-01	はい	動かした	同じlistenerで2回sub→1回のunsubで通知0回、onUnmountも1回走った。Setで管理しているため。2つ目の購読の通知が来ない
+B-02	妥当	実装の誤り	高	G-02	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-03	一部妥当	文書が決めていない	低	G-03	いいえ	動かした	store.get/subでthenは2回、unwrapを通すとさらに1回。「subで3回」は実測2回で、数が合わない
+B-04	妥当	その他	低	G-04	いいえ	動かした	move(a, before b)で配列は変わらないが新しい配列がsetされ、listenerに1回通知された
+B-05	妥当	文書の誤り(その他)	低	G-05	いいえ	読んだだけ	lazy.mdx L84のlazyAtomは存在しない。storageの例はsymbolAtomとAppを同じコードブロックで2回宣言。familyの例のtodosAtomは未定義
+B-06	妥当	その他	低	G-06	いいえ	読んだだけ	get(todosAtom)[name]は継承メンバーも引くので、constructorや__proto__で関数やプロトタイプが返る(JSの仕様)
+B-07	一部妥当	文書が決めていない	低	G-07	いいえ	動かした	primitiveにreject Promiseをsetするとunhandled。ただしマウント中でもunhandledになり、「マウント中なら落ちない」は誤り。利用者のPromise
+B-08	妥当	文書が決めていない	低	G-08	はい	動かした	getParams()はMapの生きたiterator。反復の中でremove→family(p)とすると反復が終わらなかった
+B-09	妥当	文書と実装の違い	中	G-09	はい	動かした	未マウントでgetすると、subjectが2を出した後も値は1のまま。setResultがないため。文書の「last value」と違う
+B-10	妥当	文書が決めていない	低	G-10	いいえ	動かした	keyExtractorなしで先頭をremoveすると、atom0が残り値は"b"になった。Reactのstateが次の要素へ移る(Reactの部分は読んだだけ)
+B-11	一部妥当	その他	低	G-11	いいえ	動かした	(a)読み取り専用の配列も受け付ける (b)例にkeyがない (c)keywordsがselect (d)重複keyで別の要素を読む、はいずれも確認。どれも小さい
+B-12	妥当	文書が決めていない	中	G-12	はい	動かした	文書が勧めるasync updaterを2回続けて呼ぶと、atomもstorageも1(2にならない)。文書どおりの書き方で更新が失われる
+B-13	妥当	文書が決めていない	低	G-13	いいえ	動かした	writeの途中でthrowしても、先にsetしたaは1になり、listenerにも通知された。まとめて成功・失敗の保証はない
+B-14	妥当	文書が決めていない	中	G-14	いいえ	動かした	定義した後にstorageを2に変えても、新しいstoreのgetは1(マウントすると2)。「initialization」は定義時を指す
+B-15	妥当	文書と実装の違い	低	G-15	いいえ	動かした	(a)新しいreadの時点で前のsignalはまだfalse (b)新しい計算が同期で例外を投げると前のsignalはabortされない (c)unmountでもabortされない
+B-16	妥当	実装の誤り	中	G-16	いいえ	動かした	selectorが一度throwすると、元の値が戻ってもマウント中・未マウントとも永久にERR:neg。splitAtomのkeyExtractorでも同じ
+B-17	妥当	その他	低	G-17	いいえ	動かした	要素ごとにindexOfするので二乗。4万要素への追加1件で1.1秒(1万要素で63ms)
+B-18	妥当	実装の誤り	中	G-18	いいえ	動かした	remove(["a","b"])の後も空のノードが残った。undefinedをキーに持つ兄弟が無関係のremoveで消え、別のatomになった
+B-19	妥当	実装の誤り	低	G-19	いいえ	動かした	削除済みの要素atomを読むと、0ではindex out of bounds、"y"では古い値が返る。if(prevItem)のtruthy判定のため
+B-20	妥当	文書が決めていない	中	G-20	いいえ	動かした	BigIntをsetするとsetItemが例外を投げるが、atomは10になり通知も1回。storageはnullのまま。値とstorageがずれる
+B-21	妥当	文書が決めていない	中	G-21	いいえ	動かした	render内でunwrap(a,p=>p??-1)と書くと200回を超えて描画が止まらない。既定のfallbackなら2回で終わる。unwrapの節に注意がない
+B-22	妥当	実装の誤り	中	G-22	いいえ	動かした	classのstorageを包むとキーは[m,getItem]だけ。setでsetItem is not a functionになり、値は3に変わった後。subscribeも消える
+B-23	妥当	文書が決めていない	中	G-20	はい	動かした	setItemの例外でatomとstorageがずれる(B-20と同じ)。非同期setItemの完了順が入れ替わり、atomは2、storageは1になった
+B-24	一部妥当	その他	低	G-23	いいえ	読んだだけ	(a)「or」の2つのsetが両方動く (c)シグネチャがAtom<...>でdispatchと合わない (d)published:false、はいずれも事実。どれも小さい文書の問題
+B-25	妥当	文書が決めていない	低	G-24	いいえ	動かした	listenerの例外は値を変えた後にAggregateErrorになる。読み取り専用atomへのsetはatom.write is not a function。onMountのsetでsub中に同期で通知
+B-26	妥当	文書と実装の違い	中	G-25	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-27	妥当	文書が決めていない	低	G-26	いいえ	動かした	undefinedは"undefined"として保存され、再マウントでinitialValue 5に戻る。NaNは"null"として保存される
+B-28	妥当	実装の誤り	中	G-27	いいえ	動かした	awaitの後にopts.signalを初めて読むと、置き換え後もaborted=false。分割代入で受け取るとtrueになる
+B-29	妥当	文書が決めていない	低	G-28	いいえ	動かした	依存の深さ1000ではgetが通り、1500でRangeError。同期で投げる。深さを外部データで決める設計なら高に近い
+B-30	妥当	文書が決めていない	低	G-29	いいえ	動かした	areEqualがあると取得のたびに線形探索。8000件で419ms(二乗の増え方)
+B-31	妥当	文書が決めていない	中	G-30	いいえ	動かした	keyがnullのstorageイベント(clear)では、atomは7のまま。別のタブの全削除が反映されず古い値が残る
+B-32	妥当	文書と実装の違い	低	G-31	いいえ	動かした	Symbol.observableがない環境で、"@@observable"を持つRedux風のobjectはsubscribe(observer)で失敗した。すぐ例外になる
+B-33	妥当	実装の誤り	高	G-32	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-34	妥当	実装の誤り	中	G-33	いいえ	動かした	未マウントでgetし、依存を2回変えるとsubscribeが3回、unsubscribeが0回。資源が解放されない
+B-35	一部妥当	文書が決めていない	低	G-34	はい	読んだだけ	getItemが決まらなければpendingのまま。原因は利用者のstorageで、onMountのsetAtomでもsetでも出られる
+B-36	一部妥当	文書が決めていない	低	G-35	はい	動かした	(a)使用中のatomも消え、値は0に戻る(文書の「immediately」どおり) (b)2回目の反復は空 (c)listenerの例外でfamilyがthrowし、ほかのlistenerに届かない
+B-37	妥当	文書が決めていない	中	G-36	はい	動かした	store.getで得た元のPromiseはset(5)の後も決まらない。React外ではawaitが終わらない
+B-38	妥当	その他	低	G-06	いいえ	読んだだけ	B-06と同じ。継承メンバーが返る。prototypeの汚染は起きない(計算したキーは自分のプロパティになる)
+B-39	妥当	文書が決めていない	低	G-37	はい	動かした	async atomをsubしても、Promiseが解決したときlistenerは0回
+B-40	妥当	文書が決めていない	中	G-14	いいえ	動かした	B-14と同じ原因。新しいstoreで古い値が返った。オブジェクトやPromiseがstoreの間で共有される(G-02につながる)
+B-41	妥当	文書が決めていない	中	G-38	いいえ	動かした	keyが重複すると2番目のatomが"first"を読み、2番目のatomへの書き込みが1番目の要素に入った
+B-42	妥当	実装の誤り	低	G-19	いいえ	動かした	B-19と同じ。falsyな値のときだけ例外になる
+B-43	妥当	文書と実装の違い	低	G-39	いいえ	読んだだけ	use-reset-atom.mdxとreset.mdxはalldocsにない。型は2引数の古い形(実装は[SetStateActionWithReset]の3引数の形)
+B-44	妥当	実装の誤り	中	G-40	いいえ	動かした	makeInitialが一度throwすると2回目もERR:temp、呼び出しは1回だけ。エラーの状態がキャッシュされ、出口はsetだけ
+B-45	妥当	文書が決めていない	低	G-41	いいえ	動かした	関数のinitialValueはreadとして扱われ、getは"fn"、setはatom.write is not a function。すぐ例外になる
+B-46	妥当	実装の誤り	高	G-42	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-47	妥当	文書が決めていない	中	G-43	はい	動かした	unstable_timeoutで購読が解かれた後にnextしても、読んだPromiseはresolveされないまま
+B-48	妥当	文書が決めていない	中	G-44	はい	動かした	EMPTYでは20ms待ってもPromiseが決まらない。completeは何もしない
+B-49	一部妥当	文書が決めていない	低	G-45	いいえ	動かした	依存先のpの大きさは1(atomごとで上限あり)。未マウントでも依存を変えるたびに再計算(1001回)。TODOとして承知の上
+B-50	妥当	文書が決めていない	低	G-46	いいえ	動かした	開発版ではrefresh must be called without arguments。本番版ではコード上、黙って無視(読んだだけ)
+B-51	一部妥当	実装の誤り	中	G-47	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-52	妥当	実装の誤り	高	G-48	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-53	妥当	実装の誤り	中	G-49	いいえ	動かした	a1とa2が同じPromiseを返し、a1だけが別の値に変わると、a2のsignalもaborted=true
+B-54	妥当	実装の誤り	中	G-22	いいえ	動かした	B-22と同じ。storage.setItem is not a function、値は例外の前に変わっている
+B-55	妥当	文書と実装の違い	低	G-50	いいえ	動かした	React 19でuseAtom(selectAtom(atom(0),x=>x))の描画は1回。文書の「will cause an infinite loop」は言い過ぎ
+B-56	妥当	文書と実装の違い	低	G-51	いいえ	動かした	atom(Promise.resolve(5))をunwrapすると最初はundefined、tickの後に5
+B-57	一部妥当	実装の誤り	中	G-47	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-58	妥当	その他	低	G-52	いいえ	動かした	primitiveとatomWithLazyにRESETをsetすると、値はsymbolになった
+B-59	妥当	実装の誤り	高	G-48	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-60	妥当	その他	低	G-17	いいえ	動かした	B-17と同じ。4万要素で1.1秒、二乗の増え方。止まるが無限ではない
+B-61	妥当	実装の誤り	中	G-16	いいえ	動かした	B-16と同じ。splitAtomのkeyExtractorも回復しない
+B-62	一部妥当	文書が決めていない	低	G-53	いいえ	動かした	write内のset(self)はatom not writable。ただしwriteを終えた後に外から引数なしでsetすればrefreshできる
+B-63	妥当	文書が決めていない	低	G-54	いいえ	動かした	getがrejectのまま、文書の勧めるasync updaterもboomで失敗。値をそのままsetすれば回復する
+B-64	妥当	文書が決めていない	低	G-55	いいえ	動かした	set(d,p=>p+1)で"[object Promise]1"。型どおりの動き
+B-65	妥当	文書の誤り(その他)	低	G-05	いいえ	動かした	lazyAtomは存在しない(B-05と同じ)。.initを2回読むとmakeInitialが2回呼ばれた
+B-66	妥当	文書が決めていない	中	G-21	いいえ	動かした	B-21と同じ。inlineのfallbackで描画が止まらない
+B-67	妥当	実装の誤り	低	G-56	はい	動かした	置き換えられた古い計算がawaitの後にget(b)すると、bがマウント(onMount1回)され、bを変えるとatomが再計算された
+B-68	妥当	文書が決めていない	低	G-57	いいえ	動かした	async atomにselectAtomを使うとundefined、splitAtomではarr.forEach is not a function
+B-69	一部妥当	その他	低	G-58	いいえ	読んだだけ	4本がpublished:falseなのは事実。unstable_のAPIの約束は書かれていない。文書の運用の問題
+B-70	妥当	文書が決めていない	低	G-46	いいえ	動かした	B-50と同じ
+B-71	妥当	文書が決めていない	中	G-30	いいえ	動かした	B-31と同じ
+B-72	一部妥当	文書と実装の違い	低	G-59	いいえ	動かした	3回getしてもreadは1回。ただし同じ文の続きに「依存が変われば再評価」とあり、キャッシュは意図どおり
+B-73	妥当	文書が決めていない	低	G-60	いいえ	読んだだけ	defaultStorageはimport時に作られ、localStorageに触る。subscriberの有無もimport時のwindowで決まる。warnはwindowがあるときだけ
+B-74	一部妥当	その他	低	G-61	いいえ	動かした	(f)読み取り専用atomのonMountは呼ばれない(false)、(c)v1の記述が残る、など。(d)atom()のoverloadは実装にある。どれも小さい
+B-75	妥当	実装の誤り	中	G-33	いいえ	動かした	B-34と同じ。未マウントの購読が解かれない
+B-76	妥当	実装の誤り	低	G-62	いいえ	動かした	classの文字列storageのsubscribeはthisがundefinedになり、store.subがAggregateError。すぐ例外になる
+B-77	妥当	文書と実装の違い	低	G-63	いいえ	動かした	(a)f(0)===f(-0)がtrue (b)shouldRemoveに渡るparamは、即時実行では保存済みのstored、取得時は要求されたreq
+B-78	妥当	文書が決めていない	低	G-64	いいえ	動かした	NaNのkeyでは読みがout of bounds。配列の複合keyでは1件の編集で全部のatomが作り直され、古いatomへの書き込みは例外
+B-79	妥当	文書と実装の違い	中	G-65	はい	動かした	(a)未マウントでset(2)すると値は1のまま(subjectは2) (b)initialValueがあっても未マウントのsetで値がPromise<pending>になる
+B-80	妥当	実装の誤り	中	G-66	はい	動かした	(a)遅いPromiseの後にset(2)すると、atomもstorageも1 (b)setItemが終わる前にマウントすると、atomは1、storageは42
+B-81	妥当	実装の誤り	高	G-48	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-82	妥当	文書と実装の違い	低	G-63	いいえ	動かした	fam(0)===fam(-0)、fam(-0)の値は+0。MapはSameValueZeroで比べる
+B-83	妥当	文書が決めていない	低	G-67	はい	動かした	L1の中でL2をunsubscribeしても、L2はその回に1回呼ばれた
+B-84	妥当	文書と実装の違い	低	G-50	いいえ	動かした	useAtom(atom(0))をinlineで書いても描画は1回。use-atom.mdxの警告は言い過ぎ
+B-85	妥当	文書と実装の違い	中	G-25	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-86	妥当	文書が決めていない	低	G-68	いいえ	動かした	asyncのwriteでawaitの後に2回setすると、listenerは"Ann Doe"と"Ann Smith"を受け取った。同期のwriteなら1回
+B-87	妥当	実装の誤り	高	G-02	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-88	妥当	実装の誤り	中	G-69	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-89	妥当	文書が決めていない	中	G-70	いいえ	動かした	storageにcnt=5があるのに、未マウントでset(c=>c+1)するとstorageは"1"。保存済みのデータが上書きされる
+B-90	妥当	文書と実装の違い	中	G-71	いいえ	動かした	移行ガイドのloadableをrender内で使うと200回を超えて描画が止まらない。外側のatom()も毎回新しくなる
+B-91	妥当	文書が決めていない	低	G-41	いいえ	動かした	atomWithReset(fn)のgetはfnの結果"x"、RESETもsetもatom not writable
+B-92	妥当	文書が決めていない	中	G-44	はい	動かした	B-48と同じ。EMPTYでは永久にpending
+B-93	妥当	文書と実装の違い	中	G-49	いいえ	動かした	flagをfalseにする、またはatomWithDefaultを上書きすると、計算し直していないasyncAtomのsignalがabortedになった(実行は1回のまま)
+B-94	妥当	文書どうしの矛盾	低	G-72	いいえ	読んだだけ	「Jotai's state resides in React」は、core_atomの「The atom value exists in a store」と矛盾する
+B-95	妥当	文書と実装の違い	低	G-15	いいえ	動かした	同期のreadを計算し直してもsignalはfalse、unmountでもabortされない(B-15cと同じ)

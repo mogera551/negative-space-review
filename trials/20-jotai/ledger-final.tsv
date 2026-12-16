@@ -1,0 +1,390 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	core_atom.mdx#atom	atom config は immutable で値を持たない	生成後の config に onMount や debugLabel を代入する例があるが、生成後に read や write を差し替えたらどうなるか	黙っている				実装だけ	動かした	差し替えた read は次の再計算から使われる(2→200)			
+F-02	自由	core_atom.mdx#Signatures	atom(initialValue) は primitive atom、atom(read) は read-only atom	initialValue に関数を渡したとき、primitive ではなく read 関数として扱われるか	根拠あり	core_atom.mdx#Signatures(関数を 1 つ渡す形は read-only atom の重ね定義に当たる)			文書どおり	動かした	atom(()=>42) は read-only、write なし			
+F-03	自由	core_atom.mdx#Signatures	primitive atom は初期値を持つ	関数そのものを primitive atom の値として持ちたいときの方法はあるか	黙っている				実装だけ	読んだだけ	関数を値に持つには包むしかない(()=>fn)			
+F-04	自由	core_atom.mdx#Signatures	write-only atom は read に値を渡す(慣習は null)	write-only atom を get や useAtom で読んだとき、第 1 引数の値(null)がそのまま返るか	根拠あり	core_atom.mdx#Signatures(read: Value の重ね定義)			文書どおり	動かした	store.get は null を返す			
+F-05	自由	core_atom.mdx#atom	write の中で複数の set を呼べる	write が途中で例外を投げたとき、それまでに set した値は残るか、巻き戻るか	黙っている				実装だけ	動かした	例外の前の set(a,1) は残り、巻き戻らない			
+F-06	自由	core_atom.mdx#atom	you can set as many atoms as you want at the same time	1 回の write で複数の set をしたとき、購読者への通知は set ごとか、まとめて 1 回か	黙っている				実装だけ	動かした	1 回の write で通知は atom ごとに 1 回			
+F-07	自由	core_atom.mdx#atom	set に関数を渡すと、現在値を受けて呼ばれる	値が関数である atom に新しい関数を値として set したいとき、更新関数と区別されるか	黙っている				実装だけ	動かした	関数は更新関数として扱う。()=>fn で包めば値になる			
+F-08	自由	core_atom.mdx#atom	set は対象 atom の write を呼ぶ	write を持たない read-only atom を set の対象にしたとき、何が起きるか(例外、無視、型エラーだけ)	黙っている				実装だけ	動かした	TypeError atom.write is not a function			
+F-09	自由	core_atom.mdx#atom	write の get は v1 API では未解決の非同期値を読めない	v3 で write の中の get が非同期 atom を読むと promise が返るか	根拠あり	guides_async.mdx#Async read atom(write の中で await get(asyncAtom) とする例)			文書どおり	動かした	write の中の get は Promise を返す			
+F-10	自由	core_atom.mdx#atom; core_store.mdx#createStore	write の中で store.get、store.set、store.sub を使うのは unsupported で、動作は変わりうる	write の中で store.set を使ったとき、今の版では set と同じ結果になるか、何が違うか	黙っている				文書どおり	動かした	write の中の store.set は途中で listener を呼ぶ(b=0 が見える)			(当たりではない)
+F-11	自由	core_atom.mdx#atom	unsupported の対象は write の中の store メソッド	read の中で store.get や store.set を使ったときはどうなるか	黙っている				実装だけ	動かした	動くが、開発版で store mutation の警告が出る			
+F-12	自由	core_atom.mdx#Note about creating an atom in render function	render の中で atom を作るときは useMemo か useRef が要る。ないと useAtom で無限ループ	useMemo の依存が毎回変わる(value が毎回新しいオブジェクト)とき、無限ループや値の初期化が起きるか	黙っている				実装だけ	動かした	依存が変わるたびに新しい atom になり、値は初期化される。ループはしない			
+F-13	自由	core_atom.mdx#Note about creating an atom in render function	参照が不安定だと useAtom で無限ループ	参照が不安定な atom を useSetAtom や useAtomValue に渡したときも無限ループになるか	黙っている				食い違い	動かした	同期の atom(0) をそのまま渡してもループしない。async ではループ	I-8	低	use-atom.mdx の主張を確かめるテストがない
+F-14	自由	core_atom.mdx#Signatures	get を 1 度でも使った atom の値が変わると read を再評価する	条件分岐で get しなくなった atom は依存から外れるか	黙っている				実装だけ	動かした	読まなくなった依存は外れる(再評価 0 回)			
+F-15	自由	core_atom.mdx#Signatures	依存の値が変わると read を再評価する	依存先に同じ値(Object.is で等しい値)が set されたとき、read は再評価されるか	黙っている				実装だけ	動かした	同じ値の set では再評価しない			
+F-16	自由	core_atom.mdx#debugLabel property	debugLabel は一意でなくてよい	debugLabel が重複しても動作に影響しないか	根拠あり	core_atom.mdx#debugLabel property			文書どおり	読んだだけ	debugLabel は toString に使うだけ			
+F-17	自由	core_atom.mdx#onMount property	onUnmount は購読されなくなったときに呼ばれる	複数のコンポーネントが購読していて 1 つだけが外れたとき、onUnmount は呼ばれないか	根拠あり	core_atom.mdx#onMount property(no longer subscribed という書き方)			文書どおり	動かした	最後の購読が外れたときだけ onUnmount			
+F-18	自由	core_atom.mdx#onMount property	onMount は最初に購読されたときに呼ばれる	一度 unmount したあと再び購読されたとき、onMount はもう一度呼ばれるか	根拠あり	core_atom.mdx#onMount property(strict mode で unmount したあとすぐ mount されることがある、という記述)			文書どおり	動かした	再購読で onMount がもう一度呼ばれる			
+F-19	自由	core_atom.mdx#onMount property	useAtom と useAtomValue では onMount が呼ばれ、useSetAtom と useAtomCallback では呼ばれない	store.sub で購読したとき、onMount は呼ばれるか	黙っている				実装だけ	動かした	store.sub でも onMount が呼ばれる			
+F-20	自由	core_atom.mdx#onMount property	購読された atom で onMount が呼ばれる	派生 atom だけを購読したとき、その依存先の atom の onMount も呼ばれるか	黙っている				実装だけ	動かした	依存先の onMount も呼ばれる			
+F-21	自由	core_atom.mdx#onMount property	useSetAtom だけでは onMount が呼ばれない	useSetAtom だけを使っているとき、onMount は呼ばれないか	根拠あり	core_atom.mdx#onMount property(コード例)			文書どおり	動かした	useSetAtom だけでは onMount は 0 回			
+F-22	自由	core_atom.mdx#onMount property	setAtom を呼ぶと atom の write が呼ばれる	read-only atom に onMount を付けて setAtom を呼んだらどうなるか	黙っている				実装だけ	動かした	read-only atom の onMount は呼ばれない			
+F-23	自由	core_atom.mdx#options.signal	abort は新しい計算(read の呼び出し)が始まる前に起きる	新しい計算がないまま atom が unmount されたとき、signal は abort されるか	黙っている				実装だけ	動かした	unmount しても signal は abort されない	I-10	低	
+F-24	自由	core_atom.mdx#options.signal	store を作り直すと前の store は使われなくなる	捨てた store の中で pending のままの read の signal は abort されるか	黙っている				実装だけ	読んだだけ	store を捨てても abort する仕組みはない			
+F-25	自由	core_atom.mdx#options.setSelf	setSelf は v3 で削除された	v3 で options.setSelf を読むと undefined が返るか、例外になるか	黙っている				文書どおり	動かした	undefined。v3 で削除と文書に明記			
+F-26	自由	core_store.mdx#createStore	createStore は空の store を新しく作る	同じ atom を 2 つの store で使ったとき、値は store ごとに別か	根拠あり	utilities_lazy.mdx#Using multiple stores(each store is its separate universe)			文書どおり	動かした	store ごとに別の値			
+F-27	自由	core_store.mdx#createStore	sub は atom の変化を購読する	callback に引数(新しい値など)は渡されるか	黙っている				実装だけ	動かした	callback の引数は 0 個			
+F-28	自由	core_store.mdx#createStore	sub は atom の変化を購読する	同じ値が set されたとき、sub の callback は呼ばれるか	黙っている				実装だけ	動かした	同じ値の set では呼ばれない			
+F-29	自由	core_store.mdx#createStore	unsub() で購読をやめる	unsub を 2 回呼んだらどうなるか	黙っている				実装だけ	動かした	2 回目の unsub は何もしない			
+F-30	自由	core_store.mdx#createStore	store.set は atom の値を書く	store.set は write の Result を返すか	黙っている				実装だけ	動かした	store.set は write の戻り値を返す			
+F-31	自由	core_store.mdx#getDefaultStore	getDefaultStore は provider-less mode で使う既定の store を返す	何度呼んでも同じ store を返すか	黙っている				実装だけ	動かした	毎回同じ store を返す			
+F-32	自由	core_store.mdx#createStore	store を Provider に渡せる	store を渡さない Provider は新しい store を作るか、既定の store を使うか	黙っている				ほかの文書だけ	動かした	新しい store を使う(既定の store の値は見えない)。provider.mdx			
+F-33	自由	core_store.mdx#createStore	store を Provider に渡せる	同じ store を 2 つの Provider に渡したとき、値は共有されるか	黙っている				ほかの文書だけ	読んだだけ	store prop で共有できる(provider.mdx)			
+F-34	自由	guides_using-store-outside-react.mdx#createStore	React の外から store.set と store.get で値を読み書きできる	React の外で store.get を非同期 atom に使ったとき、promise が返るか	黙っている				実装だけ	動かした	Promise を返す			
+F-35	自由	guides_using-store-outside-react.mdx#createStore	React の外で書いた値は Provider の中の useAtomValue に反映される	Provider の外(store を渡していない部分)で同じ atom を読んだとき、別の値が見えるか	黙っている				ほかの文書だけ	読んだだけ	Provider の外は既定の store(provider.mdx)			
+F-36	自由	guides_async.mdx#Async read atom	非同期 atom を useAtom で読むと、num は常に number になる	read の promise が reject したとき、useAtom は何を投げ、どこで受け止められるか	黙っている				実装だけ	読んだだけ	use() を通して投げ、エラー境界で受ける(tests/react/error)			
+F-37	自由	guides_async.mdx#Async read atom	非同期 atom を使う atom は promise を返す	派生 atom が await せずに get(asyncAtom) を使ったとき、値は promise オブジェクトのままか	根拠あり	guides_async.mdx#Async read atom; utilities_async.mdx#unwrap(get returns promises as-is)			文書どおり	動かした	await しないと Promise のまま			
+F-38	自由	guides_async.mdx#Suspense	非同期 atom を読むときは Suspense で包む	Provider がなく Suspense もまったくないとき、何が起きるか	黙っている				実装だけ	動かした	React 19 では root で待ち、のちに値を表示			
+F-39	自由	guides_async.mdx#Suspense	Provider の中に Suspense が 1 つもないと endless loop になりうる	Provider の中に Suspense がないときに endless loop になりうるか	根拠あり	guides_async.mdx#Suspense			文書どおり	動かした	Suspense が Provider の外だけだと描画が 100 回を超える			
+F-40	自由	guides_async.mdx#Usage in TypeScript	atom(0) は Promise を受け付けない型になる	型付けをせずに Promise を set したとき、型だけの問題か、実行時にも違いがあるか	黙っている				実装だけ	読んだだけ	実行時の違いはない。型だけの問題			
+F-41	自由	guides_async.mdx#Async forever	new Promise(() => {}) を値にすると、ほかの値が set されるまで suspend する	そのあと同期の値を set すると suspend は解けるか	根拠あり	guides_async.mdx#Async forever(until set otherwise)			文書どおり	動かした	同期の値を set すると解ける(5)			
+F-42	自由	utilities_async.mdx#unwrap	unwrap は pending の間 undefined か fallback を返す	最初の pending で fallback の prev は undefined か	根拠あり	utilities_async.mdx#Signature; utilities_async.mdx#Usage(prev ?? 0 の例)			文書どおり	動かした	最初の prev は undefined			
+F-43	自由	utilities_async.mdx#unwrap	エラーは捕まえず、読んだときに投げる	reject のあとに新しい pending が来たとき、fallback の prev は reject の前に最後に解決した値か	黙っている				実装だけ	動かした	prev は reject の前に解決した値(1)			
+F-44	自由	utilities_async.mdx#unwrap	unwrap は非同期 atom を同期 atom に変える	promise でない値を持つ atom を unwrap したとき、値はそのまま返るか	黙っている				実装だけ	動かした	そのまま 5 を返す			
+F-45	自由	utilities_async.mdx#Signature	writable atom を unwrap すると Args と Result を保つ	unwrap した atom への書き込みは元の atom の write に渡るか	根拠あり	utilities_async.mdx#Signature(Args と Result を保つ型)			文書どおり	動かした	元の atom の write に渡る			
+F-46	自由	utilities_async.mdx#atomWithObservable	値はストリームが最後に出した値	observable が complete したあと、値は最後の値のままか	黙っている				実装だけ	動かした	complete の後も最後の値(3)のまま			
+F-47	自由	utilities_async.mdx#atomWithObservable	rxjs や似たものの subject と observable を受け取る	求められる最小のインターフェース(subscribe だけか、Symbol.observable が要るか)は何か	黙っている				実装だけ	動かした	subscribe だけの最小実装で動く			
+F-48	自由	utilities_async.mdx#atomWithObservable	atom が使われると observable を購読する	atom が unmount されたとき、observable の購読は解かれるか	黙っている				実装だけ	動かした	購読していれば unmount で unsubscribe される			
+F-49	自由	utilities_async.mdx#loadable	loadable は v3 の jotai/utils から削除された	v3 で loadable を import するとどうなるか(ビルドエラー、undefined)	黙っている				文書どおり	動かした	jotai/vanilla/utils に loadable はない。削除と明記			
+F-50	自由	utilities_storage.mdx#Parameters	key は一意の文字列	同じ key で atomWithStorage を 2 つ作ったとき、値はどう同期するか、または競合するか	黙っている				実装だけ	動かした	同じタブの中では同期しない(10 と 2)			
+F-51	自由	utilities_storage.mdx#Parameters	getOnInit が false なら初期化のときは initialValue	getOnInit が false のとき、getItem はいつ呼ばれるか(mount、最初の読み取り)	黙っている				実装だけ	読んだだけ	getItem は mount(onMount)のときに呼ぶ			
+F-52	自由	utilities_storage.mdx#getOnInit true vs. false example	getOnInit が false だと、まず初期値、ストレージを読んだあとで保存値になる	getOnInit が false で初期値から保存値に変わる流れがあるか	根拠あり	utilities_storage.mdx#getOnInit true vs. false example			文書どおり	動かした	mount の前は初期値、mount の後は保存値			
+F-53	自由	utilities_storage.mdx#Parameters	getOnInit が true なら初期化のときに保存値を読む	非同期のストレージで getOnInit が true のとき、最初の値は promise か	黙っている				実装だけ	動かした	最初の値は Promise			
+F-54	自由	utilities_storage.mdx#Server-side rendering	サーバーではストレージが undefined を安全に返すべきで、マークアップは initialValue を使う	サーバーで描画したとき initialValue が使われるか	根拠あり	utilities_storage.mdx#Server-side rendering			文書どおり	動かした	window がなければ initialValue			
+F-55	自由	utilities_storage.mdx#Server-side rendering	保存値と initialValue が違うと rehydration で不一致になる	保存値と initialValue が違うとき、hydration の不一致が起きるか	根拠あり	utilities_storage.mdx#Server-side rendering			文書どおり	読んだだけ	文書の説明どおり(hydration は動かしていない)			
+F-56	自由	utilities_storage.mdx#Parameters	既定のストレージは localStorage と JSON.parse を使う	localStorage の中身が壊れた JSON のとき、JSON.parse の例外は捕まえて initialValue を返すか、外に投げるか	黙っている				実装だけ	動かした	壊れた JSON は initialValue になる			
+F-57	自由	utilities_storage.mdx#Parameters	setItem は値をストレージに保存する	既定のストレージで localStorage.setItem が QuotaExceededError を投げたとき、atom の値とストレージはどうなるか	黙っている				未決	動かした	setItem が投げると例外は外に出るが、atom は更新済み	I-6	中	テストのストレージは失敗しない
+F-58	自由	utilities_storage.mdx#Deleting an item from storage	RESET を書くとストレージから項目を消す	RESET のあと、atom の値は initialValue に戻るか	根拠あり	utilities_storage.mdx#Deleting an item from storage(Reset (to 'hello'))			文書どおり	動かした	RESET で initialValue に戻る			
+F-59	自由	utilities_storage.mdx#Deleting an item from storage	更新関数が RESET を返すと条件付きで消せる	更新関数から RESET を返すとき、条件付きで消せるか	根拠あり	utilities_storage.mdx#Deleting an item from storage			文書どおり	動かした	更新関数が RESET を返すとストレージから消え、0 に戻る。対照では 3 を保存する			
+F-60	自由	utilities_storage.mdx#Notes with AsyncStorage	非同期のストレージでは atom の値が非同期になる。更新関数は promiseOrValue を受ける	非同期のストレージで更新関数ではなく値を直接 set したあと、値は同期になるか、promise のままか	黙っている				実装だけ	動かした	値を直接 set すると同期の値(7)になる			
+F-61	自由	utilities_storage.mdx#Parameters	既定では storage イベントを購読してタブ間で同期する	別のタブで localStorage.clear() が呼ばれ、key が null のイベントが来たときどうなるか	黙っている				未決	動かした	clear(key が null)のイベントは無視され、古い値のまま	I-13	中	テストのイベントは key があるものだけ
+F-62	自由	utilities_storage.mdx#Parameters	既定では storage イベントを購読してタブ間で同期する	createJSONStorage に sessionStorage を渡したとき、タブ間の同期はどうなるか	黙っている				実装だけ	読んだだけ	storageArea で比べる。sessionStorage はタブ間で共有されない			
+F-63	自由	utilities_storage.mdx#Parameters	subscribe は省略できる	subscribe を省いた独自のストレージでは、外部での変更は反映されないか	黙っている				実装だけ	読んだだけ	subscribe がなければ外部の変更は反映されない			
+F-64	自由	utilities_storage.mdx#Validating stored values	unstable_withStorageValidator で検証を簡単に書ける	検証に通らない値のとき initialValue を返すか、何を返すか	黙っている				文書どおり	動かした	検証に通らなければ initialValue(0)			
+F-65	自由	utilities_storage.mdx#Validating stored values	createJSONStorage() を引数なしで呼べる	引数なしの createJSONStorage は localStorage を使うか	黙っている				実装だけ	読んだだけ	引数なしは window.localStorage			
+F-66	自由	utilities_storage.mdx#Parameters	setItem は値をストレージに保存する	前と同じ値を set したとき、setItem は呼ばれるか	黙っている				実装だけ	動かした	同じ値でも毎回 setItem を呼ぶ			
+F-67	自由	utilities_family.mdx#Usage	作った atom はキャッシュから返す。areEqual の既定は Object.is	オブジェクトリテラルを毎回新しく渡したとき、キャッシュに当たらず新しい atom が作られるか	根拠あり	utilities_family.mdx#Usage(既定は Object.is。Recoil に寄せるには deepEqual を渡す)			文書どおり	動かした	毎回新しい atom を作る			
+F-68	自由	utilities_family.mdx#myFamily.remove(param)	remove はキャッシュから param を消す	remove したあと同じ param で呼んだとき、新しい atom が作られるか	黙っている				実装だけ	動かした	remove の後は新しい atom			
+F-69	自由	utilities_family.mdx#myFamily.remove(param)	remove はキャッシュから param を消す	キャッシュにない param を remove したらどうなるか	黙っている				実装だけ	動かした	何もしない			
+F-70	自由	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove は登録したときすぐに走る	登録したときに、すでにキャッシュにある項目にもすぐ適用されるか	根拠あり	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)(runs immediately)			文書どおり	動かした	登録したときに既存の項目にも適用される			
+F-71	自由	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove は登録したときと、キャッシュから取り出す直前に走る	getParams() や remove() のときも shouldRemove は走るか	黙っている				実装だけ	動かした	getParams と remove では shouldRemove は呼ばれない(0 回)			(当たりではない)
+F-72	自由	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	null を渡すと前に登録した関数を外す	null を渡すと登録した関数が外れるか	根拠あり	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)			文書どおり	動かした	null を渡すと外れ、その後は呼ばれない			(当たりではない)
+F-73	自由	utilities_family.mdx#myFamily.unstable_listen(callback)	atom を作ったときと消したときに発火する	shouldRemove で自動で消えたときも REMOVE は発火するか	黙っている				文書どおり	動かした	自動の削除でも REMOVE が届く			
+F-74	自由	utilities_family.mdx#Migration to jotai-family	atomFamily は v3 の jotai/utils から削除された	v3 で jotai/utils から atomFamily を import するとどうなるか	黙っている				文書どおり	動かした	jotai/utils に atomFamily はない			
+F-75	自由	utilities_family.mdx#Migration to jotai-family	the API is the same	jotai-family と前の jotai/utils 版で、細かい動き(キャッシュ、listen)に違いはあるか	黙っている				見ていない	見ていない	v2 の実装が手元になく、比べていない			
+F-76	自由	utilities_select.mdx#Signatures	prevSlice は省略できる	最初の呼び出しで prevSlice は undefined か	根拠あり	utilities_select.mdx#Signatures(prevSlice?: Slice)			文書どおり	動かした	最初の prevSlice は undefined			
+F-77	自由	utilities_select.mdx#Signatures	selectAtom は Atom<Slice>(read-only)を返す	selectAtom の結果に set できないか	根拠あり	utilities_select.mdx#Signatures			文書どおり	動かした	set は TypeError			
+F-78	自由	utilities_select.mdx#Signatures	selector は元の atom が変わるたびに走る	元の atom が非同期のとき、selector は promise を受け取るか、解決した値を受け取るか	黙っている				実装だけ	動かした	selector は Promise を受け取る(v.x が undefined)			
+F-79	自由	utilities_split.mdx#Key Features	write 側の dispatch は remove、insert、move を受け取る	insert と move のアクションの形(before、value など)は何か	黙っている				実装だけ	読んだだけ	remove{atom} insert{value,before} move{atom,before}			
+F-80	自由	utilities_split.mdx#Key Extractor	arrAtom には read-only の Atom<Item[]> も渡せる	read-only の配列 atom を渡したとき、各要素の atom は書けるか、dispatch はどうなるか	黙っている				実装だけ	動かした	要素の atom は read-only、dispatch なし			
+F-81	自由	utilities_split.mdx#Signature	簡略化した型では要素ごとに PrimitiveAtom<Item> を返す	簡略化した型と実際の型(WritableAtom | Atom)のどちらが正しいか	黙っている				実装だけ	読んだだけ	実装は WritableAtom と Atom の重ね定義			
+F-82	自由	utilities_split.mdx#Key Extractor	keyExtractor を渡すと、添字がずれても要素の atom を作り直さない	keyExtractor がないとき、要素の atom は添字で決まり、削除のあとはずれて別の要素を指すか	黙っている				実装だけ	動かした	atom は添字に結びつき、削除の後は別の要素を指す			
+F-83	自由	utilities_split.mdx#Key Extractor	keyExtractor を使うと要素の atom が安定する	要素の atom への書き込みで key が変わったとき、その要素の atom は作り直されるか	黙っている				実装だけ	動かした	key が変わると作り直される			
+F-84	自由	utilities_lazy.mdx#atomWithLazy	初期値は store で最初に使ったときに計算する	get の前に store.set(関数更新)をしたとき、初期化関数は呼ばれ、その値が prev になるか	黙っている				実装だけ	動かした	初期化関数が呼ばれ、その値が prev になる(11)			
+F-85	自由	utilities_lazy.mdx#atomWithLazy	初期化したあとは普通の primitive atom と同じに振る舞う	atomWithLazy の atom は RESET で初期化関数をもう一度呼ぶか	黙っている				検査なし	動かした	RESET の symbol がそのまま値として入る	I-14	低	
+F-86	自由	utilities_resettable.mdx#atomWithReset	RESET で initialValue に戻す	initialValue がオブジェクトのとき、RESET のあとは同じ参照に戻るか	黙っている				実装だけ	動かした	同じ参照に戻る			
+F-87	自由	utilities_resettable.mdx#RESET	派生 atom は write で RESET をそのまま渡せる(centsAtom の例)	派生 atom から RESET を渡したとき、元の atom がリセットされるか	根拠あり	utilities_resettable.mdx#RESET(例)			文書どおり	動かした	派生 atom に RESET を渡すと元の atom が 100 に戻る			
+F-88	自由	utilities_resettable.mdx#Resetting default values	set したあとは getter を使わず、依存が変わっても更新されない	set したあとは依存が変わっても更新されないか	根拠あり	utilities_resettable.mdx#Resetting default values			文書どおり	動かした	set の後は依存が変わっても 100 のまま			
+F-89	自由	utilities_resettable.mdx#Resetting default values	リセットすると元の既定値に戻る	リセットしたあと、getter は今の依存の値でもう一度評価され、依存の追跡も戻るか	黙っている				実装だけ	動かした	RESET の後は getter を評価し直し、依存の追跡も戻る			
+F-90	自由	utilities_resettable.mdx#atomWithRefresh	引数なしの set で refresh、1 つ以上で write を呼ぶ	read だけの重ね定義に引数付きで set したらどうなるか	黙っている				実装だけ	動かした	開発版は例外、本番版は黙って無視する	I-17	低	
+F-91	自由	utilities_resettable.mdx#useResetAtom	useResetAtom は () => void | Promise<void> を返す	Promise を返すのはどんなときか	黙っている				実装だけ	読んだだけ	setAtom(RESET) の戻り値(write の Result)を返す			
+F-92	自由	core_atom.mdx#options.signal	read の第 2 引数で signal が渡る	同期の read にも signal は渡り、abort されるか	黙っている				食い違い	動かした	同期の read の signal は再計算のときに abort されない	I-10	低	abortable のテストは async の read だけ
+F-93	自由	utilities_family.mdx#myFamily.getParams()	getParams はキャッシュにある param を反復できるもので返す	getParams で反復している途中に remove や新しい param の作成をしたらどうなるか	黙っている				未決	動かした	反復の中で remove して作り直すと無限に回る(10 万回で打ち切った)	I-26	高	テストは反復の中でキャッシュを変えない
+F-94	自由	utilities_async.mdx#Initial value	initialValue があれば suspend しない	initialValue に関数を渡したとき、それは値か初期化関数か(関数を値にしたい場合は)	根拠あり	utilities_async.mdx#Initial value(関数は値を返す関数として扱う)			文書どおり	動かした	関数は初期化関数として呼ばれる			
+F-95	自由	utilities_resettable.mdx#RESET	RESET は unique symbol	jotai/utils が二重に読み込まれ、RESET が 2 つあるとき、別の RESET は認識されるか	黙っている				実装だけ	読んだだけ	symbol の同一性で比べる。別の RESET は値として扱う			
+W-01	待ち	guides_async.mdx#Async read atom	非同期の read の待ち(期待した出来事: resolve)	resolve したら値が渡されて suspend が解けるか	根拠あり	guides_async.mdx#Async read atom			文書どおり	動かした	解決すると値(1)を返す			
+W-02	待ち	guides_async.mdx#Async read atom	非同期の read の待ち(期待外の出来事: reject)	reject したときの出口は何か。依存が変わったら自動で再試行されるか	黙っている				実装だけ	動かした	依存が変わると計算し直して解決する			
+W-03	待ち	guides_async.mdx#Async read atom	非同期の read の待ち(何も起きない)	派生 atom の read が永遠に pending のとき、依存が変わる以外の出口はあるか	黙っている				実装だけ	動かした	依存を変えると計算し直して解決する(1、read は 2 回)			(当たりではない)
+W-04	待ち	core_atom.mdx#options.signal	依存が変わると、新しい計算の前に古い計算を abort する	古い read が signal を無視して、新しい read より後に resolve したとき、古い値が採用されるか	黙っている				実装だけ	動かした	古い結果は採らず、新しい値(2)			
+W-05	待ち	core_atom.mdx#options.signal	依存が変わると古い計算を abort する	依存が短い間に何度も変わったとき、abort と再計算がそのたびに繰り返されるか、まとめられるか	黙っている				実装だけ	動かした	変わるたびに abort と計算し直し(読み 6 回、abort 5 回)			
+W-06	待ち	guides_async.mdx#Async sometimes	promise を set すると resolve するまで suspend する	promise を 2 回続けて set し、先の promise が後で resolve したとき、どちらの値が残るか	黙っている				実装だけ	動かした	後に set した Promise の値(2)			
+W-07	待ち	guides_async.mdx#Async sometimes	promise を set すると resolve するまで suspend する	set した promise が reject したら、値はどうなり、エラーはどこへ行くか	黙っている				実装だけ	動かした	get が reject する。未処理の reject の警告も出る			
+W-08	待ち	guides_async.mdx#Async write atom	write は promise を返せる	increment を二重に押して 2 つの write が並び、どちらも get(countAtom)+1 を読むとき、更新が 1 つ失われるか	黙っている				実装だけ	動かした	文書の形(await の後に読む)なら失われない。前に読むと 1 つ失われる			
+W-09	待ち	guides_async.mdx#Async write atom	write は promise を返せる	非同期の write が reject したとき、呼び出し側に返るか、未処理の reject になるか	黙っている				実装だけ	動かした	呼び出し側の Promise が reject する			
+W-10	待ち	core_atom.mdx#Signatures	write の戻り値は Result	非同期の write の promise は setter の呼び出し側に返るか	根拠あり	core_atom.mdx#Signatures(Result is the return value)			文書どおり	動かした	Promise を返す			
+W-11	待ち	guides_async.mdx#Async write atom	write の中で await のあとに set する	await している間に atom が unmount されたり store が捨てられたりしたとき、あとの set は効くか	黙っている				実装だけ	動かした	後からの set も効く			
+W-12	待ち	utilities_async.mdx#unwrap	unwrap の待ち(何も起きない)	永遠に pending なら fallback を返し続けるか	根拠あり	utilities_async.mdx#unwrap(While the promise is pending)			文書どおり	動かした	fallback を返し続ける			
+W-13	待ち	utilities_async.mdx#unwrap	unwrap の待ち(期待外の出来事: reject)	reject したら読んだときに投げるか	根拠あり	utilities_async.mdx#unwrap(Errors are not caught)			文書どおり	動かした	読むと投げる			
+W-14	待ち	utilities_async.mdx#unwrap	unwrap の待ち(順序の入れ替わり)	古い promise が新しい promise より後に resolve したとき、unwrap は古い値を出すか	黙っている				実装だけ	動かした	新しい値を保つ			
+W-15	待ち	utilities_async.mdx#atomWithObservable	最初の値を待つ(何も起きない)	initialValue がなく、observable が値を 1 つも出さないとき、ずっと suspend するか。出口はあるか	黙っている				未決	動かした	値を出さない observable はずっと pending。値なしで complete しても pending。error なら reject	I-4	中	テストの observable は値か error を必ず出す
+W-16	待ち	utilities_async.mdx#atomWithObservable	最初の値を待つ(期待外の出来事: error)	observable が error を出したとき、atom は投げるか。もう一度購読するか	黙っている				実装だけ	動かした	error で投げる			
+W-17	待ち	utilities_async.mdx#atomWithObservable	最初の値を待つ(期待外の出来事: 値なしで complete)	値を出さずに complete したとき、suspend したままになるか	黙っている				未決	動かした	値を出さずに complete すると Promise が決まらない	I-4	中	テストの observable は必ず値か error を出す
+W-18	待ち	utilities_async.mdx#atomWithObservable	値を受け取る(重複して届く)	同じ値が続けて出たとき、購読者に通知されるか	黙っている				実装だけ	動かした	同じ値の連続は通知しない			
+W-19	待ち	utilities_async.mdx#atomWithObservable	購読したときに出る値	購読した瞬間に同期で値を出す observable(BehaviorSubject など)では suspend しないか	黙っている				実装だけ	動かした	同期で 5 を返し、suspend しない			
+W-20	待ち	utilities_storage.mdx#Notes with AsyncStorage	非同期の getItem を待つ(期待外の出来事: reject)	getItem が reject したとき、atom はエラーになるか、initialValue に戻るか	黙っている				実装だけ	動かした	get が reject する。initialValue には戻らない			
+W-21	待ち	utilities_storage.mdx#Notes with AsyncStorage	非同期の getItem を待つ(何も起きない)	getItem が永遠に resolve しないとき、atom はずっと pending か。出口はあるか	黙っている				未決	動かした	ずっと pending。出口は利用者の set だけ	I-12	中	決まらない getItem のテストがない
+W-22	待ち	utilities_storage.mdx#Notes with AsyncStorage	非同期の setItem を待つ	setItem の完了を待ってから atom の値が変わるのか、先に変わるのか	黙っている				実装だけ	動かした	setItem が呼ばれた後に listener が呼ばれる			(当たりではない)
+W-23	待ち	utilities_storage.mdx#Notes with AsyncStorage	非同期の setItem を待つ(順序の入れ替わり)	続けて 2 回 set したとき、setItem の完了の順序が入れ替わったら、ストレージに残るのはどちらか	黙っている				未決	動かした	完了の順が入れ替わると、ストレージに古い 1 が残る	I-6	中	テストのストレージは順に完了する
+W-24	待ち	utilities_storage.mdx#getOnInit true vs. false example	getOnInit が false のとき、ストレージを読むのを待つ	読み込みが終わる前に利用者が set したとき、あとから届いた保存値で上書きされるか	黙っている				実装だけ	動かした	利用者の set(50)が残る			
+W-25	待ち	utilities_resettable.mdx#atomWithRefresh	refresh で read をもう一度評価する	前の fetch が pending のまま refresh したとき、前の fetch は abort されるか、どちらの結果が残るか	黙っている				実装だけ	動かした	前の read の signal は abort される			
+W-26	待ち	utilities_resettable.mdx#atomWithRefresh	refresh で retry できる	fetch が失敗し続けるとき、refresh は自動で繰り返されるか(手で呼ぶだけか)	黙っている				実装だけ	動かした	失敗しても自動では呼び直さない(50ms で 1 回)。手で refresh すると 2 回目			(当たりではない)
+W-27	待ち	utilities_resettable.mdx#Resetting default values	atomWithDefault の getter が非同期	getter が pending の間に set や RESET をしたらどうなるか	黙っている				実装だけ	動かした	pending の間の set(5) が残り、古い Promise の解決は無視される。RESET で新しい Promise			(当たりではない)
+W-28	待ち	utilities_lazy.mdx#atomWithLazy	初期化関数が値を返すのを待つ	初期化関数が promise を返したとき、atom は非同期 atom として扱われるか	黙っている				実装だけ	動かした	Promise を値に持つ atom になる			
+W-29	待ち	guides_async.mdx#Suspense	Suspense の中で promise を待つ	Provider の外にしか Suspense がないとき、どのくらいの頻度で endless loop になるか。条件は何か	黙っている				文書どおり	動かした	Suspense が Provider の外だけだと毎回ループする			
+P-01	相手側	core_atom.mdx#Stackblitz	fetch の相手のサーバー(要求が届いていない)	ネットワークが切れていて fetch が reject したとき、userAtom はどうなり、再試行はあるか	黙っている				実装だけ	読んだだけ	reject はエラー境界へ。再試行はない			
+P-02	相手側	core_atom.mdx#options.signal	fetch の相手のサーバー(処理の途中)	サーバーの処理中に依存が変わったら、signal で要求を取り消すか	根拠あり	core_atom.mdx#options.signal(For fetch use case, we can simply pass signal)			文書どおり	動かした	依存の変化で前の signal が abort される			
+P-03	相手側	core_atom.mdx#options.signal	fetch の相手のサーバー(処理は終えて応答だけ失われた)	非同期の write で fetch した結果が abort などで失われたとき、もう一度書くと二重に適用されるのを防ぐ方法はあるか	黙っている				実装だけ	読んだだけ	write を取り消す手段はない			
+P-04	相手側	core_atom.mdx#Stackblitz	fetch の相手のサーバー(応答が JSON でない)	response.json() が失敗したとき、userAtom は reject になるか	黙っている				実装だけ	読んだだけ	async の read が reject する			
+P-05	相手側	utilities_storage.mdx#Notes with AsyncStorage	AsyncStorage(要求が届いていない)	setItem がストレージに届かずに失敗したとき、atom の値とストレージがずれたままになるか	黙っている				未決	動かした	失敗しても atom は更新済みで、ずれたまま	I-6	中	テストのストレージは失敗しない
+P-06	相手側	utilities_storage.mdx#Notes with AsyncStorage	AsyncStorage(処理の途中)	setItem の途中でアプリが終わったとき、次に起動したときの値は何か	黙っている				見ていない	見ていない	アプリの終了は再現していない			
+P-07	相手側	utilities_storage.mdx#Notes with AsyncStorage	AsyncStorage(処理は終えて応答だけ失われた)	保存は済んだのに setItem の promise が reject したとき、atom はどう扱うか	黙っている				未決	動かした	setItem が reject すると set も reject する。atom は 9、ストレージも 9	I-6	中	テストのストレージは失敗しない
+P-08	相手側	utilities_storage.mdx#Parameters	別のタブ(storage イベント)	別のタブが既定のストレージに、型の違う値や壊れた JSON を書いたとき、atom は何を受け取るか	黙っている				文書どおり	動かした	型の違う値がそのまま入る(文書に not type safe と注意あり)			
+P-09	相手側	utilities_storage.mdx#Validating stored values	別のタブ(項目の削除)	別のタブが removeItem したとき(newValue が null)、独自の検証の例では initialValue になるか	根拠あり	utilities_storage.mdx#Validating stored values(JSON.parse('') が失敗して initialValue に戻る例)			文書どおり	動かした	文書の例では initialValue(0)になる			
+P-10	相手側	utilities_storage.mdx#Parameters	別のタブ(項目の削除)	既定のストレージで、別のタブが removeItem したときの atom の値は initialValue か null か	黙っている				実装だけ	動かした	removeItem の通知で initialValue(1)			
+P-11	相手側	utilities_async.mdx#atomWithObservable	observable の発行元(処理の途中)	発行元が値を作っている途中で unmount されたとき、購読は解かれ、遅れて届いた値は捨てられるか	黙っている				実装だけ	読んだだけ	unmount で unsubscribe し、遅れた値は捨てる			
+V-01	値	core_atom.mdx#onMount property	primitive atom の値(書く側: onMount の setAtom、useAtom の setter、store.set。読む側: 描画、store.get、sub)	onMount の中で setAtom したとき、最初の描画は mount 前の値か、更新後の値か	黙っている				実装だけ	読んだだけ	最初の描画は mount の前の値で、そのあと更新			
+V-02	値	core_atom.mdx#onMount property	onMount の setAtom と store.set が同じ atom に書く	mount と同時に React の外から store.set したとき、どちらの値が残るか	黙っている				実装だけ	動かした	onMount の setAtom が後に書き、その前の store.set(2) を上書きする(同期でも非同期でも 1)			
+V-03	値	utilities_storage.mdx#Parameters	atomWithStorage の値(書く側: setter、RESET、subscribe の callback、getItem による初期化)	別のタブからの callback と、自分のタブの set がほぼ同時に起きたとき、どちらが残るか	黙っている				見ていない	見ていない	同時に起きる場合は再現していない			
+V-04	値	utilities_storage.mdx#Deleting an item from storage	RESET で removeItem し、別のタブも同じ key を持つ	RESET で消したことは、別のタブにも initialValue として届くか	黙っている				実装だけ	読んだだけ	removeItem で別のタブには null が届き、initialValue になる			
+V-05	値	utilities_storage.mdx#createJSONStorage util	JSON.stringify で書き、JSON.parse で読む	Date、undefined、Map、BigInt、循環参照のある値を set したとき、読み戻すと値が変わるか、例外になるか	黙っている				未決	動かした	BigInt は例外だが atom は更新済み。undefined は読み戻すと initialValue	I-6	中	テストは JSON にできる値だけ
+V-06	値	utilities_storage.mdx#Parameters	同じ key を共有する 2 つの atom の initialValue	initialValue が違う 2 つの atom が同じ key を使ったとき、どちらの initialValue が使われるか	黙っている				実装だけ	動かした	atom ごとに自分の initialValue(1 と 2)			
+V-07	値	utilities_split.mdx#Example Usage	配列 atom の値(書く側: 元の atom の setter、要素の atom の setter、dispatch)	要素の atom への set と、元の atom の置き換えが同時に起きたとき、どちらが残るか	黙っている				実装だけ	読んだだけ	同期に順に適用し、後に書いたほうが残る			
+V-08	値	utilities_split.mdx#Key Extractor	要素の atom と dispatch remove	remove した要素の atom を、そのあとで読み書きするとどうなるか	黙っている				未決	動かした	読むと古い値、書くと例外。値が偽だと読みも例外	I-9	低	falsy の値でのテストがない
+V-09	値	utilities_family.mdx#Caveat: Memory Leaks	family のキャッシュと store の値	remove した param の atom の値は store に残るか。もう一度作った atom の値は初期値に戻るか	黙っている				実装だけ	読んだだけ	古い値は GC まで残る。作り直した atom は初期値			
+V-10	値	utilities_select.mdx#Signatures	equalityFn が等しいと判断したら、派生値を更新しない	equalityFn が等しいとしたとき、前の slice と同じ参照を返し続けるか	根拠あり	utilities_select.mdx#Signatures; utilities_select.mdx#Examples(deepEquals の例)			文書どおり	動かした	等しければ前の slice を返す			
+V-11	値	utilities_async.mdx#unwrap	unwrap した writable atom(書く側は元の atom)	unwrap した atom に書いたあと、元の atom が新しい promise になったとき、prev は書く前に最後に解決した値か	黙っている				実装だけ	読んだだけ	prev は最後に解決した値			
+V-12	値	utilities_resettable.mdx#atomWithRefresh	write 付きの atomWithRefresh(書く側: refresh と独自の write)	独自の write が書いた値は、refresh したあとも残るか、read の結果で上書きされるか	黙っている				実装だけ	読んだだけ	refresh の後は read の結果になる			
+V-13	値	core_atom.mdx#onMount property	onMount の値(書く側: 代入。読む側: mount のとき)	すでに mount している atom の onMount を後から差し替えたとき、onUnmount はどちらのものが呼ばれるか	黙っている				実装だけ	読んだだけ	mount のときに返された onUnmount を呼ぶ			
+V-14	値	utilities_resettable.mdx#Resetting default values	atomWithDefault の値は store ごと	store A で set し、store B ではまだ既定値のとき、B は getter の結果を返すか	黙っている				実装だけ	動かした	B では getter の値(2)			
+S-01	入力の構造	core_atom.mdx#Signatures	read の依存の参照	A が B を get し、B が A を get するとき(輪)、何が起きるか	黙っている				実装だけ	動かした	RangeError(スタックのあふれ)ですぐ投げる			
+S-02	入力の構造	core_atom.mdx#Signatures	read の依存の参照	read が自分自身を get したとき、何が起きるか	黙っている				実装だけ	動かした	「no atom init」の例外			
+S-03	入力の構造	core_atom.mdx#atom	set は対象の write を呼ぶ	派生 atom の write が自分自身を set したとき(再帰)、自分の write が呼ばれ続けるか	黙っている				実装だけ	動かした	atom(null,write) は init を持つので、自分への set は値の書き込みになる			
+S-04	入力の構造	core_atom.mdx#Signatures	get は atom config を受け取る	get に undefined や atom でない値を渡したとき、何が起きるか	黙っている				実装だけ	動かした	TypeError(WeakMap の key)			
+S-05	入力の構造	core_atom.mdx#atom	write-only の例で update.discount を読む	update を渡さないまま呼んだとき、TypeError がどう伝わるか	黙っている				実装だけ	読んだだけ	TypeError がそのまま呼び出し側へ			
+S-06	入力の構造	utilities_storage.mdx#Parameters	key は一意の文字列	key が空文字、とても長い、ほかのアプリと同じ名前のとき、どう扱われるか	黙っている				実装だけ	読んだだけ	key をそのまま渡す。衝突の検査はない			
+S-07	入力の構造	utilities_storage.mdx#Parameters	key は一意の文字列	key が文字列でない(数値、undefined)とき、どう扱われるか	黙っている				検査なし	動かした	数値の key は文字列で保存され、タブ間の同期は黙って届かない			
+S-08	入力の構造	utilities_storage.mdx#createJSONStorage util	JSON で直列化する	NaN や Infinity を set すると null として保存され、読み戻すと null になるか	黙っている				実装だけ	動かした	null で保存され、読み戻しても null			
+S-09	入力の構造	utilities_storage.mdx#Parameters	保存した値の形	版が上がって保存値の形が変わったとき、古い値がそのまま返るか	黙っている				実装だけ	読んだだけ	版の移行はなく、古い形がそのまま返る			
+S-10	入力の構造	utilities_family.mdx#Usage	param を Object.is で比べる	param が NaN のとき、同じ atom が返るか(Object.is(NaN, NaN) は true)	根拠あり	utilities_family.mdx#Usage(既定は Object.is。言語仕様を前提にした)			文書どおり	動かした	NaN は同じ atom			
+S-11	入力の構造	utilities_family.mdx#Usage	param を Object.is で比べる	param が +0 と -0 のとき、別の atom になるか	根拠あり	utilities_family.mdx#Usage(既定は Object.is。言語仕様を前提にした)			食い違い	動かした	+0 と -0 が同じ atom になる。Object.is と違う	I-7	低	-0 を使うテストがない
+S-12	入力の構造	utilities_family.mdx#Usage	areEqual に deepEqual を渡せる	キャッシュに入れたあとで param のオブジェクトを書き換えたとき、引き当てはどうなるか	黙っている				実装だけ	読んだだけ	既定は参照で引く。areEqual では書き換えた後の内容で比べる			
+S-13	入力の構造	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	createdAt はミリ秒	時計が戻ったとき(Date.now が小さくなったとき)、createdAt との比べ方はどうなるか	黙っている				実装だけ	読んだだけ	createdAt は Date.now。比べ方は利用者の関数次第			
+S-14	入力の構造	utilities_family.mdx#Caveat: Memory Leaks	param の数に上限はなく、remove しないとリークする	param の数が際限なく増えたとき、メモリーリークが起きるか	根拠あり	utilities_family.mdx#Caveat: Memory Leaks			文書どおり	動かした	10 万の param がすべてキャッシュに残る			
+S-15	入力の構造	utilities_split.mdx#Example Usage	dispatch({ type: 'remove', atom })	配列にない atom や古い atom を remove したとき、何が起きるか	黙っている				検査なし	動かした	何もしない			
+S-16	入力の構造	utilities_split.mdx#Key Features	move で並びを変える	move の行き先が範囲外、負、自分自身のとき、どうなるか	黙っている				検査なし	動かした	自分自身や未知の before は黙って何もしない			
+S-17	入力の構造	utilities_split.mdx#Key Features	insert で要素を足す	insert の位置に、配列にない atom を指定したとき、どうなるか	黙っている				検査なし	動かした	未知の before では挿入しない			
+S-18	入力の構造	utilities_split.mdx#Key Features	dispatch のアクションの種類	remove、insert、move のどれでもない type を渡したとき、どうなるか	黙っている				検査なし	動かした	何もしない			
+S-19	入力の構造	utilities_split.mdx#Signature	元の atom は配列を持つ	元の値が null や配列でないとき、どうなるか	黙っている				実装だけ	動かした	TypeError(forEach)			
+S-20	入力の構造	utilities_split.mdx#Key Extractor	key は要素ごとに一意	keyExtractor が同じ key を返したとき(一意でないとき)、要素の atom はどうなるか	黙っている				未決	動かした	重複した key の 2 番目の atom が 1 番目を読み書きする	I-2	高	splitAtom のテストは一意の key だけ
+S-21	入力の構造	utilities_split.mdx#Key Extractor	keyExtractor が key を返す	keyExtractor が undefined やオブジェクトを key として返したとき、どう比べられるか	黙っている				実装だけ	読んだだけ	indexOf(===)で比べる。オブジェクトは参照で比べる			
+S-22	入力の構造	utilities_lazy.mdx#Using multiple stores	例では lazyAtom(randomRGB) と書かれている	lazyAtom は atomWithLazy の別名か、書き間違いか	黙っている				文書内の食い違い	読んだだけ	例は lazyAtom を呼ぶが、文書の API は atomWithLazy	I-20	低	文書の例はテストされない
+S-23	入力の構造	core_atom.mdx#Stackblitz	userId は Prev で減らせる	userId が 0 や負になって fetch が 404 などを返したとき、userAtom はどうなるか	黙っている				実装だけ	読んだだけ	例は r.ok を見ないので、404 の本文が値になる			
+S-24	入力の構造	utilities_resettable.mdx#atomWithRefresh	set の引数の数で refresh か write かが決まる	undefined を 1 つだけ渡したとき、write が呼ばれるか、refresh になるか	黙っている				実装だけ	動かした	undefined を 1 つ渡しても引数ありとして例外			
+S-25	入力の構造	utilities_async.mdx#Initial value	initialValue は値か、値を返す関数	initialValue に undefined を明示して渡したとき、suspend しないか	黙っている				実装だけ	読んだだけ	'initialValue' in options で判定。undefined でも suspend しない			
+N-01	否定形の言い切り	core_atom.mdx#atom	atom config は immutable で、値を持たない	config に代入した onMount はすべての store で共有されるか。store ごとに変えられないか	黙っている				実装だけ	読んだだけ	onMount は config に 1 つで、すべての store で共有			
+N-02	否定形の言い切り	core_atom.mdx#atom	write の get は依存を追跡しない	write の中で、まだ mount されていない派生 atom を get したとき、最新の値が計算されるか	黙っている				実装だけ	読んだだけ	mount していなくても読むときに最新を計算する			
+N-03	否定形の言い切り	core_atom.mdx#atom	write の中で store メソッドを使うのは推奨しない	ストレージの subscribe の callback、atomWithLazy の初期化関数、onMount の中で store メソッドを使うのはどうか	黙っている				実装だけ	読んだだけ	write の中以外は文書なし。read の中では警告			
+N-04	否定形の言い切り	core_atom.mdx#onMount property	useSetAtom では onMount が呼ばれない	useSetAtom だけで atomWithStorage を使ったとき、タブ間の同期や getItem の読み込みは起きるか	黙っている				実装だけ	読んだだけ	mount しないので getItem もタブ同期も起きない			
+N-05	否定形の言い切り	core_atom.mdx#onMount property	useSetAtom では onMount が呼ばれない	useSetAtom だけで atomWithObservable を使ったとき、observable は購読されるか	黙っている				未決	動かした	mount しない読みでも購読が始まり、解かれない	I-5	中	テストは mount してから解除するものだけ
+N-06	否定形の言い切り	utilities_async.mdx#unwrap	unwrap はエラーを捕まえない	reject した unwrap の上に selectAtom を重ねたとき、selector は呼ばれるか、エラーがそのまま伝わるか	黙っている				実装だけ	読んだだけ	エラーは selector を通らずにそのまま伝わる			
+N-07	否定形の言い切り	utilities_async.mdx#unwrap	unwrap はエラーを捕まえない	signal で abort された promise が reject したとき、unwrap はその AbortError を投げるか	黙っている				実装だけ	動かした	最新の値が出る。AbortError は投げない			
+N-08	否定形の言い切り	utilities_resettable.mdx#atomWithRefresh	read のエラーはそのまま投げられる	read がエラーで投げている状態から、refresh(set)を呼べるか	黙っている				実装だけ	動かした	エラーの状態からでも refresh で戻る			
+N-09	否定形の言い切り	utilities_async.mdx#Initial value	initialValue があれば suspend しない	最初の値の前に observable が error を出したとき、initialValue が残るか、投げるか	黙っている				実装だけ	動かした	initialValue があっても error を投げる			
+N-10	否定形の言い切り	utilities_lazy.mdx#Using multiple stores	初期値は store ごとにちょうど 1 回だけ作る	初期化関数が投げたとき、次に get したときにもう一度呼ばれるか(1 回だけの約束は保たれるか)	黙っている				実装だけ	動かした	初期化は 1 回だけでエラーが残る。set で戻る			
+N-11	否定形の言い切り	utilities_lazy.mdx#Using multiple stores	初期値は store ごとにちょうど 1 回だけ作る	React の strict mode で、初期化関数が 2 回呼ばれることはないか	黙っている				実装だけ	読んだだけ	状態は store の側にあり、store ごとに 1 回			
+N-12	否定形の言い切り	utilities_storage.mdx#Parameters	getOnInit が false なら、初期化のときは必ず initialValue	SSR で getOnInit が true のときにストレージが undefined なら、initialValue を返すか、例外になるか	黙っている				実装だけ	動かした	initialValue(1)を返す。例外なし			
+N-13	否定形の言い切り	utilities_storage.mdx#createJSONStorage util	JSON.parse は型安全でない。検証が要る	既定のストレージは読んだ値を検証しない(型の違う値がそのまま atom に入る)か	根拠あり	utilities_storage.mdx#createJSONStorage util(Note); utilities_storage.mdx#Validating stored values			文書どおり	動かした	型の違う値がそのまま入る			
+N-14	否定形の言い切り	utilities_family.mdx#Caveat: Memory Leaks	明示的に消さないとリークする	mount している atom の param を remove したとき、使用中の購読はどうなるか	黙っている				実装だけ	読んだだけ	キャッシュからは消えるが、購読中の atom は動き続ける			
+N-15	否定形の言い切り	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove は登録したときと取り出す直前にだけ走る	取り出しがない間は古い項目がキャッシュに残り続けるか(定期的には走らないか)	黙っている				文書どおり	動かした	shouldRemove は登録したときに全件(10 万回)呼ばれ、その後 30ms の間は呼ばれない			
+N-16	否定形の言い切り	utilities_select.mdx#Hold stable references	base atom と selector の両方が安定していなければならない	equalityFn が render のたびに新しいとき、無限ループや再生成は起きるか	黙っている				実装だけ	動かした	不安定な関数を渡しても同期の atom ではループしない			
+N-17	否定形の言い切り	utilities_split.mdx#Key Extractor	render のループの中では keyExtractor が安定していなければならない。外では不要	splitAtom そのものを render の中で memo なしに作ったとき、無限ループになるか	黙っている				実装だけ	読んだだけ	arrAtom と keyExtractor が同じなら memo で同じ atom			
+N-18	否定形の言い切り	utilities_split.mdx#Key Extractor	keyExtractor は key が一意のときだけ使う	key が重複した状態で dispatch remove したとき、どの要素が消えるか	黙っている				実装だけ	動かした	remove は atomList の位置で消す(2 番目が消える)			
+N-19	否定形の言い切り	utilities_storage.mdx#Server-side rendering	サーバーでは storage を undefined として安全に返す	storage そのものが undefined なのと、getItem が undefined を返すのとで、扱いは同じか	黙っている				実装だけ	読んだだけ	どちらも null として扱い、initialValue			
+N-20	否定形の言い切り	core_atom.mdx#Note about creating an atom in render function	迷ったら useRef より useMemo を使う	useMemo の結果が React によって捨てられ、もう一度計算されたとき、atom の値は失われるか	黙っている				実装だけ	読んだだけ	新しい atom は初期値から			
+N-21	否定形の言い切り	guides_async.mdx#Async read atom	pending の間に suspend しないよう unwrap を使うが、エラーは投げられる	unwrap を使っても、エラーのためにはエラー境界が要るか	根拠あり	guides_async.mdx#Async read atom(Errors are still thrown)			文書どおり	読んだだけ	Errors are still thrown と明記			
+C-01	コールバック	core_atom.mdx#Signatures	read(例外)	read が同期で例外を投げたとき、get した側や useAtom にどう伝わるか	黙っている				実装だけ	動かした	get が同じ例外を投げる			
+C-02	コールバック	core_atom.mdx#Signatures	read(何度呼ばれるか)	依存が変わっていないのに何度も読んだとき、read は毎回呼ばれるか(evaluated whenever the atom is read との関係)	黙っている				食い違い	動かした	依存が同じなら 3 回読んでも read は 1 回	I-18	低	テストはキャッシュする前提で書かれている
+C-03	コールバック	core_atom.mdx#Signatures	write(例外)	write が例外を投げたとき、setter の呼び出し側にそのまま伝わるか	黙っている				実装だけ	動かした	呼び出し側にそのまま投げる			
+C-04	コールバック	core_atom.mdx#Signatures	write(何を返すか)	write の戻り値は setter の戻り値になるか	根拠あり	core_atom.mdx#Signatures(Result is the return value of the write function)			文書どおり	動かした	write の戻り値が返る			
+C-05	コールバック	core_atom.mdx#atom	set の更新関数(例外)	set に渡した更新関数が例外を投げたとき、値はどうなるか	黙っている				実装だけ	動かした	例外は伝わり、値は変わらない			
+C-06	コールバック	core_atom.mdx#atom	set の更新関数(2 回呼ばれる)	strict mode などで更新関数が 2 回呼ばれることはあるか	黙っている				実装だけ	読んだだけ	store は 1 回だけ呼ぶ			
+C-07	コールバック	core_atom.mdx#onMount property	onMount(例外)	onMount が例外を投げたとき、mount はどうなるか	黙っている				実装だけ	動かした	sub が AggregateError を投げる			
+C-08	コールバック	core_atom.mdx#onMount property	onMount(何を返すか)	onMount が関数でない値(async 関数の promise など)を返したとき、どう扱われるか	黙っている				実装だけ	動かした	async の onMount だと unsub が AggregateError			
+C-09	コールバック	core_atom.mdx#onMount property	onUnmount(例外)	onUnmount が例外を投げたとき、どうなるか	黙っている				実装だけ	動かした	unsub が AggregateError を投げる			
+C-10	コールバック	core_atom.mdx#onMount property	onMount(2 回呼ばれる)	strict mode で unmount のあとにすぐ mount され、onMount が 2 回呼ばれるか	根拠あり	core_atom.mdx#onMount property			文書どおり	動かした	strict mode で onMount が 2 回			
+C-11	コールバック	core_atom.mdx#onMount property	setAtom(呼ばれる時期)	onUnmount のあとに、onMount で受け取った setAtom を非同期で呼んだらどうなるか	黙っている				実装だけ	動かした	unmount の後の setAtom も効く(42)			
+C-12	コールバック	core_atom.mdx#onMount property	setAtom(再入)	onMount の中で同期で setAtom を呼ぶと、その atom の write が呼ばれるか	根拠あり	core_atom.mdx#onMount property(Calling setAtom function will invoke the atom's write)			文書どおり	動かした	onMount の中で同期に setAtom(7) を呼ぶと write を通る(write のログは [7])			
+C-13	コールバック	core_store.mdx#createStore	sub の callback(例外)	callback が例外を投げたとき、ほかの購読者は呼ばれるか	黙っている				実装だけ	動かした	ほかの購読者は呼ばれ、set が AggregateError を投げる			
+C-14	コールバック	core_store.mdx#createStore	sub の callback(再入)	callback の中で同じ atom に store.set したとき、callback は呼ばれ続けるか	黙っている				実装だけ	動かした	同期に入れ子で呼ばれ、約 900 段でスタックがあふれる			
+C-15	コールバック	core_store.mdx#createStore	sub の callback(再入)	callback の中で自分の unsub やほかの購読者の unsub を呼んだら、どうなるか	黙っている				実装だけ	動かした	同じ通知では、外した側も呼ばれる			
+C-16	コールバック	utilities_async.mdx#Signature	unwrap の fallback(例外)	fallback が例外を投げたとき、どうなるか	黙っている				実装だけ	動かした	get に例外が伝わる			
+C-17	コールバック	utilities_async.mdx#Signature	unwrap の fallback(何度呼ばれるか)	pending の間に読むたびに fallback は呼ばれるか、1 回だけか	黙っている				実装だけ	動かした	1 回だけ			
+C-18	コールバック	utilities_async.mdx#Signature	unwrap の fallback(何を返すか)	fallback が promise を返したとき、どう扱われるか	黙っている				実装だけ	動かした	Promise がそのまま値になる			
+C-19	コールバック	utilities_async.mdx#atomWithObservable	getObservable(呼ばれる時期と回数)	observable を返す関数は store ごと、mount ごと、どちらで呼ばれるか	黙っている				実装だけ	読んだだけ	store ごと、依存が変わるたび			
+C-20	コールバック	utilities_async.mdx#Initial value	initialValue の関数(回数)	initialValue の関数(Math.random の例)は何回、いつ呼ばれるか	黙っている				実装だけ	動かした	store ごとに 1 回			
+C-21	コールバック	utilities_storage.mdx#Parameters	getItem(例外)	独自のストレージの getItem が同期で例外を投げたとき、atom はどうなるか	黙っている				実装だけ	動かした	sub が AggregateError、getOnInit なら作るときに例外			
+C-22	コールバック	utilities_storage.mdx#Parameters	getItem(何を返すか)	getItem が undefined や null を返したとき、その値がそのまま使われるか、initialValue になるか	黙っている				実装だけ	動かした	既定のストレージでは無い key は initialValue			
+C-23	コールバック	utilities_storage.mdx#Parameters	setItem(例外)	setItem が例外を投げたとき、atom の値は更新されるか、エラーは set の呼び出し側に伝わるか	黙っている				未決	動かした	例外は呼び出し側へ。atom は 5 に更新済み	I-6	中	テストのストレージは失敗しない
+C-24	コールバック	utilities_storage.mdx#Parameters	removeItem(例外)	RESET のときに removeItem が例外を投げたら、atom は initialValue に戻るか	黙っている				実装だけ	動かした	atom は initialValue に戻り、例外は伝わる			
+C-25	コールバック	utilities_storage.mdx#Validating stored values	subscribe(何を返すか)	subscribe が後始末の関数を返さず undefined を返す(例のサーバーでの分岐)ことは許されるか	根拠あり	utilities_storage.mdx#Validating stored values(例が undefined を返している)			文書どおり	読んだだけ	型で undefined を許している			
+C-26	コールバック	utilities_storage.mdx#Parameters	subscribe(呼ばれる時期)	subscribe はいつ呼ばれ、後始末はいつ呼ばれるか(mount と unmount か)	黙っている				実装だけ	読んだだけ	onMount で呼び、unmount で後始末する			
+C-27	コールバック	utilities_storage.mdx#Parameters	subscribe の callback(重複、後始末のあと)	同じ値で callback が呼ばれたときや、後始末のあとに callback が呼ばれたとき、どうなるか	黙っている				実装だけ	動かした	後始末の後に callback(77) を呼んでも atom に入る			(当たりではない)
+C-28	コールバック	utilities_storage.mdx#createJSONStorage util	getStringStorage(回数)	getStringStorage は読み書きのたびに呼ばれるか、1 回だけか(SSR の防御が効く時期)	黙っている				実装だけ	読んだだけ	読み書きのたびに呼ぶ			
+C-29	コールバック	utilities_storage.mdx#createJSONStorage util	reviver と replacer(例外)	reviver や replacer が例外を投げたとき、どうなるか	黙っている				実装だけ	読んだだけ	reviver の例外は initialValue。replacer の例外は set のときに投げる			
+C-30	コールバック	utilities_storage.mdx#Validating stored values	withStorageValidator の判定関数(例外)	判定関数が例外を投げたとき、どうなるか	黙っている				実装だけ	読んだだけ	判定関数の例外はそのまま投げる			
+C-31	コールバック	utilities_family.mdx#Usage	initializeAtom(例外)	initializeAtom が例外を投げたとき、キャッシュに何か残るか	黙っている				実装だけ	動かした	キャッシュには何も残らない			
+C-32	コールバック	utilities_family.mdx#Usage	initializeAtom(何を返すか)	param が違うのに initializeAtom が同じ atom を返したとき、どうなるか	黙っている				実装だけ	読んだだけ	同じ atom が 2 つの param に入る			
+C-33	コールバック	utilities_family.mdx#Usage	initializeAtom(何度呼ばれるか)	同じ param で 2 回目に呼んだとき、initializeAtom は呼ばれずキャッシュから返るか	根拠あり	utilities_family.mdx#Usage(If the atom has already been created, it will be returned from the cache)			文書どおり	動かした	2 回目の呼び出しでは initializeAtom は呼ばれない(1 回)			
+C-34	コールバック	utilities_family.mdx#Usage	areEqual(例外と矛盾)	areEqual が例外を投げたとき、または対称でない・推移的でないとき、どの atom が返るか	黙っている				実装だけ	読んだだけ	入れた順で最初に一致した項目			
+C-35	コールバック	utilities_family.mdx#Usage	areEqual(複数一致)	独自の areEqual でキャッシュの中の複数の項目と一致したとき、どれが返るか	黙っている				実装だけ	読んだだけ	入れた順で最初に一致した項目			
+C-36	コールバック	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove(例外と何を返すか)	shouldRemove が例外を投げたとき、または真偽値でない値を返したとき、どうなるか	黙っている				実装だけ	読んだだけ	例外は呼び出し側へ。truthy なら消す			
+C-37	コールバック	utilities_family.mdx#myFamily.unstable_listen(callback)	listen の callback(例外と再入)	callback が例外を投げたとき、または callback の中で family を呼んで atom を作ったとき、どうなるか	黙っている				実装だけ	読んだだけ	例外で残りの listener は呼ばれない。作成は再入する			
+C-38	コールバック	utilities_family.mdx#myFamily.unstable_listen(callback)	後始末の関数(2 回呼ばれる)	cleanup を 2 回呼んだら、どうなるか	黙っている				実装だけ	読んだだけ	2 回目は何もしない			
+C-39	コールバック	utilities_family.mdx#myFamily.unstable_listen(callback)	listen の event の順序	shouldRemove で消えて同じ param で作り直したとき、REMOVE と CREATE はこの順に届くか	黙っている				実装だけ	動かした	REMOVE、CREATE の順に届く			
+C-40	コールバック	utilities_select.mdx#Signatures	selector(例外)	selector が例外を投げたとき、どうなるか	黙っている				未決	動かした	selector が一度投げると、後で正しい値が来ても投げ続ける	I-30	中	テストは投げる場合だけを見て、戻る場合を見ない
+C-41	コールバック	utilities_select.mdx#Signatures	selector(呼ばれる時期)	元の atom が変わっていなくても、最初に読んだときや再 mount したときに selector は呼ばれるか	黙っている				実装だけ	動かした	store ごとに最初の 1 回。変化がなければ再 mount でも呼ばない			
+C-42	コールバック	utilities_select.mdx#Signatures	equalityFn(何を返すか)	equalityFn が常に false なら毎回、常に true なら最初の値のまま更新されないか	根拠あり	utilities_select.mdx#Signatures(only if equalityFn reports that the derived value has changed)			文書どおり	動かした	常に true なら最初の値のまま			
+C-43	コールバック	utilities_select.mdx#Signatures	equalityFn(例外)	equalityFn が例外を投げたとき、どうなるか	黙っている				未決	動かした	equalityFn が一度投げると、その後も投げ続ける	I-30	中	同上
+C-44	コールバック	utilities_split.mdx#Key Extractor	keyExtractor(例外と決定的でない結果)	keyExtractor が例外を投げたとき、または同じ要素に毎回違う key を返したとき、どうなるか	黙っている				未決	動かした	keyExtractor が一度投げると、splitAtom は投げ続ける	I-30	中	同上
+C-45	コールバック	utilities_lazy.mdx#atomWithLazy	初期化関数(何を返すか)	初期化関数が関数を返したとき、それは atom の値になるか	黙っている				実装だけ	動かした	関数がそのまま値になる			
+C-46	コールバック	utilities_lazy.mdx#Using multiple stores	初期化関数(何度呼ばれるか)	store ごとに 1 回だけ呼ばれるか	根拠あり	utilities_lazy.mdx#Using multiple stores			文書どおり	動かした	1 つの store で 1 回			
+C-47	コールバック	utilities_resettable.mdx#atomWithDefault	getter(例外)	atomWithDefault の getter が例外を投げたとき、RESET したあとも投げ続けるか	黙っている				実装だけ	読んだだけ	RESET の後も getter を評価し、投げ続ける			
+C-48	コールバック	utilities_resettable.mdx#atomWithRefresh	read(もう一度呼ばれる)	引数なしの set で read がもう一度呼ばれるか	根拠あり	utilities_resettable.mdx#atomWithRefresh			文書どおり	動かした	read がもう一度呼ばれる			
+C-49	コールバック	utilities_storage.mdx#Validating stored values	subscribe の callback(例の解析失敗)	独自の例では、解析に失敗すると callback に initialValue を渡すか	根拠あり	utilities_storage.mdx#Validating stored values			文書どおり	動かした	解析に失敗すると initialValue			
+C-50	コールバック	core_atom.mdx#options.signal	abort の listener(呼ばれない)	read がもう終わっているときにも abort は起きて、listener が呼ばれるか	黙っている				実装だけ	動かした	解決した後は abort しない			
+F-96	自由	core_atom.mdx#Signatures	write-only derived atom の第 1 引数は read: Value(値)	atom(関数, write) と第 1 引数に関数を渡したとき、値ではなく read 関数として扱われるか	黙っている				文書どおり	読んだだけ	第 1 引数の関数は read			
+F-97	自由	core_atom.mdx#atom	1 つの write の中で set(priceAtom, 値) のあとに set(priceAtom, 更新関数) を呼ぶ例	2 回目の更新関数が受け取る current value は、1 回目の set のあとの値か、write が始まったときの値か	黙っている				実装だけ	動かした	1 回目の set の後の値(1)			
+F-98	自由	core_atom.mdx#options.signal	signal は read の第 2 引数 options にだけ渡る	非同期の write を途中で取り消す手段(write 用の signal)はあるか	黙っている				実装だけ	読んだだけ	write 用の signal はない			
+F-99	自由	core_atom.mdx#Signatures	set は atom config と新しい値を受け取る。write は ...args を受け取る	set(派生 atom, a, b) と複数の引数を渡したとき、対象の write の ...args にそのまま届くか	黙っている				文書どおり	動かした	...args にそのまま届く			
+F-100	自由	guides_async.mdx(frontmatter)	文書は published: false	公開されていないこの文書の約束は、Jotai 3.1.0 でも有効か	黙っている				未決	読んだだけ	published:false。3.1.0 での効力が書かれていない	I-19	低	文書の属性でテストの対象外
+F-101	自由	guides_using-store-outside-react.mdx(frontmatter)	文書は published: false	公開されていないこの文書の約束は、Jotai 3.1.0 でも有効か	黙っている				未決	読んだだけ	published:false。3.1.0 での効力が書かれていない	I-19	低	文書の属性でテストの対象外
+F-102	自由	utilities_select.mdx(frontmatter)	文書は published: false	公開されていない selectAtom の文書は、3.1.0 でも有効か。selectAtom は 3.1.0 の jotai/utils に残っているか	黙っている				未決	読んだだけ	published:false。selectAtom は utils に残っている	I-19	低	文書の属性でテストの対象外
+F-103	自由	utilities_split.mdx(frontmatter)	文書は published: false	公開されていない splitAtom の文書は、3.1.0 でも有効か。splitAtom は 3.1.0 の jotai/utils に残っているか	黙っている				未決	読んだだけ	published:false。splitAtom は utils に残っている	I-19	低	文書の属性でテストの対象外
+F-104	自由	guides_using-store-outside-react.mdx#createStore	Jotai's state resides in React。一方で store は React の外から読み書きできる	React を読み込まない環境(Node のスクリプトやワーカー)で createStore だけを使えるか	黙っている				実装だけ	動かした	jotai/vanilla は React なしで動く			
+F-105	自由	core_store.mdx#createStore	store.set のあとに sub の callback が呼ばれる	callback は store.set の中で同期に呼ばれるか、あとでまとめて呼ばれるか	黙っている				実装だけ	動かした	set の中で同期に呼ばれる			
+F-106	自由	core_atom.mdx#onMount property	onMount は provider で最初に購読されたときに呼ばれる	同じ atom を 2 つの store で同時に購読したとき、onMount は store ごとに呼ばれるか、1 回だけか	黙っている				実装だけ	動かした	store ごとに呼ばれる(2 回)			
+F-107	自由	guides_async.mdx#Async read atom	非同期 read の要求は、値を get しようとした時点ですぐ始まる	購読のないまま store.get で 2 回読んだとき、要求は 2 回始まるか、1 回目の promise が使い回されるか	黙っている				実装だけ	動かした	要求は 1 回、同じ Promise			
+F-108	自由	guides_async.mdx#Async read atom	useAtomValueRaw と useAtomValueRawSync で promise を直接読める	reject した promise を useAtomValueRaw で読んだとき、例外を投げるか、reject した promise を返すか(この 11 本には説明がない)	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+F-109	自由	utilities_async.mdx#atomWithObservable	subject からも atom を作れる	subject から作った atom に set できるか(subject.next に渡るか)、read-only か	黙っている				実装だけ	動かした	subject.next に渡る(7)			
+F-110	自由	utilities_async.mdx#unwrap	unwrap は非同期 atom から同期 atom を作る	同じ atom と同じ fallback で unwrap を 2 回呼んだとき、同じ atom が返るか	黙っている				実装だけ	動かした	同じ atom を返す			
+F-111	自由	utilities_lazy.mdx#Using multiple stores	jotai-scope を使うと、store が小さな単位に分かれる	jotai-scope を使ったとき、初期化関数は何回、どの単位ごとに呼ばれるか	黙っている				見ていない	見ていない	jotai-scope は入っていない			
+F-112	自由	utilities_storage.mdx#Parameters	setItem は値を保存する	initialValue と同じ値を set したとき、ストレージに書かれるか、項目が消されるか、何もしないか	黙っている				実装だけ	動かした	同じ値でも setItem で書く			
+F-113	自由	utilities_storage.mdx#Parameters	removeItem は必須のメソッド	RESET のほかに removeItem が呼ばれる場面(undefined を set したときなど)はあるか	黙っている				実装だけ	読んだだけ	removeItem は RESET のときだけ			
+F-114	自由	utilities_storage.mdx#Validating stored values	withStorageValidator(isMyNumber)(createJSONStorage()) は、storage イベントでタブ間同期をする手書きの例と同じになる	createJSONStorage() で作ったストレージも storage イベントを購読してタブ間で同期するか	根拠あり	utilities_storage.mdx#Validating stored values(「The above case would become」として、タブ間同期を含む手書きの例と同じになると書いている)			文書どおり	動かした	storage イベントで同期する			
+F-115	自由	utilities_storage.mdx#Validating stored values	withStorageValidator は検証を簡単に書ける	タブ間で届いた値(subscribe の callback に渡る値)にも検証がかかるか	黙っている				食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+F-116	自由	utilities_storage.mdx#Validating stored values	withStorageValidator は some cases を簡単にする	withStorageValidator で書けない場合はどれか。非同期のストレージを包めるか	黙っている				実装だけ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	
+F-117	自由	utilities_storage.mdx#Server-side rendering	サーバーではストレージが undefined を返す	ストレージが undefined のサーバーで set や RESET をしたとき、例外になるか、無視されるか	黙っている				実装だけ	動かした	例外は出ず、atom だけが変わる			
+F-118	自由	utilities_storage.mdx#getOnInit true vs. false example	getOnInit が true なら最初から保存値になる	SSR のアプリで getOnInit を true にしたとき、クライアントの最初の描画が保存値になり、サーバーのマークアップ(initialValue)と食い違うか	黙っている				実装だけ	読んだだけ	最初の描画が保存値になり、マークアップと食い違いうる			
+F-119	自由	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove はキャッシュから取り出す直前に走る	取り出そうとした項目を shouldRemove が消したとき、その場で新しい atom を作って返すか(createdAt は新しくなるか)	黙っている				実装だけ	読んだだけ	その場で新しい atom を作り、createdAt も新しくなる			
+F-120	自由	utilities_resettable.mdx#atomWithReset	atomWithReset は primitive atom と同じに振る舞う	initialValue に関数を渡したとき、値として保持されるか、初期化関数として呼ばれるか	黙っている				実装だけ	動かした	関数は read として扱われ、set は atom not writable			
+F-121	自由	utilities_resettable.mdx#atomWithReset	atomWithReset は SetStateAction | RESET を受け取る	更新関数から RESET を返したとき(storage の条件付きリセットと同じ書き方)、リセットされるか、RESET が値として入るか	黙っている				実装だけ	動かした	リセットされる			
+F-122	自由	utilities_resettable.mdx#Resetting default values	atomWithDefault の既定値は getter で決まる	一度も set していないとき、更新関数の prev は getter の今の値か	黙っている				実装だけ	動かした	prev は getter の今の値(2)			
+F-123	自由	utilities_resettable.mdx#atomWithRefresh	引数なしの set で read をもう一度評価する	誰も購読していない(mount していない)atom を refresh したとき、read はすぐ評価されるか、次に読まれるまで遅れるか	黙っている				実装だけ	動かした	次に読まれるまで計算しない			
+F-124	自由	utilities_resettable.mdx#atomWithDefault	getter は read 関数として渡す	atomWithDefault の getter や atomWithRefresh の read は、第 2 引数で options.signal を受け取り、abort されるか	黙っている				実装だけ	読んだだけ	options を渡すので signal を受け取る			
+W-30	待ち	core_atom.mdx#Stackblitz	userIdAtom が変わると userAtom の fetch を待ち直す	待っている間、UserName はもう一度 Suspense の fallback になるか、前の user を見せ続けるか	黙っている				実装だけ	動かした	id を変えると fallback に戻る。startTransition なら前の user を出し続ける			
+W-31	待ち	core_store.mdx#createStore	store.sub で非同期 atom を購読する	callback は、新しい promise が入ったときと、その promise が解決したときのどちらで(両方で)呼ばれるか	黙っている				実装だけ	動かした	set したときに 1 回。解決したときは呼ばれない			
+W-32	待ち	guides_async.mdx#Async read atom	write の中で await get(asyncAtom) を待つ(何も起きない)	asyncAtom が永遠に pending のとき、write の promise も永遠に終わらないか。出口はあるか	黙っている				未決	動かした	元の atom に値を set しても、write の Promise は決まらない	I-28	中	Async forever のテストは hooks の経路(continuable)だけ
+W-33	待ち	utilities_async.mdx#atomWithObservable	購読した瞬間に同期で複数の値が出る(重複して届く)	購読の中で同期に複数の値が出たとき、最後の値だけが使われるか、途中の値でも描画されるか	黙っている				実装だけ	動かした	最後の値(3)を使う			
+W-34	待ち	utilities_async.mdx#atomWithObservable	短い間隔で大量の値が出る	値のたびに購読者へ通知されるか、間引かれるか	黙っている				実装だけ	読んだだけ	値ごとに通知し、間引かない			
+W-35	待ち	utilities_storage.mdx#Notes with AsyncStorage	非同期のストレージで getOnInit が false	最初は同期の initialValue が返り読み込み後に変わるのか、最初から promise が返って suspend するのか	黙っている				実装だけ	動かした	最初から Promise(suspend する)			
+W-36	待ち	utilities_async.mdx#atomWithObservable	cold observable(例の interval)を購読する	unmount のあと再び mount したとき、値は #0 からやり直すか、前の最後の値が残っていて suspend しないか	黙っている				実装だけ	動かした	再 mount で購読し直し、新しい値になる			
+P-12	相手側	utilities_resettable.mdx#atomWithRefresh	postsAtom の fetch の相手のサーバー(処理は終えたがエラー応答)	サーバーが HTTP 500 などを返したとき、r.ok を確かめないのでエラー本文がそのまま値になり、posts.map で落ちるか	黙っている				実装だけ	読んだだけ	例は r.ok を見ない。本文が値になる			
+P-13	相手側	utilities_async.mdx#atomWithObservable	subject の発行元(要求が届いていない: 購読前に発行)	atom が購読する前に subject.next が呼ばれたとき、その値は失われ、atom は suspend したままか	黙っている				実装だけ	動かした	購読より前の next は失われ、pending のまま			
+P-14	相手側	utilities_storage.mdx#Parameters	ブラウザのストレージ(使えない)	localStorage へのアクセスそのものが例外(SecurityError など)を投げる環境で、既定のストレージは initialValue に戻るか、例外を外に投げるか	黙っている				実装だけ	動かした	SecurityError を捕まえて警告し、initialValue			
+P-15	相手側	utilities_storage.mdx#Notes with AsyncStorage	AsyncStorage(ほかの書き手)	同じ key をアプリの別の箇所や別の仕組みが書き換えたとき(subscribe なし)、atom は古い値のままか	黙っている				実装だけ	読んだだけ	subscribe がなければ古い値のまま			
+V-15	値	guides_async.mdx#Async sometimes	baseAtom の値(書く側: 同期の値と promise を混ぜて set。読む側: 同期を前提にした派生 atom、selectAtom、store.get)	promise を set したあと、同期を前提にした派生 atom や selector は promise を受け取って誤った値を出すか	黙っている				実装だけ	読んだだけ	Promise をそのまま受け取る			
+V-16	値	guides_async.mdx#Async forever	モジュールで 1 回作った promise を初期値にする(複数の store で読む)	1 つの promise を複数の store が共有するとき、ある store で set しても、ほかの store は suspend したままか	黙っている				食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+V-17	値	utilities_select.mdx#Signatures	prevSlice(書く側: selector の戻り値と equalityFn による採用。読む側: 次の selector の呼び出し)	equalityFn が等しいとして捨てた slice と、前に採用した slice のどちらが prevSlice として渡るか	黙っている				実装だけ	動かした	採用した slice が渡る			
+V-18	値	utilities_family.mdx#Caveat: Memory Leaks	family のキャッシュ(書く側: myFamily(param)、remove、shouldRemove。読む側: 複数の store)	キャッシュは store に関係なく 1 つか。ある store のために remove すると、ほかの store でも同じ param で別の atom が返るか	黙っている				実装だけ	読んだだけ	キャッシュは family に 1 つで、store とは関係ない			
+V-19	値	utilities_family.mdx#Examples	areEqual で id だけを比べる family に、id が同じで name が違う param を渡す	最初の name で作った atom がキャッシュから返り、新しい name は使われないか	根拠あり	utilities_family.mdx#myFamily(param)(「If the atom has already been created, it will be returned from the cache」)			文書どおり	動かした	id が同じなら同じ atom が返る。初期化は 1 回で、値は最初の name			
+V-20	値	utilities_family.mdx#myFamily.getParams()	V-19 と同じ状況で getParams を呼ぶ	getParams は最初に渡した param と、あとで渡した param のどちらを返すか	黙っている				実装だけ	読んだだけ	最初に渡した param(Map の key)			
+V-21	値	utilities_async.mdx#unwrap	fallback の prev(書く側: 元の atom の解決。読む側: store ごとの読み取り)	prev は store ごとの最後の解決値か。ほかの store の解決値が入ることはないか	黙っている				実装だけ	動かした	store ごとの最後の値(A)			
+V-22	値	utilities_storage.mdx#Parameters	1 つの atomWithStorage を 2 つの store で使う(同じ key に書く)	store A で set したとき、同じタブの store B の値は変わるか(storage イベントは同じタブでは届かない)	黙っている				実装だけ	動かした	同じタブの別の store は変わらない(0)			
+S-26	入力の構造	utilities_family.mdx#Examples	get(todosAtom)[name] と { ...prev, [name]: ... } で name をキーに使う例	name が '__proto__'、'constructor'、'hasOwnProperty' のとき、読み書きは正しく働くか	黙っている				未決	動かした	例の read が __proto__ で Object.prototype を返す	I-16	低	文書の例はテストされない
+S-27	入力の構造	utilities_family.mdx#Usage	独自の areEqual でキャッシュを引く	項目の数が多いとき、引き当てのたびにすべての項目と比べるか(計算量の上限)	黙っている				実装だけ	読んだだけ	areEqual があると全件と比べる(O(n))			
+S-28	入力の構造	utilities_select.mdx#Hold stable references	Solution 2 は selectAtom を毎回呼んでも同じ atom が返ることを前提にしている	selectAtom の内部キャッシュは引数の組ごとに増え続けるか。いつ解放されるか	黙っている				実装だけ	読んだだけ	WeakMap なので、参照がなくなれば解放される			
+S-29	入力の構造	utilities_split.mdx#Signature	配列の要素ごとに atom を作る	配列が非常に長いとき(10 万要素など)、要素ごとの atom の作成と比較にかかる手間の上限はあるか	黙っている				未決	動かした	10 万要素の先頭に 1 件足すと 6 秒止まる(O(n²))	I-15	高	大きな配列での性能のテストがない
+S-30	入力の構造	core_atom.mdx#onMount property	derivedAtom の write は action.type で分ける	type が 'init' でも 'inc' でもない action や、引数なしの set(action が undefined で action.type が TypeError)のとき、どうなるか	黙っている				実装だけ	読んだだけ	action.type で TypeError			
+S-31	入力の構造	utilities_storage.mdx#Parameters	既定のストレージは JSON.parse で読む	保存値が文字列 \"null\" のとき、atom の値は null になるか、initialValue になるか	黙っている				実装だけ	動かした	null になる			
+S-32	入力の構造	utilities_storage.mdx#getOnInit true vs. false example	第 3 引数 storage に undefined を渡すと既定のストレージを使う	storage に null を渡したとき、既定のストレージになるか、例外になるか	黙っている				実装だけ	動かした	作成は通り、mount で TypeError			
+S-33	入力の構造	core_atom.mdx#Signatures	read は Value または promise を返す	read がネイティブの Promise でない thenable を返したとき、非同期の値として扱われるか	黙っている				実装だけ	読んだだけ	then を持つものを Promise として扱う			
+N-22	否定形の言い切り	core_atom.mdx#Note about creating an atom in render function	render の中で atom を作るときは useMemo などが必要で、ないと無限ループになる	unwrap、atomWithObservable、atomWithDefault、splitAtom を memo せずに render の中で呼んだときも無限ループになるか(selectAtom のような内部キャッシュがあるか)	黙っている				未決	動かした	unwrap に inline の fallback を渡すと描画が止まらない(500ms で 4584 回)	I-25	中	テストの atom はどれもモジュールの上で作っている
+N-23	否定形の言い切り	utilities_resettable.mdx#RESET	RESET を受け付けるのは atomWithReset、atomWithDefault と、RESET を扱う writable atom だけ	RESET を扱わない普通の primitive atom に useResetAtom を使ったとき、RESET という symbol が値として入るか、型エラーで止まるだけか	黙っている				検査なし	動かした	普通の atom に RESET を set すると Symbol(RESET) が値として入る	I-14	低	
+N-24	否定形の言い切り	utilities_split.mdx#Key Extractor	keyExtractor は、key が一意であると保証できるときだけ使う	dispatch の insert で、すでにある要素と同じ key の要素を入れたとき、どうなるか	黙っている				未決	動かした	既にある key で insert すると、3 番目の要素は先頭と同じ atom になり、値 a を返す。set すると先頭を書き換える	I-2	高	テストは insert で一意の key しか使わない
+N-25	否定形の言い切り	utilities_family.mdx#myFamily.unstable_listen(callback)	unstable な API は予告なく変わりうる	unstable_listen や unstable_withStorageValidator は 3.1.x のパッチの版でも変わりうるか	黙っている				未決	読んだだけ	unstable_ の API の安定性が文書で決まっていない	I-19	低	方針の問題でテストの対象外
+N-26	否定形の言い切り	utilities_storage.mdx#Parameters	getOnInit が false なら、初期化のときは必ず initialValue になる	React の外で購読せずに store.get だけで読んだとき、保存値は読み込まれず、ずっと initialValue のままか	黙っている				実装だけ	動かした	購読しない get は initialValue(0)のまま			
+N-27	否定形の言い切り	utilities_lazy.mdx#Using multiple stores	初期値は store ごとにちょうど 1 回だけ作られる	family で param ごとに atomWithLazy を作り、remove してから作り直したとき、同じ store でも初期化関数がもう一度呼ばれるか(1 回は atom config ごとか)	黙っている				実装だけ	読んだだけ	新しい config なので、もう一度呼ぶ			
+N-28	否定形の言い切り	utilities_select.mdx#Signatures	equalityFn が等しいと判断したら、派生値を更新しない	selectAtom を store.sub で購読したとき、等しいと判断された変化では callback は呼ばれないか	黙っている				実装だけ	動かした	呼ばれない			
+C-51	コールバック	utilities_lazy.mdx#Usage	atomWithLazy(initializeExpensiveImage) に初期化関数を渡す	初期化関数に引数(store、get など)は渡るか。何も渡らないか	黙っている				実装だけ	読んだだけ	引数は渡らない			
+C-52	コールバック	core_atom.mdx#onMount property	onMount は setAtom を受け取る	write が複数の引数(Args)を取るとき、setAtom に複数の引数を渡せるか	黙っている				実装だけ	読んだだけ	複数の引数を渡せる			
+C-53	コールバック	core_atom.mdx#atom	write は get と set を受け取る	同期の write が返ったあと、保持しておいた set を setTimeout などで後から呼んだとき、効くか	黙っている				実装だけ	動かした	後から呼んでも効く(123)			
+C-54	コールバック	utilities_async.mdx#atomWithObservable	atomWithObservable は observable を返す関数を受け取る	その関数が呼ばれるたびに違う observable を返したとき、または例外を投げたとき、どうなるか	黙っている				実装だけ	読んだだけ	依存が変わるたびに購読し直す。例外は読みに伝わる			
+C-55	コールバック	utilities_storage.mdx#Validating stored values	withStorageValidator は判定関数を受け取る	判定関数が真偽値でない値(truthy なオブジェクトなど)を返したとき、どう扱われるか	黙っている				実装だけ	読んだだけ	truthy なら通る			
+C-56	コールバック	utilities_storage.mdx#Validating stored values	withStorageValidator は判定関数を受け取る	判定関数は initialValue にも呼ばれるか。setItem で書く値にも呼ばれるか	黙っている				実装だけ	読んだだけ	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	
+C-57	コールバック	utilities_storage.mdx#createJSONStorage util	getStringStorage はストレージを返す関数	getStringStorage が呼ばれるたびに違うストレージ(localStorage と sessionStorage など)を返したとき、どうなるか	黙っている				実装だけ	読んだだけ	呼ぶたびに返されたストレージを使う			
+C-58	コールバック	utilities_storage.mdx#Parameters	subscribe は callback を受け取り、後始末の関数を返す	subscribe の中で、後始末の関数を返す前に callback が同期で呼ばれたとき(再入)、どうなるか	黙っている				実装だけ	動かした	subscribe の中で同期に呼んだ callback(42) が入る			(当たりではない)
+C-59	コールバック	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove は登録したときすぐに走る	登録したときにすぐ消された項目について、unstable_listen の REMOVE は setShouldRemove の呼び出しの中で同期に届くか	黙っている				実装だけ	動かした	setShouldRemove の中で同期に届く			
+C-60	コールバック	utilities_family.mdx#Usage	initializeAtom は param を受け取り atom を返す	initializeAtom の中で同じ family を同じ param で呼んだとき(再入)、無限再帰になるか	黙っている				実装だけ	動かした	RangeError(無限の再帰)			
+C-61	コールバック	utilities_select.mdx#Signatures	equalityFn は (a, b) を受け取る	a と b のどちらが前の slice でどちらが新しい slice か(順序に依る比較の関数のとき)	黙っている				実装だけ	読んだだけ	equalityFn(prevSlice, slice) の順			
+C-62	コールバック	utilities_split.mdx#Key Extractor	keyExtractor は要素から key を取り出す	keyExtractor は元の配列が変わるたびにすべての要素に呼ばれるか。何回呼ばれるか	黙っている				実装だけ	動かした	変わるたびに全要素(4 回)			
+C-63	コールバック	core_store.mdx#createStore	store.sub で atom を購読する	read が投げる atom を store.sub したとき、sub は例外を投げるか、callback はどうなるか	黙っている				実装だけ	動かした	sub は投げない			
+F-125	自由	core_atom.mdx#Note about creating an atom in render function	useMemo(() => atom({ value }), [value]) で render の中に atom を作る	value が変わって新しい atom が作られたとき、古い atom に set しておいた値は引き継がれず初期値に戻るか	黙っている				実装だけ	読んだだけ	新しい atom は初期値から			
+F-126	自由	core_atom.mdx#Note about creating an atom in render function	useMemo で atom を作り直す	value が変わって atom が作り直されたとき、古い atom の onUnmount と新しい atom の onMount がこの順に呼ばれるか	黙っている				実装だけ	読んだだけ	購読が切り替わるときに、古い方の後始末と新しい方の mount が呼ばれる			
+F-127	自由	guides_using-store-outside-react.mdx#createStore	state は React の中にあるとしつつ、store で React の外から読み書きできる	外から渡した store の Provider が unmount されたあと、値は store に残るか。購読していた atom の onUnmount は呼ばれるか	黙っている				実装だけ	読んだだけ	値は store に残る。購読の解除で onUnmount			
+F-128	自由	utilities_storage.mdx#getOnInit true vs. false example	getOnInit の有無を比べるコード例	例を 1 つのファイルにそのまま写すと symbolAtom と App が 2 回宣言されて再宣言エラーになるが、別のファイルに分ける前提か。useAtomValue や useEffect の import もない	黙っている				未決	読んだだけ	例を 1 つのファイルに写すと再宣言になる	I-20	低	文書の例はテストされない
+F-129	自由	utilities_family.mdx#Examples	get(todosAtom)[name] を読み書きする family の例	例の todosAtom は定義されていない。name を key とするオブジェクトを値に持つ atom を前提とするか	黙っている				未決	読んだだけ	例の todosAtom が定義されていない	I-20	低	文書の例はテストされない
+F-130	自由	utilities_family.mdx#Examples	get(todosAtom)[name] を読み書きする family の例	todosAtom に name の項目がないとき、read は undefined を返すか。write の { ...prev[name], ...arg } で新しい項目が作られるか	黙っている				実装だけ	読んだだけ	undefined を返す。書けば項目が作られる			
+F-131	自由	utilities_split.mdx#Example Usage	todoAtoms.map で TodoItem を並べる例	例の TodoItem は key を付けておらず、remove したあと React が要素の状態(input の入力中の状態など)を別の要素と取り違えるか。key に何を使うべきか(atom を文字列にしたもの)	黙っている				未決	動かした	key がない例でも、atom を key にしても、remove の後に要素の state が隣へずれる。keyExtractor を付けると直る	I-32	中	テストは atom の値だけを見て、要素の React の state を見ない
+F-132	自由	utilities_select.mdx#Hold stable references	Solution 2 と 3 は render のたびに selectAtom を呼ぶ	base atom と selector が安定していれば、render のたびに selectAtom を呼んでも同じ atom が返り、無限ループにならないか	根拠あり	utilities_select.mdx#Hold stable references(Solution 3: All constraints are already satisfied)			文書どおり	読んだだけ	memo3 で同じ atom を返す			
+F-133	自由	utilities_lazy.mdx#Using multiple stores	初期化は store ごとに 1 回だけ	store を渡さない Provider が再 mount されたとき(key の変更など)、初期化関数はもう一度呼ばれるか	黙っている				実装だけ	読んだだけ	新しい store なので、もう一度呼ぶ			
+F-134	自由	utilities_lazy.mdx#atomWithLazy	初期値は store で初めて使うときに作られる	初めての get の前に関数でない値を store.set したとき、初期化関数は一度も呼ばれないまま、その値になるか	黙っている				実装だけ	動かした	初期化関数は呼ばれずに 5 になる			
+F-135	自由	utilities_lazy.mdx#atomWithLazy	初期値は store で初めて使うときに作られる	「first use」に store.sub や useSetAtom での set は入るか。sub しただけで初期化関数は呼ばれるか	黙っている				実装だけ	動かした	sub だけでも呼ばれる			
+F-136	自由	utilities_resettable.mdx#Resetting default values	set したあとは getter を使わず、RESET で既定値に戻す	getter が非同期のとき、同期の値を set してから RESET すると promise に戻り、読む側が再び suspend するか	黙っている				実装だけ	動かした	RESET で Promise に戻る			
+F-137	自由	guides_async.mdx#Async read atom	write の中で await get(asyncAtom) する例	まだ誰も読んでいない asyncAtom を write の中の get で読んだとき、その場で要求が始まるか。write が終わったあと、その結果は store に残り次の読み取りで使い回されるか	黙っている				実装だけ	動かした	その場で始まり、結果は使い回される			
+F-138	自由	utilities_family.mdx#myFamily.remove(param); utilities_storage.mdx#Deleting an item from storage	family と atomWithStorage の掛け合わせ	param ごとに atomWithStorage を作る family で remove(param) をしたとき、ストレージの項目も消えるか、項目は残り続けるか	黙っている				実装だけ	読んだだけ	ストレージの項目は残る			
+F-139	自由	utilities_family.mdx#myFamily.remove(param); utilities_storage.mdx#Parameters	family と atomWithStorage の掛け合わせ	remove のあと同じ param で作り直したとき、getOnInit が false なら initialValue が一度表示されてから保存値に変わるか	黙っている				実装だけ	読んだだけ	getOnInit が false なら、一度 initialValue を出してから保存値になる			
+F-140	自由	utilities_split.mdx#Key Features; utilities_resettable.mdx#RESET	splitAtom と RESET の掛け合わせ	splitAtom に atomWithReset の配列 atom を渡し、元の atom を RESET したとき、要素の atom は作り直されるか。keyExtractor があれば同じ key の要素の atom は残るか	黙っている				実装だけ	読んだだけ	新しい配列になるので、key がない分は作り直す			
+F-141	自由	utilities_split.mdx#Signature; utilities_resettable.mdx#RESET	splitAtom と RESET の掛け合わせ	要素の atom に RESET を set したとき、RESET という symbol が要素の値として配列に入るか、その要素の初期値に戻るか、エラーになるか	黙っている				検査なし	動かした	RESET の symbol が配列の要素として入る	I-14	低	
+F-142	自由	utilities_split.mdx#Key Features; utilities_resettable.mdx#useResetAtom	splitAtom と RESET の掛け合わせ	splitAtom が返す atom に useResetAtom を使う、または dispatch に RESET を渡したとき、元の配列 atom はリセットされるか	黙っている				実装だけ	読んだだけ	dispatch は type だけを見るので、RESET は何もしない			
+F-143	自由	utilities_split.mdx#Key Extractor; utilities_storage.mdx#Parameters	splitAtom と atomWithStorage の掛け合わせ	atomWithStorage の配列 atom を splitAtom に渡したとき、要素の 1 つに set するたびに配列全体が setItem されるか。別のタブから届いた配列で要素の atom は作り直されるか	黙っている				実装だけ	読んだだけ	要素に set するたびに配列全体を setItem する			
+F-144	自由	utilities_split.mdx#Signature; utilities_storage.mdx#Notes with AsyncStorage	splitAtom と非同期のストレージの掛け合わせ	非同期のストレージで値が promise のとき、splitAtom は配列でない値(promise)をどう扱うか。要素の atom は作られるか	黙っている				実装だけ	動かした	mount のときに TypeError			
+F-145	自由	utilities_split.mdx#Signature; utilities_async.mdx#unwrap	splitAtom と unwrap の掛け合わせ	unwrap した非同期の配列 atom を splitAtom に渡したとき、pending の間の undefined で何を返すか。dispatch は unwrap を通って元の write に届くか	黙っている				実装だけ	読んだだけ	undefined で forEach の TypeError			
+F-146	自由	utilities_split.mdx#Example Usage; utilities_select.mdx#Signatures	splitAtom と selectAtom の掛け合わせ	要素の atom から selectAtom を作っていて、その要素が remove されたとき、selector は undefined を受け取って例外を投げるか	黙っている				実装だけ	読んだだけ	古い値か例外(V-08 と同じ)			
+F-147	自由	utilities_async.mdx#unwrap; utilities_select.mdx#Signatures	unwrap と selectAtom の掛け合わせ	fallback 付きの unwrap の上に selectAtom を作ったとき、pending の間 selector は fallback の値を受け取るか。selector の prevSlice と fallback の prev は別々に保たれるか	黙っている				実装だけ	読んだだけ	pending の間、selector は fallback の値を受け取る			
+F-148	自由	utilities_async.mdx#unwrap; utilities_select.mdx#Signatures	unwrap と selectAtom の掛け合わせ	元の atom が新しい promise になるたびに unwrap の値が fallback と解決値の間を行き来するとき、selectAtom の equalityFn はその変化を抑えるか	黙っている				実装だけ	読んだだけ	行き来するたびに equalityFn で比べる			
+F-149	自由	utilities_async.mdx#unwrap; utilities_resettable.mdx#atomWithRefresh	unwrap と atomWithRefresh の掛け合わせ	atomWithRefresh の atom を unwrap したとき、refresh の間は fallback の prev(前の解決値)を返すか、undefined に戻るか。unwrap した atom から refresh できるか	黙っている				実装だけ	動かした	refresh の間は fallback(prev=1)を返す			
+F-150	自由	utilities_async.mdx#Signature; utilities_storage.mdx#Notes with AsyncStorage	unwrap と非同期のストレージの掛け合わせ	非同期のストレージの atom を unwrap して更新関数で書くとき、更新関数が受け取るのは promise か解決した値か。AsyncStorage の注意どおり await が要るか	黙っている				実装だけ	動かした	更新関数は Promise を受け取る			
+F-151	自由	utilities_async.mdx#unwrap; utilities_async.mdx#atomWithObservable	unwrap と atomWithObservable の掛け合わせ	initialValue のない atomWithObservable を unwrap したとき、最初の値が出るまで fallback を返すか。initialValue があるとき fallback は一度も呼ばれないか	黙っている				実装だけ	動かした	最初は fallback、値が出ると 4			
+F-152	自由	core_atom.mdx#onMount property; utilities_lazy.mdx#atomWithLazy	onMount と atomWithLazy の掛け合わせ	atomWithLazy の atom に onMount を付けて setAtom(c => c + 1) したとき、初期化関数はその前に呼ばれ、prev はその値か	黙っている				実装だけ	読んだだけ	初期化関数が先に呼ばれ、その値が prev になる			
+F-153	自由	core_atom.mdx#onMount property; utilities_storage.mdx#Parameters	onMount の代入と atomWithStorage や atomWithObservable の掛け合わせ	atomWithStorage や atomWithObservable の atom に利用者が onMount を代入したとき、ストレージの subscribe や observable の購読はそれまでどおり働くか	黙っている				実装だけ	読んだだけ	内側の atom の onMount なので、上書きしても購読は残る			
+F-154	自由	core_atom.mdx#onMount property; utilities_resettable.mdx#atomWithRefresh	onMount と atomWithRefresh の掛け合わせ	atomWithRefresh の atom の onMount で setAtom() を引数なしで呼んだとき、mount のたびに read がもう一度走る(要求が繰り返される)か	黙っている				実装だけ	読んだだけ	mount のたびに read が走る			
+F-155	自由	utilities_resettable.mdx#atomWithRefresh; utilities_resettable.mdx#useResetAtom	atomWithRefresh と RESET の掛け合わせ	write を持つ atomWithRefresh に useResetAtom を使ったとき、RESET は 1 つの引数として write に渡るか、refresh になるか、無視されるか	黙っている				実装だけ	動かした	RESET は 1 つの引数として write に渡る			
+F-156	自由	utilities_family.mdx#myFamily.remove(param); core_atom.mdx#options.signal	family と options.signal の掛け合わせ	fetch が pending の family の atom を remove したとき、signal は abort されるか。届いた結果は捨てられるか	黙っている				実装だけ	読んだだけ	remove は store に触れないので abort しない			
+F-157	自由	utilities_storage.mdx#Parameters	initialValue は atom の初期値	atomWithStorage の initialValue に関数を渡したとき、値として保存されるか、初期化関数として呼ばれるか	黙っている				実装だけ	動かした	関数は read として扱われる。保存値を読まず、set は TypeError	I-11	低	
+F-158	自由	utilities_async.mdx#atomWithObservable	使うには Suspense で包む必要がある	Usage の例の Counter は Suspense で包まれていない。例をそのまま動かしたとき何が起きるか(エラー、endless loop、表示されない)	黙っている				実装だけ	動かした	React 19 では root で待ってから表示する			
+F-159	自由	utilities_storage.mdx#Notes with AsyncStorage	非同期のストレージでは atom の値が非同期になる	AsyncStorage の例の Component は Suspense で包まれていない。例をそのまま動かしたとき、読み込み中に何が起きるか	黙っている				実装だけ	読んだだけ	F-158 と同じ			
+F-160	自由	guides_async.mdx#Async sometimes	setValue(request()) で suspend させる例	promise を set した Component 自身が baseAtom を読んでいるので suspend し、ボタンを含む画面が fallback に置き換わるか。そのあいだ再び押せないことが前提か	黙っている				実装だけ	読んだだけ	Suspense の境界で fallback に置き換わる			
+W-37	待ち	core_atom.mdx#options.signal; core_atom.mdx#Stackblitz	新しい計算の前に古い計算を abort する	依存の変化で abort された古い fetch が AbortError で reject したとき、そのエラーはエラー境界に届くか、捨てられるか	黙っている				実装だけ	動かした	AbortError は捨てられ、最新の値になる			
+P-16	相手側	utilities_resettable.mdx#atomWithRefresh	refresh で fetch をやり直す	refresh したときにネットワークが切れて fetch が reject したとき、前に表示していた posts は残るか、エラーになって一覧が消えるか	黙っている				実装だけ	読んだだけ	エラーで一覧が消え、エラー境界へ			
+V-23	値	core_atom.mdx#onMount property	onMount で setAtom(c => c + 1) する例	strict mode で unmount と mount が続けて起きたとき、例の atom の値は 2 増えるか。mount のたびに増え続けるか	黙っている				文書どおり	動かした	strict mode で 2 増える(1→3)			
+S-34	入力の構造	utilities_family.mdx#Usage; utilities_storage.mdx#Parameters	key は一意な文字列	family の param から key を作るとき、param がオブジェクトだと文字列にして同じ key になり、別の param の atom が同じ項目を使うか	黙っている				実装だけ	読んだだけ	key は利用者が作る。同じ文字列なら同じ項目			
+S-35	入力の構造	utilities_storage.mdx#React-Native implementation; utilities_storage.mdx#Parameters	getItem、setItem、removeItem は必須	removeItem などの必須のメソッドを持たないストレージを渡したとき、作成時に失敗するか、RESET のときに初めて失敗するか	黙っている				実装だけ	動かした	作成は通り、RESET のときに TypeError			
+S-36	入力の構造	utilities_split.mdx#Key Extractor	keyExtractor がないときの要素の atom	元の配列に穴(疎な配列)があるとき、または同じオブジェクトの参照が 2 回入っているとき、要素の atom はどうなるか	黙っている				実装だけ	動かした	穴も要素として 3 つ			
+S-37	入力の構造	utilities_lazy.mdx#Usage	atomWithLazy には初期化関数を渡す	関数でない値を atomWithLazy に渡したとき、どうなるか(例外、値として使う)	黙っている				実装だけ	動かした	get で TypeError			
+S-38	入力の構造	utilities_family.mdx#Caveat: Memory Leaks; utilities_split.mdx#Example Usage	family は param を key とする Map	splitAtom の要素の atom を family の param に使ったとき、要素が remove されても family のキャッシュに残り続けるか	黙っている				実装だけ	読んだだけ	family のキャッシュに残る			
+N-29	否定形の言い切り	utilities_split.mdx#Key Extractor	key が一意だと保証できるときだけ keyExtractor を使う	atomWithStorage の配列を別のタブが書き換え、key が重複した配列が届いたとき、keyExtractor 付きの splitAtom はどうなるか	黙っている				未決	動かした	別のタブから重複した key が届くと、別の要素を書き換えて保存する	I-2	高	splitAtom のテストは一意の key だけ
+N-30	否定形の言い切り	utilities_storage.mdx#Server-side rendering; utilities_storage.mdx#Validating stored values	サーバーではストレージは安全に undefined を返すべき	withStorageValidator で包んだ createJSONStorage の getStringStorage がサーバーで undefined を返すとき、判定関数は呼ばれるか、initialValue が返るか	黙っている				実装だけ	読んだだけ	'' の解析に失敗して initialValue。判定関数はその値で呼ばれる			
+N-31	否定形の言い切り	core_atom.mdx#onMount property; utilities_lazy.mdx#atomWithLazy	useAtomCallback では onMount は呼ばれない	useAtomCallback の get で atomWithLazy の atom を読んだとき、onMount は呼ばれなくても初期化関数は呼ばれるか	黙っている				実装だけ	読んだだけ	get で初期化関数が呼ばれる			
+N-32	否定形の言い切り	utilities_split.mdx#Key Extractor	render の外では keyExtractor の安定性の要件はあてはまらない	render の外でも、派生 atom の read や family の initializeAtom の中で毎回その場の keyExtractor で splitAtom を呼ぶと、毎回新しい atom が作られるか	黙っている				実装だけ	読んだだけ	keyExtractor ごとに新しい atom(WeakMap なので解放される)			
+C-64	コールバック	utilities_lazy.mdx#atomWithLazy	初期化関数は store ごとに 1 回	初期化関数が undefined を返したとき、まだ初期化していないとみなされ、次の get でもう一度呼ばれるか	黙っている				実装だけ	動かした	1 回だけ			
+C-65	コールバック	utilities_storage.mdx#Parameters	subscribe の callback に新しい値を渡す	callback に promise を渡したとき(非同期に解析する独自のストレージ)、atom は非同期の値になるか	黙っている				実装だけ	読んだだけ	Promise が値になり、非同期の atom になる			
+C-66	コールバック	utilities_family.mdx#myFamily.unstable_listen(callback)	listen は後始末の関数を返す	callback の中で自分の cleanup を呼んだとき、またはほかの listener を加えたとき、同じ出来事の残りの通知はどうなるか	黙っている				実装だけ	動かした	後から足した listener にも同じ出来事が届く			
+C-67	コールバック	utilities_async.mdx#Initial value	initialValue は値か値を返す関数	initialValue の関数が例外を投げたとき、atom を読むと投げるか、suspend に戻るか	黙っている				実装だけ	動かした	読むと投げる			
+C-68	コールバック	utilities_select.mdx#Signatures	selector が slice を返す	selector が promise を返したとき、selectAtom は非同期の atom になるか。equalityFn は promise どうしを比べるか	黙っている				実装だけ	読んだだけ	Promise を slice として Object.is で比べる			
+X-01	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-02	実装から	src/vanilla/utils/atomWithObservable.ts read の中の start()	utilities_async.mdx#atomWithObservable	mount しないで読んだとき(store.get だけ)、observable の購読はいつ解かれるか	黙っている		照合	read の中で購読し、解くのは onUnmount と unstable_timeout だけだと読んだ	未決	動かした	get だけだと購読が残る。1000 個の store で購読 1000、解除 0。sub と unsub の組なら解除される	I-5	中	テストは mount と unmount の組だけ
+X-03	実装から	alldocs/core/use-atom.mdx; spec utilities_select.mdx#Hold stable references	utilities_select.mdx#Hold stable references	文書の「this will cause an infinite loop」は、v3 の同期の atom で本当に起きるか	黙っている		照合	v3 の useAtomValue の実装を読み、同期の atom では無限ループにならないと見た	食い違い	動かした	useAtom(selectAtom(atom(0),v=>v)) は 1 回だけ描画、再描画を 2 回しても止まる。async の atom ではループする	I-8	低	文書の主張を確かめるテストがない
+X-04	実装から	src/vanilla/utils/splitAtom.ts read の if (prevItem)	utilities_split.mdx#Example Usage	削除した要素の atom を読んだとき、値が偽(0、''、false)なら例外、真なら古い値という差は意図か	黙っている		照合	stale な値を返す判定が truthy で行われていると読んだ	未決	動かした	値 5 なら 5 を返し、値 0 なら index out of bounds の例外	I-9	低	falsy の値でのテストがない
+X-05	実装から	src/vanilla/utils/atomWithRefresh.ts write	utilities_resettable.mdx#atomWithRefresh	write なしの atomWithRefresh に引数付きで set したとき、本番版でも例外になるか	黙っている		照合	NODE_ENV で分岐していると読んだ	未決	動かした	開発版は例外、NODE_ENV=production では黙って無視する	I-17	低	テストは開発版で動かすだけ
+X-06	実装から	alldocs/guides/migrating-to-v3.mdx#loadable(否定側の文書)	utilities_async.mdx#loadable	削除した loadable の代わりに文書が示す userland 版は、unwrap の上で動くか	黙っている	migrating-to-v3.mdx#loadable	照合	否定側の文書が範囲の条項の反対側(削除と代替)を書いているかを確かめた	ほかの文書だけ	動かした	loading→hasError、loading→hasData と文書どおりに変わる			
+X-07	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-08	実装から	src/vanilla/utils/atomWithStorage.ts baseAtom = atom(getOnInit ? storage.getItem(...) : initialValue)	utilities_storage.mdx#Parameters(getOnInit)	getOnInit の「on initialization」は atom を作るときか、store ごとか。作った後でストレージが変わると、新しい store は何を返すか	黙っている		照合	getItem を呼ぶのは atom を作るときの 1 回だけで、すべての store がその値を共有すると読んだ	未決	動かした	新しい store の get は古い 1 を返す(保存値は 2)。mount すると 2。オブジェクトは store の間で同じ参照。async のストレージでは同じ Promise を共有し、I-21 も起きる	I-23	中	テストは atom を作った直後に読む
+X-09	実装から	src/vanilla/utils/atomWithStorage.ts withStorageValidator({...unknownStorage, getItem})	utilities_storage.mdx#Validating stored values	prototype にメソッドを持つ(class で書いた)ストレージを包んだとき、setItem、removeItem、subscribe は残るか	黙っている		照合	spread は自分自身のプロパティしか写さないことを読んだ	未決	動かした	包むと setItem が消え、set は TypeError(atom は 7、保存値は 3 のまま)。subscribe も黙って消える。包まなければ動く	I-22	中	テストのストレージはプレーンなオブジェクトだけ
+X-10	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている		照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-11	実装から	src/vanilla/internals.ts registerAbortHandler と abortPromise(store ごとに promise を key にする)	core_atom.mdx#options.signal	同じ promise を値に持つ別の atom がその promise から離れたとき、元の atom の signal は abort されるか	黙っている		照合	abort の処理が atom ではなく promise に結びついていると読んだ	食い違い	動かした	条件付きの派生で flag を false にする、または atomWithDefault を上書きすると、元の asyncAtom が abort され、AbortError のまま残る(read は 1 回)。await で包んで新しい promise にすると起きない	I-27	高	abort のテストは、atom 自身の依存が変わる場合だけ
+X-12	実装から	src/vanilla/utils/atomWithObservable.ts start() の unstable_timeout	utilities_async.mdx#atomWithObservable	unstable_timeout を付けて mount せずに読み、値が出る前に timeout で購読が解かれたとき、Promise は決まるか	黙っている		照合	timeout で unsubscribe した後、pending の Promise を決める処理がないと読んだ	未決	動かした	timeout 10ms、値は 50ms 後で、100ms たっても pending。timeout がなければ解決する	I-29	中	unstable_timeout のテストは 1 つだけで、mount する経路
+X-13	実装から	src/vanilla/utils/selectAtom.ts と splitAtom.ts(read の最初で自分自身を get し、前の回のエラーを投げ直す)	utilities_select.mdx#Signatures; utilities_split.mdx#Signature	元の atom が一度エラーになってから正常に戻ったとき、selectAtom と splitAtom も戻るか	黙っている		照合	unwrap には try/catch(ignore previous errors)があるのに、selectAtom と splitAtom にはないことを読んだ	未決	動かした	元の atom が戻っても、selectAtom と splitAtom は前のエラーを投げ続ける(mount していても、していなくても)。普通の派生 atom は 2 に戻る	I-30	中	テストはエラーになる場合だけを見て、戻る場合を見ない
+X-14	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-15	実装から	src/vanilla/utils/splitAtom.ts key = keyExtractor ? keyExtractor(item) : index	utilities_split.mdx#Key Extractor; utilities_split.mdx#Example Usage	keyExtractor がないとき、要素の atom は位置に付くか、要素に付くか。atom を React の key にすれば、remove の後も要素の state が保たれるか	黙っている		照合	keyExtractor がないと、key は添字になると読んだ。文書は keyExtractor を「optional optimization」と書いている	未決	動かした	keyExtractor がないと、remove の後の atom は atom10,atom11(添字で使い回す)。key=String(atom) でも B/draft-of-A に state がずれる。keyExtractor を付けると B/draft-of-B(対照)	I-32	中	テストは atom の値だけを確かめ、React の要素の state を見ない

@@ -1,0 +1,15 @@
+id	判定	確かめ方	観測	項目	重さ	見逃した理由
+W-15	未決	動かした	値を出さない observable はずっと pending。値なしで complete しても pending。error なら reject	I-4	中	テストの observable は値か error を必ず出す
+N-24	未決	動かした	既にある key で insert すると、3 番目の要素は先頭と同じ atom になり、値 a を返す。set すると先頭を書き換える	I-2	高	テストは insert で一意の key しか使わない
+N-23	検査なし	動かした	普通の atom に RESET を set すると Symbol(RESET) が値として入る	I-14	低	
+F-108	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+F-131	未決	動かした	key がない例でも、atom を key にしても、remove の後に要素の state が隣へずれる。keyExtractor を付けると直る	I-32	中	テストは atom の値だけを見て、要素の React の state を見ない
+W-30	実装だけ	動かした	id を変えると fallback に戻る。startTransition なら前の user を出し続ける			
+V-02	実装だけ	動かした	onMount の setAtom が後に書き、その前の store.set(2) を上書きする(同期でも非同期でも 1)			
+V-19	文書どおり	動かした	id が同じなら同じ atom が返る。初期化は 1 回で、値は最初の name			
+C-33	文書どおり	動かした	2 回目の呼び出しでは initializeAtom は呼ばれない(1 回)			
+F-59	文書どおり	動かした	更新関数が RESET を返すとストレージから消え、0 に戻る。対照では 3 を保存する			
+F-87	文書どおり	動かした	派生 atom に RESET を渡すと元の atom が 100 に戻る			
+C-12	文書どおり	動かした	onMount の中で同期に setAtom(7) を呼ぶと write を通る(write のログは [7])			
+S-14	文書どおり	動かした	10 万の param がすべてキャッシュに残る			
+N-15	文書どおり	動かした	shouldRemove は登録したときに全件(10 万回)呼ばれ、その後 30ms の間は呼ばれない			
