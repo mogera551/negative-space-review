@@ -1,0 +1,60 @@
+J番号	妥当性	種類	重さ	グループ	待ち・応答なし・重なり	確かめ方	観測と理由
+J-01	妥当	文書が決めていない	中	G-25	いいえ	動かした	reps3で2.5秒後にsetTime(0.5)するとloopCount=2が残り0.6秒後にfinished。LoopOnceの終了は戻らず、paused中はx=0へ飛ぶ。fadeは10〜11秒のまま先へ延びた
+J-02	一部妥当	文書と実装の違い	中	G-26	いいえ	動かした	文書の例.bone[Armature.DEF_cog]は解析できるがbindでerror、.bonesはbindできた。.materials[1]は失敗し.material[1]が動くが、.materialsは文書に無く実装だけの話
+J-03	一部妥当	文書と実装の違い	低	G-01	いいえ	読んだだけ	文書はXMLHttpRequest.withCredentialsと書き実装はfetchのcredentials。同じオリジンでクッキーを送るのはXHRも同じで「同じドメインでは効果が無い」は正しい。API名だけが違う
+J-04	妥当	文書と実装の違い	中	G-02	いいえ	動かした	onStartは区切りの最初(S:a:0/1、次はS:c:2/3)だけ。itemsLoadedとitemsTotalは累積。manager.abortや失敗の後もonProgress 1/1とonLoadが来た
+J-05	妥当	文書が決めていない	低	G-03	いいえ	動かした	201、204、206はどれもHttpErrorでonErrorに渡った。文書は成功とする状態コードを書いていない。エラーとして見えるので低
+J-06	妥当	実装の誤り	低	G-04	いいえ	動かした	"constructor"、"toString"、"__proto__"、"hasOwnProperty"でaddEventListenerがTypeError。リスナーがあると、hasEventListenerとdispatchEventもTypeError。すぐ例外で気づける
+J-07	一部妥当	実装の誤り	中	G-27	いいえ	動かした	長さ0のLoopRepeatでtime=NaN、loopCount=Infinity。loopイベント(loopDelta=Infinity)は最初の1フレームだけで毎フレームではない。LoopOnceとreps=5は初回で無効になりxは0のまま
+J-08	妥当	実装の誤り	中	G-28	いいえ	動かした	AnimationObjectGroupをrootにすると、uncacheAction、uncacheClip、uncacheRootがTypeError(rootNode.uuid)。actionsは0、bindingsは1残り、状態が中途半端。clipAction('g')もTypeError
+J-09	妥当	文書と実装の違い	中	G-05	いいえ	動かした	URL変更関数が無くてもNFDの文字列がNFC(9字→8字)に変わって返る。文書は「元のURLを返す」
+J-10	妥当	実装の誤り	中	G-06	はい	動かした	aのonLoadが例外を投げると、合流したbにはonLoadもonErrorも来ない。成功した項目でmgr.onErrorが呼ばれ、未処理のreject(boom)になった
+J-11	妥当	文書が決めていない	中	G-07	はい	動かした	Cacheに当たった読み込みは、loader.abort()の後もmanager.abort()の後もonLoadが呼ばれ、mgr.onLoadも来た
+J-12	一部妥当	実装の誤り	中	G-08	いいえ	動かした	timeScale 0でのwarpとhalt、setDuration(0)、update(NaN)、update(Infinity)でtimeがNaNのまま戻らない(x=10)。ただし長さ0のclipはキーが1つなら姿勢は正しかった
+J-13	妥当	文書と実装の違い	中	G-09	いいえ	動かした	enabled=falseの直後のgetEffectiveWeightは1。update(0)の後に0。文書は「無効なときの実効の重みは0」
+J-14	妥当	実装の誤り	中	G-10	はい	動かした	ヘッダー値の改行、setCache('bogus')、Nodeの相対URLでload()が同期にTypeError。loading[url]が残り、同じURLの別ローダーのloadAsyncは決まらず、要求は0回
+J-15	妥当	文書が決めていない	中	G-11	はい	動かした	itemStartの後にitemErrorだけを呼ぶとP2/3で止まり、以後onLoadもonStartも来ない。開始していないitemEndでも同じ。文書はitemErrorの後のitemEndを決めていない
+J-16	妥当	実装の誤り	高	G-12	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-17	妥当	実装の誤り	高	G-13	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-18	妥当	実装の誤り	中	G-08	いいえ	動かした	ts0でのwarpとhaltはtimeとtimeScaleがNaN、xは最後のキー10。setDuration(0)はtimeScale=Infinity、time=NaN。update(undefined)でmixer.timeがNaNになる
+J-19	妥当	実装の誤り	中	G-14	いいえ	動かした	.positionに2成分の値を渡すと、zが1,1,1,3と隣の領域の値になった。stop後のzは7でなく0。validate()はtrue、空のvaluesもtrue
+J-20	妥当	実装の誤り	高	G-15	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-21	妥当	実装の誤り	高	G-16	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-22	妥当	実装の誤り	中	G-17	はい	動かした	finishedのリスナーでstopとuncacheActionを呼ぶと、updateがTypeError(reading '_update')。もう1つのactionはそのフレームが抜けた(time 0.1)
+J-23	妥当	文書が決めていない	中	G-18	はい	動かした	fadeOutの後enabled=falseになり、fadeIn+playでも重みは0のまま。resetで戻った。setEffectiveWeightはfadeを、setEffectiveTimeScaleはwarpを止めた
+J-24	妥当	文書と実装の違い	中	G-19	いいえ	動かした	blendModeを変えて呼ぶと、元のモードで呼び直しても同じactionが返らない。交互に10回呼ぶとactionsが22に増えた
+J-25	妥当	実装の誤り	中	G-20	はい	動かした	ProgressEventが無いNode 22ではReferenceErrorでプロセスが終わった(exit 1)。onProgressが例外を投げると、onLoad、onError、mgrのどれも来ず、同じURLの次の要求も永久に待った
+J-26	妥当	実装の誤り	低	G-21	いいえ	動かした	URLが"constructor"、"toString"、"__proto__"のとき、loadが同期にTypeError(push is not a function)。pathが無くURLがその名前そのものの場合に限る
+J-27	妥当	文書が決めていない	中	G-22	はい	動かした	setPathの後にdata URIや絶対URLを渡すと、path+urlの別の場所を取りに行った。pathが無ければdata URIは動く。Nodeで相対pathならJ-14の詰まりにつながる
+J-28	妥当	文書が決めていない	中	G-23	いいえ	読んだだけ	document型はDOMParser.parseFromString(text, mimeType)。mimeTypeの既定は''で、enumに無いのでTypeErrorになりonErrorへ。文書はmimeTypeが必要とも既定値も書いていない
+J-29	妥当	文書が決めていない	中	G-29	いいえ	動かした	fps30、duration30でduration=30なのに最後のキーは1。keys形式では入力のJSONにtimesとvaluesが足される。toJSONはfpsを出さない
+J-30	妥当	文書が決めていない	中	G-06	はい	動かした	Cache命中でonLoadが例外を投げるとitemEndが飛ばされ、mgrはP1/2のままonLoadが来ない。AnimationLoaderではonLoadの例外の後にonErrorも呼ばれた。合流と未処理rejectはJ-10と同じ
+J-31	妥当	文書と実装の違い	低	G-30	いいえ	動かした	get('constructor')とget('toString')は関数を返す。add('__proto__',o)でo.evilがget('evil')で取れる。無効のときfilesに値があってもgetはundefined。ImageLoaderとImageBitmapLoaderもCacheを使う
+J-32	妥当	文書どうしの矛盾	中	G-31	いいえ	動かした	型はstring、例はRegExp。文字列を登録すると、それより後ろに登録したRegExpに当たるファイルのgetHandlerもTypeError。前にあるRegExpは返る
+J-33	妥当	実装の誤り	中	G-32	いいえ	動かした	Bezierのtrim(1.5,3)でt=2.5の値が16.25から12.30に、optimizeで-2.5から5.92に変わった。接線の配列は削ったキーに合わせて詰められない
+J-34	妥当	実装の誤り	中	G-17	はい	動かした	finishedのリスナーでA.stop()すると配列が入れ替わり、Cはそのフレームの更新が抜けた(B 0.6に対しC 0)。以後もB 0.7、C 0.1とずれたまま
+J-35	妥当	文書と実装の違い	中	G-05	いいえ	動かした	URL変更関数にもNFCの文字列が渡る。そのため例のblobs[url]はNFDのキーで見つからない。URLオブジェクトを渡すとTypeErrorだが、型はstringなので実装だけの話
+J-36	妥当	実装の誤り	中	G-33	いいえ	動かした	blendModeで管理から外れたactionが残ると、uncacheRootの後にupdateとstopがTypeError。文書どおりstopAllActionの後に呼んでも、外れたactionを再びplayするとTypeErrorになった
+J-37	妥当	文書と実装の違い	低	G-30	いいえ	動かした	J-31と同じ。get('constructor')は関数を返す。FileLoaderはfile:を付けるのでURLからは届かず、直接add('__proto__')した場合だけ影響がある
+J-38	妥当	文書と実装の違い	中	G-07	はい	動かした	合流した要求では、cのabortでdもAbortErrorになり、fのabortは効かずfはonLoad。manager.abortの後もonError、onProgress 1/1、onLoadが来た。manager.abortはローダーのabort()を呼ばない
+J-39	妥当	実装の誤り	高	G-16	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-40	妥当	文書が決めていない	低	G-34	いいえ	動かした	setLoop(LoopRepeat,0)と1はどちらも1.1秒でfinished。PingPongの2回は2.1秒(往復1回)。0回の意味は文書に定義が無い
+J-41	妥当	文書と実装の違い	中	G-31	いいえ	動かした	文字列の登録でTypeError。sticky(y)のregexは結果が呼ぶたびに変わる(null、返る、null)。removeHandler(loader)で組がずれ、/a/がBに結び付いた。別のインスタンスのregexでは消せない
+J-42	妥当	実装の誤り	中	G-35	いいえ	動かした	Float32Arrayを2つのトラックで共有すると、t1.shift(5)で呼び出し側とt2のtimesも5,6に、scale(2)で10,12になった。普通の配列は複製されるので影響しない
+J-43	妥当	文書が決めていない	低	G-36	いいえ	動かした	clipでactionを作っても、root.animationsに無ければclipAction('walk')とexistingActionはnull。findByName({})はTypeError。uncacheClipの引数は文書ではclipだけ
+J-44	妥当	実装の誤り	高	G-24	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-45	妥当	文書が決めていない	低	G-37	はい	動かした	配信中に外したl2も呼ばれた。例外の後はtargetが残り、後ろのリスナーは呼ばれない。内側で送り直すと、外側の2つ目にはtarget=null。凍結したイベントはTypeError
+J-46	妥当	実装の誤り	中	G-38	いいえ	動かした	gzipの応答でloaded 100000に対しtotal 133。X-File-Size:abcではtotalがNaNでlengthComputableがtrue
+J-47	妥当	文書と実装の違い	中	G-02	いいえ	動かした	onStartは区切りの最初の1件(aとcだけでbでは呼ばれない)。文書は「項目が読み込みを始めたとき」
+J-48	妥当	文書と実装の違い	低	G-39	いいえ	読んだだけ	文書の既定はFloat32Array.constructor(=Function)、実装はFloat32Array。Boolean と String のValueBufferTypeはArrayで、.values: Float32Arrayとも合わない
+J-49	妥当	実装の誤り	中	G-10	はい	動かした	J-14と同じ。setRequestHeader(null)でも同期にTypeError。loading[url]が残り、同じURLの以後の読み込みはどれも決まらない
+J-50	一部妥当	実装の誤り	低	G-40	いいえ	動かした	setInterpolation(InterpolateBezier)は受け付け、評価は真偽が0.5、文字列がNaN。ただしコンストラクターは補間の引数を無視し、parseのJSONからは入らない(Discreteになった)
+J-51	妥当	文書と実装の違い	中	G-19	いいえ	動かした	上書きされたa1はexistingActionで返らず、uncacheActionでも残った(cacheIndex 0)。x2をuncacheするとactionByRootが消え、x1が残ってもexistingActionはnull
+J-52	妥当	文書が決めていない	中	G-42	はい	動かした	onErrorを省くと、エラーの中身はどこにも出ない。mgr.onErrorにはurlだけが渡る。AnimationLoaderはconsole.errorに出すので、ローダーごとに扱いが違う
+J-53	妥当	実装の誤り	高	G-13	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-54	妥当	実装の誤り	中	G-43	はい	動かした	crossFadeFrom(warp=true)の途中でwarp(1,3)を呼ぶと、終わりのtimeScaleは3でなく1。warpが無いcrossFadeや単独のwarpでは3
+J-55	妥当	実装の誤り	高	G-41	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-56	妥当	文書が決めていない	中	G-44	いいえ	動かした	.position[x]とObj.position[x]を重み0.5ずつで再生すると、15でなく10になった。バインディングはトラック名の文字列で分けている
+J-57	一部妥当	文書と実装の違い	中	G-45	いいえ	動かした	fadeOut中に無効にして戻すと、次のupdateでenabled=falseに戻る。fadeInでは戻らず、重み1でフェードが飛ばされるだけ
+J-58	妥当	実装の誤り	高	G-15	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+J-59	妥当	実装の誤り	中	G-46	いいえ	動かした	347日分の時刻ではfadeの始めと終わりが同じ29980800になり、すぐ重み1(fadeが無い)。35日では整数の秒で始まればずれは見えなかった(精度は0.25秒)

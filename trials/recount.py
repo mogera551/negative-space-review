@@ -142,6 +142,12 @@ def main():
            silent=lambda r: r["初期分類"] == "黙っている")
     print("(17 は 16 と同じ分け方で、L1 の実測に合わせて L2 の持ち時間を先に決めた。対照試験の数は 17-remix/record.md にある)\n")
 
+    rows = tsv("18-threejs/ledger-final.tsv")
+    report("18 Three.js", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(18 は 17 と同じ分け方で、どの担当も CLAUDE.md を読み込まない形で動かした。対照試験の数は 18-threejs/record.md にある)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),
