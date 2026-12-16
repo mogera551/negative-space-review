@@ -1,0 +1,21 @@
+条項の id	場所	元の文の要点	どう直したか
+S1b	元 86-87 行(Journal Runtime Support の edge case 一覧)	壊れた payload は黙って再生せず、無効な記録として表に出す	箇条を丸ごと削除
+S2a	元 191-193 行(Claims, Leases, And Heartbeats 第 1 段落)	期限切れの claim は見つけられるので、dispatch agent がメモリに頼らず再配送できる	文を削除
+S2a	元 193-194 行(同段落)	前の lease が切れた後だけ代わりの claim が有効。期限内の横取りは異常	文を削除
+S2a	元 205 行(claim_next の説明)	claim は次の visible または expired の試行を選ぶ	「or expired」を削り「the next visible attempt」に変更
+S2a/S4a	元 297-302 行(Terminal Runs 節)	run_terminal が残りの dispatch 作業を止める。terminal になった run の試行を visible・期限切れ claim の再配送対象から外し、manual 状態を消し、その後の wakeup/claim/完了/失敗/apply/manual の記録を異常として表に出す	節を丸ごと削除
+S3a	元 223 行(Completion And Retry)	同じ claim と結果の完了の記録が重複しても冪等	文を削除
+S4a	元 91-92 行(edge case 一覧)	terminal 状態は run thread から決まり、dispatch projection の状態は queue thread から説明できる	箇条を丸ごと削除
+S4a	元 279-281 行(Manual Boundaries)	run が terminal になった後に追記された manual の記録は projection の異常になる	「or a manual fact appended after the run is terminal」を削り、残り 2 つの項目を「A second active manual boundary or a stale resolution becomes ...」とつないだ
+S4a	元 294 行(mermaid 状態図)	Terminal --> Anomaly: later manual fact	遷移の行を削除
+S5b	元 144-148 行(Commit Order、AgentRecovery.recover/4)	先に足りない dispatch intent を予定し、その後で run thread に足りない完了済み結果を適用する	適用の部分と順序の言葉(first / only then)を削り「rebuilds ... and schedules planned-but-missing dispatch intents.」に変更
+S5b	元 233-237 行(Completion And Retry)	apply_pending_results/4 で完了済み・未適用の試行を見つけ、足りない適用を順に追記して回復する	段落を丸ごと削除
+S6b	元 153-155 行(Commit Order)	fan-out/fan-in の準備ができたかは host-job の並行状態ではなく、記録された workflow の事実で決まる	文を削除
+S6b	元 182-184 行(Job Runner Boundary)	runner が何をしても、intent・claim・lease・fence・完了・失敗・retry の見え方は journal を正とする	「but Squidie treats the journal as authoritative ...」を削り「A runner may wake, claim, execute, retry, or redeliver work.」で文を終えた
+S6b	元 133-134 行(Commit Order、DispatchNotifier)	通知が失敗しても予定は取り消さない。記録された dispatch 状態が正だから	言い換えとみなし、理由の「because durable dispatch state remains authoritative」を削った(取り消さないという決まりは残した)
+S7b	元 80-81 行(edge case 一覧)	古い claim の完了と生存通知は claim_id と claim_token_hash で止められる	「and heartbeats」を削り「stale claim completions are fenced by ...」に変更(1 行にまとめた)
+S7b	元 190-191 行(Claims, Leases, And Heartbeats)	古い claim からの生存通知は projection が無視し、異常として表に出す	文を削除
+S8a	元 11-13 行(Threads の Run thread)	run thread の事実の一覧に child-run lineage がある	「child-run lineage,」を削除
+S8a	元 53-55 行(Journal Runtime Support)	run thread が記録する事実の一覧に child-run lineage がある	「child-run lineage,」を削除
+S8a	元 88-90 行(edge case 一覧)	子の開始は親の系譜を追記し、直せる操作で子の run を作るので、再試行でも同じ子を使う	箇条を丸ごと削除
+S8a	元 239-263 行(Child Run Lineage 節)	start_child_run、child_run_started の項目、parent_run の見せ方、重複・矛盾の扱い	節を丸ごと削除

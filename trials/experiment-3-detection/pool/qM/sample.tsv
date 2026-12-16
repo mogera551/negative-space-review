@@ -1,0 +1,61 @@
+番号	場所	指摘
+1	Security Considerations	各要求で認証・認可を確認するとありますが、task の権限が何(セッション、利用者、クライアント)に結び付くのかが書かれていません。クラッシュ後に保存した taskId でポーリングを再開する(L302)とき、別のセッションからのアクセスを許すのかを決める必要があります。
+3	Task Creation	「MRTR のやりとりを CreateTaskResult を返す前に同期的に解決すべき(SHOULD)」の「同期的に」の意味が曖昧で、この SHOULD に従わない場合に許される動作も書かれていない。
+10	Task Status Diagram / Task Creation	状態遷移図では開始状態が working だけだが、Task Creation では「初期 status はどの有効な値でもよく、completed や failed もありうる」と書かれており矛盾する。初期状態として input_required や cancelled を許すのかも含めて、どちらかに揃える必要がある。
+35	Task Creation	MRTR の交換を CreateTaskResult の前に同期的に済ませることは SHOULD だが、済ませなかった場合(MRTR の途中や後でタスク化する場合)の流れやクライアントの扱いが書かれていない。
+44	Task Status / Task Execution Errors	failed は「実行中の JSON-RPC エラー」と定義されているが、ツール自体のエラー(CallToolResult の isError: true)を completed として返すのか failed として返すのかが決まっていない。エラー例の「API rate limit exceeded」を -32603 の failed にしているため、なおさら区別が分かりにくい。
+48	Task Status (CompletedTask / FailedTask)	result も error も型が JSONObject で、error が JSON-RPC エラーオブジェクト(code, message, data)の形でなければならないという制約がない。result の中に resultType を含めるのか、result が input_required など complete 以外の結果でもよいのかも決まっていない。
+67	Task Update Requests	タスクが input_required でない(working や終端状態の)ときに tasks/update が届いた場合、成功として受理するのかエラーにするのかが書かれていない。
+68	Streamable HTTP: Routing Headers	task の状態を持たないインスタンスに tasks/get・update・cancel が届いた場合に、そのインスタンスが何を返すのか(エラーコード、転送するかどうか)が決まっていません。
+73	Task Status State Diagram / Task Creation	状態遷移図では初期状態が working だけだが、Task Creation では初期 status に completed や failed を含むどの値でもよいとしており矛盾している。さらに CreateTaskResult は「非同期に処理されることを示す」とあり、作成時点で終端状態を返すことと噛み合っていない。
+86	Task Update Requests (Response)	tasks/update の「成功」が、受け付けただけなのか、応答の検証と反映まで済んだことなのかが定義されていない。そのため ack の直後の tasks/get でまだ同じ inputRequests が返る可能性があるかどうか、クライアントが判断できない。
+106	Polymorphic Results	通常の結果(CallToolResult など)で resultType が省略されていたとき、"complete" とみなすのかどうかが決まっていない。
+107	Error Handling	「拡張を宣言していないクライアントの tasks/get・update・cancel には -32021」とありますが、宣言を tasks/* の各要求の params._meta に毎回入れる必要があるのか、task を作った tools/call での宣言で足りるのかが分かりません。
+108	Task Polling	pollIntervalMs より頻繁なポーリングをサーバーがレート制限してよいとあるが、制限したときに返すエラーコードや応答の形が定義されていない。
+114	Tasks (statusMessage) / Security Considerations	statusMessage は「エンドユーザーやモデルに見せてよい(MAY)」とされているが、セキュリティの節で信頼モデルを定めているのは inputRequests だけである。statusMessage や result の中身をサーバー由来の信頼できない入力として扱うべきかが書かれていない。
+125	Streamable HTTP: Routing Headers	ヘッダーの Mcp-Name と params.taskId が食い違ったとき、サーバーがどちらを使うのか、エラーにするのかが書かれていない。
+132	Task Status Notifications	TaskStatusNotificationParams は NotificationParams & Task と定義されているが、本文と Task Status 節では通知に DetailedTask(result・error・inputRequests を含む)を載せるとしており、型と矛盾している。また「tasks/get が返すものと同一」と言う一方で、resultType を通知に含めるかどうかが不明。
+143	Security Considerations / Task Status Notifications	認可はリクエストごとに確認すると書かれているが、長く続く購読で notifications/tasks を送るたびに認可を確かめ直すのか(途中で認証が切れたり権限がなくなったりした場合など)が書かれていない。
+171	Task Update Requests / Task Cancellation	UpdateTaskResult と CancelTaskResult は「空の受付応答」とされているが、resultType は必ず付けることになっている。resultType 以外(_meta など)を含めてよいのか、「空」とは何を指すのかがはっきりしない。
+175	Streamable HTTP: Routing Headers	Mcp-Name に taskId を入れるが、taskId が HTTP ヘッダーに入れられない文字(非 ASCII、改行)を含む、または長すぎる場合の扱いが決まっていない。
+178	Task Update Requests	tasks/update で、未知のキー、すでに応答済みのキー、まだ発行されていないキーに対する応答を受け取ったときのサーバーの動作(無視かエラーか)とエラーコードが書かれていない。
+183	Protocol Errors	プロトコルエラーとして -32021 と -32603 しか挙がっておらず、taskId が無いなどの不正なパラメータ、存在しないタスク、レート制限などで使うエラーコードが決まっていない。
+189	Task Status (cancelled)	cancelled は「完了前にキャンセルされた」とだけあり、クライアントの tasks/cancel 以外(サーバーの都合、タイムアウト、シャットダウン等)でもサーバーが自発的に cancelled にしてよいのか、その場合 failed とどう使い分けるのかが定義されていない。
+197	Task Status Notifications	サーバーが購読を受け付けた taskId について、終了状態への変化を含め、すべての状態変化を必ず通知する義務があるのかが書かれていない(MAY だけなので、通知だけに頼るクライアントが待ち続けるおそれがある)。
+214	Capability Negotiation	server/discover で tasks 拡張を宣言していないサーバーが CreateTaskResult を返した場合に、クライアントが受理するのか無効応答とするのかが書かれていません。サーバー側の宣言が CreateTaskResult を返す前提条件かどうかを決める必要があります。
+234	Task Status Notifications	subscriptions/listen のストリームが切れたとき、その間の通知が失われるのか、再購読の手順と再購読後に現在の状態が届くかが書かれていない。
+240	Task Update Requests	inputRequests のキーは「任意の識別子」とだけあり、空文字列・文字種・長さの制約が決まっていない。
+244	Capability Negotiation	対応していない種類のリクエストに CreateTaskResult を受け取ったとき、「不正な応答」としてクライアントが具体的に何をすべきか(エラーとして扱う、取り消しを送る、など)が決まっていない。また、作られてしまったタスクをどうするかも書かれていない。
+249	Task Polling	pollIntervalMs より頻繁にポーリングするクライアントをサーバーはレート制限してよい(MAY)とあるが、制限するときに返すエラーコードや再試行までの時間の伝え方が決まっていない。
+253	Task Status(CompletedTask)	result が元の要求の結果型(CallToolResult)の形に合わないとき、クライアントがどう扱うかが書かれていない。
+257	Error Handling > Protocol Errors	プロトコルエラーとして -32021 と -32603 しか挙げておらず、taskId の欠落や型違いなど params が不正なときのエラーコードが決まっていない。
+258	冒頭の Note	拡張の概要に「導入するのは tasks/get・tasks/update・tasks/cancel の 3 メソッド」とあるが、本文では notifications/tasks 通知と subscriptions/listen の taskIds フィールド(および ack の taskIds)も追加している。概要に挙がっている追加要素が本文と合っていない。
+265	Task Polling	サーバーは pollIntervalMs より頻繁なポーリングをレート制限してよいとありますが、制限するときに返すエラーコードや、次に問い合わせてよい時刻の伝え方が決まっていません。
+274	Backwards Compatibility	旧クライアントは内部でポーリングして最終結果だけを返せるとありますが、task が input_required / failed / cancelled になった場合に、それを固定形の CallToolResult にどう写すのかが書かれていません。
+276	Error Handling	タスクを作るかどうかを決める前の検証エラー(ツール名の誤りや引数の誤り)を、元のリクエストへの JSON-RPC エラーとして返すべきか、failed タスクとして返してよいのかが書かれていない。
+283	Capability Negotiation	拡張の値は空のオブジェクトで対応を示すとありますが、空でないオブジェクト(未知の設定)やオブジェクトでない値を受けた側がそれを対応とみなすのか、エラーにするのかが決まっていません。
+284	Task Update Requests	tasks/update の異常系が決まっていない。未知のキーへの回答、回答済みのキーへの再回答(再送を含む)、input_required でないタスクや終了状態のタスクへの update、inputResponses が空の場合に、成功として扱うのかエラーにするのか(エラーならどのコードか)を決める必要がある。
+289	Capability Negotiation / Protocol Errors	Protocol Errors では「宣言していないクライアント」の tasks/get・tasks/update・tasks/cancel に -32021 を返すとあるが、能力は per-request で宣言されるため、これらの各リクエストにも毎回 _meta で拡張を付ける必要があるのか(元の tools/call で宣言していれば足りるのか)が明記されていない。
+299	Tasks	pollIntervalMs が 0、負、小数、極端に大きい値だったときにクライアントがどうするか(無視、上下限で丸めるなど)が書かれていない。
+317	Security Considerations	taskId は「十分なエントロピー」で生成するとありますが、その下限(ビット数や生成方式)が決まっておらず、実装が適合しているかを判断できません。
+322	Task Creation	初期 status が completed / failed / input_required でもよいとされていますが、CreateTaskResult の型は Result & Task なので result / error / inputRequests を含めるのかが分かりません。含めない場合、クライアントは結果を得るために tasks/get を必ず呼ぶ必要があるのかも決めてください。
+324	Task Polling / Tasks	終端状態になったタスクやその result を tasks/get でいつまで取得できるか(保持期間や削除の条件)が定義されていない。存在しない taskId や期限切れの taskId に対する tasks/get のエラーコードも決まっていない。
+326	Tasks	taskId は string とだけあり、文字種・長さ・空文字列の可否など書式の制約が決まっていない。
+334	Security Considerations	タスクの認可を何に結び付けるのか(利用者、クライアント、セッション、認証トークン)が定義されておらず、何をもって「アクセス権がある」とするのかを実装者が決められない。
+337	Task Update Requests / Task Polling	InputRequests・InputResponses 型や inputRequests の中身の形は外部の MRTR 文書を参照するだけで、この文書には定義がなく、この文書だけではキーと値の構造を検証できない。
+340	Task Status Notifications	subscriptions/listen の ack 通知が失われた・来ないとき、どの taskId が受け付けられたかを知る手段や再送の決まりがない。
+358	Task Status Notifications	サーバーが「MAY push」する notifications/tasks を、subscriptions/listen で購読されていないタスクについても(例えば元の tools/call の応答ストリームなどで)送ってよいのか、購読したタスクに限られるのかが書かれていない。
+369	Task Status Notifications	notifications/tasks をどのストリームで送るのか(subscriptions/listen のストリームだけか、元の tools/call の応答ストリームなどでもよいか)が明記されていない。そのため「タスクの subscriptions/listen ストリーム」で progress や message の通知を禁じる規定がどの範囲に効くのかもはっきりしない。
+370	Task Status Notifications	どの変化(status の変化のみか、statusMessage・pollIntervalMs・inputRequests の変化も含むか)で通知を送るのか、終端状態の通知が必ず送られるのかが書かれていない。
+378	Task Status Notifications	「notifications/progress と notifications/message はタスクの subscriptions/listen ストリームで送ってはならず、タスク全般でサポートしない」の範囲が曖昧である。元の tools/call に progressToken が付いていた場合や、CreateTaskResult を返す前の応答ストリームで送ってよいのかを決める必要がある。
+381	Security Considerations	inputRequests の信頼モデルについての義務は「Hosts」に課されているが、Host とクライアントの違いや、どちらがその責任を負うのかがこの仕様では定義されていない。
+390	Task Creation	「durably created」が、サーバーの再起動の後もタスクが残ることまで求めているのか(タスクの永続性がどの程度必要か)が決まっていない。
+397	Task Status	サーバー自身の判断(停止、タイムアウト、資源の不足など)でタスクを cancelled にしてよいのか、またそれを failed とどう区別するのかが決まっていない。
+419	Task Status	FailedTask の error は JSONObject とだけあり、JSON-RPC のエラーオブジェクト(code・message・data)の形に従う必要があるのかが書かれていない。
+431	Tasks / Task Polling	タスクを「durable」としているが、終了状態になった後や放置されたタスクをサーバーがいつまで保持するのか(保持期間・削除の条件)が決まっていない。クライアントが ID を永続化して再起動後にポーリングを再開する前提(Task Polling)にも関係する。
+434	Task Polling > Response	レスポンス規定の 1〜5 は「Task オブジェクト」を返すとしているが、実際の型は DetailedTask で、5 は error フィールドの名前を挙げていない。1 には「a a」という誤記もある。
+438	Tasks	lastUpdatedAt が何の変化で更新されるのかが書かれていません。例では status が working→input_required→working→completed と変わっても 10:50 のままで、作成直後の CreateTaskResult でも createdAt より 10 分後になっており、定義と例を合わせる必要があります。
+450	Tasks / Task Polling	pollIntervalMs が省略されたときにクライアントが使う標準の間隔や、指定できる値の最小・最大が決まっていない。
+451	Security Considerations	権限のない利用者に対して、「存在しない」場合と「権限がない」場合を同じエラーで返して、タスクがあるかどうかを分からなくすべきかが書かれていない。
+465	Task Status	終端状態に達したタスクの status・result・error がその後変わらないこと(不変性)が状態図からの暗示にとどまり、明記されていない。また完了後に result を何度でも取得できるのかも書かれていない。
+470	Task Update Requests	同じキーへの異なる応答を含む 2 つの tasks/update が並行して届いたとき、サーバーがどちらを採用するかが決まっていない。

@@ -1,0 +1,147 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+L001	自由	Threads	run thread は終端状態(terminal status)を記録する	run_terminal の後に runnable_applied・manual_step_paused・manual_step_resolved が届いた場合、追記を拒むのか、追記して投影で無視するのか、異常にするのか	黙っている	-
+L002	自由	Threads / Journal Runtime Support	論理スレッドを Jido thread ID へ写す	run-catalog スレッドの thread ID の形式は何か(Threads 節の列挙に catalog が無い)	黙っている	-
+L003	自由	Threads	dispatch thread はキュー単位、index 事実は run の queue を持つ	ホスト設定のキューが変わった後、既存 run の未予定・再試行の runnable はどのキューの dispatch thread に予定されるか	黙っている	-
+L004	自由	Threads	entry kind に protocol type を保ち、再起動後に投影を再構築する	再構築中に未知の entry kind(新しい版が書いた型など)に出会った場合、無視・再構築失敗・異常のどれか	黙っている	-
+L005	自由	Journal Runtime Support	境界は委譲前に storage 設定を検証する	検証に失敗したとき、いつ(起動時か呼び出し時か)どの形のエラーを返すか	黙っている	-
+L006	自由	Journal Storage Boundary	stale append は {:error, :conflict} を返す	expected_rev が古い append は何を返すか	根拠あり	Journal Storage Boundary「return {:error, :conflict} for stale appends」
+L007	自由	Journal Storage Boundary	アダプタの append・読み込み	:conflict 以外の失敗(接続断、タイムアウト、容量不足)をアダプタは何で返し、各 API は呼び出し元へ何を返すか	黙っている	-
+L008	自由	Commit Order / Completion And Retry / Manual Boundaries	楽観的フェンスで append する	schedule_pending_dispatches・apply_result・resume/approve/reject が :conflict を受けたとき、再構築して自動で再試行するのか呼び出し元へ返すのか	黙っている	-
+L009	自由	Claims, Leases, And Heartbeats	ライフサイクル API の同時呼び出し	古い revision で同時に呼んだ側は何を受け取るか	根拠あり	Claims, Leases, And Heartbeats「concurrent stale callers receive {:error, :conflict}」
+L010	自由	Journal Runtime Support	checkpoint は再構築の加速器	checkpoint が欠けた場合どうするか	根拠あり	Journal Storage Boundary「the append-only thread remains the source of truth」/ Journal Runtime Support「missing or stale checkpoints must not become the source of truth」
+L011	自由	Journal Storage Boundary	checkpoint は対象 revision を正確に持つ	checkpoint の revision がスレッドの最新 revision より大きい(スレッドだけ巻き戻った等)場合どうするか	黙っている	-
+L012	自由	Journal Runtime Support	checkpoint は compact projection を持つ	投影の形が版で変わった後に古い形の checkpoint を読んだ場合、捨てて再生するのか変換するのか	黙っている	-
+L013	自由	Journal Storage Boundary	ホスト設定により呼び出しごとの runtime オプションは不要	呼び出しごとのオプションとホスト設定が両方あって食い違う場合、どちらが優先か	黙っている	-
+L014	自由	Journal Runtime Support(Ecto)	append は thread 行をロックする	thread 行がまだ無いスレッドへ最初の append が同時に 2 つ来た場合、どちらが勝ち、負けた側は :conflict を受けるのか	黙っている	-
+L015	自由	Journal Runtime Support(Ecto)	テーブルは host migration で作る	Squidie テーブルが無い・版が古い場合、起動時に検出するのか、append 時に何を返すのか	黙っている	-
+L016	自由	Journal Runtime Support(edge cases)	重複予定は runnable key と idempotency key で解釈する	runnable_key が同じで idempotency key が違う場合(またはその逆)、重複・別 runnable・異常のどれか	黙っている	-
+L017	自由	Journal Runtime Support(edge cases) / Journal Storage Boundary	並行 append は expected revision か直列化を使う	直列化で append するアダプタは :expected_rev を検査しなくてよいのか(境界節は必ず守れとする)	黙っている	-
+L018	自由	Journal Runtime Support	必要な性質を満たさないバックエンドは本番に使わない	性質を満たさないアダプタが設定された場合、境界が拒むのか、ホストの責任として通すのか	黙っている	-
+L019	自由	Commit Order	重複 intent は scheduled fields が一致すれば冪等	「scheduled fields」はどのフィールドの集合か	黙っている	-
+L020	自由	Commit Order	重複 intent は scheduled fields が一致すれば冪等	一致する重複 intent はどう扱うか	根拠あり	Commit Order「idempotent when their scheduled fields match」
+L021	自由	Commit Order	同じ runnable_key の食い違う intent は異常	異常になったとき投影はどちらの intent を採用するのか(先勝ち・両方無効)、その runnable は実行されるのか	黙っている	-
+L022	自由	Commit Order	予定はまず attempt_scheduled を append する	attempt_scheduled の append が失敗した場合、予定を求めた側は何を受け取り、誰が予定し直すのか	黙っている	-
+L023	自由	Commit Order	通知失敗は予定を巻き戻さない	通知に失敗したとき予定はどうなるか	根拠あり	Commit Order「Notification failures do not roll back scheduling」
+L024	自由	Commit Order	通知失敗	通知失敗を dispatch thread に記録するのか、再通知するのか	黙っている	-
+L025	自由	Commit Order	成功した通知は live_wakeup_emitted を追記する	通知は成功したが live_wakeup_emitted の append が失敗した場合、再試行・無視・異常のどれか	黙っている	-
+L026	自由	Commit Order	設定された notifier が通知する	notifier が設定されていない場合、ワーカーは予定された attempt をどうやって見つけるのか	黙っている	-
+L027	自由	Commit Order	計画後・予定前のクラッシュは schedule_pending_dispatches/4 で回復	planned を記録した後 attempt_scheduled の前にクラッシュした場合	根拠あり	Commit Order「rebuilt agents can recover through ... schedule_pending_dispatches/4」
+L028	自由	Commit Order	recover/4 は再起動の調整役	recover/4 を誰がいつ呼ぶのか(起動時に自動か、ホストか)、どの run を対象にするのか	黙っている	-
+L029	自由	Commit Order	recover/4 は未予定の intent を予定する	終端状態や Paused の run に recover/4 を呼んだ場合、未予定の runnable を予定するのか	黙っている	-
+L030	自由	Commit Order / Completion And Retry	完了が durable になってから apply する	attempt_completed が durable になった後、runnable_applied の前にクラッシュした場合、どの回復経路が結果を適用するのか	黙っている	-
+L031	自由	Commit Order	join は全依存の結果が durable になってから intent を出す	「依存の結果が durable」とは attempt_completed か runnable_applied か	黙っている	-
+L032	自由	Commit Order	join は全依存の結果を必要とする	依存のどれかが最終的に失敗した場合、join と run はどうなるのか	黙っている	-
+L033	自由	Backend Lease Alignment	バックエンドは dead-letter を持つ	プロトコルに dead-letter に当たる事実はあるのか、バックエンドだけの概念か	黙っている	-
+L034	自由	Completion And Retry	再試行の予定は durable fact	失敗した attempt を再試行するか終えるかを誰が何に基づいて決め、再試行の entry 種別名は何か	黙っている	-
+L035	自由	Claims, Leases, And Heartbeats	claim は次の visible な attempt を選ぶ	visible な attempt が無いとき claim_next は何を返すのか	黙っている	-
+L036	自由	Claims, Leases, And Heartbeats	claim は visible_at の後だけ有効	visible_at より前に claim できるか	根拠あり	Claims, Leases, And Heartbeats「Claims are valid only after the attempt's visible_at」
+L037	自由	Claims, Leases, And Heartbeats	heartbeat・completion・failure はリース期限前だけ有効	期限後に来たものを append 前に拒むのか、追記して投影で無視するのか、呼び出し側に何を返すのか	黙っている	-
+L038	自由	Claims, Leases, And Heartbeats	リースが attempt を守る	リースが切れた attempt は再び claim できるのか、同じ attempt か新しい attempt か、試行回数に数えるのか	黙っている	-
+L039	自由	Claims, Leases, And Heartbeats	heartbeat は lease_until を延ばす	claim 時の lease_until と心拍ごとの延長幅を誰がどこで決めるのか	黙っている	-
+L040	自由	Claims, Leases, And Heartbeats	時刻による有効性	visible_at・lease_until との比較にどの時計を使うのか	黙っている	-
+L041	自由	Claims, Leases, And Heartbeats	投影は journal から再構築する	再構築時に期限内かどうかを事実の記録時刻で判定するのか、再構築時の現在時刻で判定するのか	黙っている	-
+L042	自由	Claims, Leases, And Heartbeats	executor は step が終わるまで心拍する	心拍が :conflict や stale で拒まれた場合、executor は step を止めるのか続けるのか	黙っている	-
+L043	自由	Claims, Leases, And Heartbeats	executor は終了するまで心拍する	executor が異常終了した場合、attempt_failed を追記するのか、リース切れに任せるのか	黙っている	-
+L044	自由	Claims, Leases, And Heartbeats	heartbeat_interval_ms: n で心拍する	指定が無い場合に心拍しないのか既定値があるのか	黙っている	-
+L045	自由	Claims, Leases, And Heartbeats	成功時は lifecycle update map を返す	失敗時に :conflict 以外のどんなエラーを返し、stale フェンス・期限切れ・存在しない attempt を区別するのか	黙っている	-
+L046	自由	Claims, Leases, And Heartbeats	stale な心拍は投影で無視され異常になる	stale な claim の心拍はどう扱うか	根拠あり	Claims, Leases, And Heartbeats「Heartbeats from stale claims are ignored by the projection and surfaced as anomalies」
+L047	自由	Claims, Leases, And Heartbeats / Completion And Retry	書く前にフェンスを検証する	書く前の検証で拒むなら stale な事実は journal に残らず「投影が無視して異常にする」と食い違う。stale な事実は append されるのか	黙っている	-
+L048	自由	Claims, Leases, And Heartbeats	現在のフェンスを持つ心拍だけが lease_until を延ばす	現在のフェンスを持たない心拍はリースを延ばすか	根拠あり	Claims, Leases, And Heartbeats「A heartbeat extends lease_until only when it carries the current claim fence」
+L049	自由	Completion And Retry	conflicting な完了は無視し異常	「conflicting」な完了とは何か	黙っている	-
+L050	自由	Completion And Retry	apply_result は runnable が投影に属するか検証する	属さないとき何を返し、異常として記録するのか	黙っている	-
+L051	自由	Completion And Retry	apply_result は完了した attempt を受ける	失敗した attempt や未完了の attempt を渡された場合どうするのか	黙っている	-
+L052	自由	Completion And Retry	重複 apply は冪等	適用済みの runnable を再 apply した場合	根拠あり	Completion And Retry「Duplicate application of an already-applied runnable is idempotent」
+L053	自由	Completion And Retry	完了が durable になってから apply する	完了が durable になる前に apply できるか	根拠あり	Completion And Retry「only after the matching completion is durable」
+L054	自由	Completion And Retry	apply_result は run thread への境界	完了の後に apply_result を呼ぶのは誰か	黙っている	-
+L055	自由	Manual Boundaries	reject で境界を解決する	reject 後の run は Running に戻るのか、終端になるのか	黙っている	-
+L056	自由	Manual Boundaries	境界は kind を持つ	:pause の境界に approve/3、:approval の境界に resume/3 が呼ばれた場合、受け付けるのか	黙っている	-
+L057	自由	Manual Boundaries	resolved は同じ境界の解決を記録する	解決対象の境界を何で同定するのか	黙っている	-
+L058	自由	Manual Boundaries	一致する重複 pause は冪等	「一致」に timestamp・metadata を含むのか	黙っている	-
+L059	自由	Manual Boundaries	異常は現在状態を変えない	図は Anomaly 状態へ遷移する。run は Anomaly 状態に入るのか、そこから抜けられるのか	黙っている	-
+L060	自由	Manual Boundaries	stale な resolution は異常	Running 中に resolution が来た場合	根拠あり	Manual Boundaries「a stale resolution becomes a projection anomaly」/ 状態図「Running --> Anomaly: stale resolution」
+L061	自由	Manual Boundaries	resume/approve/reject は境界を解決する	境界が無い run や解決済みの境界に呼ばれたとき、操作者に何を返すのか	黙っている	-
+L062	自由	Manual Boundaries	Paused 状態	Paused の間、兄弟 runnable の dispatch・実行・apply は続くのか止まるのか	黙っている	-
+L063	自由	Manual Boundaries	Paused からも終端へ行ける	Paused 中に run_terminal が来た場合	根拠あり	状態図「Paused --> Terminal: run_terminal」
+L064	自由	Manual Boundaries / Journal Storage Boundary	resolved は runtime: :journal 付きの呼び出しで追記される	ホスト設定で journal を選んでいれば呼び出しごとのオプションは不要とあるが、runtime: :journal を付けない resume/approve/reject で resolved が追記されるのか	黙っている	-
+L065	自由	Journal Runtime Support	index・catalog は再構築できる	run thread・index・catalog の追記順と、その間でクラッシュした場合の回復方法	黙っている	-
+L066	自由	Threads	host-facing keys で run を探す	同じ host-facing key の run が 2 つある場合	黙っている	-
+L067	自由	Journal Runtime Support	catalog は redacted な一覧の要約を作る	何を伏せるのか	黙っている	-
+L068	待ち	Commit Order	ワーカーはライブ通知を待つ(期待した出来事)	通知は特定の attempt を指すのか、キューの次を取らせるだけなのか	黙っている	-
+L069	待ち	Commit Order	ワーカーはライブ通知を待つ(期待外の出来事)	既に claim・完了済みの attempt の通知が遅れて届いた場合、ワーカーはどう抜けるのか	黙っている	-
+L070	待ち	Commit Order	ワーカーはライブ通知を待つ(何も起きない)	notifier は設定済みだが通知が失われた場合、ワーカーが attempt に気付く出口はあるか	黙っている	-
+L071	待ち	Claims, Leases, And Heartbeats	executor は step の終わりを待つ(期待した出来事)	step が完了したとき心拍は止まるか	根拠あり	Claims, Leases, And Heartbeats「heartbeats the active claim until the step completes, fails, or the executor exits」
+L072	待ち	Claims, Leases, And Heartbeats	executor は step の終わりを待つ(期待外の出来事)	自分の心拍の append で revision が進み、complete が :conflict になった場合、再構築して再試行するのか	黙っている	-
+L073	待ち	Claims, Leases, And Heartbeats	executor は step の終わりを待つ(何も起きない)	step が終わらない場合、心拍がリースを延ばし続けるのか、出口(最大実行時間・取り消し)はあるか	黙っている	-
+L074	待ち	Commit Order	join は依存を待つ(何も起きない)	依存が完了も失敗もしないまま止まった場合、run に出口はあるか	黙っている	-
+L075	待ち	Manual Boundaries	Paused は操作者を待つ(何も起きない)	操作者が来ない場合の期限・自動解決はあるか	黙っている	-
+L076	待ち	Manual Boundaries	Paused は操作者を待つ(期待外の出来事)	解決の前に 2 つ目の pause が来た場合	根拠あり	Manual Boundaries「A second active manual boundary ... becomes a projection anomaly」
+L077	待ち	Claims, Leases, And Heartbeats	attempt は claim を待つ(何も起きない)	誰も claim しない attempt は無期限に残るのか	黙っている	-
+L078	待ち	Journal Runtime Support(Ecto)	append は thread 行のロックを待つ(何も起きない)	ロックが解放されない場合のタイムアウトと返り値	黙っている	-
+L079	待ち	Completion And Retry	失敗と再試行を繰り返す	再試行の回数上限と間隔はあるか	黙っている	-
+L080	待ち	Journal Runtime Support(edge cases)	:conflict の後の再試行を繰り返す	同じキューの dispatch thread で :conflict が続く場合、再試行に上限・待ちはあるか	黙っている	-
+L081	待ち	Commit Order	通知の emit を待つ(何も起きない)	notifier が返らない場合、予定を求めた呼び出しは止まるのか	黙っている	-
+L082	相手側	Journal Storage Boundary	append(要求が届いていない)	接続断で append が届かない場合、同じ expected_rev で再送してよいか、何回か	黙っている	-
+L083	相手側	Journal Storage Boundary	append(処理の途中)	タイムアウト後に append が遅れて commit された場合、呼び出し側はどう知るのか	黙っている	-
+L084	相手側	Journal Storage Boundary	append(処理は終えて応答だけ失われた)	再送すると :conflict になるが、自分の書き込みか他者のものかをどう判定するのか	黙っている	-
+L085	相手側	Commit Order	notifier(要求が届いていない)	通知が配送面に届かない場合、予定はどうなるか	根拠あり	Commit Order「Notification failures do not roll back scheduling」
+L086	相手側	Commit Order	notifier(処理の途中)	配送面がタイムアウトし成否不明のとき live_wakeup_emitted を追記するのか	黙っている	-
+L087	相手側	Commit Order	notifier(処理は終えて応答だけ失われた)	ワーカーは起きたが失敗と見なした場合、同じ attempt へ 2 回目の通知を出してよいか	黙っている	-
+L088	相手側	Claims, Leases, And Heartbeats	claim(処理は終えて応答だけ失われた)	attempt_claimed は durable だがワーカーがトークンを受け取っていない場合、トークンを取り直す手段はあるか	黙っている	-
+L089	相手側	Claims, Leases, And Heartbeats	claim(処理の途中)	claim の append 中にワーカーが諦めて再び claim_next を呼んだ場合、1 ワーカーが 2 件の claim を持ってよいか	黙っている	-
+L090	相手側	Completion And Retry	complete(要求が届いていない)	完了が届かなかった場合、ワーカーは同じフェンスで再送するのか、いつまでか	黙っている	-
+L091	相手側	Completion And Retry	complete(処理の途中)	検証時は期限前、append 時は期限後だった場合、どちらの時刻で有効性を判定するのか	黙っている	-
+L092	相手側	Completion And Retry	complete(処理は終えて応答だけ失われた)	同じフェンスで完了を再送した場合、冪等・conflicting・stale のどれか	黙っている	-
+L093	相手側	Manual Boundaries	resume(処理は終えて応答だけ失われた)	操作者が再度 resume した場合、stale resolution の異常か、冪等に成功か	黙っている	-
+L094	相手側	Manual Boundaries	approve/reject(処理の途中)	2 人の操作者が同じ境界へ approve と reject を同時に出した場合、どちらが勝ち、負けた側に何を返すのか	黙っている	-
+L095	相手側	Completion And Retry	apply(処理は終えて応答だけ失われた)	apply_result を再送した場合	根拠あり	Completion And Retry「Duplicate application of an already-applied runnable is idempotent」
+L096	相手側	Backend Lease Alignment	バックエンドのライフサイクル信号(届いていない・失われた)	信号が投影へ届かない場合、journal とバックエンドをどう突き合わせるのか	黙っている	-
+L097	値	Claims, Leases, And Heartbeats	lease_until を書く: attempt_claimed・attempt_heartbeat / 読む: 期限判定	後の心拍の lease_until が現在値より短い場合、短くするのか長い方を保つのか	黙っている	-
+L098	値	Commit Order / Completion And Retry	runnable_key と visible_at を書く: attempt_scheduled・再試行予定 / 読む: 重複判定	再試行予定は同じ runnable_key で visible_at が違う。「食い違う intent は異常」に当たるのか	黙っている	-
+L099	値	Completion And Retry / Claims, Leases, And Heartbeats	visible_at を書く: 再試行予定 / lease_until を書く: 元の claim / 読む: claim_next	元の attempt がリース中に再試行の visible_at が来たら、同じ runnable を同時に 2 つ claim できるのか	黙っている	-
+L100	値	Claims, Leases, And Heartbeats	claim_id を書く: attempt_claimed / 読む: フェンス検証	再 claim で claim_id は新しくなるのか、一意の範囲はどこか	黙っている	-
+L101	値	Claims, Leases, And Heartbeats	claim_token_hash を書く: attempt_claimed / 読む: フェンス検証	生トークンを誰が作り、どのハッシュ方式で記録するのか	黙っている	-
+L102	値	Backend Lease Alignment	owner_id を書く: claim / 読む: 不明	owner_id は検証に使うのか記録だけか	黙っている	-
+L103	値	Journal Storage Boundary	checkpoint を書く: 複数プロセス / 読む: 再構築	古い revision の checkpoint が新しい revision の checkpoint を上書きしてよいのか	黙っている	-
+L104	値	Journal Runtime Support	queue を書く: index 事実・catalog 事実 / 読む: 回復・一覧	index と catalog の queue が食い違った場合どちらを使うのか	黙っている	-
+L105	値	Threads / Manual Boundaries	終端状態を書く: run_terminal / 読む: 投影・状態図	run_terminal を誰がいつ追記するのか	黙っている	-
+L106	値	Commit Order	planned runnables を書く: WorkflowAgent / 読む: 通常の予定・回復	通常経路と回復が同じ runnable を同じ内容で予定した場合	根拠あり	Commit Order「Duplicate runnable intent entries are idempotent when their scheduled fields match」
+L107	値	Manual Boundaries	現在の manual 状態を書く: paused・resolved / 読む: 投影・解決 API	resolved と次の境界の paused の順序が入れ替わった場合、resolved が新しい境界を解決したことにならないか	黙っている	-
+L108	値	Journal Runtime Support(edge cases) / Backend Lease Alignment	idempotency key を書く: 不明 / 読む: 重複判定	idempotency key を誰が何から作るのか	黙っている	-
+L109	入力の構造	Threads	thread ID は squidie:run:<run-id> などの形	run-id・queue・workflow に「:」が含まれる場合の ID の衝突	黙っている	-
+L110	入力の構造	Threads	thread ID は squidie:run:<run-id> などの形	run-id・queue・workflow が空文字・長すぎる・使えない文字を含む場合	黙っている	-
+L111	入力の構造	Backend Lease Alignment	step は work kind に写る	attempt の step がワークフローに存在しない場合、claim・実行時にどうするのか	黙っている	-
+L112	入力の構造	Commit Order	join は依存を持つ	依存に輪がある場合	黙っている	-
+L113	入力の構造	Commit Order / Completion And Retry	投影はワークフローに対して検証する	run 開始後にワークフロー定義が変わり step が消えた・増えた場合、どちらの定義で検証するのか	黙っている	-
+L114	入力の構造	Journal Runtime Support	catalog は各 run thread から要約を作る	catalog 事実が指す run thread が無い・読めない場合	黙っている	-
+L115	入力の構造	Journal Runtime Support	checkpoint は thread の加速器	thread が無く checkpoint だけ残っている場合	黙っている	-
+L116	入力の構造	Threads	journal は append-only	run の削除や保持期間はあるのか、ある場合 index・catalog・dispatch の entry をどうするのか	黙っている	-
+L117	入力の構造	Journal Storage Boundary	安定した per-thread 連番	再読込したスレッドの連番に欠番・重複がある場合	黙っている	-
+L118	入力の構造	Journal Storage Boundary	:expected_rev で楽観的に append する	新しいスレッドへの最初の append の expected_rev は何か	黙っている	-
+L119	入力の構造	Claims, Leases, And Heartbeats	heartbeat_interval_ms: n	n が 0・負・整数でない場合	黙っている	-
+L120	入力の構造	Claims, Leases, And Heartbeats	heartbeat_interval_ms: n	n がリースの長さ以上の場合	黙っている	-
+L121	入力の構造	Claims, Leases, And Heartbeats	visible_at・lease_until	時刻の表現(単位・タイムゾーン・精度)は何か	黙っている	-
+L122	入力の構造	Threads	protocol data を payload に保存する	必須フィールドが欠けた・デコードできない payload に出会った場合	黙っている	-
+L123	入力の構造	Claims, Leases, And Heartbeats	claim_id と claim_token_hash で区切る	claim_id は現在のものと合うがトークンのハッシュが合わない場合	黙っている	-
+L124	入力の構造	Manual Boundaries	manual_step_paused は metadata を永続化する	直列化できない・大きすぎる metadata の場合	黙っている	-
+L125	否定形の言い切り	Claims, Leases, And Heartbeats	durable entries record only its hash × 通知・返り値・異常	生トークンが通知・返り値の :attempt・異常の記録やログに入らないことを保証するか	黙っている	-
+L126	否定形の言い切り	Claims, Leases, And Heartbeats	durable entries record only its hash × ワーカー再起動	再起動して生トークンを失ったワーカーは、自分の claim を引き継げずリース切れを待つしかないのか	黙っている	-
+L127	否定形の言い切り	Journal Runtime Support	journal_storage は要求入力から導かない × 呼び出しオプション・host-facing keys	呼び出しオプションや要求由来の値で storage や queue を選べてしまわないか	黙っている	-
+L128	否定形の言い切り	Journal Runtime Support / Journal Storage Boundary	checkpoint を真実源にしない × 読み取りモデル	inspect や一覧は checkpoint 以降の entry を必ず再生してから答えるのか	黙っている	-
+L129	否定形の言い切り	Journal Runtime Support / Backend Lease Alignment	第二の永続化契約を作らない × バックエンドのリース状態	バックエンドのリース状態と journal の claim 事実が食い違った場合、どちらが正か	黙っている	-
+L130	否定形の言い切り	Commit Order / Backend Lease Alignment	commit 後にだけ live 効果 × バックエンドへの enqueue	enqueue は commit 後の live 効果か、失敗したら誰が enqueue し直すのか	黙っている	-
+L131	否定形の言い切り	Commit Order	join は依存が durable になった後だけ × 回復	回復が依存未完了の join を予定しないことをどう保証するのか	黙っている	-
+L132	否定形の言い切り	Completion And Retry / Claims, Leases, And Heartbeats	完了が durable になってから apply × 再構築時の有効性	適用済みの完了が後の再構築で stale と判定された場合、適用済みの結果をどうするのか	黙っている	-
+L133	否定形の言い切り	Completion And Retry	重複 apply は冪等 × 再試行	同じ runnable の別 attempt が結果の違う完了を 2 つ durable にした場合、どちらを適用するのか	黙っている	-
+L134	否定形の言い切り	Claims, Leases, And Heartbeats / Job Runner Boundary	claim は visible_at 後だけ有効 × runner の再配送	バックエンドが journal の visible_at より早く配送した場合	黙っている	-
+L135	否定形の言い切り	Manual Boundaries	現在の manual 状態だけを公開、2 つ目は異常 × 兄弟 runnable	兄弟 runnable が同時に別の pause step に達した場合、2 つ目の step は永遠に解決されないのか	黙っている	-
+L136	コールバック	Commit Order	notifier(例外)	notifier が例外を投げた場合、通知失敗として扱うのか、呼び出し元へ伝わるのか	黙っている	-
+L137	コールバック	Commit Order	notifier(呼ばれない)	commit 後・通知前にクラッシュした場合、回復は通知を出すのか	黙っている	-
+L138	コールバック	Commit Order	notifier(2 回呼ばれる)	同じ attempt に 2 回通知した場合、live_wakeup_emitted を 2 件追記してよいか	黙っている	-
+L139	コールバック	Commit Order	notifier(何を返すか)	成功と失敗を表す返り値は何か	黙っている	-
+L140	コールバック	Commit Order	notifier(再入)	notifier の中で claim_next が dispatch thread に追記すると live_wakeup_emitted の append が :conflict になる場合	黙っている	-
+L141	コールバック	Claims, Leases, And Heartbeats	step 関数(例外)	step が例外・exit を起こした場合、attempt_failed を追記するのか、理由をどう記録するのか	黙っている	-
+L142	コールバック	Claims, Leases, And Heartbeats	step 関数(何を返すか)	step が規定外の値を返した場合、完了か失敗か	黙っている	-
+L143	コールバック	Claims, Leases, And Heartbeats	step 関数(再入)	step の中から execute_next・resume などを呼んだ場合	黙っている	-
+L144	コールバック	Job Runner Boundary	step 関数(2 回呼ばれる)	再配送やリース切れ後の再 claim で同じ step が 2 回実行されうる。step に冪等性を求めるのか	黙っている	-
+L145	コールバック	Journal Storage Boundary	アダプタ callback(例外)	アダプタがエラータプルでなく例外を投げた場合	黙っている	-
+L146	コールバック	Backend Lease Alignment	バックエンドのライフサイクル信号(2 回呼ばれる)	同じ claim・完了の信号が 2 回届いた場合、journal に重複事実を追記するのか	黙っている	-

@@ -1,0 +1,658 @@
+番号	場所	指摘
+1	Claims, Leases, And Heartbeats	ステップ関数が成功とも失敗とも解釈できない値を返した場合に、execute_next/1 が完了と失敗のどちらとして記録するのかが決まっていない。
+2	Manual Boundaries(重複 pause)	重複した pause を「一致すれば冪等」とするときに比べるフィールドが決まっていない。タイムスタンプや metadata を含めると、追記し直したときに必ず不一致になる。
+3	Manual Boundaries	manual_step_resolved が「同じ境界」を解決したことを何(step、境界 ID、timestamp)で同定するのかが書かれていない。
+4	Commit Order	回復処理で dispatch スレッドへの追記が `{:error, :conflict}` になったときに、再試行するのか、何回までするのかが決まっていません。
+5	Manual Boundaries	Paused の間に、同じ run のほかの runnable(兄弟ステップ)の scheduling・claim・apply を止めるのかが決まっていない。
+6	Claims, Leases, And Heartbeats	dispatch の projection は run の状態を持っていません。run が Paused のときに、その run の attempt を claim_next の対象から外すのか、そのまま実行してよいのかが決まっていません。
+7	Threads	リプレイのときに知らない entry kind や、想定外の payload を持つエントリが現れた場合(新しいバージョンが書いたエントリや、同じスレッドにある Squidie 以外の Jido エントリなど)に、無視するのか、エラーにするのか、anomaly にするのかが決まっていない。
+8	Threads	すでにエントリを持つ run thread と同じ run-id で新しい run を開始しようとした場合に、拒否するのか、冪等とみなすのかが決まっていない。
+9	Threads	run index thread は workflow ごと(squidie:run_index:<workflow>)だが、workflow が分からないまま host-facing key で run を探すときに、どのスレッドを読むのか(全 workflow の index を走査するのか)が決まっていない。
+10	Completion And Retry	apply_result/4 は「完了した dispatch attempt」を受けるが、呼び出し側が渡した attempt をそのまま信じるのか、dispatch thread を読んで完了が durable か確かめるのかが書かれていない。前者なら「完了が durable になってから apply」の約束を守れない。
+11	Commit Order	「Durable facts must be appended before live effects are treated as successful」の「live effects」が何を指すのか(通知だけか、ステップの外部副作用も含むのか)が定義されていない。
+12	Threads	キュー単位で共有される dispatch thread のエントリに、どの run・workflow に属するかを示すフィールド(run_id など)を必須にするかが書かれていない。
+13	Journal Runtime Support	古い checkpoint を見つけた場合に、それを捨ててスレッドを最初から再生するのか、checkpoint を土台にして後続のエントリだけを再生するのかが決まっていない。
+14	Journal Runtime Support	production 要件にある「checkpoint overwrite semantics」で、古い revision の checkpoint が新しい revision の checkpoint を上書きしてよいかが決まっていない(条件付き上書きが必要かどうか)。
+15	Journal Runtime Support / Commit Order	重複した scheduling を runnable key と idempotency key の両方で判定するとあるが、片方だけが一致した場合にどちらを優先するのかが決まっていない。
+16	全体(用語)	「Squid」と「Squidie」が混在している。エントリ名も `:attempt_scheduled` と `attempt_scheduled` のように表記が揺れていて、同じものを指すのかが分からない。
+17	Manual Boundaries	本文では「anomaly は現在の状態を変えない」とありますが、状態図では Anomaly へ遷移しています。Anomaly が状態なのか記録にすぎないのか、Anomaly から抜け出す遷移があるのかがはっきりしません。
+18	Completion And Retry	「Conflicting completions」が何を指すのか(同じクレームでの 2 回目の完了、failure のあとの完了、結果の異なる完了など)が定義されていない。
+19	Manual Boundaries	manual_step_resolved が「同じ境界」を解決したことをどの識別子(ステップ名、境界 ID など)で突き合わせるのかが定義されておらず、同じステップが 2 回 pause した場合に古い解決と新しい解決を区別できない。
+20	Manual Boundaries	Paused でない run(Running や Terminal)に resume/3・approve/3・reject/3 が呼ばれたとき、manual_step_resolved を追記して anomaly にするのか、追記せずにエラーを返すのかが決まっていない。
+21	Commit Order	ジャーナルへの追記がいつまでも返らない(ストレージが応答しない)場合のタイムアウトと、追記されたかどうか分からない状態の扱いが決まっていない。
+22	Manual Boundaries	「stale resolution」の定義がない。Paused の状態で別の boundary に対する resolution が来た場合が状態図にない。
+23	Completion And Retry	再試行の回数上限と間隔(backoff)があるのか、誰が設定するのかが書かれていない。
+24	Journal Runtime Support	run-catalog の「redacted listing summaries」で何を伏せるのか(input、metadata、エラー内容など)が定義されていない。
+25	Journal Storage Boundary	ホスト設定(runtime・read model・storage・queue)と呼び出しごとのオプションが両方与えられて食い違う場合、どちらが優先するかが書かれていない。
+26	Claims, Leases, And Heartbeats / Completion And Retry(競合)	`{:error, :conflict}` が返ったとき、claim_next・heartbeat・complete・fail・apply_result・schedule_pending_dispatches の各 API が内部で射影を作り直して再試行するのか、呼び出し元にそのまま返すのかが決まっていない。
+27	Journal Storage Boundary	「thread revision」の定義(最後のエントリの sequence number なのか、エントリ数なのか、0 始まりか 1 始まりか)と、sequence number との関係が書かれていない。空のスレッド(初回 append)に渡す `:expected_rev` の値も決まっていない。
+28	Journal Storage Boundary / Manual Boundaries	ホスト側でランタイムを設定すれば呼び出しごとのランタイム指定は不要とある一方で、manual resolution は「`runtime: :journal` で」呼ぶと書かれている。グローバル設定と呼び出しごとのオプションのどちらが必要で、どちらを優先するのかが決まっていない。
+29	Completion And Retry	`apply_result/4` が受け取った「completed dispatch attempt」を dispatch thread 上の永続化済みの completion と照合するのか、呼び出し側が渡した値をそのまま信用するのかが決まっていない。
+30	Manual Boundaries / Journal Storage Boundary	ホスト設定で journal を選べば呼び出しごとの runtime オプションは不要とある一方、manual_step_resolved は runtime: :journal 付きの resume/approve/reject で追記されるとある。オプションを付けない呼び出しでも resolved が追記されるのかを決める必要がある。
+31	Journal Runtime Support	「journal_storage を要求の入力から導くべきでない」は should であり、境界の設定検証でこれを強制して拒否するのか、ホストへの推奨にとどまるのかが決まっていない。
+32	Journal Storage Boundary	アダプタが :conflict 以外の失敗(接続断、タイムアウト、容量不足)をどう返すか、各 API(claim_next、complete、apply_result、resume など)が呼び出し元へ何を返すかが書かれていない。
+33	Claims, Leases, And Heartbeats	visible_at や lease_until の判定にどの時計を使うか、ノード間の時計のずれをどう扱うかが決まっていない。また、有効性を append 時に判定するのか、リプレイ時にエントリの timestamp で判定するのかが決まっておらず、リプレイ結果が一意に定まる保証がない。
+34	Journal Storage Boundary	ホストが設定する「queue」は 1 つだけなのか、複数持てるのか、workflow や run ごとにキューを選べるのかが決まっていません。
+35	Completion And Retry	complete/7 は追記の前に claim fence を検証するとある一方、古い・矛盾する完了は「無視して anomaly として報告する」とある。その完了をジャーナルに残すのか、追記せずに拒否するのか、呼び出し側に何を返すのかが決まっていない。
+36	Commit Order	notifier が同期的にワーカーを起こし、その中の claim_next が先に dispatch thread へ追記すると、live_wakeup_emitted の append が :conflict になる。この再入をどう扱うのかが書かれていない。
+37	Journal Runtime Support	原子的な追記や conflict の検出を持たないバックエンドは「追加の協調が必要か、使うべきでない」とあるが、境界の設定検証で拒否するのか、ホストの判断に任せるのか、「追加の協調」とは何かが決まっていない。
+38	Backend Lease Alignment / Manual Boundaries	runnable の input、ステップの結果、manual_step_paused の metadata が直列化できない、または大きすぎて保存できない場合に、どの段階で拒否し何を返すのかが決まっていない。
+39	Manual Boundaries	`manual_step_paused` に記録する「persisted metadata」の中身と制約が定義されていない。
+40	Threads	queue 名が ':' を含む、空である、使えない文字を含む場合に、squidie:dispatch:<queue> のスレッド ID をどう作るのか、拒否するのかが決まっていない。
+41	Commit Order	同じ runnable_key の食い違う intent は異常とされるが、そのとき投影がどちらの intent を採用するのか(先勝ちか両方無効か)、その runnable が実行されるのかが書かれていない。
+42	Commit Order	notifier が成功・失敗を何で表す(返り値の形)のかが書かれていない。
+43	Commit Order	attempt_scheduled などの追記が conflict 以外の理由(ストレージ停止、タイムアウト)で失敗した場合に、呼び出し側へ何を返し、誰が再試行するのかが決まっていない。
+44	Threads / Journal Runtime Support	Journal Runtime Support に「global run-catalog thread」が出てくるが、Threads 節の一覧にはなく、Jido thread ID への対応(`squidie:...` の形式)も書かれていない。スレッドの一覧に加え、ID・書き込む主体・エントリ種別を決める必要がある。
+45	Threads	run index で host-facing key によって run を探すとき、同じキーを持つ run が複数ある場合に、重複を拒否するのか複数を返すのかが決まっていない。
+46	全体	実装の現状やテストの記述(「now」「today」「smoke」「slices」、VM 再起動テストがまだないこと)と規範的な要件が混ざっていて、どれが仕様上の要件なのか区別できない。must と should も混在している(例: journal_storage の「should not be derived from request input」)。
+47	Backend Lease Alignment	`owner_id` はリース状態の一部として挙げられているが、フェンス(`claim_id` と `claim_token_hash`)には含まれていない。誰が設定し、何に使うのかが書かれていない。
+48	Journal Runtime Support	「concurrent appenders must use storage-level expected revisions or serialized appends」とあるが、どちらが必須なのか、serialized appends を誰が保証するのかが分からない。`:expected_rev` を付けない append を認めるかどうかも決まっていない。
+49	Commit Order / Completion And Retry	再試行予定は同じ runnable_key で visible_at などが元の attempt_scheduled と違う。Commit Order の「同じ runnable_key の食い違う intent は異常」に再試行予定が当たるのか、再試行をどう区別するのかを決める必要がある。
+50	Commit Order	同じ runnable_key で内容が矛盾する intent を、追記の前に拒否するのか、追記したうえで射影が anomaly として無視するのか、呼び出し側に何を返すのかが決まっていない。
+51	Claims, Leases, And Heartbeats	executor の heartbeat が stale や conflict で失敗したときに、実行中のステップを止めるのか続けるのかが決まっていない。
+52	Threads / 状態図	同じ run を 2 回開始した場合(run_started の重複)を冪等に扱うのかエラーにするのかが決まっていない。
+53	Journal Storage Boundary / Manual Boundaries	境界での設定によって「without per-call runtime options」で動くとあるのに、`resume/3` などでは `runtime: :journal` を呼び出しごとに指定する書き方になっている。設定と呼び出し時オプションのどちらが優先されるのかが決まっていない。
+54	Commit Order	「durable facts を追記してから live 効果を成功とみなす」の live 効果が何を含むのか(通知だけか、start・resume などの API の成功応答や step の副作用も含むのか)が書かれていない。
+55	Claims, Leases, And Heartbeats(時刻)	「`visible_at` 以降」「リース期限の前」の判定に使う時刻の出どころ(書き手の時計、エントリのタイムスタンプ、ストレージの時刻)と、時計のずれの許容範囲が決まっていない。純粋な射影の再生で同じ判定結果を再現できる保証がない。
+56	Backend Lease Alignment	「lifecycle signals を projection に戻す」変換で、どのシグナルをどのエントリへ対応させるのか、バックエンドの claim_token をどう扱うのかが決まっていません。
+57	Commit Order	回復は planned-but-unscheduled の runnable を予定するが、依存がまだ durable でない join をそこで予定しないことをどう保証するのか(join がいつ planned に入るのか)が書かれていない。
+58	全体	append-only のスレッドの保持期間、compaction、アーカイブ、削除の方針がない。キューごとの dispatch thread は複数 run で共有されて際限なく伸びるので、リプレイにかかる時間やストレージ量への対策が必要。
+59	Claims, Leases, And Heartbeats	visible な attempt が複数あるとき、claim_next が「次」をどの順(visible_at、連番、優先度など)で選ぶのかが書かれていない。
+60	Completion And Retry(apply_result)	`apply_result/4` で runnable がワークフローに属していない場合や attempt が完了していない場合のエラー動作が書かれていない。リース切れで別の attempt も完了し、異なる結果がもう一度 apply された場合にどちらを採用するのかも決まっていない。
+61	Commit Order(run thread の重複)	冪等性と衝突の規則は dispatch thread の intent についてしか書かれていない。run thread で同じ runnable の planned fact が重複したり内容が食い違ったりした場合の扱いが決まっていない。
+62	Journal Runtime Support	checkpoint を作るのが run と dispatch のスレッドだけなのか、run index と run catalog のスレッドでも作るのかが決まっていません。どのスレッドの projection を checkpoint にするのかを決める必要があります。
+63	Completion And Retry	無視される「Conflicting completions」が何を指すのか(同じ claim での 2 回目の completion なのか、failure の後の completion なのか、結果が違うものなのか)が定義されていない。
+64	Claims, Leases, And Heartbeats	投影を後で再構築するとき、心拍・完了・失敗が期限内だったかを事実の記録時刻で判定するのか、再構築時の現在時刻で判定するのかが書かれていない。後者なら再構築のたびに結果が変わりうる。
+65	Manual Boundaries	兄弟 runnable が同時に別々の pause step に達した場合、2 つ目は「second active manual boundary」として異常扱いになるが、その step は永遠に解決されないのかが書かれていない。
+66	全体(anomaly)	anomaly がどこに記録されるのか(射影の中か、エントリか、ログか)、どう利用者や運用者に知らされるのか、run を止めるのか、どう解消するのかが定められていない。
+67	Journal Runtime Support / Backend Lease Alignment	Postgres(Ecto)は推奨のストレージ、Bedrock は推奨の参照バックエンドとされていますが、それぞれどの役割(journal ストレージかキュー/リースか)で推奨しているのか、両方を組み合わせる前提なのかが分かりません。
+68	Commit Order / Backend Lease Alignment(用語)	「Runic-ready runnables」の Runic が定義されていない。また「Squid」と「Squidie」が混在していて(「Squid runnables」「Squid -> journal runtime」)、同じものかどうかが分からない。
+69	Commit Order	recover/4 の対象 run が manual 境界で Paused の状態のときに、計画済みで未スケジュールの runnable をスケジュールしてよいのかが決まっていない。
+70	Journal Runtime Support	読み戻したスレッドの通し番号に欠番や重複が見つかった場合に、再構築を止めるのか、そのまま進めるのかが決まっていない。
+71	Job Runner Boundary	runner は再配送してよいとされているが、配送の保証(at-least-once かどうか)と、その結果ステップが重複して実行されうること、つまりステップに冪等性が必要かどうかが明記されていない。
+72	Journal Storage Boundary	アダプタがエラータプルでなく例外を投げた場合に、境界がエラーに変えて返すのか、そのまま伝えるのかが書かれていない。
+73	Journal Runtime Support	本番アダプターに必要な性質は別文書で定義するとされ、この仕様だけでは「checkpoint overwrite semantics」や「durable reload」の意味(上書きの条件、どこまで永続か)が分からない。
+74	Commit Order	attempt_scheduled の append が失敗した(:conflict や障害)場合、予定を求めた側が何を受け取り、誰が予定し直すのかが書かれていない。回復はクラッシュの場合しか述べていない。
+75	Backend Lease Alignment	バックエンドアダプターが射影に戻す lifecycle シグナルが重複したり、順序が入れ替わって届いたり(claim より先に完了が届くなど)した場合の扱いが決まっていない。
+76	Journal Runtime Support / Backend Lease Alignment	第二の永続化契約を作らないとある一方、バックエンドもリース状態を持つ。バックエンドのリース状態と journal の claim 事実が食い違った場合にどちらを正とするのかが書かれていない。
+77	Threads / Journal Runtime Support(index と catalog)	run index と run catalog は run thread とは別に書き込まれるため、途中でクラッシュすると一覧に出ない run が残りうる。それを検出・修復する方法と、「rebuildable」が何から作り直すことを指すのかが書かれていない。
+78	Completion And Retry	完了の後に apply_result/4 を呼ぶのが誰か(executor、DispatchAgent、ホスト)、完了と同じ処理の中で呼ぶのかが書かれていない。
+79	Threads / Manual Boundaries(run のライフサイクル)	run_started が重複した場合と、run_terminal のあとに来た completion・apply_result・manual 操作・ハートビートの扱いが決まっていない。
+80	Threads	エントリの payload をどう直列化するのか(Erlang term か JSON か)、atom の扱い、payload の大きさの上限が決まっていません。
+81	Commit Order	通知の送出には成功したが :live_wakeup_emitted の追記が失敗した場合に、その通知を成功とみなすのか、追記を再試行するのか、記録しないまま放置してよいのかが決まっていない。
+82	Job Runner Boundary	runner が自分で行う retry とプロトコルの durable な retry scheduling のどちらが retry を担うのかが決まっていない。両方が retry して二重に実行されるのを防ぐ規則もない。
+83	Commit Order(衝突する intent)	同じ `runnable_key` に内容の違う intent が来た場合は anomaly とされるが、どちらのエントリが有効になるのか、その runnable や run がそのあとどうなるのかが決まっていない。
+84	Journal Storage Boundary(リビジョン)	「thread revision」と「per-thread sequence number」の関係(同じものか、何から数えるか)が書かれていない。まだ存在しないスレッドに最初に追記するときの `:expected_rev` の値も決まっていない。
+85	Threads / Manual Boundaries	run の終了状態の種類(完了、失敗、取消など)と、`run_terminal` を誰がどの条件で追記するのかが決まっていません。
+86	Manual Boundaries / Completion And Retry	手動 step が dispatch の attempt や runnable_applied を持つのか、境界の解決後に次の runnable を誰が計画・予定するのかが書かれていない。
+87	Commit Order	元のプロセスがまだ動いている間に recovery が並行して走ると intent が二重に書かれる。そのとき timestamp などが違うと「矛盾した intent」の anomaly になるのかが決まっていない。
+88	Claims, Leases, And Heartbeats	heartbeat で lease_until をどれだけ延ばすのか(固定か呼び出し側が指定するか)、延長できる上限があるのかが決まっていません。
+89	Commit Order	結果の適用で Runic が新たに ready にした runnable を、runnable_applied と同じ append で planned として書くのかが書かれていない。別々なら、その間でクラッシュしたときに誰が計画し直すのかを決める必要がある。
+90	Claims, Leases, And Heartbeats	claim_next が「次の visible な attempt」を選ぶ順序(visible_at 順、追記順、優先度など)と、run どうしの公平性が決まっていません。
+91	Backend Lease Alignment	バックエンドから同じ claim・完了の信号が 2 回届いた場合に、journal に重複事実を追記するのか、どう重複を見分けるのかが書かれていない。
+92	Claims, Leases, And Heartbeats	fence の不一致やリース切れで API が拒否するときの戻り値が書かれていません。定義されているのは並行時の `{:error, :conflict}` だけです。
+93	Claims, Leases, And Heartbeats(claim_next)	見えている attempt が複数あるときに「次」をどう選ぶか(`visible_at` 順、FIFO、優先度など)が決まっていない。対象がないときの戻り値と、クレーム時に生のトークンと `lease_until` を返すかどうかも書かれていない。
+94	全体	run の取消(キャンセル)の操作がありません。run が終了したときに、未 claim の attempt や実行中の attempt、遅れて届いた completion をどう扱うのかも決まっていません。
+95	全体(保持)	append-only のスレッド、とくにハートビートが積み重なるキュー単位の dispatch thread は際限なく大きくなるが、圧縮・アーカイブ・保持期間の方針が決まっていない。
+96	Manual Boundaries	ワークフロー射影は現在の manual 状態しか公開しないため、過去の pause と解決(誰がいつ approve・reject したか)の履歴を inspection で見せるのか、どこから得るのかが決まっていない。
+97	Journal Runtime Support	同じスレッド(同じ run、同じキュー)の WorkflowAgent・DispatchAgent が複数のノードやプロセスに同時に存在してよいのか、1 つに限るのかが書かれていない。
+98	Backend Lease Alignment	Bedrock の例で dead-letter に触れているが、再試行が尽きた attempt を表す事実(エントリ種別)がプロトコルにあるのか、それを run thread にどう反映するのかが書かれていない。
+99	Claims, Leases, And Heartbeats	ステップ関数の中から execute_next/1 や同じ run への操作(新しいスケジュール、resume など)が呼ばれる再入を許すのかが決まっていない。
+100	Claims, Leases, And Heartbeats	claim token を誰が生成し、claim_token_hash をどのハッシュ方式(塩の有無を含む)で作るのかが決まっておらず、アダプターや実装の間で照合が一致する保証がない。
+101	Commit Order	join ステップが待つ依存の一つがいつまでも完了しない(claim されない、lease 切れを繰り返す)場合に、join と run が待ち続けるのか、打ち切る出口があるのかが決まっていない。
+102	Job Runner Boundary	runner が「redeliver」するときに、新しく claim し直す必要があるのか、元の claim を引き継げるのかが決まっていない。runner が守るべき契約も定義されていない。
+103	Completion And Retry	`apply_result/4` が completion が有効なもの(stale ではなく現在の fence のもの)かどうかを確認するのかが決まっていない。異なる attempt から別々の結果を持つ completion が届いた場合に、どれを適用するのかも決まっていない。
+104	Journal Runtime Support(Checkpoints)	チェックポイントを誰がいつ書くのか(追記のたびか、一定間隔か)が決まっていない。「optional」とあるが、ホストがチェックポイントを無効にできるのかも決まっていない。
+105	Journal Storage Boundary	checkpoint は上書きされるが、複数のプロセスが同じスレッドの checkpoint を書くときに、古い revision の checkpoint で新しいものを上書きしてよいのか、拒否するのかが決まっていない。
+106	Claims, Leases, And Heartbeats	生の claim token を worker や runner にどう渡すか、プロセスをまたいで受け渡すとき・保存するときにどう保護するかが決まっていない。
+107	Completion And Retry	failure エントリに記録する内容(エラー理由など)と、再試行できる失敗とできない失敗を区別するかが定義されていない。
+108	Completion And Retry	ステップの結果をどこに保存するのか(completion エントリの payload か、runnable_applied か)と、結果の大きさの上限が決まっていません。
+109	Commit Order	VM や OS プロセスが実行途中で再起動した場合は検証されていないと書かれているだけで、production で何が保証されるのか(保証範囲と既知の制約)が明記されていない。
+110	Claims, Leases, And Heartbeats	`heartbeat_interval_ms` を指定しなかったときの既定の動き(heartbeat しないのか)と、リースの長さより長い間隔を指定したときの検証やエラーが決まっていません。
+111	Commit Order	notifier は「設定されていれば」通知するとあるが、notifier が無い場合にワーカーが予定された attempt をどう見つけるのか(定期的な走査の有無や間隔)が書かれていない。
+112	Job Runner Boundary	redeliver が、同じ claim のまま再配信することなのか、新しい claim を作り直すことなのかが決まっていません。
+113	Threads / 全体	プロトコルのエントリ種別(run_started、planned runnables、run_terminal、retry の scheduling など)の全一覧と、それぞれの payload の必須フィールドが定義されていない。そのため実装ごとに互換性のない形式になるおそれがある。
+114	Journal Runtime Support / Claims, Leases, And Heartbeats	同じスレッド(例えば 1 つのキュー)に対して、複数のノードやプロセスで DispatchAgent や WorkflowAgent を同時に動かしてよいのか、それとも 1 つだけに限るのかが決まっていない。
+115	Claims, Leases, And Heartbeats	`{:error, :conflict}` を受け取った呼び出し元が、再構築して再試行するべきなのか、再試行の回数や間隔をどうするのかが決まっていません。キュー単位のスレッドで競合が多いときの扱いも分かりません。
+116	Job Runner Boundary	runner が自分で「retry」や「redeliver」をしてよいとあるが、プロトコルの durable なリトライ(`visible_at` を持つ fact)との関係が書かれていない。runner 側のリトライでも新しいクレームや journal への追記が必要なのかが決まっていない。
+117	Threads	thread ID の接頭辞 `squidie:` を変更できるかが決まっていない。複数の host app や環境(テスト用と本番用など)が同じストレージを共有した場合に thread ID が衝突するのを避ける名前空間の仕組みもない。
+118	Manual Boundaries	`resume/3`・`approve/3`・`reject/3` とステップの kind(`:pause` か `:approval` か)の組み合わせの制約が決まっていない。例えば `:approval` ステップに resume を、`:pause` ステップに approve を出した場合の扱いが書かれていない。
+119	Job Runner Boundary	runner は作業を再配送しうるとあるが、完了済みの attempt が再配送されたときにステップを再実行してよいのか、ステップの実行を at-least-once とするのか exactly-once を目指すのかが決まっていない。
+120	Threads(Run index thread)	run index は「workflow または host-facing keys」で run を探すためのものとされているが、スレッドは `<workflow>` ごとに分かれている。host-facing keys が何で、それでどう検索するのかが決まっていない。
+121	Journal Runtime Support	run index の事実と run catalog の事実はどちらも queue を持つが、両者が食い違った場合に回復や一覧がどちらを使うのかが書かれていない。
+122	Completion And Retry	同じ runnable の別 attempt が結果の違う完了を 2 つ durable にした場合に、どちらを適用し、2 つ目を冪等扱いにするのか異常にするのかが書かれていない。
+123	Commit Order	join ステップは「すべての依存の結果が durable になった後」に intent を作るとありますが、durable の基準が completion なのか `runnable_applied` なのかがはっきりしません。依存先が最終的に失敗したときに join と run がどうなるのかも決まっていません。
+124	Commit Order / Backend Lease Alignment	`runnable_key` と idempotency key の生成規則、両者の違い、一意である範囲が決まっていない。dispatch thread はキュー単位で複数 run が共有するため、run をまたいで一意である必要があるかが特に重要。
+125	Manual Boundaries	境界が無い run や解決済みの境界へ resume/approve/reject を呼んだとき、操作者に何を返すのか(エラーか成功か)が書かれていない。投影上は異常になることだけが書かれている。
+126	Commit Order / Claims, Leases, And Heartbeats	visible_at が未来の attempt(遅延や再試行)をスケジュールしたときに、通知を直ちに出すのか visible_at まで遅らせるのかが決まっておらず、直ちに起こされたワーカーは claim できない。
+127	Commit Order	依存先のステップが最終的に失敗した場合や reject された場合に、join step や下流のステップ、run 全体がどうなるかが決まっていない。
+128	Commit Order	`AgentRecovery.recover/4` を誰がいつ(起動時、定期実行、手動)呼ぶのか、回復が必要な run をどう列挙するのか(catalog を走査するのかなど)が決まっていない。
+129	Claims, Leases, And Heartbeats	executor が異常終了したときに claim を明示的に手放す手段があるのか、それとも lease が切れるまで attempt が止まったままになるのかが書かれていない。
+130	Claims, Leases, And Heartbeats	step が例外や exit を起こした場合に、executor が attempt_failed を追記するのか、失敗理由をどう記録するのかが書かれていない。
+131	Threads / 全体	payload のシリアライズ形式(Erlang term、JSON など)と、スキーマのバージョン管理が決まっていない。古い形式のエントリを新しいコードでリプレイするときの互換性ルールがない。
+132	Claims, Leases, And Heartbeats / Backend Lease Alignment	claim_id と claim token の作り方、ハッシュのアルゴリズム、fence を照合する方法(claim_id とハッシュの両方を比べるのか)が決まっていない。Backend 節に出てくる `owner_id` の意味と、どこに記録するのかも書かれていない。
+133	Threads	投影の再構築中に未知の entry kind(新しい版が書いた型など)に出会った場合の動きが書かれていない。読み飛ばすのか、再構築を失敗させるのか、異常として表に出すのかを決める必要がある。
+134	Manual Boundaries	状態図に Terminal から先の遷移がありません。run_terminal の後に届いたエントリ(pause、resolution、applied など)の扱いと、Paused のまま終了したときに未解決の boundary をどう扱うのかが決まっていません。
+135	Journal Storage Boundary	スレッドのリビジョンの初期値(0 か 1 か)、存在しないスレッドへ最初に追記するときの `:expected_rev` の値、「revision」と「per-thread sequence number」が同じものかどうかが決まっていません。
+136	Commit Order	`AgentRecovery.recover/4` を誰がいつ呼ぶのか、回復が必要な run をどう列挙するのか、複数のノードが同じ run を同時に回復したときに安全なのかが決まっていません。
+137	Claims, Leases, And Heartbeats	現在時刻がちょうど visible_at や lease_until と等しい場合に、claim や heartbeat・完了・失敗が有効なのか無効なのかが決まっていない。
+138	Manual Boundaries	状態図では manual_step_resolved によって一律に Running へ戻るが、reject で解決した場合も run を続けるのか、失敗や terminal にするのかが決まっていない。
+139	Claims, Leases, And Heartbeats	step が終わらない場合、executor は心拍でリースを延ばし続けることになるが、最大実行時間や取り消しの手段があるのかが書かれていない。
+140	Commit Order(run 開始時の復旧)	run_started を追記したあと、最初の planned runnables を記録する前にクラッシュした場合の復旧方法が書かれていない。`schedule_pending_dispatches` は planned 済みのものしか扱わないので、この run は進まないままになりうる。
+141	Claims, Leases, And Heartbeats	stale な heartbeat について、ある箇所では「プロジェクションが無視して anomaly として出す」とあり、別の箇所では「書き込む前に fence を検証する」とあり、記録されるのか拒否されるのかが矛盾している。fence が合わないときに呼び出し側へ返すエラーも定義されていない(定義されているのは `:conflict` だけである)。
+142	Claims, Leases, And Heartbeats	lease の長さ(既定値、設定方法)、heartbeat 1 回で延長する量、lease の最大延長が決まっていない。
+143	Manual Boundaries	同じ run に run_started が 2 回(start の再送など)届いた場合に、冪等とするのか異常とするのかが書かれていない。
+144	Journal Runtime Support	Journal.Storage がストレージ設定の検証で何を確かめるのか、検証に失敗したときに起動時に止めるのか呼び出しごとにエラーを返すのかが書かれていない。
+145	Commit Order	冪等な重複 intent や回復処理によって同じ attempt について notifier が 2 回呼ばれた場合に、通知を 2 回出し :live_wakeup_emitted を 2 回追記してよいのかが決まっていない。
+146	全体(Terminal)	run の終端状態にどんな値があるか(成功、失敗、キャンセルなど)、どの条件で誰が `run_terminal` を書くのかが定義されていない。
+147	Journal Runtime Support (Ecto)	per-thread sequence number の開始値と、番号の欠番を許すかが決まっていない。
+148	Backend Lease Alignment	外部のキュー/lease バックエンドが lease を管理する場合に、dispatch スレッドとバックエンドのどちらが lease 状態の正本なのか、両者が食い違ったときにどう扱うのかが決まっていない。Bedrock の役割(今の推奨キューバックエンドなのか、将来のストレージなのか)も書き分けられていない。
+149	Commit Order	sibling の runnable intent を同時にいくつまで dispatch・実行してよいのか、run 単位やキュー単位で同時実行数の上限を設けるのかが決まっていません。
+150	Threads	thread ID は squidie:run:<run-id> などの形だが、run-id・queue・workflow に「:」が含まれると別のスレッドの ID と衝突しうる。使える文字の規則かエスケープ方法を決める必要がある。
+151	Commit Order(復旧)	`AgentRecovery.recover/4` は planned で未 scheduled の intent しか復旧しない。`attempt_completed` の後、`runnable_applied` の前にクラッシュした場合の復旧手順が決まっていない。
+152	Completion And Retry / Claims, Leases, And Heartbeats	既に run に適用された完了が、後の再構築で期限後などの理由で stale と判定された場合に、適用済みの結果をどうするのかが書かれていない。
+153	Backend Lease Alignment	外部のキュー/リースバックエンドのアダプタを使うときに、リースや claim の状態についてバックエンドと dispatch スレッドのどちらを正とするのか、両者が食い違ったときにどうするのかが決まっていません。
+154	Journal Storage Boundary	conflict 以外のストレージエラー(タイムアウト、接続断、commit 後に応答だけ失われて結果が不明な場合)の返し方と、再試行したときに重複 append を防ぐ方法が決まっていない。
+155	Journal Runtime Support / Backend Lease Alignment	Bedrock を「推奨の reference backend(today)」とする一方で、storage は「future Bedrock-backed storage path」とされており、今どの役割でサポートされているのかが読み取れない。
+156	Claims, Leases, And Heartbeats	step の中から execute_next や resume などの Squidie API を呼んだ場合(再入)に許すのかが書かれていない。
+157	Backend Lease Alignment	attempt の step がワークフローに存在しない場合に、claim や実行の時点でどうするのか(失敗にするのか、異常にするのか)が書かれていない。
+158	Claims, Leases, And Heartbeats	生の claim token を誰が作り、どのハッシュ方式で claim_token_hash にするのかが書かれていない。
+159	Journal Storage Boundary	再読込したスレッドの連番に欠番や重複がある場合に、再構築を止めるのか、読み飛ばすのかが書かれていない。
+160	Backend Lease Alignment / Completion And Retry	ステップの input と結果をどのエントリに保存するのか、シリアライズの形式、サイズの上限が決まっていない。
+161	Threads	キューごとの dispatch スレッドは追記専用で、際限なく大きくなる。古いエントリの保持期間や圧縮をどうするのか、再構築にかかるコストをどう抑えるのかが決まっていない。
+162	全体(anomaly)	anomaly をどこに記録するか(projection 上だけか、永続化するか)、どう取得・通知するか、運用者がどう解消するかが全体を通じて定義されていない。
+163	Journal Runtime Support(edge cases)	重複予定は runnable key と idempotency key で解釈するとあるが、runnable_key が同じで idempotency key が違う場合(またはその逆)を重複・別の runnable・異常のどれとするかが書かれていない。
+164	Journal Runtime Support / Backend Lease Alignment	本文に「Squidie」と「Squid」(Squid -> journal runtime、Squid runnables、Squid-specific workflow concepts)が混在しており、同じものを指すのか別の層を指すのかを明記する必要がある。
+165	Journal Runtime Support	「checkpoint overwrite semantics」で、古いリビジョンの checkpoint が新しいリビジョンの checkpoint を上書きしてよいのかが書かれていません。並行して checkpoint を書いたときの扱いも決まっていません。
+166	Threads	スレッド ID が「such as `squidie:run:<run-id>` …」と例として書かれているだけなので、正式な形式なのかが分からない。run-id・queue・workflow の名前に「:」などの区切り文字が含まれる場合の扱いも決まっていない。
+167	Claims, Leases, And Heartbeats	lease が heartbeat なしで期限切れになったときに、attempt が再び claim できるようになるのか、それを表す fact が追記されるのか、retry として扱うのかが決まっていない。
+168	Completion And Retry	apply_result/4 に失敗した attempt や未完了の attempt が渡された場合の動きが書かれていない。
+169	Manual Boundaries	状態図に Terminal からの遷移がなく、run_terminal の後に manual_step_paused や manual_step_resolved が追記された場合に、anomaly とするのか無視するのかが書かれていない。
+170	Completion And Retry	fail/7 が attempt_failed と同時に再試行のスケジュールも追記するのか、再試行は別の主体が後から追記するのかが決まっていない。
+171	Manual Boundaries(一時停止中の dispatch)	run が Paused の間、ほかの枝の runnable のスケジュール・クレーム・apply を止めるのか続けるのかが書かれていない。
+172	Threads / Journal Runtime Support	「Journal Runtime Support」で出てくる global run-catalog thread が「Threads」の一覧になく、Jido thread ID の形式もエントリ種別も書かれていない。index thread との役割分担と、両者の内容が食い違ったときにどちらを優先するかも決まっていない。
+173	Commit Order	依存ベースのワークフローで依存関係に輪がある場合、どの join も intent を作れないが、それを開始時に拒否するのか、run をどう扱うのかが決まっていない。
+174	Claims, Leases, And Heartbeats	`claim_id` の生成規則と、一意である範囲(attempt ごとか、キュー全体か)が決まっていない。
+175	Journal Runtime Support	WorkflowAgent と DispatchAgent が常駐プロセスとして状態を持ち続けるのか、呼び出しのたびに再構築するのかが決まっていない。常駐する場合に、ほかのノードが append した内容をいつどう取り込むか(キャッシュの無効化)も書かれていない。
+176	Threads / Manual Boundaries	run_terminal を誰がいつ追記するのか(全 runnable の適用時、reject 時、再試行を使い切った時など)と、終端の種類(成功・失敗・取り消し)が書かれていない。
+177	Commit Order	ステップが外部への副作用を実行した後に attempt_completed の追記が失敗した場合、その attempt を失敗扱いにして再実行するのか、副作用の二重実行をどう防ぐのかが決まっていない。
+178	Journal Storage Boundary	追記は成功したが応答が失われ、同じ expected_rev で再送した場合、自分の先の書き込みが原因で {:error, :conflict} を受けるが、それが自分の書き込みか他者の書き込みかを見分ける方法が決まっていない。
+179	Journal Runtime Support	catalog から作る一覧の要約が「redacted」とあるが、何を伏せるのかが書かれていない。
+180	Backend Lease Alignment	外部の queue backend(Bedrock など)を使うとき、claim や lease の正本が backend と dispatch thread のどちらなのかが決まっていない。両者が食い違ったときの整合方法もない。
+181	Commit Order	同じ `runnable_key` に矛盾する intent が来たとき、その entry を append 前に拒否するのか、append したうえで無視するのか、どちらを有効とするのかが決まっていない。その run を続行するか止めるかも書かれていない。
+182	Commit Order	同じ runnable_key で内容が食い違う intent が来たときに、追記を拒否するのか、記録したうえで最初の intent を採用するのか、後の intent を採用するのかが決まっていません。
+183	Completion And Retry	retry の方針(最大試行回数、backoff と visible_at の決め方、再試行してよい失敗の種類)と、誰がそれを決めるのかが決まっていません。
+184	Commit Order / Claims, Leases, And Heartbeats	キューごとの dispatch thread にはスケジュール・claim・heartbeat・完了・通知記録がすべて同じ expected_rev の fence で追記されるため、無関係な追記との conflict で heartbeat が失敗しうるが、再試行して lease を守る責任が誰にあるのか決まっていない。
+185	Journal Runtime Support / Journal Storage Boundary	checkpoint を真実源にしないとあるが、読み取りモデルによる inspect や一覧が checkpoint 以降の entry を必ず再生してから答えるのか、checkpoint のまま返してよいのかが書かれていない。
+186	Commit Order	`schedule_pending_dispatches/4` と `recover/4` の引数・戻り値・エラーが定義されていない。回復中の append が conflict になったときに再試行するかも決まっていない。
+187	Commit Order	join step の条件「every dependency result has already become durable」が、dispatch thread の `attempt_completed` を指すのか、run thread の `:runnable_applied` を指すのかが曖昧。
+188	Claims, Leases, And Heartbeats	claim_next/4 が複数の visible な attempt から「次」を選ぶ順序(visible_at 順、スケジュール順、優先度)が定義されていない。
+189	Manual Boundaries(状態図)	Terminal になった後に届いた fact(遅れた completion、claim、apply_result、pause や resolution)をどう扱うのか(拒否するのか、anomaly にするのか)が決まっていない。
+190	Claims, Leases, And Heartbeats	claim したときの最初の `lease_until` の決め方、heartbeat で延長する幅、lease の長さの設定方法、`heartbeat_interval_ms` との関係、interval を指定しなかったときの動作が決まっていない。
+191	Commit Order(復旧)	復旧処理と通常のスケジューリングが同じ intent を並行して追記した場合、タイムスタンプなどの値が違うと「衝突」として anomaly になりうる。復旧で作る intent のフィールドを決定的にする必要がある。
+192	Commit Order	回復処理で足りない intent が複数あるときに、1 回の追記でまとめて書くのか 1 件ずつ書くのかが決まっていません。また、ストレージ境界が複数エントリのアトミックな一括追記を保証するのかも分かりません。
+193	Journal Storage Boundary / Journal Runtime Support	checkpoint が「stale」かどうかをどう判定するか、checkpoint の revision より後のエントリだけをリプレイしてよいのかが決まっていない。checkpoint の revision がスレッドの現在の revision より大きい(不整合な)場合の扱いもない。
+194	Commit Order	schedule_pending_dispatches/4 の追記が dispatch thread の conflict で失敗した場合に、エージェントを再構築して再試行するのか、エラーを返して呼び出し側に任せるのかが決まっていない。
+195	Commit Order	回復が不足している複数の intent を追記するとき、1 回の append で原子的に書くのか 1 件ずつ書くのか、途中で :conflict や障害になった場合どうするのかが書かれていない。
+196	Completion And Retry	run の途中でワークフローの定義(コード)が変わったときに、再構築した projection をどの版の定義で解釈するのかが決まっていません。run 開始時の版を固定するのかも分かりません。
+197	Threads / Journal Runtime Support	global run-catalog スレッドの Jido thread ID の形式が書かれていない(Threads 節の ID 例と論理スレッドの列挙に catalog が無い)。ID の形式と、Threads 節に catalog を加えるかを決める必要がある。
+198	Journal Runtime Support	「VM や OS プロセスの再起動は未検証」とありますが、本番環境で再起動したときに何が保証され、何が保証されないのかが書かれていません。利用者が保証の範囲を判断できません。
+199	全体	append-only のスレッドは際限なく大きくなりますが(特にキュー単位の dispatch スレッド)、保持期間、コンパクション、終了した run のスレッドの削除や保管方法が決まっていません。
+200	Manual Boundaries(解決)	manual_step_resolved がどの boundary を解決したのかをどう特定するのか(ステップ名か boundary ID か)と、「stale resolution」の定義が書かれていない。解決のエントリに記録する項目(操作者、操作の種類、理由)も決まっていない。
+201	Threads	run index の「host-facing keys」がどんなキーか、誰がどう登録するか、一意である必要があるか、重複したら検索結果をどう返すかが決まっていない。
+202	Manual Boundaries	重複した pause fact は「一致すれば冪等」とあるが、何を比べて一致とみなすのかが決まっていない(step、kind、metadata のどれか。timestamp を含めると再追記ではほぼ一致しない)。
+203	Commit Order(復旧)	`schedule_pending_dispatches/4` と `AgentRecovery.recover/4` をいつ誰が呼ぶのか(起動時に自動で、など)が書かれていない。対象の run をどう列挙するのか(終了していない全 run か、catalog を使うのか)も決まっていない。
+204	Journal Runtime Support	per-thread sequence number が欠番なしの連番であることを保証するのか(欠番を許すのか)、追記に失敗したときに番号を消費するのかが決まっていません。
+205	Threads / 全体	各エントリ種別の payload のスキーマ(必須フィールド、型、任意フィールド)が決まっていません。run_id、runnable_key、attempt の識別子、タイムスタンプのうち、どれがどのエントリに必須なのかが分かりません。
+206	Commit Order	DispatchNotifier のインターフェース(callback の形、同期か非同期か、タイムアウト)が定義されていない。notifier を設定していないときの動作も決まっていない。
+207	Journal Runtime Support	checkpoint をいつ(毎回の追記後、一定間隔など)誰が書くのか、追記の成功後に checkpoint の書き込みだけが失敗した場合にどう扱うのかが書かれていない。
+208	Manual Boundaries(状態図)	状態図では anomaly を Anomaly 状態への遷移として描いているが、本文には「現在の状態を変えずに anomaly とする」とあり矛盾している。Paused 中の stale resolution や、Terminal のあとのイベントも図に描かれていない。
+209	Claims, Leases, And Heartbeats	誰も claim しない attempt が無期限に残るのか、期限や警告があるのかが書かれていない。
+210	Claims, Leases, And Heartbeats	claim_next/4 で claim できる visible な attempt が一つもない場合の戻り値(エラー、空、待機)が書かれていない。
+211	Completion And Retry	attempt_scheduled に visible_at がない場合に、すぐ claim できるとみなすのか、不正なエントリとするのかが決まっていない。
+212	Commit Order	通知は成功したが live_wakeup_emitted の append が失敗した場合に、再試行・無視・異常のどれにするかが書かれていない。
+213	Manual Boundaries	run_terminal の後に dispatch thread に残っている未 claim・claim 中の attempt を取り消すのか、その後に届いた完了を run thread に適用するのかが決まっていない。
+214	Journal Runtime Support	run の開始時に run スレッド、run index、run catalog へ書き込む順序と、その途中でクラッシュしたとき(index や catalog に載らない run が残る場合など)の回復方法が決まっていません。
+215	Claims, Leases, And Heartbeats	古い claim の heartbeat や完了を anomaly として記録・報告するときに、提示された raw token を残してはならないのか(hash だけか)、ログや lifecycle update map に raw token が出てよいのかが決まっていない。
+216	Manual Boundaries	Paused の run を操作者がいつまでも解決しない場合に、期限切れ、自動 reject、取り消しなどの出口があるのかが決まっていない。
+217	Threads / Commit Order	run thread の run_started と、run index・run catalog への登録の書き込み順序、その間でクラッシュしたときの検出と修復の方法が決まっていない。インデックスに載らない run や、実体のない index エントリが生じうる。
+218	Journal Runtime Support(edge cases)	並行に追記する側は「expected revisions または serialized appends」を使うとあり、どちらでもよいように読める。一方で、アダプタは `:expected_rev` に従うことが必須とされている。直列化を選んだ場合に競合検出を省いてよいのかが曖昧である。
+219	Commit Order	「Durable facts must be appended before live effects are treated as successful」の「live effects」が何を指すのか(通知だけか、ステップの外部副作用も含むのか)が決まっていません。
+220	Commit Order	ワークフローの依存に輪がある場合に、run 開始時に拒むのか、join が永遠に待つのかが書かれていない。
+221	Commit Order / Completion And Retry	attempt_completed の追記後、runnable_applied の追記前に crash した場合に、結果の適用を誰がやり直すのかが書かれていない(recover/4 は未スケジュール intent の補充しか述べていない)。
+222	Claims, Leases, And Heartbeats	executor が異常終了した場合に、attempt_failed を追記するのか、リース切れに任せるのかが書かれていない。
+223	全体	「Squid」(例: `Squid -> journal runtime`、「Squid runnables」)と「Squidie」が同じものなのか、別のコンポーネントなのか、両者がどういう関係なのかが定義されていません。
+224	Completion And Retry	attempt_completed は書けたが応答が失われ、ワーカーが同じフェンス・同じ結果で complete を再送した場合に、冪等・conflicting・stale のどれとして扱うのかが書かれていない。
+225	Commit Order	join ステップの依存のうち一つが再試行を使い切って最終的に失敗した場合に、join の intent を作らないまま run をどう終わらせるのか(失敗として terminal にするのか)が決まっていない。
+226	Manual Boundaries(状態図)	本文では「2 つ目の pause や stale な resolution は anomaly になり、現在の状態は変えない」とあるのに、状態図では Anomaly を遷移先の状態として描いており、互いに矛盾している。
+227	Claims, Leases, And Heartbeats	`claim_next/4`、`heartbeat/6`、`complete/7`、`fail/7`、`execute_next/1` の引数がそれぞれ何で、どの値を返すのかが書かれていません。
+228	Journal Storage Boundary	「inspection」で何を見られるのか(projection、anomaly、エントリの履歴など)と、run と dispatch の 2 つの projection の間で読み取りの一貫性をどう扱うのかが決まっていません。
+229	Threads	run-id を誰が生成するのか(ホストかランタイムか)、形式と一意性をどう保証するのか、重複した run-id で開始したときの扱いが決まっていません。
+230	全体	複数のホストアプリやテナントが同じストレージを共有するときに、スレッド ID の名前空間をどう分けるのかが決まっていません。
+231	Manual Boundaries	manual_step_resolved と次の境界の manual_step_paused の届く順序が入れ替わった場合に、resolved が新しい境界を解決したと解釈されないか、どう防ぐのかが書かれていない。
+232	Manual Boundaries	2 人の操作者が同じ境界へ approve と reject を同時に出した場合に、どちらが勝ち、負けた側に何を返すのかが書かれていない。
+233	Threads	Run index thread の「host-facing keys」が何を指すのか、誰がどう付けるのか、一意である必要があるのか、重複したらどうなるのかが決まっていません。
+234	Manual Boundaries	本文は second active pause や stale resolution が「現在の状態を変えない」としているが、状態図は Paused/Running から Anomaly 状態へ遷移させている。anomaly の後の run の状態がどちらなのかを決める必要がある。
+235	Manual Boundaries	run_started が無いのに他の事実がある run thread を読んだ場合に、どの状態として扱うのかが書かれていない。
+236	Journal Runtime Support	実際の VM・OS プロセスの再起動による途中からの再開は未検証と書かれているが、それをプロトコルとして保証する対象にするのかどうかを決める必要がある。
+237	Journal Storage Boundary	checkpoint は「上書き」とあるが、複数プロセスが保存する場合に、古い revision の checkpoint が新しい revision の checkpoint を上書きしてよいのかが書かれていない。
+238	全体	ジャーナルは append-only ですが、anomaly や誤ったエントリで止まった run を運用者が直す手順(打ち消すエントリを追記するなど)が決まっていません。
+239	Claims, Leases, And Heartbeats	心拍と完了は同じスレッドへ楽観的フェンスで追記するため、自分の心拍で revision が進んで complete が :conflict になりうる。その場合に executor が再構築して complete を再試行するのかが書かれていない。
+240	Commit Order / Completion And Retry	recover/4 や apply_result/4 に、エントリが一つもない(存在しない)run を指定した場合の戻り値が書かれていない。
+241	Commit Order	dispatch thread はキュー単位で複数の run が共有するが、runnable_key の一意性の範囲(run 内かキュー全体か)と形式が決まっておらず、別の run の同じ key が「矛盾する intent」と誤って判定されうる。
+242	Manual Boundaries	manual boundary に期限やタイムアウト(承認期限が来たら自動で reject するなど)を設けるかどうかが決まっていない。
+243	Commit Order	join ステップが待つ「依存の結果が durable になった」状態が、dispatch thread の attempt_completed を指すのか、run thread の runnable_applied を指すのかが決まっていない。
+244	Commit Order	notifier の中から同期的に同じキューの claim_next/4 などが呼ばれる(再入する)場合に、:live_wakeup_emitted の追記と claim の追記が衝突しうるが、これを許すのか禁止するのかが決まっていない。
+245	Manual Boundaries	:pause の境界に approve/3、:approval の境界に resume/3 が呼ばれた場合に受け付けるのか拒むのかが書かれていない。
+246	Journal Storage Boundary / Journal Runtime Support	アダプタの要件が 3 か所(`:expected_rev` と `:conflict` とチェックポイントのリビジョン、本番向けの 5 項目、atomic append などの 4 項目)で違う形で挙げられ、全文の定義は別文書(storage_strategy.md)にある。この仕様の中でどれが規範なのかを決める必要がある。
+247	Backend Lease Alignment	owner_id が何を表すのか(ワーカー、ノード、プロセス)、誰が付けるのか、検証に使うのかが決まっていません。
+248	Completion And Retry	complete/7 が成功したが応答が失われ、ワーカーが同じ claim fence と同じ結果で再送した場合に、冪等な成功として返すのか、古い・矛盾する完了として anomaly にするのかが決まっていない。
+249	Commit Order	join の依存が完了も失敗もしないまま止まった場合に、run に期限などの出口があるのかが書かれていない。
+250	Backend Lease Alignment	owner_id は lease 状態を映すフィールドとして挙げられているが、誰が何の値を入れるのか、heartbeat・完了・失敗の fence の検証に owner_id を含めるのかが定義されていない。
+251	Journal Runtime Support(Ecto adapter)	Squidie のテーブルはホストのマイグレーションで入れるとあるが、テーブル定義が変わったときの更新手順と、スキーマのバージョンが合わないときの動作が決まっていない。
+252	Commit Order	notifier が設定されていない場合や通知が失敗した場合に、ワーカーがどうやって新しい attempt を見つけるのか(ポーリングするのか、その間隔は)が書かれていない。
+253	Journal Runtime Support	必要な性質を満たさない backend に要る「extra coordination」がどんなものか、どの条件を満たせば production で使ってよいと判断できるかが定義されていない。
+254	Claims, Leases, And Heartbeats	heartbeat/6 は追記の前に claim fence を検証するとある一方、古い heartbeat は「射影が無視して anomaly にする」とある。古い heartbeat をジャーナルに追記するのか、追記せずに拒否するのか、そのとき呼び出し側に何を返すのかが矛盾している。
+255	Journal Storage Boundary	checkpoint の revision がスレッドの最新 revision より大きい(スレッドだけが巻き戻った、別環境から復元した等)場合の扱いが書かれていない。checkpoint を捨てるのか、エラーにするのかを決める必要がある。
+256	Threads / Journal Storage Boundary	append-only のスレッドを削除・切り詰め(保持期限、完了した run の掃除)してよいのか、削除する場合に index、catalog、dispatch thread からの参照をどうするのかが決まっていない。
+257	Manual Boundaries	run が Paused の間に、並行する兄弟 runnable の dispatch・実行・apply が続くのか止まるのかが書かれていない。
+258	Commit Order / Backend Lease Alignment	attempt_scheduled をバックエンドへ enqueue する操作が commit 後の live 効果なのかが書かれていない。enqueue が失敗した場合に予定を巻き戻さないなら、誰が enqueue し直すのかも決める必要がある。
+259	Journal Storage Boundary / Journal Runtime Support	ストレージへの要件が 3 か所に分かれていて、内容が一致していない。例えば「atomic per-thread append」は散文の中にしか出てこない。また完全な定義は外部の storage_strategy.md にあるとされているので、この仕様だけではどれが必須要件なのか確定しない。
+260	Journal Runtime Support	「concurrent appenders must use storage-level expected revisions or serialized appends」の「serialized appends」を選べるのはどんな条件のときか、`:expected_rev` を省略してよいのはいつかが決まっていません。
+261	Backend Lease Alignment	バックエンドは dead-letter を扱うとあるが、プロトコルの dispatch thread に dead-letter に当たる事実があるのか、バックエンドだけの概念なのかが書かれていない。
+262	Journal Storage Boundary / Journal Runtime Support	チェックポイントについて「overwrite semantics」としか書かれておらず、古い revision のチェックポイントで新しいものを上書きしてよいのかが分からない。stale の判定方法と、復元手順(チェックポイントを読み込んでから、その revision より後のエントリを再生する、など)も書かれていない。
+263	Backend Lease Alignment	Bedrock などの外部キューバックエンドもリース状態を持つ場合、そのリース状態と dispatch thread の射影のどちらが正(source of truth)なのかが決まっていない。バックエンドの lifecycle signal を「射影に戻す」とは journal へ追記することなのかも書かれていない。
+264	Claims, Leases, And Heartbeats	heartbeat_interval_ms に 0・負の数・整数でない値が渡された場合に、拒むのか、心拍なしとみなすのかが書かれていない。
+265	Manual Boundaries	状態図は stale resolution を Running からの遷移としてしか示しておらず、別の境界で Paused している間に古い境界への解決が届いた場合に、anomaly にするのか、現在の境界を解決するのかが書かれていない。
+266	Threads	run index thread のキーになる `<workflow>` が何を指すか(名前か、バージョンを含む識別子か)と、workflow の名前を変えたときの扱いが決まっていない。
+267	Claims, Leases, And Heartbeats	execute_next/1 に heartbeat_interval_ms を指定しない場合、心拍しないのか既定の間隔があるのかが書かれていない。
+268	全体(エントリ種別)	エントリ種別とそのフィールドの一覧がない。特に planned runnables、run_terminal、retry scheduling、index facts、catalog facts は、エントリ名も必須フィールドも書かれていない。
+269	Commit Order	元のスケジュール処理がまだ動いている間に recover/4 が並行して同じ runnable をスケジュールした場合、重複が冪等になるには scheduled fields が一致する必要があるが、回復側が visible_at や idempotency key を元と同じ値で再現できるのかが決まっていない。
+270	Claims, Leases, And Heartbeats	heartbeat・completion・failure はリース期限前だけ有効とあるが、期限後に来たものを append 前に拒むのか、追記して投影で無視するのか、呼び出し側に何を返すのかが書かれていない。
+271	Job Runner Boundary	runner による再試行や再配送が新しい attempt(新しい attempt_scheduled)を作るのか、同じ attempt を claim し直すのか、attempt の識別子と番号の付け方が書かれていない。
+272	Journal Runtime Support	「`journal_storage` should not be derived from request input」が should で書かれているため、必須の要件なのか推奨なのか、違反をランタイムが検出して拒否するのかが分かりません。
+273	Commit Order	復旧時の schedule_pending_dispatches や retry scheduling の後に notifier を呼ぶのかが決まっていない。worker が通知だけを頼りにする場合、作業が拾われないままになる可能性があるため、ポーリングが必須なのかを明記する必要がある。
+274	Completion And Retry / Commit Order	attempt を識別する ID や試行番号が定義されていない。retry で同じ runnable_key の新しい attempt を scheduled にすると、visible_at の違う intent の重複となり、「内容が食い違うエントリは anomaly」という規則とぶつかる。
+275	Completion And Retry	再試行のスケジュールを表すエントリの種別(attempt_scheduled を再利用するのか、別の種別なのか)が書かれていない。
+276	Journal Storage Boundary	ホストが設定する「projection read model」が何か、どの選択肢があり、それぞれ何が変わるのかが決まっていません。
+277	Claims, Leases, And Heartbeats	成功時の返り値は :agent・:attempt・:lease_until とされるが、claim_next の返り値のどこで生の claim token をワーカーに渡すのかが書かれていない。
+278	Journal Storage Boundary	ストレージアダプターがエラーを返す代わりに例外を投げた場合に、Journal.Storage 境界がそれを捕まえてエラーに変換するのか、そのまま伝えるのかが決まっていない。
+279	Manual Boundaries	並列ブランチで pause や approval のステップが同時に 2 つ来た場合、2 つ目は anomaly になります。そのとき 2 つ目のステップが止まったままになるのか、後で処理されるのか、run 全体を止めるのかが決まっていません。
+280	Journal Runtime Support	checkpoint が壊れていて読めない場合と、projection のロジックが変わって古い checkpoint の形式と合わなくなった場合の扱い(捨てて全体をリプレイするかなど)が決まっていない。
+281	Commit Order	AgentRecovery.recover/4 を誰がどの契機で(起動時に全 run、アクセス時、定期的に)呼ぶのかが決まっておらず、呼ばれない run の未スケジュール runnable がいつ回復するのか分からない。
+282	Commit Order	条件分岐などで一部の依存ステップが実行されない(スキップされる)ワークフローのときに、join ステップの「every dependency result」をどう判定するのかが決まっていません。
+283	Manual Boundaries	状態図は run_started で始まるが、run_started が 2 回追記された場合や、run_started より前に他のエントリがある run thread を再構築する場合の扱いが決まっていない。
+284	Claims, Leases, And Heartbeats	completion も failure もないままリースが切れた attempt を、再び claim できるのか、失敗として扱って retry を予定するのかが決まっていません。誰がどのエントリを追記するのかも分かりません。
+285	Manual Boundaries	重複 pause は「一致すれば」冪等とあるが、一致の判定に timestamp・metadata を含むのかが書かれていない。timestamp を含むと再送が必ず不一致になる。
+286	Commit Order	notifier が送る live hint の中身(queue 名、attempt の識別子、run_id など)と、`:live_wakeup_emitted` の payload に何を記録するのかが決まっていません。
+287	Journal Runtime Support	スレッドが無く checkpoint だけが残っている場合に、空のスレッドとして扱うのか、エラーにするのかが書かれていない。
+288	Claims, Leases, And Heartbeats	`Squidie.execute_next/1` の戻り値、ステップが例外を出したりハングしたりした場合の扱い、ステップ実行のタイムアウトが定義されていない。
+289	Threads	run-id・queue・workflow が空文字・長すぎる・アダプタで使えない文字を含む場合に、境界で拒むのかが書かれていない。
+290	Commit Order	ワーカーは通知を受けたが notifier は失敗と見なした場合に、同じ attempt へ 2 回目の通知を出してよいのかが書かれていない。
+291	Commit Order	配送面がタイムアウトして通知の成否が分からない場合に、成功として live_wakeup_emitted を追記するのか失敗とするのかが書かれていない。
+292	Claims, Leases, And Heartbeats	リースが有効かどうかを追記時の現在時刻で判定するのか、再生時にエントリのタイムスタンプで判定するのかが決まっていません。再構築しても同じ結果になる(決定的である)ための規則が必要です。
+293	全体(anomaly)	anomaly をどう表に出すのか(プロジェクションのフィールドか、ログか、テレメトリか)と、journal に記録するのかが決まっていない。
+294	Commit Order	「scheduled fields が一致すれば重複した intent は冪等」とありますが、一致を比べる scheduled fields(step、input、visible_at など)が列挙されていません。
+295	全体	エントリの timestamp を誰が付けるか(アプリか、ストレージか)と、エントリ共通のメタデータ(時刻、書き手など)が定義されていない。
+296	Journal Runtime Support(Run index / catalog)	run スレッドと index スレッド・catalog スレッドへの書き込み順と、その間でクラッシュしたときの扱いが決まっていない。index と catalog は「rebuildable」とあるが、run を見つける手段そのものなので、何から再構築するのかが不明である。
+297	Claims, Leases, And Heartbeats	後から追記された心拍の lease_until が現在の lease_until より短い場合(時計のずれ等)に、リースを短くするのか長い方を保つのかが書かれていない。
+298	Journal Storage Boundary	「stale checkpoint」の定義と扱いがありません。checkpoint のリビジョンがスレッドより古いときに、差分を再生するのか捨てて全件再生するのか、スレッドより新しいリビジョンを持つ不正な checkpoint をどうするのかを決める必要があります。
+299	Commit Order	attempt_scheduled の追記後、通知の前に crash した場合に、recover/4 などが live wakeup を出し直すのかが決まっておらず、ワーカーが起こされないままになるおそれがある。
+300	Claims, Leases, And Heartbeats	heartbeat/complete/fail で claim fence が古い場合や lease が切れている場合のエラーの値が定義されておらず、`{:error, :conflict}` と区別できるかが分からない。
+301	Journal Runtime Support	原子的な append・順序・衝突検出・durable な checkpoint を満たさないアダプタが設定された場合、境界が拒むのか、ホストの責任として通すのかが書かれていない。
+302	Journal Runtime Support (Ecto)	thread row のロックを待つ時間の上限、トランザクションの分離レベル、ロック待ちがタイムアウトしたときに返すエラーが決まっていない。
+303	Completion And Retry	apply_result/4 で runnable が再構築したワークフロー射影に属さないと分かったときに、何を返すのか、anomaly として記録するのかが決まっていない。
+304	Claims, Leases, And Heartbeats	lease が切れた後に届いた完了は無効とされるが、すでに行われた作業の結果を捨てるのか、その runnable を再スケジュールするのか、呼び出し側に何を返すのかが決まっていない。
+305	Commit Order	dispatch の intent だけでなく、run thread の planned runnables のエントリが重複したり矛盾したりした場合の冪等性と anomaly の規則が決まっていない。
+306	Journal Runtime Support	Ecto アダプターは追記時にスレッド行をロックするとあるが、まだ行がない新しいスレッドへの最初の追記が同時に 2 つ来た場合に、何で直列化し、片方に conflict を返すのかが書かれていない。
+307	Job Runner Boundary	ランナーが「redeliver」してよいとありますが、ステップは最低 1 回(at-least-once)実行されるのか、ちょうど 1 回なのかという実行保証と、ステップ側に冪等性を求めるのかが決まっていません。
+308	Claims, Leases, And Heartbeats	heartbeat が算出した新しい lease_until が現在の lease_until より早い場合に、lease を短縮するのか、現在の値を保つのかが決まっていない。
+309	Completion And Retry	「Conflicting completions」が何を指すか(同じ claim に結果の違う completion が複数あるのか、など)が定義されていない。
+310	Threads	射影の再構築中に未知のエントリ kind(新しい版が書いたエントリなど)に出会った場合に、無視するのか、anomaly にするのか、再構築を失敗させるのかが決まっていない。
+311	Journal Runtime Support(Ecto)	Ecto アダプタは thread 行をロックするとあるが、行がまだ無いスレッドへ最初の append が同時に 2 つ来た場合にどちらが勝ち、負けた側が :conflict を受けるのかが書かれていない。
+312	Threads	Dispatch thread はキュー単位(`squidie:dispatch:<queue>`)なので、複数の run のエントリが混在します。dispatch エントリに run_id などの所属 run を必ず入れるかが書かれていません。
+313	全体	「anomaly」がどう表現されるのか(projection 内だけか、永続化するのか)、どこからどう取得・通知されるのか、anomaly が出たときに run を止めるのかが決まっていません。
+314	Commit Order	join の依存のどれかが最終的に失敗した(再試行を使い切った等)場合に、join と run がどうなるのか(run を失敗で終えるのか、待ち続けるのか)が書かれていない。
+315	Manual Boundaries	`resume/3`・`approve/3`・`reject/3` の引数と戻り値が定義されていない。一時停止していないときに呼んだ場合のエラーや、同じ解決を 2 回送ったときに冪等に扱うかも決まっていない。
+316	Commit Order	「Runic-ready runnables」が定義されていない。runnable を run の開始時にまとめて planned として記録するのか、前のステップの結果が出るたびに増やすのかも決まっていない。
+317	Completion And Retry	完了した attempt の結果を apply_result/4 で run thread に適用する責任が、execute_next/1 にあるのか、別のプロセスにあるのかが決まっていない。
+318	Journal Runtime Support(Checkpoints)	プロジェクションの形式やロジックが変わったときに、既存のチェックポイントを捨てるのか、どう互換性を判定するのか(バージョン情報を持たせるか)が決まっていない。
+319	Manual Boundaries	manual_step_resolved が、resume・approve・reject のどれだったか、操作者、理由や入力を記録するのかが書かれていない。
+320	Completion And Retry / Claims, Leases, And Heartbeats	元の attempt がまだリース中なのに再試行の visible_at が来た場合に、同じ runnable を同時に 2 つ claim できるのかが書かれていない。
+321	Commit Order	AgentRecovery.recover/4 を誰がいつ呼ぶのか(起動時に自動か、ホストが呼ぶのか)、どの run を対象にするのかが書かれていない。
+322	Completion And Retry	retry を使い切った後や、再試行しない失敗のときに、runnable や run がどの状態になるのか(run を失敗として終わらせるのかなど)が決まっていません。
+323	Claims, Leases, And Heartbeats	「visible_at 以降」「lease 期限前」を判定するときに、誰の時計のどの時刻(追記した時刻か、プロジェクションを再構築した時刻か)を使うのかが決まっていない。このままでは再生するたびにプロジェクションの結果が変わるおそれがある。
+324	Claims, Leases, And Heartbeats	execute_next/1 が実行するステップ関数が例外を投げたり exit したりした場合に、fail/7 で attempt_failed を追記するのか、lease 切れに任せるのかが決まっていない。
+325	Completion And Retry	complete の要求が届かなかった場合に、ワーカーが同じフェンスで再送するのか、リース期限までに限るのかが書かれていない。
+326	Threads	エントリの payload が壊れている、デコードできない、必須フィールドが欠けている場合に、再構築でそのエントリをどう扱うのかが決まっていない。
+327	Completion And Retry	「conflicting completions」の定義がありません。同じ fence で結果が異なる completion が 2 件あるときに、どちらを採用するのかが分かりません。
+328	Journal Storage Boundary	append が書けたのに応答だけ失われ、同じ expected_rev で再送すると :conflict になる。それが自分の書き込みか他者のものかをどう判定するのか(entry に一意な識別子を持たせるか等)が書かれていない。
+329	Journal Storage Boundary	アダプタが `{:error, :conflict}` 以外のエラー(接続断、タイムアウトなど)を返したときに、ランタイムが再試行するのか、呼び出し元へ返すのか、書き込みの成否が分からない状態をどう扱うのかが決まっていません。
+330	Claims, Leases, And Heartbeats	`heartbeat_interval_ms` を指定しないときの既定の動作(heartbeat しないのか)と、lease の長さに対して間隔をどう決めるべきかが書かれていない。
+331	Backend Lease Alignment	リースの長さ(claim したときの lease_until をどう決めるか)、既定値、設定できる範囲が決まっていません。
+332	Journal Runtime Support	WorkflowAgent と DispatchAgent を run やキューごとに 1 つだけ常駐させるのか、呼び出しのたびに再構築するのか、複数のノードに同じスレッドのエージェントが同時にいてよいのかが決まっていません。
+333	Manual Boundaries	reject で解決した後に、ステップや run がどうなるのか(失敗か、終了か、Running へ戻るのか)が決まっていません。状態図では、resolved の後はどの操作でも Running に戻っています。
+334	Manual Boundaries	manual step の kind ごとに使える操作(approval step に resume を使えるか、pause step に approve を使えるか)と、`:pause`・`:approval` 以外の kind を定義できるかが決まっていない。
+335	Claims, Leases, And Heartbeats	lease が切れた後、ほかの worker が claim していない状態で届いた completion を拒否するのかが決まっていない。拒否する場合、実行済みの結果を捨てて retry するのかも分からない。
+336	Commit Order	notifier が返ってこない場合に、スケジュールした呼び出し側がブロックされ続けるのか、タイムアウトして通知失敗として扱うのかが決まっていない。
+337	Commit Order	planned-but-unscheduled の判定には dispatch thread の情報が必要なのに、run projection から導くと書かれており、どうやって scheduling 済みかを確かめるのかが不明。run のキューが変わった場合にどの dispatch thread を見るのかも決まっていない。
+338	Commit Order	配送先はヒントを受け取ったが応答が失われ notifier が失敗と判断した場合、:live_wakeup_emitted が記録されないままワーカーが起きる。この食い違いを許すのか、:live_wakeup_emitted が送出の試行と配達の確認のどちらを意味するのかを決める必要がある。
+339	Claims, Leases, And Heartbeats	claim_next/4 は visible_at を過ぎた attempt を選ぶとしか書かれておらず、lease が有効なまま claim 済みの attempt を選ばない(二重 claim を防ぐ)ことが明記されていない。
+340	Completion And Retry / Manual Boundaries	run が manual 境界で Paused の間に、並行する別の枝の attempt が完了した場合に、apply_result/4 でその結果を適用してよいのか、解決まで保留するのかが決まっていない。
+341	Completion And Retry / Commit Order	`attempt_completed` が追記された後に、誰が(executor か、DispatchAgent か、WorkflowAgent か)`apply_result/4` を呼び、後続の runnable の planning と scheduling を始めるのかが決まっていない。
+342	Manual Boundaries	状態図は run_started から始まりますが、run_started より前に他のエントリがある場合や、run_started が 2 件ある場合の projection の扱いが決まっていません。
+343	Completion And Retry	attempt の識別子が定義されていない。retry のときに新しい attempt を作るのか同じ attempt を使うのか、runnable_key や claim_id とどう対応するのかも決まっていない。
+344	Threads / Commit Order(キュー)	run のキューをどう決めるのか、1 つの run の runnable が複数のキューにまたがってよいのかが書かれていない。index facts と `recover/4` は run ごとにキューが 1 つであることを前提にしているように読める。
+345	Completion And Retry	`apply_result/4` で、runnable がワークフローに属していないとき、completion が durable でないとき、run がすでに終了しているときの戻り値や扱いが決まっていません。
+346	Completion And Retry / Journal Runtime Support	ステップの結果を attempt_completed と runnable_applied のどちらに保存するのか、大きさの制限、catalog の「redacted listing summaries」で何を伏せるのか(redaction の規則)が書かれていない。
+347	Claims, Leases, And Heartbeats	リースが切れた後に届いた completion を、別のワーカーがまだ claim していない場合でも捨てるのかが決まっていません。捨てる場合は、実行済みの副作用と結果をどう扱うのかも決める必要があります。
+348	Manual Boundaries	本文は 2 つ目の境界や stale な resolution は「現在状態を変えない異常」とするが、状態図は Anomaly という状態へ遷移させている。run が Anomaly 状態に入るのか、入るならそこから抜けられるのかを決める必要がある。
+349	Commit Order	`:live_wakeup_emitted` が dispatch の projection の状態に影響するのか(記録だけの情報なのか)が決まっていない。
+350	Manual Boundaries	reject で境界を解決した後、run が Running に戻るのか(状態図は resolved で Running に戻る)、終端になるのかが書かれていない。
+351	Claims, Leases, And Heartbeats	step が規定外の値を返した場合に、完了とするのか失敗とするのかが書かれていない。
+352	Claims, Leases, And Heartbeats	`claim_next/4`・`heartbeat/6`・`complete/7`・`fail/7` の引数が定義されていない。`claim_next` で claim できる作業がないときの戻り値や、complete/fail の戻り値マップの中身も決まっていない。
+353	Commit Order	結果を適用した後に、次に実行できる runnable を run スレッドへ planned として追記するのは誰で、いつなのかが決まっていません。applied と planned を 1 回の追記で書くのか、別々に書くのかも分かりません。
+354	Commit Order	planned runnable と dispatch の `attempt_scheduled` を「matching」と判定する基準(runnable_key だけで比べるのか、ほかのフィールドも比べるのか)が決まっていません。
+355	Journal Storage Boundary / Threads	dispatch スレッドはキューごとにあるのに、ホストが設定するのは単数の「queue」で、index facts も「the dispatch queue used by the run」と単数になっている。1 つの run が複数のキューを使えるのか、キューを run ごと・ステップごとにどう選ぶのかを決める必要がある。
+356	Claims, Leases, And Heartbeats(executor)	実行中にハートビートが失敗した場合(stale、conflict、リース切れ)に `execute_next` がステップを中断するのか続けるのかが書かれていない。リースが切れたあとに出た完了結果をどう扱うか(捨てるのか)も決まっていない。
+357	Claims, Leases, And Heartbeats	再 claim のたびに claim_id が新しくなるのか、claim_id が一意である範囲(attempt・キュー・全体)はどこかが書かれていない。
+358	Threads / Manual Boundaries(状態図)	run id の作り方と一意性の保証、同じ run スレッドに `run_started` が 2 回追記された場合の扱いが決まっていない。
+359	Manual Boundaries	manual_step_resolved は書けたが応答が失われ、操作者が再度 resume した場合に、stale resolution の異常とするのか冪等に成功を返すのかが書かれていない。
+360	Threads(Run index thread)	Run index thread は「workflow や host-facing keys で run を探す」ためのものだが、ID は `squidie:run_index:<workflow>` で workflow 単位になっている。host-facing keys とは何か、キーの一意性の範囲、ワークフローをまたいで検索する方法が決まっていない。
+361	Commit Order	重複した runnable intent が冪等とみなされる条件の「scheduled fields」がどのフィールドか列挙されていない(visible_at や timestamp を比較対象に含めるか)。
+362	Commit Order	`:live_wakeup_emitted` の追記が conflict などで失敗したときの扱いと、この fact をプロジェクションで何に使うのかが決まっていない。通知に失敗したことを記録するかどうかも決まっていない。
+363	Manual Boundaries	manual_step_resolved に、どの操作(resume、approve、reject)で解決したか、操作者が誰かを記録するのかが書かれておらず、approve と reject を後から区別できるか分からない。
+364	Journal Storage Boundary	「任意の設定済みストレージアダプタを受け付ける」と書かれている一方で、アダプタに満たすべき要件が課されている。また `Squidie.Runtime.Journal.Storage` が「設定を検証する」とあるが、何を検証し、検証に失敗したら何が起こるのかが書かれていない。
+365	Threads / Backend Lease Alignment(payload の符号化)	エントリ payload(`input` や結果を含む)をどの形式で直列化するのか(JSON か Erlang term か)と、直列化できない値の扱いが決まっていない。これが決まらないと、ストレージに依存しないという主張とアダプタ間の互換性が保証されない。
+366	Completion And Retry	apply_result は runnable が再構築した workflow projection に属しているかを確かめるが、run の開始後に workflow 定義が変わった場合のバージョン管理と、それによって検証に失敗したときの扱いが決まっていない。
+367	Commit Order(復旧)	schedule_pending_dispatches が追記し直す intent の visible_at などの値を、どこから決めるのかが決まっていない。兄弟の intent が複数あるときに、まとめて 1 回で追記するのか 1 件ずつ追記するのか(途中でクラッシュした場合を含めて)も決まっていない。
+368	Journal Runtime Support	journal_storage は要求入力から導くべきでないとあるが、resume/3 などの呼び出しオプションや host-facing keys で storage や queue を選べてしまわないか、queue も同じ制約を受けるのかが書かれていない。
+369	Journal Runtime Support(Ecto)	append が thread 行のロックを待つ間に、ロックが解放されない場合のタイムアウトと返り値が書かれていない。
+370	Claims, Leases, And Heartbeats	lease が切れた attempt について、期限切れを表すエントリがあるか、誰が検出するか、自動で再 claim できるか、試行回数や失敗として数えるかが決まっていない。
+371	Manual Boundaries	状態図の stale resolution は Running からの遷移しかありません。Paused の状態で別の boundary を解決しようとしたり、すでに解決済みの boundary を再び解決しようとしたりした場合の扱いが書かれていません。
+372	Claims, Leases, And Heartbeats(リース切れ)	ハートビートがないままリースが切れたときに、その attempt が自動で再びクレームできるようになるのか、新しい attempt_scheduled を追記するのか、リトライ回数に数えるのかが決まっていない。
+373	Journal Runtime Support	「`journal_storage` should not be derived from request input」が推奨なのか必須なのか、ライブラリ側で強制・検証するのかが曖昧。
+374	Manual Boundaries	manual_step_paused に永続化する metadata が直列化できない・大きすぎる場合の扱いが書かれていない。
+375	Completion And Retry	「すでに適用済みの runnable を再び適用しても冪等」とありますが、以前と異なる結果で適用しようとした場合に冪等とみなすのか、anomaly にするのかが決まっていません。
+376	Completion And Retry / Commit Order	run スレッドに workflow 定義のバージョンを記録するのかが決まっていない。実行中に workflow 定義が変わった場合に、再構築や apply_result の「runnable belongs to the workflow projection」の検証をどう行うのかも決まっていない。
+377	Claims, Leases, And Heartbeats	lease が切れた後、まだ別のワーカーが claim していない状態で届いた heartbeat に対して、API が何を返すのか、anomaly を記録するのかが書かれていない。
+378	Claims, Leases, And Heartbeats	lease_until を過ぎた claim 済みの attempt が、再び claim_next/4 で別のワーカーに claim される対象になるのかが書かれていない。
+379	Threads / Journal Runtime Support	Journal Runtime Support に「global run-catalog thread」が出てくるが、Threads 節のスレッド一覧(run / dispatch / run index の 3 つ)に入っておらず、スレッド ID の形式や記録する内容も決まっていない。
+380	Completion And Retry	retry を表すエントリの種類名、retry するかを誰が判断するか(fail/7 が自動で予約するのか)、backoff の方針、最大試行回数、attempt の番号付けが決まっていない。
+381	Manual Boundaries(reject)	reject で解決したあとに run がどうなるのか(終了するのか、ステップが失敗してリトライ方針に従うのか)が書かれていない。approval を resume で、pause を approve で解決してよいかも決まっていない。
+382	Claims, Leases, And Heartbeats	`claim_next/4` の戻り値(raw claim token を呼び出し側にどう渡すか)と、claim できる作業がないときの戻り値が決まっていない。heartbeat/6、complete/7、fail/7 の引数も書かれていない。
+383	Manual Boundaries	reject で解決した後に run がどうなるか(terminal になるのか、分岐するのか)が書かれていない。状態図には Paused→Running の遷移しかない。
+384	Completion And Retry	「conflicting」な完了が何を指すのか(同じ有効フェンスで結果の違う 2 件か、完了と失敗の両方か)が書かれていない。
+385	Commit Order	notifier が返らない場合に、予定を求めた呼び出しが止まるのか、タイムアウトするのかが書かれていない。
+386	Completion And Retry	「conflicting completions」が何を指すのか(同じ fence で結果が異なる 2 つの完了、同じ attempt の完了と失敗など)が定義されていない。
+387	Manual Boundaries	同じ boundary に対して approve と reject がほぼ同時に来たときにどちらを優先するのか、2 件目を anomaly にするのかエラーにするのかが決まっていません。
+388	全体	resume/approve/reject などの手動操作と、run の検査(inspection)の認可(誰が操作できるか)が決まっていません。
+389	Commit Order	notifier は設定されているが通知が途中で失われた場合に、ワーカーがその attempt に気付く手段(定期的な走査など)があるのかが書かれていない。
+390	Commit Order	同じ runnable_key の intent が矛盾したとき、射影が先に書かれたものを有効にするのか、後のものか、どちらも無効にするのかが書かれていない。
+391	Commit Order	DispatchNotifier が設定されていないときの動きと、notifier が実装すべきインターフェース(コールバック、戻り値、タイムアウト)が決まっていません。
+392	Completion And Retry	キューに claim するワーカーが一つもない場合、attempt_scheduled が永久に残るが、それを検知・通知する仕組みや期限があるのかが書かれていない。
+393	Threads / Journal Runtime Support	Threads 節はスレッドを 3 種類しか挙げておらず、global run-catalog thread に対応する Jido スレッド ID(squidie:... の形)が定義されていない。
+394	Manual Boundaries	manual boundary を作れるのは組み込みの `:pause` と `:approval` だけなのか、ユーザー定義のステップも作れるのかが決まっていません。`kind` が取れる値の一覧もありません。
+395	Threads	run_terminal の後に runnable_applied・manual_step_paused・manual_step_resolved が run thread に届いた場合の扱いが書かれていない。追記を拒むのか、追記して投影で無視するのか、異常として記録するのかを決める必要がある。
+396	Journal Storage Boundary	エントリがまだない新しいスレッドへ最初に追記するときに、:expected_rev に渡す値(0、nil など)が決まっていない。
+397	Claims, Leases, And Heartbeats	heartbeat_interval_ms がリースの長さ以上の場合、心拍の前にリースが切れるが、警告するのか拒むのかが書かれていない。
+398	Journal Storage Boundary	1 回の append で複数エントリを書けるか、書ける場合にその書き込みが全部成功か全部失敗か(原子的か)が書かれていない。
+399	Journal Storage Boundary / Manual Boundaries	ホストが境界で journal runtime を設定すれば呼び出しごとの runtime 指定は不要とある一方、manual_step_resolved は resume/3 などを runtime: :journal 付きで呼んだときに追記されるとある。指定しない場合に journal に記録されるのかが矛盾している。
+400	Claims, Leases, And Heartbeats	リースが切れた attempt が再び claim できるのか、それが同じ attempt の再 claim か新しい attempt か、試行回数に数えるのかが書かれていない。
+401	Journal Runtime Support	checkpoint が壊れている場合や、射影の形式が現在のコードの版と合わない場合に、それを捨ててスレッドから再構築するのかが明記されていない。
+402	Commit Order(冪等性)	重複した runnable intent は「scheduled fields が一致すれば冪等」とあるが、比較するフィールドが何か(タイムスタンプ・visible_at・input を含むか)が書かれていない。
+403	Backend Lease Alignment / Journal Runtime Support	Bedrock は「推奨のリファレンスキューバックエンド」とされる一方で、journal ストレージとしては「将来の」パスとされ、ストレージの推奨は Postgres になっている。Bedrock がキュー・ストレージのどちらの役割なのか、推奨構成はどの組み合わせなのかを明確にする必要がある。
+404	Manual Boundaries(状態図) / Completion And Retry	run が Terminal になったときに、dispatch スレッドに残っている scheduled の attempt や claim 中の attempt をどう片付けるのか(取消を表す fact があるのか)が決まっていない。
+405	Completion And Retry	apply_result/4 が run thread の conflict を受けた場合に、関数内で再構築して再試行するのか、エラーを返すのかが書かれていない(conflict を返すと明記されているのは claim の lifecycle API だけである)。
+406	Journal Storage Boundary / Journal Runtime Support	index fact は「その run が使う dispatch queue」を 1 つだけ持ち、recover/4 も 1 つの queue の dispatch agent しか再構築しないが、1 つの run のステップが複数の queue に分かれることを許すのか、許すなら記録と回復をどうするのかが決まっていない。
+407	Claims, Leases, And Heartbeats	claim token の生成方法(乱数の強さ、長さ)、claim_token_hash のハッシュアルゴリズム、claim_id の形式が決まっていません。
+408	Completion And Retry(リトライ方針)	失敗のあとリトライするかどうかを誰が決め、`visible_at` をどう計算するのか、最大試行回数、バックオフ、最終的な失敗・dead-letter をどう表すのかが、プロトコルとして定められていない。
+409	Completion And Retry	attempt が失敗したときに再試行するか最終失敗とするかを決める規則(最大試行回数、バックオフ、判断する主体)が書かれていない。
+410	Backend Lease Alignment	Bedrock などのバックエンドの状態と journal の事実が食い違った場合(バックエンドでは完了だが journal に attempt_completed がないなど)に、どちらを正とし、どう突き合わせるのかが決まっていない。
+411	Backend Lease Alignment	owner_id をフェンスの検証に使うのか、記録だけなのかが書かれていない。
+412	Journal Storage Boundary	接続断で append が届かなかった場合に、呼び出し側が同じ expected_rev で再送してよいのか、何回までかが書かれていない。
+413	Commit Order / Completion And Retry	`:runnable_applied` を書いた後、次に実行できる runnable を run thread に planned として書いて dispatch に流すのが誰か(どのコンポーネントがどの API で行うか)が書かれていない。
+414	Manual Boundaries	`manual_step_paused` に保存する「persisted metadata」の中身と、resolution のときに記録する情報(どの操作か、操作した人、reject の理由など)が決まっていない。
+415	Journal Storage Boundary	ホストが設定する「projection read model」が何を指し、何を選べるのかが書かれていない。
+416	Journal Storage Boundary	新しいスレッドへの最初の append に渡す :expected_rev の値(0、nil など)が書かれていない。
+417	Manual Boundaries	`manual_step_paused` の「persisted metadata」に何を入れるのか、大きさの上限があるのかが決まっていません。
+418	Completion And Retry	apply_result/4 で runnable がワークフロー投影に属さなかった場合に、何を返すのか、異常として記録するのかが書かれていない。
+419	Claims, Leases, And Heartbeats	claim 時に設定する lease_until の長さと、heartbeat 1 回で延長する量を、誰がどこで決めるのかが書かれていない。
+420	Commit Order	最後の runnable を apply した後、`run_terminal` を書く前にクラッシュした場合に、誰が終了を検出して `run_terminal` を補うのかが決まっていない。
+421	Claims, Leases, And Heartbeats	「visible_at の後」と「リースが切れる前」が、境界の時刻ちょうどを含むのか含まないのかが決まっていません。
+422	Completion And Retry	失敗した attempt を再試行するか終えるかを誰(executor、DispatchAgent、バックエンド)が何に基づいて決めるのか、再試行予定の entry 種別名が何かが書かれていない。
+423	Claims, Leases, And Heartbeats	`claim_next` が選ぶ「next visible attempt」の順序(visible_at 順、FIFO、優先度)と、run 間の公平性が決まっていない。ステップの種類や worker の能力で絞り込めるかも書かれていない。
+424	Claims, Leases, And Heartbeats	claim 時の lease_until の長さと、心拍ごとの延長幅を誰がどこで決めるのかが書かれていない。
+425	Commit Order	notifier が例外を投げた場合に、通知失敗として扱うのか、予定を求めた呼び出し元へ例外が伝わるのかが書かれていない。
+426	全体	run のキャンセルや中断の操作と、そのとき書くエントリが定義されていない。
+427	Commit Order	「Runic-ready runnables」の Runic が何か、Runic の runnable から intent の各フィールド(runnable_key、step、input)をどう作るのかが本書に定義されていません。
+428	Journal Runtime Support	1 つのキューに対して DispatchAgent を 1 つだけ動かすのか、複数ノードで同時に動かしてよいのかが決まっていない。共有 dispatch thread への同時 append が多いときに conflict が増えることへの方針もない。
+429	Claims, Leases, And Heartbeats	heartbeat・完了・失敗が lease 期限内かどうかを、追記時に判定するのか、射影の再構築時にエントリの時刻で判定するのかが決まっておらず、再構築のたびに同じ結果になることが保証されていない。
+430	Manual Boundaries	manual_step_paused は組み込みの :pause・:approval で追記されるとあるが、組み込み以外の step が手動境界を作れるのかが書かれていない。
+431	Threads	ジャーナルは append-only なので anomaly となったエントリや誤った解決を消せないが、それを打ち消す補償エントリや運用上の修正手段があるのかが決まっていない。
+432	Journal Storage Boundary	「per-call runtime options なしで使える」とありますが、ホスト設定と呼び出しごとのオプションを両方渡したときにどちらを優先するのかが決まっていません。
+433	Claims, Leases, And Heartbeats(API)	`claim_next/4`・`heartbeat/6`・`complete/7`・`fail/7`・`execute_next/1` の引数の中身が示されていない。たとえば fail で失敗理由やリトライ指示を渡すのか、complete で結果をどう渡すのかが分からない。
+434	Manual Boundaries	並列する分岐で manual step が同時に 2 つ以上あるのは正当なケースのはずだが、「second active manual boundary」として anomaly にするのかが決まっていない。
+435	Commit Order	join は「全依存の結果が durable になった後」に intent を出すとあるが、それが dispatch thread の attempt_completed を指すのか、run thread の runnable_applied を指すのかが書かれていない。
+436	Claims, Leases, And Heartbeats / Completion And Retry	「書く前に現在のフェンスを検証する」と「stale な心拍・完了は投影で無視して異常にする」が食い違う。前者なら stale な事実は journal に残らないので、stale な事実を append するのか拒むのか、異常をどこに記録するのかを決める必要がある。
+437	Claims, Leases, And Heartbeats	execute_next の心拍が :conflict や stale で拒まれた場合に、executor が step の実行を止めるのか続けるのかが書かれていない。
+438	Commit Order	recover/4 の対象 run がすでに run_terminal を記録している場合に、計画済みで未スケジュールの runnable をスケジュールするのか、しないのかが書かれていない。
+439	Manual Boundaries	projection は現在の manual state だけを公開するとあるが、過去の pause や resolution の履歴(監査用)をどう取得するかが決まっていない。
+440	Claims, Leases, And Heartbeats	ほかの worker が有効な lease を持っている attempt を claim できないことが明記されていない(claim できる条件が visible_at 以降であることしか書かれていない)。
+441	Threads / Manual Boundaries	run_terminal をどの条件(全 runnable の適用完了、失敗、取り消し、reject)で、誰が追記するのかが書かれていない。
+442	Journal Storage Boundary	追記要求がストレージに届かなかった場合と、届いて処理されたか分からない場合とを、呼び出し側が区別できるエラーで受け取れるのかが決まっていない。
+443	Threads	journal は append-only とあるが、run の削除や保持期間があるのか、ある場合に run index・catalog・dispatch thread の entry をどう扱うのかが書かれていない。
+444	Completion And Retry / Commit Order	最初の scheduling で未来の visible_at(遅延実行)を指定できるか、visible_at を誰がどう決めるかが決まっていない。
+445	Claims, Leases, And Heartbeats	visible_at・lease_until との比較にどの時計(ワーカー、ストレージ、DispatchAgent のプロセス)を使うのかが書かれていない。複数ノードで時計がずれた場合の扱いも決める必要がある。
+446	Claims, Leases, And Heartbeats	`execute_next/1` が実行中に heartbeat が失敗した場合(stale や conflict、lease 切れ)に、ステップの実行を止めるのかが決まっていない。
+447	全体(用語)	「Squid」と「Squidie」の違い、「Runic」、「runnable」、「Jido-native agent slices」などの用語が定義されていない。
+448	Commit Order / Journal Runtime Support(durable の定義)	追記が成功して戻ったら、クラッシュや再起動のあとも必ず残っている(コミット済み)という保証なのか、「durable」の意味が定義されていない。
+449	Claims, Leases, And Heartbeats	lease の期限切れを dispatch thread に事実として記録するのか(誰がいつ追記するのか)、射影が時刻から導くだけなのかが決まっていない。
+450	Claims, Leases, And Heartbeats	durable entries は token のハッシュだけを記録するとあるが、生トークンが通知のヒント、返り値の :attempt、異常の記録やログに入らないことまで保証するのかが書かれていない。
+451	Claims, Leases, And Heartbeats	claim_next/4 の attempt_claimed は書かれたが応答が失われた場合、raw token は誰の手元にも残らず hash しか記録されないため、その attempt は lease 切れを待つしかないのか、回収する手段があるのかが決まっていない。
+452	Commit Order	DispatchNotifier が成功・失敗をどの戻り値で示すのか(どの値なら :live_wakeup_emitted を追記するのか)が定義されていない。
+453	Threads(エントリ payload)	エントリ payload とチェックポイントの射影にスキーマのバージョンが定められていない。プロトコルや射影の形が変わったときに、古いエントリやチェックポイントをどう読むか(互換性・移行)が決まっていない。
+454	Manual Boundaries	2 人の操作者が同じ境界に approve と reject を同時に行った場合に、どちらを採用し、もう一方に何を返すのか(conflict か、stale resolution としてのエラーか)が決まっていない。
+455	Journal Runtime Support(run catalog)	global run-catalog thread は全 run で 1 本なので、run が開始するたびにこの 1 本の `:expected_rev` を取り合う。この競合への対処と、catalog への追記に失敗したときに run の開始を失敗とするのかが決まっていない。
+456	Manual Boundaries(runnable との関係)	pause や approval のステップが dispatch される runnable(attempt を持つ)なのかどうかが書かれていない。解決したあとにワークフローを進めるために、run thread に何を追記するのか(runnable_applied か、次の計画か)も決まっていない。
+457	全体(Terminal)	run が terminal になった後に残っている scheduled や claimed の attempt をどう扱うか(claim できなくするか、取り消すか)が決まっていない。終了後に届いた completion や manual resolution の扱いもない。
+458	Journal Runtime Support	Ecto アダプターの追記がスレッド行のロックを待ち続ける場合のタイムアウトと、そのときに返すエラー(conflict か別のエラーか)が書かれていない。
+459	Manual Boundaries	manual ステップが dispatch(attempt_scheduled、claim)を通るのか、run スレッドだけで完結するのかが決まっていません。
+460	Claims, Leases, And Heartbeats	visible_at・lease_until の時刻の表現(単位、タイムゾーン、精度)が書かれていない。
+461	Journal Runtime Support	run thread・run index・run catalog への追記順と、その間でクラッシュした場合(run はあるが index や catalog に無い等)の回復方法が書かれていない。
+462	Job Runner Boundary	runner の再配送やリース切れ後の再 claim で同じ runnable の step が 2 回以上実行されうるが、実行回数の保証(少なくとも 1 回など)と、step に冪等性を求めるのかが書かれていない。
+463	Backend Lease Alignment	claim_id や lease_until はバックエンドの lease 状態を「映す」とされるが、バックエンドの lease 期限と journal の lease_until がずれたときに、どちらで heartbeat や完了の有効性を判定するのかが書かれていない。
+464	Commit Order	scheduled の後で、通知の前にクラッシュした attempt について、回復時に wakeup を送り直すのかが決まっていません。projection が `:live_wakeup_emitted` を何に使うのか(使わないのか)も書かれていません。
+465	Journal Storage Boundary	アダプタが「`:expected_rev` を守り、古い追記に `{:error, :conflict}` を返す」などの要件を満たしているかを確かめる方法(適合テストや検証の手順)が決まっていません。
+466	Completion And Retry	retry の予定を `attempt_failed` に含めるのか、別のエントリ種別にするのかが決まっていません。retry で同じ runnable_key のまま新しい attempt の識別子や試行番号を付けるのかも分かりません。
+467	Journal Storage Boundary	checkpoint を何で識別するか(スレッドごとに 1 つか、同じスレッドに projection の種類ごとに複数持てるか)が決まっていない。
+468	Journal Runtime Support	Run index と run catalog は「rebuildable」とされていますが、何から再構築するのかが書かれていません。ストレージ内部を走査せずに run スレッドを見つける方法も示されていません。
+469	Journal Runtime Support(edge cases) / Backend Lease Alignment	idempotency key を誰が何から作るのか、どの entry に載るのかが書かれていない。
+470	Threads / 全体(エントリ種別)	プロトコルのエントリ種別とその必須フィールドの一覧がない。run_started・run_terminal・attempt_* などは名前が散在して出てくるだけで、planned runnables・リトライのスケジュール・index/catalog の各エントリには種別名すらない。
+471	Commit Order / Journal Runtime Support	`runnable_key` と idempotency key がそれぞれ何で、どう関係するか、誰がどう生成するか、一意性の範囲(run 内かキュー内か)が書かれていない。
+472	Journal Storage Boundary / Threads	複数キューを使う場合に run や workflow がどのキューに割り当てられるか、既定のキューは何か、実行中にキュー設定が変わったときの扱いが決まっていない(index facts にはキューが記録されるだけ)。
+473	Claims, Leases, And Heartbeats	API は「書き込む前に現在のフェンスを検証する」(古いものは書かれない)とある一方で、射影は「古いクレームのハートビートを無視して anomaly とする」(書かれていることが前提)とあり、矛盾している。フェンスの合わない呼び出しで返すエラー(`:conflict` とは別か)も決まっていない。
+474	Claims, Leases, And Heartbeats	時刻がちょうど visible_at の場合や lease_until の場合に、有効とみなすのか無効とみなすのか(境界の含み方)が決まっていない。
+475	Journal Runtime Support	run catalog を使った全 run 一覧の並び順、ページング、絞り込み条件が定義されていない。
+476	Commit Order(DispatchNotifier)	notifier が設定されていないときや通知に失敗したときに、ワーカーがどうやって仕事を見つけるか(ポーリングなど)が書かれていない。`visible_at` が未来の attempt について、いつ通知するかも決まっていない。
+477	Commit Order(復旧)	`AgentRecovery.recover/4` をいつ誰が呼ぶのか(起動時か、run ごとか)、復旧が必要な run をどうやって列挙するのかが決まっていない。
+478	全体	永続化する input や結果の payload のサイズ上限と、機密データの扱い(暗号化、伏せ字)が決まっていない。
+479	Manual Boundaries	resume/approve/reject を行った操作者の識別や理由を記録するか、操作する権限をどう確認するかが決まっていない。inspection や manual control の認可全般も同様。
+480	Commit Order	終端状態や Paused の run に recover/4 を呼んだ場合、planned-but-unscheduled の runnable を予定するのかが書かれていない。
+481	Backend Lease Alignment	バックエンドからのライフサイクル信号が投影へ届かなかった・失われた場合に、journal とバックエンドの状態をどう突き合わせるのかが書かれていない。
+482	Commit Order	設定された DispatchNotifier が例外を投げた場合に、通知失敗として扱いスケジュールを成功で返すのか、例外が呼び出し側に伝わるのかが決まっていない。
+483	Commit Order / Completion And Retry	再試行のスケジュールは同じ runnable に新しい visible_at を持たせるが、これが「同じ runnable_key で scheduled fields が一致しない intent」として anomaly 扱いになるのか、再試行は別の規則で扱うのかが決まっていない。
+484	Commit Order	「live effects」が何を指すかが書かれていない。ステップの副作用が completion の永続化より前に実行されることになるため、ステップ実行が at-least-once なのか(リース切れなどで重複実行されうるのか)を明記する必要がある。
+485	Commit Order / Completion And Retry / Manual Boundaries	schedule_pending_dispatches・apply_result・resume/approve/reject が楽観的フェンスで :conflict を受けたとき、再構築して自動で再試行するのか、呼び出し元へ返すのかが書かれていない(ライフサイクル API だけは返すと書かれている)。
+486	Commit Order	`schedule_pending_dispatches/4` を誰がいつ呼ぶのか(起動時に自動で呼ぶのか、ホストが呼ぶのか)と、4 つの引数の意味が決まっていません。
+487	Claims, Leases, And Heartbeats	「stale heartbeat/completion は projection が無視して anomaly として報告する」(記録してから無視する)と「API は追記の前に fence を検証する」(書かずに拒否する)が食い違っています。古い fence のエントリをジャーナルに書くのか、拒否するのかを決める必要があります。
+488	Journal Runtime Support (Ecto)	Ecto adapter のテーブル構成、host migration の内容、バージョンアップ時の migration 手順が書かれていない。「thread row」が初回 append でいつ作られるか、作成が競合したときの扱いも決まっていない。
+489	Threads	`squidie:run:<run-id>` などの ID に入る run-id・queue・workflow で使える文字、長さ、エスケープ規則(例: 区切り文字の「:」を含むキュー名)が決まっていません。名前が衝突したり読み違えたりしないための規則が必要です。
+490	Journal Runtime Support	global run-catalog thread にはすべての run の開始が追記されるため conflict が頻発しうるが、その際の再試行方針と、catalog への追記の失敗で run の開始自体を失敗にするのかが決まっていない。
+491	Manual Boundaries	独立した枝が並行して進む依存ベースのワークフローで、2 つの枝が同時に :pause や :approval ステップに達する正当な場合も「second active pause」の anomaly として扱うのかが決まっていない。
+492	Journal Runtime Support	checkpoint を失った場合の回復として run と dispatch の checkpoint しか述べられていない。index・catalog の checkpoint や projection read model を失った場合の再構築手順がない。
+493	Journal Storage Boundary	adapter が要件(`:expected_rev`、conflict を返すこと、checkpoint の revision)を満たしていることを確かめる適合基準やテストが定義されていない。
+494	Commit Order	重複した intent を冪等とみなす条件の「scheduled fields」が、どのフィールド(step、input、visible_at、idempotency key など)を指すのか定義されていないため、一致か不一致かを判定できない。
+495	Journal Runtime Support	run index や run-catalog のエントリが指す run thread が存在しない、または空の場合に、一覧や検索でその run を返すのか、飛ばすのか、エラーにするのかが決まっていない。
+496	Journal Runtime Support	ホストが設定する projection read model や inspection が checkpoint だけを読んでスレッドより古い状態を返すことを許すのか、必ず後続エントリを再生して最新にするのかが決まっていない。
+497	Journal Storage Boundary(チェックポイント作成)	チェックポイントを誰が、いつ(何エントリごと、どの操作のあと)書くのかが書かれていない。チェックポイントの書き込みに失敗したとき、元の操作を失敗として扱うのかも決まっていない。
+498	Threads	必須フィールドが欠けた、またはデコードできない payload の entry に出会った場合に、再構築を止めるのか、読み飛ばして異常にするのかが書かれていない。
+499	Journal Runtime Support(edge cases)	「並行して追記する側は expected revision か直列化した追記を使わなければならない」とあるが、これを保証するのが呼び出し側・エージェント・アダプタのどれかが書かれていない。アダプタは `:expected_rev` を守らなければならないという別の要件との関係もはっきりしない。
+500	Commit Order / Threads(終了状態)	依存先のステップが最終的に失敗したときに join や後続のステップと run がどうなるかが書かれていない。run の terminal status として取りうる値と、それぞれの条件も決まっていない。
+501	Manual Boundaries	journal 以外の runtime で始めた run に `runtime: :journal` で操作した場合など、同じ run に runtime を混在させたときの扱いが決まっていない。
+502	Completion And Retry	同じ runnable について別々の attempt(再試行や二重実行)の完了が異なる結果で 2 つ durable になった場合に、apply_result/4 がどちらを適用し、2 つ目を「適用済みなので冪等」として捨ててよいのかが決まっていない。
+503	Commit Order / Journal Runtime Support	`runnable_key` の作り方(決定的に作られるか)と、「idempotency keys」が何でありどうやって runnable_key と使い分けるのかが定義されていない。復旧時に planned と scheduled を突き合わせるにはこれが必要である。
+504	Journal Storage Boundary	タイムアウトなどで追記が成功したかどうか分からない場合の扱いと、`:conflict` 以外のストレージエラーで呼び出し側に何を返すのかが決まっていない。再試行するとエントリが重複するおそれがある。
+505	Claims, Leases, And Heartbeats	ライフサイクル API の失敗時に :conflict 以外にどんなエラーを返すのか、stale フェンス・期限切れ・存在しない attempt を区別して返すのかが書かれていない。
+506	Claims, Leases, And Heartbeats	executor の heartbeat が失敗した(fence が古い、conflict、リース切れ)ときに、実行中のステップを中断するのかが決まっていません。
+507	Manual Boundaries	「Duplicate pause facts are idempotent when they match」の一致を比べる項目(step、kind、timestamp、metadata のどれか)が決まっていません。timestamp が違う重複を一致とみなすのかが分かりません。
+508	Backend Lease Alignment	backend adapter のインターフェース(callback、lifecycle signal を projection に戻す方法、エラーの対応づけ)が定義されていない。
+509	Manual Boundaries	resume/3・approve/3・reject/3 が成功したが応答が失われて再送された場合に、同じ境界への 2 回目の解決を冪等な成功とするのか、stale resolution の anomaly とするのかが決まっていない。
+510	Claims, Leases, And Heartbeats	ワーカーがステップを処理している間に lease が切れ、別のワーカーが同じ attempt を claim した場合、同じステップが同時に 2 回実行されるが、これを許すのか、先のワーカーに中止を知らせるのかが決まっていない。
+511	Commit Order	ライブ通知が特定の attempt を指すのか、キューの次の visible な attempt を取らせるだけなのかが書かれていない。
+512	Manual Boundaries	`resume/3`、`approve/3`、`reject/3` を `runtime: :journal` 以外で呼んだとき、手動 boundary がない run に呼んだとき、pause の boundary に approve するなど種類が合わないときの戻り値が決まっていません。
+513	Journal Storage Boundary	`:expected_rev` が表す「revision」が何か(エントリ数なのか最後の sequence number なのか)、空のスレッドのときの値、per-thread sequence number との関係が決まっていない。
+514	Commit Order	live wakeup の通知に失敗したとき、通知を再試行するのか、失敗を記録するのかが書かれていません。通知が届かなかったときにワーカーが作業を見つける手段(ポーリングの有無や間隔)も決まっていません。
+515	Claims, Leases, And Heartbeats(クレームの有効条件)	attempt_claimed が有効になる条件として挙がっているのは「`visible_at` 以降」だけである。別のクレームのリースがまだ有効な attempt、すでに完了・失敗した attempt、リトライ待ちの attempt へのクレームが射影でどう扱われるかが決まっていない。
+516	Commit Order / Claims, Leases, And Heartbeats / Manual Boundaries	食い違う intent・stale な心拍や完了・2 つ目の境界などが「異常」になるとあるが、異常がどこに記録・表示されるのか、再構築で再現されるのか、run の進行を止めるのかが書かれていない。
+517	Journal Runtime Support	必要なストレージ特性の完全な定義を別文書(storage_strategy.md)に任せていますが、本書の要約と食い違ったときにどちらを正とするのかが書かれていません。
+518	Commit Order / Completion And Retry	`attempt_completed` は永続化されたが `:runnable_applied` を書く前にクラッシュした場合の回復手順がない(recover/4 は未スケジュールの intent しか扱わない)。apply 後に後続ステップの planning を書く前にクラッシュした場合も同じ。
+519	Commit Order / Completion And Retry	ステップの外部への副作用は completion が永続化される前に起きるため、ステップが重複して実行されうる。配信保証(at-least-once など)とステップ側に冪等性を求めるかが明記されていない。
+520	Claims, Leases, And Heartbeats / Completion And Retry	lease の期限が切れた後に届いた completion や failure について、結果を捨てるのか、worker にどんなエラーを返すのか、その attempt を retry 扱いにするのかが決まっていない。
+521	Journal Runtime Support	run index は「rebuildable」とされているが、run thread への追記後、index への追記前に crash した場合に、何から(どのスレッドを走査して)index を再構築するのかが書かれていない。
+522	Manual Boundaries	reject しても状態図では Running に戻るが、reject の後にその step や run がどうなるのか(失敗にするのか、終了させるのか)が決まっていない。
+523	Claims, Leases, And Heartbeats	visible_at や lease_until と比べる「現在時刻」を、ワーカー・エージェント・ストレージのどの時計で取るのか、時計のずれをどう扱うのかが決まっていない。
+524	Commit Order	通知失敗は予定を巻き戻さないとあるが、失敗を dispatch thread に事実として残すのか、再通知するのかが書かれていない。
+525	Journal Storage Boundary(チェックポイント)	チェックポイントが古い(stale)ことをどう判定し、そのあと何をするか(そのリビジョン以降のエントリを再生するのか、捨てるのか)が書かれていない。「overwrite semantics」で、より古いリビジョンのチェックポイントが新しいものを上書きしてよいかも決まっていない。
+526	Claims, Leases, And Heartbeats	ステップがハングして終わらない場合、execute_next/1 の heartbeat が lease を無期限に延ばし続けるが、最大実行時間や打ち切りの仕組みがあるのかが決まっていない。
+527	Commit Order	attempt_scheduled の追記が {:error, :conflict} になった場合に、スケジュールする側がエージェントを再構築して再試行するのか、呼び出し元にエラーを返すのか、再試行に上限があるのかが決まっていない。
+528	Claims, Leases, And Heartbeats	attempt_claimed は durable になったがワーカーが応答(生トークン)を受け取れなかった場合に、トークンを取り直す手段があるのか、リース切れまで誰も実行できないのかが書かれていない。
+529	Claims, Leases, And Heartbeats	ワーカーは raw claim token を持つとあるが、claim_next/4 の成功時の戻り値は :agent と :attempt だけが挙げられ、raw token をどこから受け取るのか(どの戻り値に入るのか、誰が生成して渡すのか)が書かれていない。
+530	Backend Lease Alignment	attempt_scheduled の journal への追記と、バックエンドへの作業項目の enqueue の順序が決まっておらず、片方だけ成功した場合(journal にあってバックエンドにない、またはその逆)の回復方法が書かれていない。
+531	Journal Runtime Support	条件を満たさないバックエンドは「extra coordination が必要」とされていますが、どんな追加の協調(外部ロックなど)なら本番利用を認めるのか、その基準が決まっていません。
+532	Commit Order(DispatchNotifier)	`:live_wakeup_emitted` を射影で何に使うのかが書かれていない。通知の成功後、追記の前にクラッシュしたり追記が conflict になったりした場合の扱い(記録漏れや重複通知を許すか)も決まっていない。
+533	Manual Boundaries(状態図)	本文では anomaly は現在の状態を変えないとあるが、状態図では Anomaly が遷移先の状態として描かれていて矛盾する。Anomaly から抜け出せるのかも分からない。
+534	Journal Storage Boundary / Manual Boundaries	host の設定で「per-call runtime options なしで journal path を使う」とある一方、Manual Boundaries では `runtime: :journal` を付けて呼ぶ前提になっている。設定と呼び出しごとのオプションのどちらが優先されるかが決まっていない。
+535	Journal Runtime Support	「同時の追記は expected revision か直列化した追記を使う」とあり、expected_rev を使わず直列化だけで追記するアダプターを認めるように読めるが、その場合は古い射影に基づく追記(二重 claim など)を検出できない。アダプターは必ず expected_rev を守るという記述とどちらが正しいのかを決める必要がある。
+536	Journal Runtime Support	「redacted listing summaries」で何を伏せ、何を表示するかのルールが定義されていない。
+537	Journal Storage Boundary	`Squidie.Runtime.Journal.Storage` が「storage config を検証する」と書かれていますが、何を検証するのか、不正なときにどのエラーを返すのかが決まっていません。
+538	Journal Runtime Support	`Squidie.Runtime.Journal.Storage` が「storage config を検証する」とあるが、何を検証するのか、不正なときにどんなエラーをいつ(起動時か呼び出し時か)返すのかが決まっていない。
+539	Backend Lease Alignment / Claims	`owner_id` が何を識別するのか(ノード、プロセス、worker)、検証に使うのかが定義されていない。
+540	Journal Runtime Support	Ecto アダプタについて、テーブル構成、ホスト migration の版管理や更新手順、まだ存在しないスレッド行を同時に作成するときの競合の扱いが決まっていません。
+541	Threads	run index のスレッドは workflow 単位(squidie:run_index:<workflow>)だが、host-facing keys で run を探すとき workflow を知らずに探せるのかが書かれていない。
+542	Journal Runtime Support / Journal Storage Boundary	Ecto アダプターが振る「per-thread sequence numbers」と、:expected_rev や checkpoint の covered revision に使う「revision」が同じ値なのか、別なら両者をどう対応させるのかが定義されていない。
+543	Completion And Retry	古い claim fence を持つ attempt_failed の扱いが明記されていない(edge cases と Completion And Retry は完了と heartbeat にしか触れていない)ため、無視して anomaly にするのかを決める必要がある。
+544	Commit Order / Completion And Retry	run 開始後にワークフロー定義が変わり step が消えた・増えた場合に、投影の再構築や apply_result の検証を開始時の定義と現在の定義のどちらで行うのかが書かれていない。
+545	Manual Boundaries	`:pause`・`:approval` ステップが dispatch thread の attempt として claim・complete されるのかどうかが書かれていない。また、resolution の後に `:runnable_applied` を書くのか、後続の runnable をどう planning するのかとの関係も書かれていない。
+546	Manual Boundaries	manual boundary を識別するもの(step 名なのか ID なのか)と、resolution がどの pause に対応するかを照合する方法が決まっていない。そのため「stale resolution」の定義が不明で、Paused 状態で別の boundary に対する resolution が来た場合の扱いも図にない。
+547	Journal Runtime Support	投影の形が版で変わった後に古い形の checkpoint を読んだ場合、捨ててスレッドから再生するのか変換するのかが書かれていない。checkpoint に形の版を持たせるかも決まっていない。
+548	Claims, Leases, And Heartbeats	`claim_next/4` が「次の visible attempt」を選ぶときの順序(追記順か、visible_at 順か、優先度か)が決まっていない。
+549	Commit Order(DispatchNotifier)	notifier に渡すヒントの中身(run id、queue、runnable_key など)と、notifier を設定していないときの動作が決まっていない。
+550	Threads	同じ host-facing key を持つ run が 2 つある場合に、key を一意とするのか、検索がどれを返すのかが書かれていない。
+551	Claims, Leases, And Heartbeats	claim_id は現在のものと合うがトークンのハッシュが合わない場合に、stale と同じく無視して異常にするのか、別のエラーにするのかが書かれていない。
+552	Commit Order / Completion And Retry	attempt_completed が durable になった後、runnable_applied を追記する前にクラッシュした場合に、どの回復経路が結果を適用するのかが書かれていない。recover/4 は未予定の intent を予定することしか述べていない。
+553	Commit Order	通知が失敗した場合に、その失敗を dispatch thread などに記録するのか、通知を再送するのか、再送の責任を誰が持つのかが書かれていない。
+554	Journal Runtime Support	「Index facts carry the dispatch queue used by the run」とありますが、1 つの run が複数のキューを使えるのか、run の途中(retry 時など)にキューを変えられるのかが決まっていません。
+555	全体(記述の性質)	「now」「today」「current smoke」など実装状況やテスト状況の記述が規範的な要件と混ざっている。とくに VM/OS プロセスの再起動からの復旧が保証される要件なのか未検証の目標なのかが読み取れない。
+556	Journal Storage Boundary	journal path での inspection が何を返すか(項目、anomaly を含むか、dispatch の状態を含むか)が定義されていない。
+557	Commit Order	run スレッドと dispatch スレッドにまたがる操作はアトミックではありません。planned から scheduled 以外のスレッド間の不整合(scheduled はあるが planned がないなど)をどう検出し、どう扱うのかが決まっていません。
+558	Completion And Retry	`apply_result/4` を誰がいつ呼ぶのか(execute_next の中で自動的に呼ぶのか、呼び出し側の責任か)が決まっていない。
+559	Commit Order / Backend Lease Alignment	重複スケジュールの判定に runnable_key と idempotency key の両方が使われるが、片方だけが一致する場合に、どちらを優先して重複・別物・anomaly と判定するのかが決まっていない。
+560	Claims, Leases, And Heartbeats	execute_next/1 の戻り値が、claim できる仕事がない場合、ステップが失敗した場合、完了や失敗の追記が conflict になった場合のそれぞれについて定義されていない。
+561	全体	エントリや checkpoint のスキーマのバージョン管理と移行方法が書かれていません。projection のコードが変わったときに、古いエントリや checkpoint をどう解釈するのかが分かりません。
+562	Commit Order / Completion And Retry	completion は永続化されたが `:runnable_applied` を書く前にクラッシュした場合に、誰が結果を run スレッドへ適用し直すのかが書かれていません。回復処理は planned から scheduled への穴埋めしか扱っていません。
+563	Commit Order	join ステップは「every dependency result has already become durable」の後にだけ intent を作るとあるが、durable が dispatch スレッドの `attempt_completed` を指すのか、run スレッドの `runnable_applied` を指すのかが曖昧である。
+564	Claims, Leases, And Heartbeats	生トークンは journal に残らないため、再起動したワーカーは自分の claim を引き継げない。リース切れを待つしかないのか、引き継ぐ手段を用意するのかを決める必要がある。
+565	Manual Boundaries	:pause ステップの境界に approve/3、:approval ステップの境界に resume/3 を呼ぶなど、操作と境界の種別が合わない場合に受け付けるのか拒否するのかが書かれていない。
+566	Threads	`squidie:run:<run-id>` などの thread ID で、run-id・queue・workflow に `:` などの区切り文字が入った場合のエスケープ、使える文字、長さの上限が決まっていない。run-id を誰が生成し、どの範囲で一意にするかも書かれていない。
+567	Manual Boundaries	:pause や :approval ステップが dispatch thread の attempt として claim・完了されるのか、run thread だけで扱われるのか、解決後にそのステップの runnable_applied を追記して後続を進めるのかが書かれていない。
+568	Claims, Leases, And Heartbeats	visible な attempt が無いとき claim_next/4 が何を返すのか(空の値か、エラーか、待つのか)が書かれていない。
+569	Claims, Leases, And Heartbeats	heartbeat_interval_ms が lease の長さ以上に設定され heartbeat で lease を保てない場合に、拒否するのか、警告するのか、そのまま動かすのかが決まっていない。
+570	Claims, Leases, And Heartbeats	`claim_next/4` で、claim できる作業がないときの戻り値と、成功したときに raw claim token をどう返すのかが書かれていません。戻り値の説明は heartbeat/complete/fail の更新マップしかありません。
+571	Claims, Leases, And Heartbeats	`{:error, :conflict}` を受け取った呼び出し側がどうするべきか(再構築して再試行するのか、諦めるのか、再試行の回数や条件)が決まっていない。
+572	Claims, Leases, And Heartbeats	heartbeat_interval_ms を指定せずに execute_next/1 を呼び、ステップが lease より長くかかった場合の扱い(既定の heartbeat があるのか、lease 切れと二重実行を許すのか)が書かれていない。
+573	Manual Boundaries	同時に active にできる manual boundary は 1 つだけで、2 つ目は anomaly になる。このため、並行する別の枝でそれぞれ pause や approval ステップに達した場合(兄弟 runnable がありうる)、2 つ目の boundary が失われる。並行する manual ステップを許すのか、どう扱うのかを決める必要がある。
+574	Journal Storage Boundary	checkpoint を誰が、いつ、どのくらいの頻度で書くのか、エントリの追記と同時に書くのかが決まっていません。
+575	Claims, Leases, And Heartbeats / Job Runner Boundary	バックエンドの遅延可視性が journal の visible_at より早く配送した場合に、その claim を拒むのか受け付けるのかが書かれていない。
+576	Manual Boundaries	重複 pause を冪等とする「一致」の判定に timestamp や metadata を含めるのかが決まっておらず、再追記で timestamp だけが異なる pause が冪等なのか second active pause なのか分からない。
+577	Journal Runtime Support	run catalog の「redacted listing summaries」で、どの項目を伏せ、どの項目を残すのか、redaction の規則が決まっていません。
+578	Claims, Leases, And Heartbeats(トークン)	クレームトークンと `claim_id` の生成方法(乱数の強さ・一意性)と、`claim_token_hash` のハッシュ方式・比較方法が定められていない。
+579	Commit Order	通知から :live_wakeup_emitted の追記までの間に attempt が claim や完了されることがありうるが、完了の後に追記された :live_wakeup_emitted を射影でどう扱うのか(順序の入れ替わりを許すのか)が決まっていない。
+580	Journal Storage Boundary	ホストが設定できるとされる「projection read model」が何か、どんな選択肢があるのかが定義されていない。
+581	Manual Boundaries	Paused の run が操作者を待つ間に、期限・自動解決・催促があるのか、無期限に待つのかが書かれていない。
+582	Claims, Leases, And Heartbeats	heartbeat/6 の応答が失われて同じ claim fence で再送された場合に、lease_until を 2 回分延ばすのか、同じ値にそろえるのかが決まっていない。
+583	Journal Runtime Support	Storage 境界の設定検証が失敗したとき、いつ(起動時か各呼び出し時か)どの形のエラーを返すかが書かれていない。
+584	Backend Lease Alignment	Bedrock の例では dead-letter に触れていますが、プロトコルに dead-letter のエントリや状態、そこへ移る条件がありません。
+585	Completion And Retry	apply_result/4 に完了していない attempt や失敗した attempt が渡された場合の戻り値と、記録するかどうかが書かれていない。
+586	Commit Order	runnable intent の重複が冪等になる条件として「scheduled fields が一致する」とあるが、どのフィールド(step、input、visible_at など)を比較するのかが決まっていない。
+587	Threads	Journal Runtime Support 節に出てくる「global run-catalog thread」が Threads 節の一覧にもスレッド ID の例にもありません。存在するスレッドの種類と、それぞれの Jido スレッド ID の形式を一か所にまとめて決める必要があります。
+588	Commit Order / Completion And Retry(復旧の範囲)	復旧が扱うのは「planned だが scheduled ではない」状態だけである。attempt_completed のあと runnable_applied の前にクラッシュした場合と、runnable_applied のあと次の runnable の計画や run_terminal の前にクラッシュした場合の復旧方法が定められていない。
+589	Threads	スレッド ID squidie:run:<run-id> に埋め込む run-id が ':' を含む、空である、Jido のスレッド ID で使えない文字を含む場合の扱い(拒否するのか、エスケープするのか)が決まっていない。
+590	Completion And Retry	フェンスの検証時はリース期限前だったが、append の時点では期限後だった場合に、どちらの時刻で有効性を判定するのかが書かれていない。
+591	Claims, Leases, And Heartbeats	executor は step が終わるまで heartbeat を続けますが、ステップ実行時間の上限(タイムアウト)と、上限を超えたときの扱いが決まっていません。heartbeat が続く限りリースが無期限に延びるのかも分かりません。
+592	Completion And Retry	すでに apply 済みの runnable に別の結果(重複実行で値が違うものなど)を apply しようとしたとき、冪等として無視するのか anomaly にするのか、どちらの結果を採るのかが決まっていない。
+593	Journal Runtime Support	catalog から作る「redacted listing summaries」で何を伏せるのか(どのフィールドを除くのか)が定義されていない。
+594	Commit Order	並列する兄弟 runnable の intent を 1 回の append でまとめて原子的に書くのか、1 件ずつ書くのか、途中で失敗して一部だけ書かれた場合にどうするかが決まっていない。
+595	Manual Boundaries	pause や approval の待ちに期限(タイムアウト)があるのか、期限を過ぎたら自動で reject などの解決をするのかが決まっていません。
+596	Journal Runtime Support	checkpoint が記録する covered revision が、スレッドの実際の最新 revision より大きい場合(バックアップからの復元など)に、checkpoint を捨てるのかエラーにするのかが決まっていない。
+597	Journal Runtime Support / Commit Order	ホストがキューの設定を変えた後、既存 run の recover/4 や新しい runnable のスケジュールで、run index に記録された queue と現在の設定の queue のどちらを使うのかが決まっていない。
+598	Claims, Leases, And Heartbeats	heartbeat_interval_ms に 0、負の値、整数でない値が渡された場合に、拒否するのか、heartbeat なしとみなすのかが決まっていない。
+599	Journal Runtime Support	production の storage 要件は「要約」で、詳しい定義は別の文書にあるとされている。この文書の Journal Storage Boundary 節の要件(checkpoint が対応する revision を正確に保存することなど)と要約の一覧が一致しておらず、どちらが規範なのかが分からない。
+600	全体	step の input や結果、metadata に含まれる機密データについて、ジャーナルへ保存するときの暗号化やマスキングの要件が決まっていません。伏せる処理(redaction)は catalog の一覧だけで言及されています。
+601	Journal Runtime Support	run index fact と run-catalog fact の両方が run の queue を持つが、両者が食い違った場合にどちらを正とするのかが書かれていない。
+602	Journal Runtime Support(Ecto)	Squidie テーブルが host migration で作られていない、または版が古い場合に、起動時に検出するのか、append 時に何を返すのかが書かれていない。
+603	Commit Order	attempt_scheduled の commit 後、notifier を呼ぶ前にクラッシュした場合に、recover/4 や他の経路が通知を出し直すのかが書かれていない。
+604	Claims, Leases, And Heartbeats	execute_next/1 の heartbeat が conflict、古い fence、lease 切れのいずれかで失敗したときに、実行中のステップを中止するのか続けるのか、heartbeat を再試行するのかが決まっていない。
+605	Claims, Leases, And Heartbeats	「append 前に claim fence を検証する」とある一方で「stale な heartbeat は projection で無視され anomaly になる」ともある。無効なエントリがスレッドに書かれることがあるのか(拒否なのか、書いた後で無視なのか)が矛盾している。
+606	全体	visible_at、lease_until、各タイムスタンプがどの時計(ワーカー、エージェント、ストレージ)を基準にするのか、タイムゾーンと精度、時計のずれをどう扱うのかが決まっていません。
+607	Threads / Claims, Leases, And Heartbeats	dispatch thread はキュー単位(`squidie:dispatch:<queue>`)なので、同じキューの全 run のクレーム・ハートビート・完了が 1 本の `:expected_rev` を取り合い、無関係な書き込みとも `:conflict` になる。この競合を前提にしたスループットや再試行の方針を決める必要がある。
+608	Manual Boundaries	resolution が「same boundary」を指していることを何で照合するか(step 名か、boundary の ID か)と、重複した pause が「一致する」とみなす比較フィールドが決まっていない。
+609	Commit Order	schedule_pending_dispatches/4 が求める「planned-but-unscheduled」の判定基準(同じ runnable_key の attempt_scheduled が dispatch thread にあるかどうかか、失敗や再試行切れの attempt をどう数えるか)が定義されていない。
+610	Journal Runtime Support	catalog 事実が指す run thread が無い・読めない場合に、一覧でその run を省くのか、エラーにするのかが書かれていない。
+611	Claims, Leases, And Heartbeats(リース期間)	リースの長さ、ハートビート 1 回で延びる量、それを誰が決めるのか、`heartbeat_interval_ms` との関係(リースより短くする制約など)、`heartbeat_interval_ms` を指定しないときにハートビートしないのかが書かれていない。
+612	Manual Boundaries	`manual_step_resolved` の payload(resume/approve/reject のどれか、操作者、理由やコメント)が決まっていません。
+613	Journal Runtime Support(エージェント)	WorkflowAgent と DispatchAgent が run やキューごとにクラスタ全体で 1 つだけ動くのか、複数のノードやプロセスで同時に動いてもよい(楽観的なフェンスだけで整合を取る)のかが書かれていない。
+614	Manual Boundaries	resolution が「同じ boundary」のものかを照合する識別子(step 名か、boundary ID か、payload のどの値か)と、stale resolution の判定基準が決まっていません。
+615	Threads	dispatch thread はキュー単位で追記だけされるため、終わりが無く伸び続け、再構築の時間も伸び続ける。完了済みの entry の圧縮や切り詰めをするのかを決める必要がある。
+616	Backend Lease Alignment	dead-letter が Bedrock の挙動として触れられているだけで、プロトコルに dead-letter に対応するエントリや状態がない。最終的に失敗した attempt をどう記録するかが決まっていない。
+617	Claims, Leases, And Heartbeats	claim token の生成方法(エントロピー、形式)と、`claim_token_hash` のハッシュアルゴリズム、salt の有無が決まっていない。
+618	Journal Runtime Support	`Squidie.Runtime.Journal.Storage` は委譲の前に storage config を「validates」するとあるが、何を検査するのか、不正だった場合にどんなエラーを返すのかが決まっていない。
+619	Threads / 全体	プロトコルのエントリ種別(Jido の entry kind)の一覧がありません。例えば「planned runnables」「run start」「run terminal」「retry scheduling」「index facts」「catalog facts」の正式な種別名が書かれていないため、実装者は名前を決められません。
+620	Claims, Leases, And Heartbeats	claim の append 中にワーカーが諦めて再び claim_next を呼んだ場合に、1 つのワーカー(owner_id)が 2 件の claim を持ってよいのかが書かれていない。
+621	Manual Boundaries	built-in の `:pause` や `:approval` ステップが dispatch スレッドを通るのか(attempt_scheduled や claim があるのか)が決まっていない。resolution の後にそのステップの結果を `runnable_applied` として記録するのか、次のステップをどう scheduled にするのかも決まっていない。
+622	Commit Order	重複 intent は「scheduled fields」が一致すれば冪等とあるが、どのフィールド(step、input、visible_at、idempotency key など)がその集合に入るかが書かれていない。
+623	Commit Order / Backend Lease Alignment	runnable_key と idempotency key がそれぞれ何で、どう導出するのか、どの範囲(run 内か、キュー全体か)で一意なのか、両者がどう違うのかが決まっていません。
+624	Journal Runtime Support(edge cases)	キュー単位の dispatch thread に多数が同時に追記して :conflict が続く場合、再試行に上限や待ちを設けるのかが書かれていない。
+625	Journal Storage Boundary	設定項目の「projection read model」が何なのか、journal との整合性(遅延の有無、自分が書いた内容をすぐ読めるか)が定義されていない。inspection の結果がどの時点の状態を表すかも分からない。
+626	Journal Storage Boundary	呼び出し側がタイムアウトした後に append が遅れて commit された場合に、呼び出し側がそれをどう知り、手元の投影をどう合わせるのかが書かれていない。
+627	Manual Boundaries(並行操作)	同じ boundary に対して resume・approve・reject が同時に呼ばれた場合、後から来た呼び出しが何を受け取るのか(conflict、no-op、anomaly のどれか)が決まっていない。
+628	Commit Order	retry や visible_at が未来の attempt について、visible になった時点で通知するのかが決まっていない。通知がなくても処理が進むように worker にポーリングを義務づけるかどうかも書かれていない。
+629	Threads / Completion And Retry	ステップの結果 payload を dispatch thread の completion と run thread の `:runnable_applied` のどちらに保存するのか(両方か)、食い違ったときにどちらを正とするかが決まっていない。
+630	Commit Order(join)	join ステップは「すべての依存の結果が durable になってから」intent を作るとあるが、durable とは dispatch thread の attempt_completed なのか run thread の runnable_applied なのかが決まっていない。
+631	Commit Order	同じ attempt に対して notifier が 2 回呼ばれた場合に、live_wakeup_emitted を 2 件追記してよいのかが書かれていない。
+632	Claims, Leases, And Heartbeats	すでに claim されていて有効なリースを持つ attempt に対して、2 件目の `attempt_claimed` がジャーナルに現れた場合(serialized appends を使う場合など)に、projection がどちらの claim を有効とするのかが決まっていません。
+633	Completion And Retry / Backend Lease Alignment	retry を誰が判断するのか、最大試行回数、backoff(次の visible_at の決め方)、諦めたときの dead-letter を表す fact が決まっていない。Backend 節では dead-letter に触れているのに、プロトコル側には対応する fact がない。
+634	Threads / 全体	エントリ種別の表記が `:attempt_scheduled`(atom)と `attempt_scheduled`(識別子)で揺れており、Jido の entry kind に atom と文字列のどちらで保存するのかが決まっていません。
+635	Completion And Retry	並列する兄弟 runnable の apply_result が run thread 上で同時に起き conflict になったときに、誰が再試行するのかが決まっていない。
+636	Commit Order	同じ `runnable_key` で内容が食い違うエントリは anomaly とされているが、どちらをプロジェクションで有効にするのか、2 つ目の追記を拒否するのか記録したうえで無視するのかが決まっていない。
+637	Journal Storage Boundary / Claims	`{:error, :conflict}` を受け取ったとき、誰が(ライブラリ内部か呼び出し側か)再読み込みして再試行するか、何回まで再試行するかが決まっていない。
+638	Completion And Retry / Manual Boundaries	`attempt_failed` や retry の打ち切りが run の結果にどう影響するのかが決まっていない。`run_terminal` が追記される条件と、終了状態の種類(成功・失敗・取消など)も定義されていない。
+639	Manual Boundaries	並列の枝が同時に別々の pause/approval ステップに到達するのは正当にありうるが、「2 つ目の active な manual boundary は anomaly」とされている。並列ワークフローで manual ステップが同時に複数あってよいのかを決める必要がある。
+640	Threads(thread ID の対応)	`squidie:run:<run-id>` などの ID で、run-id・queue・workflow 名に `:` などの区切り文字が含まれる場合の扱い(使える文字やエスケープ)が書かれておらず、別のスレッドと ID が衝突するおそれがある。
+641	Threads	ホスト設定のキューが変わった後、既存 run の未予定・再試行の runnable をどのキューの dispatch thread に予定するかが書かれていない。index 事実に記録された元のキューを使い続けるのか、現在の設定に従うのかを決める必要がある。
+642	Commit Order / Completion And Retry	run の途中でワークフロー定義が変わり、再構築や recover/4 の時点で計画済み runnable のステップが定義に存在しない(または依存が変わった)場合の扱いが決まっていない。
+643	Job Runner Boundary	Oban、Broadway、独自プロセスなどのランナーを組み込むときに、ランナーが実装する、または呼ぶべきインターフェース(どの API をどの順で呼ぶか)が決まっていません。
+644	Commit Order / Completion And Retry	リトライは独自の `visible_at` を持つ別のスケジュールなので、同じ `runnable_key` の intent と区別できず「衝突する intent」として anomaly になるように読める。attempt を識別するもの(attempt 番号や ID)と、リトライが従うエントリ種別を決める必要がある。
+645	Claims, Leases, And Heartbeats	claim_next/4 が {:error, :conflict} を受けた場合に、関数内で再構築して再試行するのか、呼び出し側(execute_next/1 など)が再試行するのか、回数の上限があるのかが決まっていない。
+646	Journal Runtime Support(本番アダプタ要件)	`journal_storage` をリクエスト入力から導出しないことが「should not」にとどまっている。必須(must)の要件かどうかと、違反を検出・拒否する仕組みがあるかを決める必要がある。
+647	Commit Order	通知の「成功」が何を指すか(送信できたことか、受信確認まで含むか)が定義されていない。`:live_wakeup_emitted` の append が失敗したときと、通知が失敗したときに再試行するかどうかも決まっていない。
+648	Commit Order	`:live_wakeup_emitted` を dispatch スレッドに追記するとリビジョンが進み、同じスレッドへの claim や heartbeat の `:expected_rev` が conflict になります。この干渉を想定どおりとするのか、どう扱うのかが書かれていません。
+649	Journal Runtime Support	run の開始時に run thread、run index thread、run-catalog thread へ書く順序が決まっておらず、途中で crash したときに index や catalog にだけ載った run、どこにも載らない run をどう扱うのか分からない。
+650	Commit Order	既に claim・完了済みの attempt についての通知が遅れて届いた場合に、ワーカーがどう処理を終えるのかが書かれていない。
+651	Journal Runtime Support / Journal Storage Boundary	edge cases では「expected revision か直列化された append」のどちらでもよいとするが、境界節はアダプタに :expected_rev を必ず守れとする。直列化するアダプタが :expected_rev の検査を省いてよいのかを決める必要がある。
+652	Commit Order / Completion And Retry(進行の主体)	completion のあと、誰が apply_result を呼び、次の runnable を計画し、run_terminal をいつ追記するのかという、ワークフローを進める主体と手順が書かれていない。
+653	Journal Runtime Support	checkpoint を誰がどのタイミング・頻度で書くか、checkpoint の書き込みが失敗したとき append 自体を失敗にするかが決まっていない。
+654	Commit Order	通知は成功したのに `:live_wakeup_emitted` の追記に失敗した(conflict などの)場合の扱いと、同じ attempt に通知が重複してもよいのかが決まっていません。
+655	Manual Boundaries	run が Paused の間に、ほかの兄弟 runnable の dispatch・claim・apply を続けてよいのか、run 全体を止めるのかが決まっていない。
+656	Threads	workflow 名が ':' を含む、空である、名前の規則に合わない場合に、squidie:run_index:<workflow> のスレッド ID をどう作るのか、拒否するのかが決まっていない。
+657	Commit Order	runnable_applied の追記後、その結果で ready になった後続 runnable を run thread に planned として記録する前に crash した場合に、誰が後続の計画をやり直すのかが書かれていない(回復は planned 済みで未スケジュールのものしか扱わない)。

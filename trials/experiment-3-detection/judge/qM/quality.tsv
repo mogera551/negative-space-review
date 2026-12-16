@@ -1,0 +1,61 @@
+番号	判定	根拠
+1	書いていない	Security Considerations の Auth binding は「各要求で認証・認可を確認する」とだけあり、権限を何に結び付けるかや別セッションからのアクセス可否は書かれていない。
+3	書いてある	Example Message Flow の Note に「CreateTaskResult を返す前に入力が要るサーバーは元の要求で multi round-trip request flow を使い、タスク実行中に入力が要るサーバーは inputRequests/inputResponses を使う」とある。「同期的に」の意味と、タスク作成後の入力の扱いはここで分かる。
+10	書いてある	Task Creation に「typically with status: "working". The initial status may have any valid Task Status value, including "completed" or "failed"」とある。図は典型的な場合を示しているだけで、初期状態にはどの有効な status(input_required・cancelled を含む)も許される。
+35	書いてある	Example Message Flow の Note に「タスク実行中に client input が要るサーバーは inputRequests/inputResponses mechanism を使う」とある。CreateTaskResult の後に必要な入力は tasks/get と tasks/update でやりとりする。
+44	書いてある	Task Status に「failed: The request failed due to a JSON-RPC error during execution」とあり、Task Execution Errors でも failed は「JSON-RPC protocol error」の場合に限られる。CallToolResult(isError を含む)は CompletedTask の result「matches the result type of the original request」として返す。
+48	書いてある	FailedTask の error には「The JSON-RPC error that caused the task to fail」とあり、Task Execution Errors には「MUST include the error field with the JSON-RPC error」とある。CompletedTask の result には「The structure matches the result type of the original request」とある。
+67	書いていない	Task Update Requests には、input_required でないタスクに tasks/update が届いたときの扱いが書かれていない。
+68	書いていない	Streamable HTTP: Routing Headers はルーティングの目的を述べているだけで、状態を持たないインスタンスが何を返すかは書かれていない。
+73	書いてある	Task Creation に「The initial status may have any valid Task Status value, including "completed" or "failed"」とあり、作成時点で終端状態を返してよいことが書かれている。
+86	書いていない	tasks/update の Response は「On success ... empty result」とだけあり、「成功」が何を意味するかや ack 直後の inputRequests の扱いは書かれていない。
+106	範囲の外	Polymorphic Results では「"task" is introduced by this extension」とあり、"complete" などの既存の resultType とその省略時の扱いは、この拡張ではなく基本仕様が決めることである。
+107	書いてある	Capability Negotiation に「the client signals support by including the extension in its per-request capabilities」とあり、L61 には「did not include the extension capability on its request, regardless of prior declarations」とある。宣言は要求ごとに必要で、Protocol Errors の「non-declaring clients issuing tasks/get, tasks/update, and tasks/cancel」もこれに従う。
+108	書いていない	Task Polling は「MAY rate-limit」とだけあり、制限するときのエラーコードや応答の形は書かれていない。
+114	書いていない	Security Considerations の信頼モデルは inputRequests だけを対象にしており、statusMessage や result の扱いは書かれていない。
+125	書いていない	Routing Headers には、Mcp-Name と params.taskId が食い違ったときの扱いが書かれていない。
+132	書いていない	TaskStatusNotificationParams は NotificationParams & Task と定義され、本文の DetailedTask と食い違っている。通知に resultType を含めるかどうかも書かれていない。
+143	書いていない	Auth binding は「each task-related request」での確認だけを定めており、購読中に通知を送るたびに認可を確認し直すかは書かれていない。
+171	書いていない	「empty acknowledgement」と resultType 必須の関係や、_meta などを含めてよいかは書かれていない。
+175	書いていない	Routing Headers には、ヘッダーに入れられない文字を含む taskId や長すぎる taskId の扱いが書かれていない。
+178	書いていない	Task Update Requests には、未知のキー・応答済みのキー・まだ発行されていないキーへの応答をサーバーがどう扱うかが書かれていない。
+183	書いていない	Protocol Errors には -32021 と -32603 しか挙がっておらず、不正な params・存在しないタスク・レート制限のときのコードは書かれていない。
+189	書いていない	cancelled は「cancelled before completion」とだけあり、サーバーが自分の判断で cancelled にしてよいかや failed との使い分けは書かれていない。
+197	書いていない	Task Status Notifications は「MAY push」とだけあり、すべての状態変化を通知する義務は書かれていない。
+214	書いていない	Capability Negotiation には、サーバーが拡張を宣言していないのに CreateTaskResult を返した場合にクライアントがどう扱うかが書かれていない。
+234	書いていない	subscriptions/listen のストリームが切れたときの通知の欠落、再購読の手順、再購読後に現在の状態が届くかは書かれていない。
+240	範囲の外	inputRequests は「field defined in Multi Round-Trip Requests」、InputResponses は「Shape per MRTR」とあり、キーを含む構造は外部の MRTR 文書が決める。
+244	書いていない	L61 は「MUST interpret this as an invalid response」とだけあり、そのときクライアントが具体的に何をするかや、作られてしまったタスクの扱いは書かれていない。
+249	書いていない	Task Polling は「MAY rate-limit」とだけあり、エラーコードや再試行までの時間の伝え方は書かれていない。
+253	書いていない	CompletedTask の result が元の要求の結果型に合わないときに、クライアントがどう扱うかは書かれていない。
+257	書いていない	Protocol Errors には -32021 と -32603 しか挙がっておらず、params が不正なときのエラーコードは書かれていない。
+258	書いていない	冒頭の Note の概要には notifications/tasks と subscriptions/listen の taskIds が挙がっておらず、本文で追加している要素を概要が示していない。
+265	書いていない	Task Polling は「MAY rate-limit」とだけあり、エラーコードや次に問い合わせてよい時刻の伝え方は書かれていない。
+274	書いていない	Backwards Compatibility は「surface only the final, completed result」とだけあり、input_required・failed・cancelled を CallToolResult にどう写すかは書かれていない。
+276	書いていない	タスクを作る前の検証エラーを JSON-RPC エラーで返すのか、failed タスクで返すのかは書かれていない。
+283	書いていない	Capability Negotiation は「an empty object indicates support」とだけあり、空でないオブジェクトやオブジェクトでない値の扱いは書かれていない。
+284	書いていない	未知のキー・応答済みのキー・input_required でないタスクへの update や、空の inputResponses をどう扱うか(エラーコードを含む)は書かれていない。
+289	書いてある	Capability Negotiation に「per-request capabilities」とあり、L61 には「did not include the extension capability on its request, regardless of prior declarations」とある。宣言は要求ごとに必要で、Protocol Errors の tasks/get・update・cancel への -32021 もこれに従う。
+299	書いていない	pollIntervalMs は「integer milliseconds」とあるだけで、0・負の値・極端な値のときにクライアントがどうするかは書かれていない。
+317	書いていない	「sufficient entropy」とあるだけで、下限や生成方式は書かれていない。
+322	書いていない	CreateTaskResult = Result & Task とあるだけで、初期状態が終端や input_required のときに result・error・inputRequests を含めるかは書かれていない。
+324	書いていない	終端状態になったタスクの保持期間や、存在しない・期限切れの taskId へのエラーコードは書かれていない。
+326	書いていない	taskId は string とだけあり、文字種・長さなどの制約は書かれていない。
+334	書いていない	Auth binding は「client has permission to access a task」とだけあり、権限を何に結び付けるかは書かれていない。
+337	範囲の外	inputRequests は「defined in Multi Round-Trip Requests」、InputResponses は「Shape per MRTR」とあり、構造の定義は外部の MRTR 文書に任されている。
+340	書いていない	ack 通知が失われたときの確認手段や再送の決まりは書かれていない。
+358	書いていない	購読していないタスクについて notifications/tasks を送ってよいかは書かれていない。
+369	書いていない	notifications/tasks をどのストリームで送るかは書かれておらず、L491 の禁止がどの範囲に効くかもはっきりしない。
+370	書いていない	どの変化で通知を送るか、終端状態の通知が必ず送られるかは書かれていない。
+378	書いていない	L491 は「not supported on tasks in general」とだけあり、progressToken を付けた場合や、CreateTaskResult を返す前に送ってよいかは書かれていない。
+381	範囲の外	この文書は MCP の拡張(冒頭の Note「part of the Tasks extension」)であり、Host とクライアントの定義と役割は基本の MCP が決めることである。
+390	書いてある	Task Creation に「durably created — that is, until a tasks/get for the returned taskId would resolve」とあり、「durably created」の意味が定義されている。
+397	書いていない	サーバーが自分の判断で cancelled にしてよいかや、failed との区別は書かれていない。
+419	書いてある	FailedTask の error には「The JSON-RPC error that caused the task to fail」とあり、Task Execution Errors には「MUST include the error field with the JSON-RPC error」とある。
+431	書いていない	終了状態になったタスクや放置されたタスクの保持期間・削除の条件は書かれていない。
+434	書いてある	Task Polling > Response の「type GetTaskResult = Result & DetailedTask」で型は DetailedTask と分かり、Task Execution Errors の「MUST include the error field」で 5 のフィールド名も error と分かる(「a a」は誤記)。
+438	書いていない	lastUpdatedAt は「when the task was last updated」とだけあり、何の変化で更新されるかは書かれていない。
+450	書いていない	pollIntervalMs が省略されたときの標準の間隔や、指定できる最小・最大は書かれていない。
+451	書いていない	「存在しない」と「権限がない」を同じエラーで返すべきかは書かれていない。
+465	書いていない	終端状態が変わらないことや、result を何度でも取得できるかは明記されていない。
+470	書いていない	同じキーへの異なる応答が並行して届いたときにどちらを採用するかは書かれていない。

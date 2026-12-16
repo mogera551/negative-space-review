@@ -1,0 +1,273 @@
+--- a/mcp-tasks-2026-07-28.md
++++ b/M.md
+@@ -133,13 +133,6 @@
+   lastUpdatedAt: string;
+ 
+   /**
+-   * Time-to-live duration from creation in integer milliseconds, null for unlimited.
+-   * The server may discard the task after the TTL elapses. This value MAY change
+-   * over the lifetime of a task.
+-   */
+-  ttlMs: number | null;
+-
+-  /**
+    * Suggested polling interval in integer milliseconds. Clients SHOULD honor
+    * this value to avoid overwhelming the server. This value MAY change over
+    * the lifetime of a task.
+@@ -154,8 +147,8 @@
+ 
+ - `working`: The request is currently being processed.
+ - `input_required`: The server needs input from the client. The `tasks/get` response will include outstanding requests in the `inputRequests` field, and the client should provide responses via the `inputResponses` field in subsequent `tasks/update` requests.
+-- `completed`: The request completed successfully and results are available in the `result` field. This includes tool calls that returned results with `isError: true`.
+-- `failed`: The request failed due to a JSON-RPC error during execution. The task will include the `error` field with the JSON-RPC error details. This status **MUST NOT** be used for non-JSON-RPC errors.
++- `completed`: The request completed successfully and results are available in the `result` field.
++- `failed`: The request failed due to a JSON-RPC error during execution. The task will include the `error` field with the JSON-RPC error details.
+ - `cancelled`: The request was cancelled before completion.
+ 
+ Derived shapes of `Task` inline status-specific payload fields and are used by `tasks/get` responses and `notifications/tasks` notifications:
+@@ -289,7 +282,6 @@
+     "statusMessage": "The operation is now in progress.",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:40:00Z",
+-    "ttlMs": 60000,
+     "pollIntervalMs": 5000
+   }
+ }
+@@ -326,7 +318,7 @@
+ Upon receiving a `tasks/get` request, the server **MUST** check the status of the task and respond accordingly:
+ 
+ 1. If the status is `working`, the server **MUST** return a a `Task` object with status `working`.
+-2. If the status is `input_required`, the server **MUST** return a `Task` object with status `input_required` and an `inputRequests` field defined in [Multi Round-Trip Requests](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr). The `inputRequests` field **MUST** contain all outstanding requests from the server to the client that need to be fulfilled before the task can proceed.
++2. If the status is `input_required`, the server **MUST** return a `Task` object with status `input_required` and an `inputRequests` field defined in [Multi Round-Trip Requests](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr). The `inputRequests` field **MUST** contain all outstanding requests from the server to the client.
+ 3. If the status is `completed`, the server **MUST** return a `Task` object with status `completed` and a `result` field containing the final result of the task.
+ 4. If the status is `cancelled`, the server **MUST** return a `Task` object with status `cancelled`.
+ 5. If the status is `failed`, the server **MUST** return a `Task` object with status `failed` and the error that occurred during execution.
+@@ -337,17 +329,15 @@
+ 
+ The response carries the appropriate response variant for the task's current status (see [Task Status](#task-status)). The `resultType` field **MUST** be set to `"complete"` on this object as it is the standard result shape for the `tasks/get` request.
+ 
+-If the task has a non-null `ttlMs`, clients **MAY** treat the TTL as a backstop: if the task's observable status has not reflected the update after `createdAt` plus `ttlMs` has elapsed, the client **MAY** consider the task to no longer be usable. Conversely, servers **MAY** mark a task as `failed` at any point after the TTL elapses, and subsequently delete it at any time. The value of `ttlMs` **MAY** change over the lifetime of a task.
+-
+ ## Task Update Requests
+ 
+-When a task requires input from the client (indicated by the `input_required` status), the server includes outstanding requests in the `inputRequests` field of the `tasks/get` response (see [Multi Round-Trip Requests](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr)). The client provides responses via the `inputResponses` field in one or more subsequent `tasks/update` requests.
++When a task requires input from the client (indicated by the `input_required` status), the server includes outstanding requests in the `inputRequests` field of the `tasks/get` response (see [Multi Round-Trip Requests](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr)). The client provides responses via the `inputResponses` field in subsequent `tasks/update` requests.
+ 
+-When a client observes a `tasks/get` response (or `notifications/tasks` notification) with `status: "input_required"`, the client **SHOULD** fulfill the outstanding requests in `inputRequests` by sending one or more `tasks/update` requests with corresponding `inputResponses`. After sending a `tasks/update`, the client **SHOULD** continue observing the task's status via polling (`tasks/get`) or notifications (`notifications/tasks`) until it reaches a terminal state.
++When a client observes a `tasks/get` response (or `notifications/tasks` notification) with `status: "input_required"`, the client **SHOULD** fulfill the outstanding requests in `inputRequests` by sending `tasks/update` requests with corresponding `inputResponses`. After sending a `tasks/update`, the client **SHOULD** continue observing the task's status via polling (`tasks/get`) or notifications (`notifications/tasks`) until it reaches a terminal state.
+ 
+ Clients **MUST** treat each entry in `inputRequests` as they would the equivalent standalone server-to-client request — for example, an elicitation request surfaced via `inputRequests` is subject to the same trust model and user-facing behavior as a direct `elicitation/create` request. Clients **SHOULD** deduplicate `inputRequests` keys across consecutive polls to avoid presenting the same request to the user or model more than once.
+ 
+-Each request key in `inputRequests` **MUST** be unique over the lifetime of a single task. A server **MUST NOT** reuse a key for a subsequent server-to-client request after a response for that key has been delivered, and **MUST NOT** use the same key to refer to two distinct requests over a task's lifetime. This guarantees that `inputResponses` keyed by the same identifier always refer to the request the client expects, eliminates ambiguity for clients deduplicating across polls, and lets servers ignore `inputResponses` for unknown or already-satisfied requests.
++Each request key in `inputRequests` **MUST** be unique over the lifetime of a single task. A server **MUST NOT** reuse a key for a subsequent server-to-client request after a response for that key has been delivered, and **MUST NOT** use the same key to refer to two distinct requests over a task's lifetime. This guarantees that `inputResponses` keyed by the same identifier always refer to the request the client expects and eliminates ambiguity for clients deduplicating across polls.
+ 
+ ### Request
+ 
+@@ -360,8 +350,7 @@
+ 
+     /**
+      * Responses to outstanding inputRequests previously surfaced by the
+-     * server. Shape per MRTR. Each key MUST correspond to a currently-
+-     * outstanding inputRequest key.
++     * server. Shape per MRTR.
+      */
+     inputResponses: InputResponses;
+   };
+@@ -374,9 +363,7 @@
+ type UpdateTaskResult = Result; // empty acknowledgement
+ ```
+ 
+-On success, the server **MUST** acknowledge the request with an empty result. The acknowledgement is _eventually consistent_: the server **MAY** accept the responses and return the ack before the task's observable status (via `tasks/get` or `notifications/tasks`) reflects them. Servers **SHOULD** return a JSON-RPC error if the `taskId` does not correspond to a known task. Clients **SHOULD** track `inputRequests` keys to avoid responding to requests more than once.
+-
+-A server **SHOULD** ignore any `inputResponses` responses mapped to a key that is not currently outstanding for the task — including keys that were never issued, keys that have already been answered, and keys whose corresponding request has been superseded. A server **MAY** accept a partial set of responses (a strict subset of currently-outstanding keys); in that case the task remains in `input_required` until the remaining responses arrive.
++On success, the server **MUST** acknowledge the request with an empty result. Clients **SHOULD** track `inputRequests` keys to avoid responding to requests more than once.
+ 
+ The `resultType` field **MUST** be set to `"complete"` on `UpdateTaskResult` as it is the standard result shape for the `tasks/update` request.
+ 
+@@ -401,11 +388,9 @@
+ type CancelTaskResult = Result; // empty acknowledgement
+ ```
+ 
+-On success, the server **MUST** acknowledge the request with an empty result. Servers **SHOULD** return a JSON-RPC error if the `taskId` does not correspond to a known task. Cancellation processing is _eventually consistent_ — the task's observable status **MAY** remain `working` (or some other non-terminal status) after the ack, and **MAY** ultimately reach a terminal status other than `cancelled` if the work finished before cancellation could take effect.
+-
+-Cancellation is **cooperative**: The request signals intent, and the server decides whether and when to honor it. A server is not obligated to actually stop the work; it is only obligated to acknowledge the request. Eventual transition to `cancelled` is not guaranteed.
++On success, the server **MUST** acknowledge the request with an empty result. Cancellation processing is _eventually consistent_ — the task's observable status **MAY** remain `working` (or some other non-terminal status) after the ack.
+ 
+-Clients **MAY** delete all state associated with the task as soon as they send a cancellation (e.g., it no longer needs to retain the list of `inputRequests` keys that it has already responded to). The client does not need to poll `tasks/get` again to wait for the task to reach the `cancelled` state.
++Clients **MAY** delete all state associated with the task as soon as they send a cancellation (e.g., it no longer needs to retain the list of `inputRequests` keys that it has already responded to). The client does not need to poll `tasks/get` again to wait for the cancellation to take effect.
+ 
+ The `resultType` field **MUST** be set to `"complete"` on `CancelTaskResult` as it is the standard result shape for the `tasks/cancel` request.
+ 
+@@ -487,7 +472,6 @@
+     "status": "completed",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 60000,
+     "pollIntervalMs": 5000,
+     "result": {
+       "content": [
+@@ -548,7 +532,6 @@
+     "status": "working",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 3600000,
+     "pollIntervalMs": 5000
+   }
+ }
+@@ -579,7 +562,6 @@
+     "status": "working",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 3600000,
+     "pollIntervalMs": 5000
+   }
+ }
+@@ -612,7 +594,6 @@
+     "status": "input_required",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 3600000,
+     "pollIntervalMs": 5000,
+     "inputRequests": {
+       "name": {
+@@ -657,7 +638,6 @@
+     "status": "input_required",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 3600000,
+     "pollIntervalMs": 5000,
+     "inputRequests": {
+       "name": {
+@@ -712,7 +692,7 @@
+ }
+ ```
+ 
+-Asynchronously, the server processes the input and moves the task back into the `working` status:
++The server processes the input and moves the task back into the `working` status:
+ 
+ ```json
+ {
+@@ -735,7 +715,6 @@
+     "status": "working",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 3600000,
+     "pollIntervalMs": 5000
+   }
+ }
+@@ -764,7 +743,6 @@
+     "status": "completed",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:50:00Z",
+-    "ttlMs": 3600000,
+     "pollIntervalMs": 5000,
+     "result": {
+       "content": [
+@@ -790,52 +768,17 @@
+ 
+ Servers **MUST** return standard JSON-RPC errors for the following protocol error cases:
+ 
+-- Invalid or nonexistent `taskId`: `-32602` (Invalid params)
+-  - Servers **MUST** return this error for `tasks/get`.
+-  - Servers **SHOULD** return this error for `tasks/update` and `tasks/cancel`.
+-- Internal errors: `-32603` (Internal error)
+ - Missing required client capabilities: `-32021` (Missing Required Client Capability)
+   - Servers **MUST** return this error for non-declaring clients requesting task notifications on `subscriptions/listen`.
+   - Servers **MUST** return this error for non-declaring clients issuing `tasks/get`, `tasks/update`, and `tasks/cancel` requests.
++- Internal errors: `-32603` (Internal error)
+ 
+ Servers **SHOULD** provide informative error messages to describe the cause of errors.
+ 
+-**Example: Task not found**
+-
+-```json
+-{
+-  "jsonrpc": "2.0",
+-  "id": 70,
+-  "error": {
+-    "code": -32602,
+-    "message": "Failed to retrieve task: Task not found"
+-  }
+-}
+-```
+-
+-**Example: Task expired**
+-
+-```json
+-{
+-  "jsonrpc": "2.0",
+-  "id": 71,
+-  "error": {
+-    "code": -32602,
+-    "message": "Failed to retrieve task: Task has expired"
+-  }
+-}
+-```
+-
+-::: tip Note
+-Servers are not required to retain tasks indefinitely. It is compliant behavior for a server to return an error stating the task cannot be found if it has purged an expired task.
+-:::
+-
+ ### Task Execution Errors
+ 
+ When the underlying request encounters a JSON-RPC protocol error during execution, the task moves to the `failed` status. The `tasks/get` response **SHOULD** include a `statusMessage` field with diagnostic information about the failure, and **MUST** include the `error` field with the JSON-RPC error.
+ 
+-The `failed` status **MUST NOT** be used to represent non-JSON-RPC errors, such as a tool result that completed with `isError: true`. Errors within the context of a protocol method result **MUST** use the `completed` status with the error details in the `result` field. This maintains a strong separation between protocol-level faults (which use the `failed` status) and other faults.
+-
+ **Example: Task with JSON-RPC execution error**
+ 
+ ```json
+@@ -848,7 +791,6 @@
+     "status": "failed",
+     "createdAt": "2025-11-25T10:30:00Z",
+     "lastUpdatedAt": "2025-11-25T10:40:00Z",
+-    "ttlMs": 3600000,
+     "statusMessage": "Tool execution failed: API rate limit exceeded",
+     "error": {
+       "code": -32603,
+@@ -858,45 +800,6 @@
+ }
+ ```
+ 
+-**Example: Tool call completed with tool error (isError: true)**
+-
+-For tool calls that complete successfully at the protocol level but return a tool-level error (indicated by `isError: true` in the tool result), the task reaches `completed` status with the tool result in the `result` field:
+-
+-```json
+-{
+-  "jsonrpc": "2.0",
+-  "id": 5,
+-  "result": {
+-    "resultType": "complete",
+-    "taskId": "786512e2-9e0d-44bd-8f29-789f820fe840",
+-    "status": "completed",
+-    "createdAt": "2025-11-25T10:30:00Z",
+-    "lastUpdatedAt": "2025-11-25T10:40:00Z",
+-    "ttlMs": 3600000,
+-    "result": {
+-      "content": [
+-        {
+-          "type": "text",
+-          "text": "Failed to process request: invalid input"
+-        }
+-      ],
+-      "isError": true
+-    }
+-  }
+-}
+-```
+-
+-The `tasks/get` endpoint returns exactly what the underlying request would have returned:
+-
+-- If the underlying request resulted in a JSON-RPC error, the task uses `failed` status and the `error` field **MUST** contain that JSON-RPC error.
+-- If the request completed with a result (even if `isError: true` for tool results), the task uses `completed` status and the `result` field **MUST** contain that result.
+-
+-## Reservations
+-
+-- The `tasks/` method prefix and `notifications/tasks/` notification prefix are reserved for this extension.
+-- The result-discriminator value `"task"` for `resultType` is reserved for this extension.
+-- The label `io.modelcontextprotocol/tasks` is reserved for this extension.
+-
+ ## Security Considerations
+ 
+ - **Task ID unguessability.** A server **MAY** use task IDs as bearer tokens for a server's stored state. Servers **MUST** generate them with sufficient entropy that a third party cannot enumerate or guess them.

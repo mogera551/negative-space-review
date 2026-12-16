@@ -1,0 +1,102 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+L001	自由	Capability Negotiation	サーバーは server/discover の応答の capabilities で拡張対応を宣言する(L43-55)	server/discover で拡張を宣言していないサーバーが CreateTaskResult を返した場合、クライアントは受理するか無効応答とするか	黙っている	—
+L002	自由	Capability Negotiation	宣言しないクライアントに task なしで応じられない場合は -32021 を返す(L63)	task なしで応じられる場合、サーバーは通常の結果を返すのか	根拠あり	L61, L63
+L003	自由	Capability Negotiation	未対応の要求種別への CreateTaskResult は無効応答と解釈する(L61)	無効と解釈した後、サーバー側に作られた task をクライアントは tasks/cancel すべきか、元の要求は失敗として扱うのか	黙っている	—
+L004	自由	Capability Negotiation	宣言済みクライアントは CallToolResult か CreateTaskResult のどちらにも備える(L61)	応答が InputRequiredResult(resultType "input_required")だった場合	根拠あり	L294, L573
+L005	自由	Task Creation	初期 status は有効な任意の値でよい(L290)	初期 status が completed / failed / input_required のとき、CreateTaskResult(Result & Task)に result / error / inputRequests を含めるのか、クライアントは追加の tasks/get が必要か	黙っている	—
+L006	自由	Task Creation	初期 status は有効な任意の値でよい(L290)	初期 status が cancelled の場合も許されるか	根拠あり	L290
+L007	自由	Task Creation	「The embedded `task`」「task.taskId」(L290)	CreateTaskResult は Result & Task の平坦な形(L253, L278-286)なのに本文は入れ子の task を示す。どちらの形か	黙っている	—
+L008	自由	Task Status	状態図で terminal から先の遷移はない(L237)	終端に達した後に status や result が変わることはあるか	根拠あり	L225-245
+L009	自由	Task Polling	サーバーは pollIntervalMs より頻繁なポーリングをレート制限してよい(L300)	レート制限するときの応答(エラーコード、次に許される時刻の伝え方)	黙っている	—
+L010	自由	Task Polling	クライアントは pollIntervalMs を尊重する(L300)	pollIntervalMs が省略されている(任意項目 L140)ときのポーリング間隔	黙っている	—
+L011	自由	Task Update Requests	tasks/update は input_required のときに送る(L334-336)	status が working の task に tasks/update が届いた場合	黙っている	—
+L012	自由	Task Update Requests	tasks/update は input_required のときに送る(L334-336)	status が completed / failed / cancelled の task に tasks/update が届いた場合	黙っている	—
+L013	自由	Task Update Requests	成功時は空の結果で ack する(L366)	成功でない場合とは何か、どのエラーコードで返すのか	黙っている	—
+L014	自由	Task Update Requests	inputResponses で回答する(L336)	inputRequests の一部の key だけに回答する tasks/update は許されるか	黙っている	—
+L015	自由	Task Cancellation	in-progress の task の取り消し意図を送る(L372)	既に completed / failed の task に tasks/cancel が届いた場合、ack かエラーか	黙っている	—
+L016	自由	Task Cancellation	in-progress の task の取り消し意図を送る(L372)	input_required で未回答の inputRequests がある task を取り消したとき、未回答の要求と、その後に届く tasks/update はどう扱うか	黙っている	—
+L017	自由	Task Status Notifications	ack には合意した taskIds を含める(L425)	要求した taskId の一部が ack に含まれない場合、理由をどう伝えるか、クライアントは何をすべきか	黙っている	—
+L018	自由	Task Status Notifications	サーバーは notifications/tasks を送ってよい(L399)	どの出来事で通知を送るか(status 変化ごと、終端のみ、lastUpdatedAt 更新ごと)	黙っている	—
+L019	自由	Task Status Notifications	subscriptions/listen で購読を始める(L410)	既に終端の task を購読した場合、現在の状態を直ちに送るか	黙っている	—
+L020	自由	Task Status Notifications	subscriptions/listen で購読を始める(L410)	task が終端に達した後、その taskId の購読はいつ終わるか	黙っている	—
+L021	自由	Task Status Notifications	拡張を宣言せずに通知を要求したら -32021(L442)	宣言なしで taskIds を指定した subscriptions/listen	根拠あり	L442, L772
+L022	自由	Streamable HTTP: Routing Headers	tasks/get・update・cancel では Mcp-Name に taskId を入れる(L495)	複数の taskId を含みうる subscriptions/listen はどう経路付けるのか(task が別々のインスタンスにある場合)	黙っている	—
+L023	自由	Streamable HTTP: Routing Headers	状態を持つインスタンスへ経路付ける(L495)	状態を持たない別インスタンスに tasks/get 等が届いた場合、そのインスタンスは何を返すか	黙っている	—
+L024	自由	Error Handling	非宣言クライアントの tasks/get・update・cancel には -32021(L773)	「宣言」とは tasks/* の各要求の params._meta に毎回入れることか、task 作成時の宣言で足りるのか	黙っている	—
+L025	自由	Error Handling	プロトコルエラーとして -32021 と -32603 を挙げる(L769-774)	認可に失敗した(他者の task を参照した)場合のエラーコード	黙っている	—
+L026	自由	Security Considerations	各 task 要求で認証・認可を確認する(L806)	task の権限は何(セッション、利用者、クライアント)に結び付くか。再起動後に別セッションから再開するポーリング(L302)は許されるか	黙っている	—
+L027	自由	Security Considerations	十分なエントロピーで taskId を生成する(L805)	「十分」の下限(ビット数など)	黙っている	—
+L028	自由	Backwards Compatibility	旧クライアントは内部でポーリングし最終結果だけを返せる(L814)	task が input_required / failed / cancelled になった場合、固定形の CallToolResult へどう写すのか	黙っている	—
+L029	自由	Task Polling	tasks/get の resultType は "complete"(L330)	status が input_required でも resultType は "input_required" にしないのか	根拠あり	L330
+L030	待ち	Task Polling	終端を待つポーリング:期待した出来事(終端 status)	終端を見たらポーリングを止める(出口あり)	根拠あり	L302
+L031	待ち	Task Polling	終端を待つポーリング:期待外の出来事(tasks/get がエラーを返す)	再試行するか、何回まで繰り返すか、task を失ったとみなして止めるか	黙っている	—
+L032	待ち	Task Polling	終端を待つポーリング:何も起きない(working / input_required のまま)	クライアントの出口(最大待ち時間、打ち切り)はあるか	黙っている	—
+L033	待ち	Task Update Requests	サーバーが回答を待つ:期待した出来事(tasks/update が届き working へ)	回答後に working へ戻る	根拠あり	L336, L695
+L034	待ち	Task Update Requests	サーバーが回答を待つ:期待外の出来事(サーバーが要求を取り下げ、key が消えるか status が変わる)	クライアントは表示中の要求を取り下げるべきか、取り下げられた key への回答はどう扱われるか	黙っている	—
+L035	待ち	Task Update Requests	サーバーが回答を待つ:何も起きない(クライアントが回答しない)	サーバーはいつまで待つか、時間切れで failed / cancelled にするか	黙っている	—
+L036	待ち	Task Update Requests	tasks/update の ack 後に状態の変化を待つ:期待外(回答済みの key がまだ inputRequests に載る)	それは未処理なのか再要求なのか、クライアントは再回答すべきか	黙っている	—
+L037	待ち	Task Creation	サーバーが一貫性を待ってから応答する(L292):何も起きない	一貫性が得られない・長引く場合の待ち時間の上限と、返すべき応答	黙っている	—
+L038	待ち	Task Cancellation	取消後を待つ:期待した出来事(cancelled)	ack 後も非終端のままでよく、クライアントは待たなくてよい	根拠あり	L391, L393
+L039	待ち	Task Cancellation	取消後を待つ:期待外の出来事(completed / failed で終わる)	取消を ack した task が completed や failed で終わってよいか	黙っている	—
+L040	待ち	Task Cancellation	取消後を待つ:何も起きない(ずっと非終端)	取消は最終的に必ず効くのか、サーバーは取消を拒否・無視できるのか	黙っている	—
+L041	待ち	Task Status Notifications	subscriptions/listen の ack を待つ:何も起きない	ack が来ない場合の出口(再要求、ポーリングへの切替)	黙っている	—
+L042	待ち	Task Status Notifications	通知を待つ(ポーリング不要 L489):何も起きない	通知が来ないとき、クライアントはいつポーリングに戻るべきか	黙っている	—
+L043	待ち	Task Status Notifications	通知を待つ:期待外(ストリームの切断と再接続)	再接続時にサーバーは現在の状態を再送するか、クライアントは再購読が必要か	黙っている	—
+L044	待ち	Task Status	working と input_required の往復は繰り返すか	図で往復が許され上限はない	根拠あり	L231-234
+L045	相手側	Task Creation	tools/call:処理は終えた(task は永続化済み)が応答が失われた	クライアントの再送で task が二重に作られるか、二重作成を防ぐ手段はあるか	黙っている	—
+L046	相手側	Task Creation	tools/call:サーバーが処理の途中(一貫性待ち)にクライアントが元の要求を notifications/cancelled で取り消す	task は作られるのか、作られた場合だれが取り消すのか	黙っている	—
+L047	相手側	Task Update Requests	tasks/update:要求が届いていない	回答済みの記録(L366)を送信時に付けるのか ack 受信時に付けるのか、届かなかった回答の再送は許されるか	黙っている	—
+L048	相手側	Task Update Requests	tasks/update:処理は終えたが ack が失われ、同じ内容が再送される	既に回答済みの key への同一内容の回答に、サーバーは ack・無視・エラーのどれで応じるか	黙っている	—
+L049	相手側	Task Cancellation	tasks/cancel:要求が届いていない(送信直後に状態を捨てたクライアント L393)	task は走り続ける。クライアントは ack を受けるまで取消を保持すべきか	黙っている	—
+L050	相手側	Task Cancellation	tasks/cancel:処理途中または ack 喪失で再送される	同じ task への 2 回目の tasks/cancel に ack を返すか	黙っている	—
+L051	相手側	Task Cancellation	tasks/cancel:処理の途中に tasks/get が来る	working のまま返ってよい	根拠あり	L391
+L052	相手側	Task Polling	tasks/get:completed の結果を返したが応答が失われた	再度の tasks/get で同じ result を何度でも得られるか	黙っている	—
+L053	相手側	Task Polling	task を保持するインスタンスが処理の途中で停止した	その task はどうなるか(failed になる、別インスタンスで再開、working のまま)	黙っている	—
+L054	値	Tasks	pollIntervalMs:書く=サーバー(CreateTaskResult、tasks/get、通知)、読む=クライアントの間隔とサーバーのレート制限(L300)	値が途中で変わったとき、レート制限の基準となる「recorded pollIntervalMs」は最新の送信値か、クライアントが受け取った値か	黙っている	—
+L055	値	Tasks	pollIntervalMs は task の途中で変わってよい	途中で変わる場合	根拠あり	L139, L300
+L056	値	Tasks	lastUpdatedAt:書く=サーバー、読む=クライアント	何が「更新」に当たるか。例では status が working→input_required→working→completed と変わっても 10:50 のまま(L534-745)、作成直後なのに createdAt より 10 分後(L283-284)	黙っている	—
+L057	値	Task Status Notifications	status:書く=サーバー(tasks/get と通知の両方)、読む=クライアント	通知と tasks/get 応答の順序が入れ替わり古い状態が後に届いた場合、クライアントはどちらを採るか(lastUpdatedAt で比べてよいか)	黙っている	—
+L058	値	Polymorphic Results	resultType:書く=サーバー(GetTaskResult の外側は "complete")、読む=クライアントの判別	CompletedTask.result に入る CallToolResult 自体の resultType は必須か、どの値か	黙っている	—
+L059	値	Capability Negotiation	宣言:書く=クライアントが要求ごと、読む=サーバー	要求 A では宣言し要求 B では宣言しない場合、B に CreateTaskResult を返さない	根拠あり	L61
+L060	値	Streamable HTTP: Routing Headers	taskId:書く=クライアントが Mcp-Name と params.taskId の両方、読む=中継とサーバー	Mcp-Name と params.taskId が一致しない場合、サーバーはどちらを使うか、エラーにするか	黙っている	—
+L061	値	Task Update Requests	inputRequests の key:書く=サーバー、読む=クライアントの重複排除と回答済み記録	key の一意性は 1 task 内だけ(L340)。別 task に同じ key が出たとき、重複排除と回答済み記録を task ごとに分けるべきか	黙っている	—
+L062	値	Task Status Notifications	通知の params:書く=サーバー、読む=クライアント	通知は tasks/get と同一(L462)とあるが型は Task(L402)で DetailedTask ではなく、例(L466-486)に resultType がない。通知に result / error / inputRequests / resultType を含めるか	黙っている	—
+L063	入力の構造	Task Polling	taskId:指す先がない(存在しない、書き間違い)	tasks/get・update・cancel の応答とエラーコード	黙っている	—
+L064	入力の構造	Task Polling	taskId:削除(保持期限切れ)	終端後に task をどれだけ保持するか、期限切れ後の応答	黙っている	—
+L065	入力の構造	Streamable HTTP: Routing Headers	taskId:名前が規則外(HTTP ヘッダーに入らない文字、長すぎる値)	taskId の文字種と長さの制約	黙っている	—
+L066	入力の構造	Task Polling	inputRequests:空のオブジェクトで status が input_required	許されるか、クライアントはどうするか	黙っている	—
+L067	入力の構造	Task Update Requests	inputResponses:key が inputRequests にない	サーバーは無視するかエラーにするか	黙っている	—
+L068	入力の構造	Task Update Requests	inputResponses:空のオブジェクト	許されるか、ack するか	黙っている	—
+L069	入力の構造	Task Status Notifications	subscriptions/listen の taskIds:空配列、重複	空配列は省略と同じか、重複はどう扱うか	黙っている	—
+L070	入力の構造	Task Status Notifications	subscriptions/listen の taskIds:存在しない taskId、他者の taskId	listen も認可確認(L806)の対象か、エラーにするか ack から黙って外すか	黙っている	—
+L071	入力の構造	Tasks	pollIntervalMs の端:0、負、小数、極端に大きい	クライアントとサーバーはそれぞれどう扱うか	黙っている	—
+L072	入力の構造	Tasks	createdAt / lastUpdatedAt の書式:タイムゾーンなし、lastUpdatedAt が createdAt より前	許される ISO 8601 の形と順序の制約	黙っている	—
+L073	入力の構造	Capability Negotiation	拡張の値は空オブジェクト(L57):空でない、オブジェクトでない	未知の設定を含む値を受けた側はどう扱うか	黙っている	—
+L074	入力の構造	Polymorphic Results	resultType は string を含む(L99):未知の文字列	クライアントは未知の resultType をどう扱うか	黙っている	—
+L075	入力の構造	Polymorphic Results	resultType:欠けている	resultType がない結果を通常の結果とみなすか	黙っている	—
+L076	入力の構造	Task Status	status:5 つ以外の値	将来の値も含め、未知の status をどう扱うか	黙っている	—
+L077	否定形の言い切り	Task Cancellation	notifications/cancelled を task の取消に使ってはならない(L372)× task 化した tools/call の元の要求 id	CreateTaskResult を返した後に元の要求 id への notifications/cancelled が届いた場合、無視するか取消として扱うか	黙っている	—
+L078	否定形の言い切り	Task Cancellation	送信直後に状態を捨ててよい(L393)× 購読中の notifications/tasks	取消を受けた task について、サーバーは通知を止めるべきか	黙っている	—
+L079	否定形の言い切り	Task Creation	投機的なポーリングを不要にする(L292)× インスタンスへの経路付け(L495)	「tasks/get would resolve」はどのインスタンスで成り立てばよいか、別インスタンスで解決しないときクライアントは再試行すべきか	黙っている	—
+L080	否定形の言い切り	Security Considerations	他の呼び出し元の task の存在は漏れない(L807)× tasks/get のエラー	存在しない taskId と他者の taskId に異なる応答を返すと存在が漏れる。同じ応答にすべきか	黙っている	—
+L081	否定形の言い切り	Security Considerations	task は信頼の高い経路ではない(L808)× statusMessage はモデルや利用者に見せてよい(L125)	statusMessage や error の message にも inputRequests と同じ信頼モデルを適用するか	黙っている	—
+L082	否定形の言い切り	Security Considerations	taskId を bearer token として使ってよい(L805)× 各要求での認可確認(L806)	taskId を知っていれば別の認証主体でも task にアクセスできるのか	黙っている	—
+L083	否定形の言い切り	Security Considerations	推測できない taskId(L805)× Mcp-Name ヘッダーへの記載(L495)	taskId が中継やロードバランサーのログに残る。bearer として使う場合にこれをどう扱うか	黙っている	—
+L084	否定形の言い切り	Security Considerations	tasks/list がない(L807)× taskId を失ったクライアント(保存前のクラッシュなど L302)	だれも参照しない task をサーバーはいつ打ち切る・捨てるか	黙っている	—
+L085	否定形の言い切り	Task Status Notifications	progress と message は task では使えない(L491)× tools/call の progressToken	task 化された要求で progress を送らない	根拠あり	L491
+L086	否定形の言い切り	Task Update Requests	key の再利用禁止(L340)× クライアントの重複排除	同じ key が別の要求を指すことはない	根拠あり	L340
+L087	否定形の言い切り	Task Update Requests	重複排除は「consecutive polls」で行う(L338)× notifications/tasks	通知とポーリングを併用したときも同じ key を重複排除の対象にするか	黙っている	—
+L088	否定形の言い切り	Security Considerations	task は信頼の高い経路ではない(L808)× inputRequests	inputRequests も通常の elicitation と同じ扱い	根拠あり	L338, L808
+L089	コールバック	Task Status	ツール(サーバー側で実行される関数)が何を返すか:isError: true の CallToolResult	task は completed か failed か	黙っている	—
+L090	コールバック	Task Status	ツールが例外で止まる・プロセスが落ちる(JSON-RPC エラー以外)	status は何になり、error に何を入れるか	黙っている	—
+L091	コールバック	Task Status	ツールが終わらない	サーバー側に上限時間があり failed / cancelled にするのか	黙っている	—
+L092	コールバック	Task Update Requests	クライアントの inputRequest 処理(elicitation / sampling)が失敗する・利用者が拒否する	inputResponses でどう伝えるか(本文には accept の例しかない)	黙っている	—
+L093	コールバック	Task Update Requests	同じ key に 2 回、異なる内容で回答する	サーバーはどちらを採るか、エラーにするか	黙っている	—
+L094	コールバック	Task Update Requests	回答がスキーマに合わない(例でも requestedSchema は name、回答は input L604-676)	サーバーの扱い、および例の不一致をどちらに直すか	黙っている	—
+L095	コールバック	Task Update Requests	再入:回答処理中のポーリングで同じ要求が再び見える	key で重複排除する	根拠あり	L338, L618
+L096	コールバック	Task Status Notifications	クライアントの通知処理に、ack されていない・未知の(取消後に状態を捨てた)taskId の通知が届く	クライアントは無視してよいか、何かすべきか	黙っている	—
+L097	自由	Task Status	状態図の初期遷移は [*] --> working だけ(L229)	初期 status は任意の値でよい(L290)とする本文と図が食い違う。どちらが正しいか	黙っている	—
+L098	コールバック	Task Update Requests	inputRequests の各項目は単独の server-to-client 要求と同じに扱う(L338)	クライアントが対応していない(capability を宣言していない)method の要求が inputRequests に入っていた場合、どう答えるか	黙っている	—
+L099	自由	Task Status Notifications	subscriptions/listen に taskIds を含めて購読する(L410)	購読後に新しく作られた task を加えるとき、新しい listen 要求は前の購読を置き換えるのか追加するのか	黙っている	—
+L100	入力の構造	Error Handling	tasks/get・update・cancel の params(L307-381)	taskId や inputResponses が欠けている・型が違う場合のエラーコード	黙っている	—
+L101	自由	Task Creation	MRTR を task 作成前に同期で解決すべき(SHOULD, L294)	解決しないまま CreateTaskResult を返した場合、残った MRTR のやり取りはどうなるか	黙っている	—

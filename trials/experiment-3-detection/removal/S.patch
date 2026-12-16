@@ -1,0 +1,200 @@
+--- a/squidie-dispatch-0.3.7.md
++++ b/S.md
+@@ -9,8 +9,8 @@
+ ## Threads
+ 
+ - Run thread: workflow lifecycle facts such as run start, planned runnables,
+-  applied runnable results, child-run lineage, manual pause/resolution
+-  boundaries, and terminal status.
++  applied runnable results, manual pause/resolution boundaries, and terminal
++  status.
+ - Dispatch thread: runnable intent, claim, heartbeat, completion, failure, retry
+   visibility, and live wakeup facts.
+ - Run index thread: rebuildable lookup entries for finding runs by workflow or
+@@ -51,8 +51,7 @@
+ - `Squidie.Runtime.Journal.Storage` is the Squidie-owned boundary that
+   validates storage config before delegating to a `Jido.Storage` adapter.
+ - Run threads record workflow lifecycle facts, planned runnables, applied
+-  runnables, child-run lineage, manual pauses or resolutions, and terminal
+-  state.
++  runnables, manual pauses or resolutions, and terminal state.
+ - Dispatch threads record queue-visible facts, including scheduled attempts,
+   claims, heartbeats, completions, failures, and wakeup emissions.
+ - Run-index threads keep workflow-scoped lookup projections rebuildable without
+@@ -83,13 +82,6 @@
+   idempotency keys
+ - concurrent appenders must use storage-level expected revisions or serialized
+   appends
+-- corrupted persisted entry payloads are surfaced as invalid journal entries
+-  instead of being replayed silently
+-- child starts append parent lineage and create the child run through repairable
+-  journal operations, so retries reuse the same child identity instead of
+-  duplicating dynamic work
+-- terminal state is derived from the run thread, while dispatch projection state
+-  remains explainable from the queue thread
+ 
+ The current recovery smoke proves replay from persisted entries after checkpoint
+ loss. A literal mid-run VM or OS-process restart remains stronger production
+@@ -119,19 +111,16 @@
+ 
+ ## Commit Order
+ 
+-Durable facts must be appended before live effects are treated as successful. A
+-worker wakeup is recoverable only when a matching runnable intent already exists
+-in the dispatch journal. If a wakeup is lost after the intent append, the
+-projection can still rediscover the visible attempt after restart. Duplicate
+-runnable intent entries are idempotent when their scheduled fields match;
+-conflicting entries for the same `runnable_key` are anomalies.
++Durable facts must be appended before live effects are treated as successful.
++Duplicate runnable intent entries are idempotent when their scheduled fields
++match; conflicting entries for the same `runnable_key` are anomalies.
+ 
+ `Squidie.Runtime.DispatchNotifier` is the live wakeup boundary. Dispatch
+ scheduling first appends `:attempt_scheduled`; only after that commit succeeds
+ may a configured notifier emit a live hint to a worker, agent, signal router, or
+ other host-owned delivery surface. Successful notifications append
+ `:live_wakeup_emitted` to the dispatch thread. Notification failures do not roll
+-back scheduling because durable dispatch state remains authoritative.
++back scheduling.
+ 
+ If a crash happens after the workflow run thread records planned runnables but
+ before the dispatch thread records matching `attempt_scheduled` entries, rebuilt
+@@ -143,16 +132,12 @@
+ 
+ `Squidie.Runtime.AgentRecovery.recover/4` is the restart coordinator for the
+ current Jido-native agent slices. It rebuilds the run's workflow agent and the
+-queue's dispatch agent, schedules planned-but-missing dispatch intents first,
+-and only then applies completed dispatch results that are still missing from the
+-run thread.
++queue's dispatch agent and schedules planned-but-missing dispatch intents.
+ 
+ For dependency-based workflows, Runic-ready runnables map to durable runnable
+ intent. Independent root steps may produce sibling runnable intents for the same
+ run, and a join step produces intent only after every dependency result has
+-already become durable. The dispatch protocol does not use host-job concurrency
+-as the source of truth for fan-out or fan-in readiness; persisted workflow facts
+-do.
++already become durable.
+ 
+ ## Backend Lease Alignment
+ 
+@@ -180,20 +165,16 @@
+ 
+ The protocol does not assume Oban, Broadway, Bedrock, or a custom process as
+ the delivery mechanism. A runner may wake, claim, execute, retry, or redeliver
+-work, but Squidie treats the journal as authoritative for intent, claim,
+-lease, fencing, completion, failure, and retry visibility.
++work.
+ 
+ ## Claims, Leases, And Heartbeats
+ 
+ Each attempt is fenced by `claim_id` and `claim_token_hash`. Workers hold the raw
+ claim token, but durable entries record only its hash. A heartbeat extends
+ `lease_until` only when it carries the current claim fence. Heartbeats from stale
+-claims are ignored by the projection and surfaced as anomalies. Expired claims
+-remain discoverable so a dispatch agent can redeliver work without relying on
+-in-memory state. A replacement claim is valid only after the prior lease has
+-expired; active claim takeover is an anomaly. Claims are valid only after the
+-attempt's `visible_at`, and heartbeat, completion, and failure facts are valid
+-only before the current lease expires.
++claims are ignored by the projection and surfaced as anomalies. Claims are valid
++only after the attempt's `visible_at`, and heartbeat, completion, and failure
++facts are valid only before the current lease expires.
+ 
+ `Squidie.Runtime.DispatchAgent.claim_next/4`,
+ `Squidie.Runtime.DispatchAgent.heartbeat/6`,
+@@ -202,14 +183,14 @@
+ boundaries for the Jido-native runtime work. `Squidie.execute_next/1` owns the
+ claim token after claiming work. When called with `heartbeat_interval_ms: n`, the
+ executor heartbeats the active claim until the step completes, fails, or the
+-executor exits. Claiming selects the next visible or expired attempt from a
+-rebuilt dispatch-agent projection and appends an `attempt_claimed` entry with
+-Jido's optimistic `:expected_rev` fence. Heartbeat, completion, and failure
+-appends validate the current claim fence before writing, then append the
+-matching lifecycle entry with the same optimistic thread fence. On success, each
+-API returns a lifecycle update map containing the updated `:agent`, the lifecycle
+-`:attempt`, and `:lease_until` for heartbeat calls. The post-append projection is
+-available at `agent.state.projection`; concurrent stale callers receive
++executor exits. Claiming selects the next visible attempt from a rebuilt
++dispatch-agent projection and appends an `attempt_claimed` entry with Jido's
++optimistic `:expected_rev` fence. Heartbeat, completion, and failure appends
++validate the current claim fence before writing, then append the matching
++lifecycle entry with the same optimistic thread fence. On success, each API
++returns a lifecycle update map containing the updated `:agent`, the lifecycle
++`:attempt`, and `:lease_until` for heartbeat calls. The post-append projection
++is available at `agent.state.projection`; concurrent stale callers receive
+ `{:error, :conflict}` from the journal append.
+ 
+ Backend-owned lease integration remains dependency-free at the Squidie core
+@@ -220,7 +201,6 @@
+ ## Completion And Retry
+ 
+ Completion and failure entries must also carry the current claim fence.
+-Duplicate completion entries with the same claim and result are idempotent.
+ Conflicting or stale completions are ignored and reported as anomalies. Retry
+ scheduling is a durable fact with its own `visible_at`, so retry visibility
+ survives restart. A runnable result can be applied to the run thread only after
+@@ -230,38 +210,6 @@
+ and appends `:runnable_applied` with an optimistic run-thread fence. Duplicate
+ application of an already-applied runnable is idempotent.
+ 
+-`Squidie.Runtime.WorkflowAgent.apply_pending_results/4` is the restart
+-recovery boundary for lost live wakeups: rebuilt workflow and dispatch agents
+-derive completed-but-unapplied attempts from their durable projections and append
+-the missing run-thread applications in order, using the latest run-thread fence
+-after each append.
+-
+-## Child Run Lineage
+-
+-Dynamic child workflow starts are run-thread facts. A native step calls
+-`Squidie.start_child_run/4` or `Squidie.start_child_run/5` with its
+-`Squidie.Step.Context` and a required `child_key`. The runtime derives child
+-identity from the parent run id, parent step, child workflow, child trigger, and
+-child key.
+-
+-The parent run records `child_run_started` with:
+-
+-- parent `run_id`
+-- child run id
+-- child workflow and trigger
+-- child key
+-- origin metadata with the parent `runnable_key`, step, and attempt
+-- optional caller metadata
+-
+-The child run stores the corresponding parent context in its `run_started`
+-fact. Inspection exposes that context as `snapshot.parent_run`; graph and
+-explanation projections can read the parent lineage from the parent run thread.
+-
+-Repeated child starts with the same logical parent and key are idempotent.
+-Conflicting child ids, mismatched parent links, malformed child lineage, stale
+-parent step contexts, and terminal parent runs are rejected or surfaced as
+-projection anomalies instead of silently changing prior run history.
+-
+ ## Manual Boundaries
+ 
+ Manual pause and approval states are run-thread facts, not dispatch-thread
+@@ -276,9 +224,8 @@
+ `runtime: :journal`.
+ 
+ The workflow projection exposes only the current manual state. Duplicate pause
+-facts are idempotent when they match. A second active manual boundary, a stale
+-resolution, or a manual fact appended after the run is terminal becomes a
+-projection anomaly instead of changing the current state.
++facts are idempotent when they match. A second active manual boundary or a stale
++resolution becomes a projection anomaly instead of changing the current state.
+ 
+ ```mermaid
+ stateDiagram-v2
+@@ -291,12 +238,4 @@
+     Paused --> Paused: duplicate matching pause
+     Paused --> Anomaly: second active pause
+     Running --> Anomaly: stale resolution
+-    Terminal --> Anomaly: later manual fact
+ ```
+-
+-## Terminal Runs
+-
+-A `run_terminal` entry fences remaining dispatch work for the run. Rebuilt
+-projections exclude terminal-run attempts from visible and expired-claim
+-redelivery views, clear current manual state, and surface later wakeup, claim,
+-completion, failure, apply, or manual entries for that run as anomalies.
