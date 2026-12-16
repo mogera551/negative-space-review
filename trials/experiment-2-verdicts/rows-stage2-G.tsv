@@ -1,0 +1,61 @@
+番号	場所	条項	問い	観測
+G-01	S6 CoerceArgumentValues	変数の値は強制しない	変数の型と引数の型が違う(例: 変数 Int、引数 Float)とき、強制せずに渡してよいか	S5 All Variable Usages Are Allowed が Int 変数を Float の位置に置くことを禁じる。検証なしでは強制せず 3 を渡す
+G-02	S6 CoerceArgumentValues	hasValue と value は手順の中で設定される	前の argumentDefinition の繰り返しで立てた hasValue/value が、次の引数に持ち越されないか。変数の初期化が手順に書いていない	仕様の手順は hasValue と value を分岐の中で Let するだけで、繰り返しの初めに戻さない(付録 B にも範囲の決まりがない)。字面では前の引数の値が残る読み方ができる。実装は持ち越さない(t(a:1) で b は args にない)
+G-03	S7 Data	操作の実行中に有効な応答を妨げる誤りが起きたら data は null(should)	「有効な応答を妨げる誤り」とは何か。Non-Null の伝わり以外に何があるか	実装は root の CollectFields での誤り(@include の if が null、S-19)やルート型がない(F-06)で data:null の execution result を返す。何が「有効な応答を妨げる誤り」かは仕様が列挙しない
+G-04	S6 CollectFields	FragmentSpread は「Add each item」、InlineFragment は「Append each item」	field set は順序付き集合。同じ Field の選択が 2 度加えられるとき(順序付き集合なので重複しない)、どちらの位置を残すか。Add と Append の語の違いは意味を持つか	実装は fieldDetailsList の配列に push し、同じ Field ノードは visitedFragmentNames で 2 度入らない(collectFields.ts)。Add と Append の差は実装に現れない
+G-05	S6 Normal and Serial	top-level mutation 以外のフィールドの解決は副作用がなく冪等でなければならない	通常実行の兄弟の取り消し(may)と冪等の前提を掛けると、取り消すかどうかで結果が変わらないか	F-37 と同じく、副作用のある兄弟は時刻で結果が変わり、検出されない。取り消すかどうかで結果が変わりうる
+G-06	S6 Validating Requests / CollectFields	サービスは検証済みの操作だけを実行すべき(should)	検証を省いて実行したとき、指す先のないフラグメントや型の合わない変数が黙って通り、誤りなしの結果になる。これを許すか	execute() は検証しないので、指す先のないフラグメント(S-02)や型の違う変数(F-21)が誤りなしで通る。graphql() は検証で止める
+G-07	S6 Normal and Serial	実行の順序は結果に影響してはならない	並列の実行で errors の順序や message が変わるのは「結果に影響」に当たるか	p6: 同じ文書で時刻だけを変えると errors の並びが B,A と A,B に変わる。「結果」に errors の並びを含むかを仕様は言わない
+G-08	S6 ExecuteSubscriptionEvent	各イベントで root の購読フィールドに ResolveFieldValue を呼ぶ	購読フィールドには ResolveFieldEventStream 用のリゾルバーと、各イベントの値を解決する ResolveFieldValue 用のリゾルバーの 2 つが要るか。後者がないとき何を返すか	resolve がないと既定のリゾルバーがイベントの値の ev を読む(null や文字列なら null)
+G-09	S6 ResolveFieldValue	リゾルバーは値を返す	リゾルバーが同じ要求の実行を再び呼んだとき(再入)、変数や状態が混ざらないか	リゾルバーの中から execute() を呼んでも別の実行になり、値は混ざらない
+G-10	S6 Normal and Serial	serial は前の項目の完了を待って次へ	前の mutation フィールドの非同期が終わらないとき、後続は永遠に始まらないか	p3: serial の mutation の 1 つが返らないと後続は始まらない(calls=[hang])。出口は abortSignal だけ
+G-11	S6 ExecuteField / CoerceArgumentValues	引数は fields の最初の項目から取る	同じ応答名で引数が違う選択が並んだとき(検証を省いた場合)、最初の引数だけを使うことでよいか	S5 Field Selection Merging が禁じる。検証なしでは最初の引数 v:1 だけを使う
+G-12	S6 CreateSourceEventStream / ExecuteSubscriptionEvent	確立のときは最初のフィールドだけを使い、各イベントでは root 選択集合全体を実行する	@skip/@include の変数で確立時に 1 項目でも、各イベントの CollectFields で別の結果になることはないか(変数は同じなので同じ結果になるはずか)	S5 が購読の root の @skip/@include を禁じる。検証なしでは確立とイベントで同じ変数を使うので同じ結果になる。全部を飛ばすと X-02 のとおり内部の例外の文言が出る
+G-13	S6 ResolveFieldEventStream	リゾルバーがイベントストリームを返す	購読のリゾルバーが例外を投げたとき、request error になるか	例外は data のない {errors}(path:[ev])
+G-14	S7 Execution Result	execution result は data を必ず持つ	操作の実行中に内部の例外(仕様にない誤り)が起きたとき、data を持つ execution result にするか、request error result にするか	リゾルバーの中の TypeError は execution error。スキーマが無効なとき execute() は例外を投げ(応答の形にならない)、graphql() は errors だけの形に包む
+G-15	S6 ExecuteSubscriptionEvent	各イベントの sourceValue を root の値として実行する	イベントの値を処理するリゾルバーが、イベントごとに副作用を持つとき(通常実行の「副作用なし」の前提が破れる)	p9: イベントごとにリゾルバーが呼ばれ、副作用は別名ごと・イベントごとに起きる(2 イベントで 4 回)。検出はない
+G-16	S6 ResolveFieldValue	objectType がリゾルバーを提供する	objectType がそのフィールドのリゾルバーを提供していないとき、どうするか(既定のリゾルバーはあるか)	既定のリゾルバーが同名のプロパティを返し、関数なら (args, ctx, info) で呼ぶ
+G-17	S7 Execution Result / S6 ExecuteRootSelectionSet	ExecuteRootSelectionSet は errors を常に返し、Execution Result は誤りがなければ errors を出さない	errors が空のリストのとき、応答から errors の項目を除く責任はどこか(手順は空のリストを返す)	誤りがないと応答の鍵は data だけ(buildResponse が空なら errors を出さない)
+G-18	S6 CollectFields	@skip の if が true なら飛ばす	@skip の if が変数で、その変数が variableValues にないとき(値なし)、飛ばさないことでよいか	Nullable で既定値のない変数を @skip(if:) に置くことは S5 が禁じる。検証なしでは S6 と違い、実装は execution error と data:null にする(skip の対象は実行しない)
+G-19	S7 Error Result Format	error の extensions があるなら map でなければならない	error の extensions に null を入れたとき(「set」に当たるか)	extensions:null の GraphQLError は toJSON で項目を出さない。なお配列を渡すと検査せずにそのまま出す
+G-20	S6 Unsubscribe	Unsubscribe は responseStream を取り消す	Unsubscribe が 2 回呼ばれたとき、2 回目は何もしないか	2 回目の return() も {done:true}、source.return() は 1 回だけ
+G-21	S7 Response Position	response path が error にあれば誤りを出した位置を示す	Non-Null で伝わり、親の位置が null になったとき、path が誤りの起きた子を指すことと、data で null になった位置が違うことをクライアントがどう読み取るか	p2 N-09: path は [p,q,r] で誤りの起きた子を指し、data では p が null
+G-22	S6 CoerceVariableValues	値がなく既定値があれば既定値を強制する	既定値自体が variableType に強制できないとき、request error か、どの段で検出するか	S5 Values of Correct Type が既定値を検査する(validate が誤り)。execute() も変数の定義の位置で request error を返す
+G-23	S6 Value Resolution(Note)	リゾルバーは非同期でありうる	非同期の結果が拒否(reject)されたとき、execution error になるか	reject は execution error(path:[str])で、兄弟 i は値を返す
+G-24	S6 Event Streams	source は完了する	source が 2 回完了を知らせたとき、responseStream を 2 回完了しないか	1 度 done を見ると source.next() を呼ばない(呼んだのは 1 回)
+G-25	S6 Validating Requests	以前に検証済みで変わっていない文書は検証を省いてよい	検証を省いた文書が、スキーマの変更後に無効になっていたとき、どうするか。「変わっていない」は文書だけかスキーマも含むか	p8: s1 で検証済みの文書を、フィールドを消した s2 で execute() すると、消えたフィールドを黙って落として {data:{a}} を返す。graphql-js は検証の記憶を持たず execute() は検証しない。「変わっていない」にスキーマを含むかは仕様が言わない
+G-26	S6 CoerceVariableValues	値がなく、既定値もなく、Nullable 型	この場合 coercedValues に項目を作らない(null と区別する)ことでよいか。後段で「値がない」と「null」の違いが観測されるか	値なしでは args に x がなく(has=false)、null では x:null(has=true)。後段で違いが観測できる
+G-27	S6 GetOperation	operationName が与えられたら、その名前の操作を返す	同じ名前の操作が文書に 2 つあるとき、どちらを返すか、誤りにするか	S5 Operation Name Uniqueness が禁じる(validate が誤りを返す)。検証なしの execute() は後に書いた操作を黙って選ぶ(data.b)
+G-28	S6 ResolveFieldValue	リゾルバーは objectValue と argumentValues を受け取る	リゾルバーが受け取った objectValue や argumentValues を書き換えたとき、兄弟のフィールドの解決に影響してよいか	p3: リゾルバーが親のオブジェクトを書き換えると兄弟 w が MUTATED になる。変数から来た引数のオブジェクトを書き換えると、同じ変数を使う兄弟 b も MUT を受ける
+G-29	S6 ResolveFieldValue	非同期のリゾルバーの結果は 1 回解決される	非同期の結果が 2 回解決されたら(コールバック型のリゾルバーが 2 回呼ぶ)、どちらを使うか	then が 2 回解決しても、解決の後に reject しても、最初の値を使う(Promise の決まり)
+G-30	S6 CoerceVariableValues	Assert: IsInputType(variableType)	変数の型が入力型でないとき、Assert 失敗をどう返すか(request error か)	S5 Variables Are Input Types が禁じる。execute() は cannot be used as an input type の request error
+G-31	S7 Error Result Format	message はクライアントの開発者への手引き	内部の詳細(スタックトレース、内部の識別子)を message に入れてよいか、入れてはいけないか	Error の message をそのまま出す(db password=xyz at host が応答に出る)。stack と originalError は toJSON に出ない
+G-32	S6 Event Streams	取り消されたストリームは完了しなければならない	取り消しを受けても source が完了しないとき(相手が従わない)、responseStream は完了するか	p4: source.return() が終わらないと、応答ストリームの return() も決着しない。仕様は source の完了を待たずに responseStream を正常に完了させる
+G-33	S6 Request (Note)	実行可能文書の説明とコメントは観測できる実行、検証、応答に影響してはならない(MUST)	説明やコメントの長さや数で文書の大きさの上限や解析時間の上限に引っかかったとき、応答が変わる。これは「影響」に当たるか	p6: maxTokens:4 で "d" query { a } は解析が止まり、説明のない文書は通る。コメントは数えない。説明が応答を変えるのは「影響」に当たるかを仕様は言わない
+G-34	S6 Event Streams	source は誤りに出会ったら誤りで完了しなければならない	source が誤りを出した後にさらに値を出したとき(完了後の emit)、無視するか	source が誤りを出した後は next() を呼ばず done
+G-35	S6 Mutation	mutation の選択集合は serial に実行すべき(should)	Mutation の文は should、ExecuteMutation の手順は "serial" を固定で渡す。serial にしない実装は許されるか	S6 Mutation は should be executed serially、ExecuteMutation は "serial" を固定で渡す。実装は常に serial(p3 で slow の終わりを待って m1)
+G-36	S6 ExecuteCollectedFields	__typename などのメタフィールド	fieldName が __typename のように objectType に定義されないメタフィールドのとき、fieldType is defined の分岐で落ちないか	S4 が __typename を暗黙のメタフィールドとして定める。実装は Query と Obj を返す
+G-37	S6 MapSourceToResponseEvent	ExecuteSubscriptionEvent の結果を emit	ExecuteSubscriptionEvent(非同期のリゾルバーを含む)が終わらないとき、後続のイベントは詰まるか	1 つのイベントの実行が終わらないと後続は詰まり、return() も決着しない。対照: abortSignal を渡すと保留中の next() が reject され source.return() が呼ばれる
+G-38	S6 CollectFields / CollectSubfields	visitedFragments は CollectFields が書き、CollectFields が読む。CollectSubfields は visitedFragments を渡さない	同じフラグメントが別のフィールドの下位選択で再び使われたとき、visitedFragments が新しく作られるので展開されることでよいか	同じフラグメントを別のフィールドの下で再び使うと展開される
+G-39	S6 CoerceResult	結果強制の内部の方法	結果強制が非同期の値(Promise)を受け取ったとき、待つか誤りにするか	リゾルバーの Promise とリストの要素の Promise は待つ。then のないオブジェクトは String の強制の誤り
+G-40	S6 Event Streams	内部の利用者コードがストリームを取り消してよい	内部のコードが responseStream を取り消したとき、source も取り消されるか(MapSourceToResponseEvent の取り消しの手順に乗るか)	p5: 応答ストリームの return() で source.return() が呼ばれる(保留中の next() がない場合は done で終わる。ある場合は I-2)
+G-41	S6 Unsubscribe	Unsubscribe は responseStream を取り消す	source stream の確立(CreateSourceEventStream)が終わる前にクライアントが購読を解除したとき	p5: 確立の途中で abort すると subscribe() は request error を返すが、後から届いた source は return() されない(log に src-return がない)。利用者はストリームを受け取っていないので閉じる手段がない。対照: 確立の後に abort した場合は rs.return() で閉じられる
+G-42	S6 Handling Execution Errors	すべての位置が Non-Null なら data は null(should)	root のフィールドが Non-Null で伝わったとき data が null 以外(例: 欠ける、空マップ)でもよいか。should の例外は何か	root の Non-Null が null で data:null
+G-43	S6 CollectFields	FragmentSpread は visitedFragments で輪を止める	インラインフラグメントの入れ子が深いとき(輪はないが非常に深い)、再帰の深さに上限はあるか	p3/p5: 2 万段のインラインフラグメントで parse() が RangeError。AST を直接作って execute() すると Maximum call stack size exceeded が data:null の誤りになる(プロセスは止まらない)
+G-44	S6 MapSourceToResponseEvent	responseStream が取り消されたら sourceStream を取り消して正常完了	取り消しの後に、実行中だった ExecuteSubscriptionEvent が結果を出したとき、emit するか捨てるか	p4: 実行中のイベントがある間に return() すると return() は {done:true} を返し、その後で保留中の next() が a の結果を返す。source.return() は 2 回呼ばれる
+G-45	S6 GetOperation	operationName は文字列	operationName が文字列でない(数値、配列)とき	数値 5 は "5" として探して Unknown operation、配列も見つからない誤り
+G-46	S6 MapSourceToResponseEvent	内部の誤りなら source を取り消し、response を誤りで完了	source の取り消しが処理の途中で失敗したとき(取り消し自体が例外を出す)、responseStream の完了はどうなるか	source.return() の例外は無視され、応答ストリームは done になる(callIgnoringErrors)。return() が終わらない場合は W-10
+G-47	S6 Value Resolution(Note)	リゾルバーは非同期でありうる	リゾルバーの非同期の結果が返らない(何も起きない)とき、実行に時間の上限や出口はあるか	p3: 返らないリゾルバーで execute() の Promise は決着しない(500ms で TIMEOUT)。対照: abortSignal を渡すと AbortedGraphQLExecutionError で reject。既定の上限はない
+G-48	S6 CompleteValue	Scalar/Enum は CoerceResult	Object 型のフィールドに数値などスカラーが返ったとき、誤りにするか、そのまま下位のフィールドを解決するか	p2: 数値や文字列を Object 型に返すと誤りなしで {v:null}。対照 p5: isTypeOf を持たせると Expected value of type "Obj" の誤り。isTypeOf の有無だけで結果が変わる
+G-49	S6 MapSourceToResponseEvent	sourceValue が initialValue になる	source が null や undefined のイベントを出したとき、root の実行は null の initialValue で行うか	null のイベントは root を null として実行し、ev は null
+G-50	S6 CollectFields	@skip の if が変数で、その値が null(Nullable の Boolean 変数)	飛ばさないことでよいか。@include なら除くことでよいか	p1: $v: Boolean = true(検証を通る)に null を渡すと、@skip も @include も Argument "@skip(if:)" ... not to be null の誤りで data:null。S6 CollectFields の字面では @skip は実行、@include は除外で誤りなし。S5 の Note は「Non-Null 引数に null なら execution error」。対照: v=false なら a を実行。飛ばすべき a が実行されることはなかった(calls=[])
+G-51	S6 CollectFields	visitedFragments に名前を足すのは、型条件を見る前	フラグメントが型に合わず飛ばされても visitedFragments に名前が入るので、同じ選択集合の中で別の(型の違う)位置から同じフラグメントを展開しても飛ばされる。これは意図どおりか	型の合わない位置と合う位置で同じフラグメントを使っても、objectType が 1 つなので結果は同じ(n が出る)
+G-52	S6 Field Collection	同じ応答名のフィールドは一度だけ実行する	@skip/@include の違う同じ応答名の 2 つの選択で、片方だけが残ったとき、1 回実行することでよいか	片方が @skip されると 1 回だけ実行(calls=[a])
+G-53	S6 CompleteValue	null または undefined に似た内部値なら null	「null に似た内部値」に何が含まれるか(NaN、空の Optional、欠けたキー)の境界	null と undefined(欠けたキー)を null にする。NaN は Float の結果強制の誤り(S3)
+G-54	S6 CreateSourceEventStream	リゾルバーがイベントストリームを返す	イベントストリームの確立が非同期で、終わらないとき(購読の確立が返らない)	p4: 購読のリゾルバーが返らないと subscribe() は決着しない。abortSignal を渡すと request error で終わる(ただし I-3)
+G-55	S6 CoerceArgumentValues	既定値の強制結果はキャッシュしてよい(Note)	スキーマが変わったときにキャッシュした強制結果が古いまま使われないか	既定値の強制結果を引数の定義のオブジェクトに覚える(coerceInputValue.ts 411〜446 行)。三巡目 p13: Enum の内部の値だけを変えたスキーマを作り直すと新しい値を使い、古い値は持ち越さなかった。extendSchema の後も同じ Enum なので同じ値。古い値が残る組は見つけていない
+G-56	S6 ResolveAbstractType	内部の方法がオブジェクト型を返す	型の解決が abstractType の可能な型でない Object 型を返したとき、execution error か	可能な型でない C を返すと Runtime Object type "C" is not a possible type の execution error
+G-57	S6 Normal and Serial	mutation の最上位は、文書の中で最初に現れるフィールドから順に実行する	フラグメントの展開が先に書かれ、フラグメントの定義が文書の後にあるとき、「textually first」と collected fields map の順(深さ優先)のどちらに従うか	p3: mutation { ...F m1 } で F の中の m3 が先に実行される(map の順)。文字の上では m1 が先に現れる。S6 の「first appearing field textually」と「order provided in the collected fields map」が違う結果を指す
+G-58	S6 ExecuteRequest	query/mutation/subscription のいずれかで分岐する	操作の種類が 3 つのどれでもないとき(将来の種類や壊れた文書)、ExecuteRequest は何を返すか。手順に最後の else がない	AST の operation を bogus に書き換えると Schema is not configured to execute bogus operation. を data:null 付きで返す(request error の形ではない)。S2 の文法では起きない
+G-59	S7 Serialized Map Ordering / S6 ExecuteCollectedFields	結果のマップは CollectFields の順	fieldType が定義されず飛ばされた項目があっても、残りの順序は保たれるか	{ i zzz str } で i と str の順が保たれる
+G-60	S7 Data	query は query root 型、mutation は mutation root 型の object	subscription のイベントごとの data が何の型の object かを Data 節が言っていない。subscription root 型でよいか	S6 ExecuteSubscriptionEvent が subscription の root 型で実行すると決める。p4 C-19 の data は Subscription のフィールド

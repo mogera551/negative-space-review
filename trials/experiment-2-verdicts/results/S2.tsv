@@ -1,0 +1,121 @@
+番号	判定	2番目の候補	確かめ方	根拠	観測
+G-01	文書どおり		文書を読んだ	Section 6 -- Execution.md: "Variable values are not coerced because they are expected to be coerced by CoerceVariableValues()"	注記が変数値を再強制しないと明記。実装はそのまま渡す
+G-02	実装だけ	未決	文書を読んだ	なし	手順は hasValue を初期化しない。実装が持ち越さない側を選んでいる
+G-03	実装だけ	未決	文書を読んだ	なし	「妨げる誤り」を仕様は列挙せず、実装が root 誤りで data:null と決める
+G-04	未決		文書を読んだ	なし	Add と Append の差を仕様は定めず、実装にも差が出ない。成り行き
+G-05	未決		文書を読んだ	Section 6 -- Execution.md: "must always be side effect-free and idempotent"	冪等は前提だけで検出なし。副作用があると取消しで結果が変わる
+G-06	文書どおり		文書を読んだ	Section 6 -- Execution.md: Validating Requests 節の should (検証済みの操作だけ)	should なので execute() が検証しなくても範囲内。graphql() は検証する
+G-07	未決		文書を読んだ	Section 6 -- Execution.md: "the execution order must not affect the result"	errors の並びが「結果」に入るかを仕様は言わず、時刻で並びが変わる
+G-08	実装だけ		文書を読んだ	なし	resolve なしの既定リゾルバーが ev を読むのは実装の選択
+G-09	未決		文書を読んだ	なし	再入の扱いを仕様は言わない。別実行になり混ざらないのは成り行き
+G-10	文書どおり		文書を読んだ	Section 6 -- Execution.md: serial は前の項目の完了を待って次へ	serial の定義どおり。返らなければ後続も始まらない。出口は実装の追加
+G-11	文書どおり		文書を読んだ	Section 6 -- Execution.md: 引数は fields の最初の項目から取る	最初の引数だけを使うのは手順どおり。衝突は S5 が禁じる
+G-12	文書どおり		文書を読んだ	Section 6 -- Execution.md: CreateSourceEventStream は fields の最初の項目を使う	変数が同じなので確立時とイベント時で同じ結果。手順どおり
+G-13	文書どおり		文書を読んだ	Section 6 -- Execution.md: "an error raised here will be a request error"	確立時の誤りは request error。data のない {errors} で合う
+G-14	実装だけ		文書を読んだ	なし	内部例外の扱いを仕様は決めない。execute は投げ graphql は包むと実装が決める
+G-15	未決		文書を読んだ	Section 6 -- Execution.md: 副作用なし・冪等の前提	購読イベントでも副作用は検出されず、回数は成り行き。G-05 と同じ
+G-16	実装だけ		文書を読んだ	なし	既定のリゾルバーは仕様にない。同名プロパティを返す形は実装の決定
+G-17	文書どおり		文書を読んだ	Section 7 -- Response.md: execution result は誤りがなければ errors を出さない	errors が空なら鍵を出さない。仕様の要求どおり
+G-18	食い違い		文書を読んだ	Section 6 -- Execution.md: CollectFields の @skip は変数が true のときだけ飛ばす	CollectFields は値なしなら飛ばさない。実装は誤りで data:null
+G-19	実装だけ		文書を読んだ	なし	extensions:null は項目を出さないのを実装が選ぶ。配列は検査せず出す
+G-20	実装だけ		文書を読んだ	なし	二重 Unsubscribe を仕様は言わない。2回目は何もしない(テストあり)
+G-21	文書どおり		文書を読んだ	Section 7 -- Response.md: path は誤りを出した位置を示す	path が誤りの子を指し、data では親が null。仕様どおり
+G-22	文書どおり		文書を読んだ	Section 6 -- Execution.md: CoerceVariableValues の既定値の強制、強制できなければ request error	既定値が強制できないと変数定義の位置で request error
+G-23	文書どおり		文書を読んだ	Section 6 -- Execution.md: 解決中の誤りは execution error	reject は execution error で path 付き、兄弟は値を返す
+G-24	実装だけ		文書を読んだ	なし	完了の二重通知を仕様は言わない。done 後に next を呼ばないのは実装の選択
+G-25	未決		文書を読んだ	Section 6 -- Execution.md: "memoize" 検証の記憶の節	「変わっていない」にスキーマを含むか仕様は言わず、黙って落とす
+G-26	文書どおり		文書を読んだ	Section 6 -- Execution.md: CoerceVariableValues は値なしなら coercedValues に項目を作らない	値なしは項目なし、null は項目あり。手順どおり
+G-27	ほかの文書だけ		文書を読んだ	Section 5 -- Validation.md: Operation Name Uniqueness	GetOperation は重複に黙り、S5 が禁じる。検証なしは後勝ち
+G-28	未決		文書を読んだ	なし	引数や親の書き換えを仕様は禁じも許しもせず、兄弟に影響する
+G-29	実装だけ	未決	文書を読んだ	なし	2回解決を仕様は言わない。Promise の決まりで最初の値になる
+G-30	実装だけ	ほかの文書だけ	文書を読んだ	Section 6 -- Execution.md: "Assert: IsInputType(variableType)"	Assert 失敗の返し方は未規定。実装が request error にする
+G-31	実装だけ		文書を読んだ	なし	message に内部詳細を入れる/入れないを仕様は決めず、実装はそのまま出す
+G-32	食い違い		文書を読んだ	Section 6 -- Execution.md: "When an event stream is cancelled, it must complete"	仕様は取消しで完了。実装は source.return() の完了まで待つ
+G-33	未決		文書を読んだ	Section 6 -- Execution.md: 説明とコメントは影響してはならない	サイズ上限で説明が応答を変える場合を仕様は言わない
+G-34	実装だけ		文書を読んだ	なし	誤り後の emit を仕様は言わない。実装は next を呼ばず無視
+G-35	文書どおり		文書を読んだ	Section 6 -- Execution.md: ExecuteMutation は "serial" を渡す	mutation は常に serial。仕様どおり
+G-36	ほかの文書だけ		文書を読んだ	Section 4 -- Introspection.md: __typename は暗黙のメタフィールド	S6 は __typename に黙り、S4 が定める。実装は返す
+G-37	実装だけ		文書を読んだ	なし	イベント実行が終わらないと詰まる。abortSignal の出口は実装の追加
+G-38	文書どおり		文書を読んだ	Section 6 -- Execution.md: CollectSubfields は visitedFragments を渡さない	新しい集合なので別のフィールドの下では再び展開される
+G-39	実装だけ		文書を読んだ	なし	CoerceResult の Promise の扱いは未規定。待つのは実装の選択
+G-40	文書どおり		文書を読んだ	Section 6 -- Execution.md: MapSourceToResponseEvent の取消し手順	応答ストリームの return() で source.return() が呼ばれる
+G-41	未決		文書を読んだ	Section 6 -- Execution.md: Unsubscribe は responseStream を取り消す	確立中の解除を仕様は言わない。後着の source が閉じられず資源が残る
+G-42	文書どおり		文書を読んだ	Section 6 -- Execution.md: Handling Execution Errors の should (全位置 Non-Null なら data は null)	root の Non-Null が伝わると data:null。仕様どおり
+G-43	未決		文書を読んだ	なし	再帰の深さの上限を仕様は言わず、スタック溢れが成り行きで出る
+G-44	未決	食い違い	文書を読んだ	Section 6 -- Execution.md: 取消しで responseStream は完了	取消し後に実行中の結果が出るのを仕様は決めず、source.return() も2回
+G-45	実装だけ		文書を読んだ	なし	型の誤りはすぐ Unknown operation の誤りになり気づける。実装の選択
+G-46	実装だけ		文書を読んだ	なし	source 取消しの失敗を無視して完了するのは実装が決める
+G-47	実装だけ		文書を読んだ	なし	時間の上限は仕様になく、abortSignal での出口は実装の追加
+G-48	未決		文書を読んだ	なし	Object 型にスカラーを返す場合を仕様は言わず、isTypeOf の有無で結果が変わる
+G-49	文書どおり		文書を読んだ	Section 6 -- Execution.md: sourceValue が initialValue になる	null のイベントを initialValue として実行。手順どおり
+G-50	文書内の食い違い	食い違い	文書を読んだ	Section 6 -- Execution.md: CollectFields の @skip/@include と Section 5 の Note	S6 の字面は誤りなし、S5 の Note は execution error。実装は後者
+G-51	文書どおり		文書を読んだ	Section 6 -- Execution.md: visitedFragments に型条件の前で名前を足す	手順の字面どおり。objectType が1つなので結果は同じ
+G-52	文書どおり		文書を読んだ	Section 6 -- Execution.md: "only be executed once"(同じ応答名)	片方が @skip なら残った1つだけ実行する
+G-53	実装だけ		文書を読んだ	なし	「null に似た」の境界を仕様は決めず、null/undefined を null にと実装が決める
+G-54	実装だけ		文書を読んだ	なし	確立が返らないと決着しない。abortSignal の出口は実装の追加
+G-55	文書どおり		文書を読んだ	Section 6 -- Execution.md: "encouraged to optimize ... caching the resulting coerced value"	Note が既定値のキャッシュを認める。古い値は持ち越さない
+G-56	実装だけ		文書を読んだ	なし	ResolveAbstractType は内部の方法とだけ。可能な型の検査と誤りは実装の選択
+G-57	文書内の食い違い		文書を読んだ	Section 6 -- Execution.md: Normal and Serial の「textually first」と collected fields map の順	2つの言い方が別の順を指す。実装は map の順
+G-58	実装だけ		文書を読んだ	なし	ExecuteRequest に else がなく、未知の種類の誤りは実装が決める
+G-59	文書どおり		文書を読んだ	Section 7 -- Response.md: Serialized Map Ordering	CollectFields の順を保つ。飛ばした項目があっても残りの順は同じ
+G-60	文書どおり		文書を読んだ	Section 6 -- Execution.md: ExecuteSubscriptionEvent は subscriptionType で実行	S6 が subscription の root 型で実行すると決める。S7 は黙るが範囲内
+J-01	文書どおり		文書を読んだ	core_atom.mdx: "Abort is triggered before new calculation"	古い計算は abort され新しい値が採られる
+J-02	未決		文書を読んだ	なし	selector が一度投げると投げ続け、回復しない。文書は黙る
+J-03	文書どおり		文書を読んだ	core_atom.mdx: "options.setSelf ... has been removed in v3"	v3 で削除と明記。undefined が返る
+J-04	未決		文書を読んだ	なし	値なし complete で Promise が決まらず止まる。文書は扱わない
+J-05	文書どおり		文書を読んだ	guides_async.mdx: "otherwise, it may cause an endless loop"	文書の警告どおり Suspense が外だけだと描画が止まらない
+J-06	文書どおり		文書を読んだ	guides_async.mdx: Async write atom の例(await のあとに set(get+1))	文書の形なら更新は失われない
+J-07	文書どおり		文書を読んだ	core_atom.mdx: "For fetch use case, we can simply pass signal"	依存が変わると前の signal が abort され要求が取り消される
+J-08	文書どおり		文書を読んだ	utilities_select.mdx: "updates the derived atom only if equalityFn reports that the derived value has changed"	常に true なら更新されない。文書どおり
+J-09	実装だけ		文書を読んだ	なし	reject を挟んだ prev は文書が言わず、実装が最後の解決値を選ぶ
+J-10	文書どおり		文書を読んだ	core_store.mdx: "create a new empty store"	store ごとに別の値。文書どおり
+J-11	食い違い	実装だけ	文書を読んだ	core_atom.mdx: "It will invoke the write function of the target atom"	文書は対象の write を呼ぶが、自分への set は値の書き込みになる
+J-12	実装だけ		文書を読んだ	なし	keyExtractor の呼び出し回数を文書は言わない。全要素に毎回呼ぶ
+J-13	未決		文書を読んだ	utilities_async.mdx: initialValue があれば suspend しない	値なしだと出口がなく pending のまま。文書は黙る
+J-14	文書どおり		文書を読んだ	utilities_select.mdx: "Solution 3: All constraints are already satisfied"	安定していれば同じ atom が返り無限ループにならない
+J-15	実装だけ		文書を読んだ	なし	move の範囲外を文書は言わず、実装が黙って何もしない
+J-16	文書どおり		文書を読んだ	utilities_async.mdx: "While the promise is pending, it returns undefined or a configurable fallback"	pending の間は fallback を返す。文書どおり
+J-17	未決		文書を読んだ	なし	__proto__ のキーで Object.prototype が返る。文書は黙り広い側に倒れる
+J-18	実装だけ		文書を読んだ	なし	同じ引数の unwrap が同じ atom を返すのは実装の決定
+J-19	実装だけ		文書を読んだ	utilities_resettable.mdx: set したら getter は使われない	未 set の prev は文書が言わず、実装が getter の今の値にする
+J-20	文書どおり		文書を読んだ	utilities_family.mdx: areEqual は param が等しいか比べキャッシュから返す	id が同じなら最初の atom が返る
+J-21	未決		文書を読んだ	なし	大きい配列で O(n²) の停止。上限を文書も実装も決めない
+J-22	実装だけ		文書を読んだ	なし	setItem の reject を set が伝え、atom は更新済みと実装が決める
+J-23	検査なし		文書を読んだ	core_atom.mdx: Stackblitz の例は r.ok を見ない	404 の本文がそのまま値になるが、どちらにも倒れない
+J-24	未決	食い違い	文書を読んだ	utilities_storage.mdx: "subscribes to storage events for cross-tab synchronization"	clear の通知が無視され古い値のまま。同期の約束と合わず文書は黙る
+J-25	文書どおり		文書を読んだ	utilities_family.mdx: areEqual defaults to Object.is	毎回新しいオブジェクトだとキャッシュに当たらない
+J-26	実装だけ		文書を読んだ	なし	read だけの atom に引数付き set。開発版は例外で本番は無視と実装が決める
+J-27	未決		文書を読んだ	utilities_split.mdx: key は一意であると保証できるときだけ使う	重複 key で別要素が同じ atom を読み書きする
+J-28	未決		文書を読んだ	なし	remove 後の atom は古い値が読め、書くと例外と不揃い。文書は黙る
+J-29	文書どおり		文書を読んだ	utilities_resettable.mdx: useResetAtom は () => void | Promise<void>	write の戻り値を返す。型の約束どおり
+J-30	未決		文書を読んだ	なし	remove 後の要素 atom の selector は古い値か例外。J-28 と同じ
+J-31	実装だけ		文書を読んだ	なし	areEqual の例外や非対称を文書は言わず、最初の一致を返す
+J-32	文書どおり		文書を読んだ	utilities_family.mdx: "runs immediately and when you are about to get an atom"	登録時にすぐ走り、REMOVE も同期に届く
+J-33	文書どおり		文書を読んだ	core_atom.mdx: "an atom can be unmounted and then mounted immediately"	strict mode で onMount が2回呼ばれる
+J-34	文書どおり		文書を読んだ	guides_async.mdx: "Errors are still thrown"	unwrap でもエラーは投げられると明記
+J-35	実装だけ		文書を読んだ	なし	fetch の reject の扱いと再試行なしを文書は言わず、実装が決める
+J-36	未決		文書を読んだ	なし	keyExtractor が一度投げると投げ続ける。文書は黙る
+J-37	実装だけ		文書を読んだ	なし	unwrap と refresh の組合せを文書は言わず、fallback の prev を返す
+J-38	未決		文書を読んだ	utilities_storage.mdx: key は一意の文字列	key を検査せず渡す。衝突で別アプリの値を上書きしうる
+J-39	未決		文書を読んだ	utilities_split.mdx: key が一意と保証できるときだけ使う	重複 key の insert で別要素が先頭と同じ atom になる
+J-40	実装だけ		文書を読んだ	なし	fallback の例外を get に伝えるのは実装の選択。すぐ気づける
+J-41	実装だけ		文書を読んだ	なし	setItem の例外は外に出て atom は更新済みと実装が決める
+J-42	実装だけ		文書を読んだ	なし	RESET で新しい配列になり key なしは作り直す。文書は黙る
+J-43	文書どおり		文書を読んだ	utilities_storage.mdx: "JSON.parse is not type safe"	型の違う値がそのまま入ると文書が注意している
+J-44	未決		文書を読んだ	utilities_family.mdx: 例の todosAtom は定義がない	例が前提を欠き、文書も実装も決めていない
+J-45	実装だけ		文書を読んだ	なし	initialValue と同じ値の set の扱いを文書は言わず、書き込む
+J-46	文書どおり		文書を読んだ	guides_async.mdx: "If another atom uses an async atom, it will return a promise"	await しないと Promise のまま。文書どおり
+J-47	実装だけ		文書を読んだ	なし	BigInt は例外で atom は更新済み、undefined は initialValue。実装の決定
+J-48	実装だけ		文書を読んだ	なし	配列でない値は TypeError ですぐ気づける
+J-49	文書どおり		文書を読んだ	core_atom.mdx: "debug labels don't have to be unique"	重複しても動作に影響しない
+J-50	未決		文書を読んだ	なし	equalityFn が一度投げると投げ続ける。文書は黙る
+J-51	未決	文書どおり	文書を読んだ	guides_async.mdx: published: false	未公開の文書の効力を文書も実装も言わない
+J-52	食い違い		文書を読んだ	utilities_family.mdx: areEqual defaults to Object.is	文書は Object.is だが +0 と -0 を同じ atom にする
+J-53	文書どおり		文書を読んだ	core_atom.mdx: write-only atom は read に null を渡す慣習	store.get は null を返す
+J-54	未決	文書どおり	文書を読んだ	guides_using-store-outside-react.mdx: published: false	未公開の文書の効力を文書も実装も言わない
+J-55	未決	実装だけ	文書を読んだ	utilities_select.mdx: published: false	未公開の select 文書の効力は未規定。selectAtom は実装に残る
+J-56	文書どおり		文書を読んだ	core_atom.mdx: onMount の例と strict mode の注記	strict mode で onMount が2回走り2増える
+J-57	文書どおり		文書を読んだ	core_atom.mdx: "Result is the return value of the write function"	非同期 write の Promise は呼び出し側に返る
+J-58	文書どおり		文書を読んだ	utilities_family.mdx: unstable_listen は作成と削除で発火する	自動の削除でも REMOVE が届く
+J-59	文書どおり		文書を読んだ	utilities_storage.mdx: "JSON.parse is not type safe"	他タブの値もそのまま入る。文書が検証の必要を注意
+J-60	未決		文書を読んだ	utilities_family.mdx: getParams は反復できるものを返す	反復中の remove と作り直しで無限に回る。文書は黙る

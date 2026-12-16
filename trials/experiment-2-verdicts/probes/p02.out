@@ -1,0 +1,9 @@
+graphql 17.1.0 node v22.19.0
+{"name":"A: next なし、return() が reject","ret":{"ok":{"done":true}},"after":{"ok":{"done":true}},"log":["return"]}
+{"name":"B: 1 件受け取った後、return() が reject","first":{"ok":{"value":{"data":{"ev":"a"}},"done":false}},"ret":{"reject":"boom"},"after":{"ok":{"done":true}},"log":["next","return","return"]}
+{"name":"C: next() が保留中、return() が reject","ret":"TIMEOUT","pend":"TIMEOUT","after":"TIMEOUT","log":["next","return"]}
+{"name":"D: B の対照(return() は正常)","first":{"ok":{"value":{"data":{"ev":"a"}},"done":false}},"ret":{"ok":{"done":true}},"after":{"ok":{"done":true}},"log":["next","return","return"]}
+{"name":"E: C の対照(return() は正常)","ret":"TIMEOUT","pend":"TIMEOUT","after":"TIMEOUT","log":["next","return"]}
+{"name":"F: B で return() が同期に throw","first":{"ok":{"value":{"data":{"ev":"a"}},"done":false}},"ret":{"reject":"boom"},"after":{"ok":{"done":true}},"log":["next","return","return"]}
+{"name":"H: next() が誤りを出す(return() も reject)","first":{"reject":"src-err"},"ret":{"ok":{"done":true}},"after":{"ok":{"done":true}},"log":["next","return"]}
+{"name":"G: A で return() が同期に throw","ret":{"ok":{"done":true}},"after":{"ok":{"done":true}},"log":["return"]}

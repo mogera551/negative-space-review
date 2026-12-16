@@ -1,0 +1,61 @@
+番号	場所	条項	問い
+J-01	core_atom.mdx#options.signal	依存が変わると、新しい計算の前に古い計算を abort する	古い read が signal を無視して、新しい read より後に resolve したとき、古い値が採用されるか
+J-02	utilities_select.mdx#Signatures	selector(例外)	selector が例外を投げたとき、どうなるか
+J-03	core_atom.mdx#options.setSelf	setSelf は v3 で削除された	v3 で options.setSelf を読むと undefined が返るか、例外になるか
+J-04	utilities_async.mdx#atomWithObservable	最初の値を待つ(期待外の出来事: 値なしで complete)	値を出さずに complete したとき、suspend したままになるか
+J-05	guides_async.mdx#Suspense	Provider の中に Suspense が 1 つもないと endless loop になりうる	Provider の中に Suspense がないときに endless loop になりうるか
+J-06	guides_async.mdx#Async write atom	write は promise を返せる	increment を二重に押して 2 つの write が並び、どちらも get(countAtom)+1 を読むとき、更新が 1 つ失われるか
+J-07	core_atom.mdx#options.signal	fetch の相手のサーバー(処理の途中)	サーバーの処理中に依存が変わったら、signal で要求を取り消すか
+J-08	utilities_select.mdx#Signatures	equalityFn(何を返すか)	equalityFn が常に false なら毎回、常に true なら最初の値のまま更新されないか
+J-09	utilities_async.mdx#unwrap	エラーは捕まえず、読んだときに投げる	reject のあとに新しい pending が来たとき、fallback の prev は reject の前に最後に解決した値か
+J-10	core_store.mdx#createStore	createStore は空の store を新しく作る	同じ atom を 2 つの store で使ったとき、値は store ごとに別か
+J-11	core_atom.mdx#atom	set は対象の write を呼ぶ	派生 atom の write が自分自身を set したとき(再帰)、自分の write が呼ばれ続けるか
+J-12	utilities_split.mdx#Key Extractor	keyExtractor は要素から key を取り出す	keyExtractor は元の配列が変わるたびにすべての要素に呼ばれるか。何回呼ばれるか
+J-13	utilities_async.mdx#atomWithObservable	最初の値を待つ(何も起きない)	initialValue がなく、observable が値を 1 つも出さないとき、ずっと suspend するか。出口はあるか
+J-14	utilities_select.mdx#Hold stable references	Solution 2 と 3 は render のたびに selectAtom を呼ぶ	base atom と selector が安定していれば、render のたびに selectAtom を呼んでも同じ atom が返り、無限ループにならないか
+J-15	utilities_split.mdx#Key Features	move で並びを変える	move の行き先が範囲外、負、自分自身のとき、どうなるか
+J-16	utilities_async.mdx#unwrap	unwrap の待ち(何も起きない)	永遠に pending なら fallback を返し続けるか
+J-17	utilities_family.mdx#Examples	get(todosAtom)[name] と { ...prev, [name]: ... } で name をキーに使う例	name が '__proto__'、'constructor'、'hasOwnProperty' のとき、読み書きは正しく働くか
+J-18	utilities_async.mdx#unwrap	unwrap は非同期 atom から同期 atom を作る	同じ atom と同じ fallback で unwrap を 2 回呼んだとき、同じ atom が返るか
+J-19	utilities_resettable.mdx#Resetting default values	atomWithDefault の既定値は getter で決まる	一度も set していないとき、更新関数の prev は getter の今の値か
+J-20	utilities_family.mdx#Examples	areEqual で id だけを比べる family に、id が同じで name が違う param を渡す	最初の name で作った atom がキャッシュから返り、新しい name は使われないか
+J-21	utilities_split.mdx#Signature	配列の要素ごとに atom を作る	配列が非常に長いとき(10 万要素など)、要素ごとの atom の作成と比較にかかる手間の上限はあるか
+J-22	utilities_storage.mdx#Notes with AsyncStorage	AsyncStorage(処理は終えて応答だけ失われた)	保存は済んだのに setItem の promise が reject したとき、atom はどう扱うか
+J-23	core_atom.mdx#Stackblitz	userId は Prev で減らせる	userId が 0 や負になって fetch が 404 などを返したとき、userAtom はどうなるか
+J-24	utilities_storage.mdx#Parameters	既定では storage イベントを購読してタブ間で同期する	別のタブで localStorage.clear() が呼ばれ、key が null のイベントが来たときどうなるか
+J-25	utilities_family.mdx#Usage	作った atom はキャッシュから返す。areEqual の既定は Object.is	オブジェクトリテラルを毎回新しく渡したとき、キャッシュに当たらず新しい atom が作られるか
+J-26	utilities_resettable.mdx#atomWithRefresh	引数なしの set で refresh、1 つ以上で write を呼ぶ	read だけの重ね定義に引数付きで set したらどうなるか
+J-27	utilities_split.mdx#Key Extractor	key は要素ごとに一意	keyExtractor が同じ key を返したとき(一意でないとき)、要素の atom はどうなるか
+J-28	utilities_split.mdx#Key Extractor	要素の atom と dispatch remove	remove した要素の atom を、そのあとで読み書きするとどうなるか
+J-29	utilities_resettable.mdx#useResetAtom	useResetAtom は () => void | Promise<void> を返す	Promise を返すのはどんなときか
+J-30	utilities_split.mdx#Example Usage; utilities_select.mdx#Signatures	splitAtom と selectAtom の掛け合わせ	要素の atom から selectAtom を作っていて、その要素が remove されたとき、selector は undefined を受け取って例外を投げるか
+J-31	utilities_family.mdx#Usage	areEqual(例外と矛盾)	areEqual が例外を投げたとき、または対称でない・推移的でないとき、どの atom が返るか
+J-32	utilities_family.mdx#myFamily.setShouldRemove(shouldRemove)	shouldRemove は登録したときすぐに走る	登録したときにすぐ消された項目について、unstable_listen の REMOVE は setShouldRemove の呼び出しの中で同期に届くか
+J-33	core_atom.mdx#onMount property	onMount(2 回呼ばれる)	strict mode で unmount のあとにすぐ mount され、onMount が 2 回呼ばれるか
+J-34	guides_async.mdx#Async read atom	pending の間に suspend しないよう unwrap を使うが、エラーは投げられる	unwrap を使っても、エラーのためにはエラー境界が要るか
+J-35	core_atom.mdx#Stackblitz	fetch の相手のサーバー(要求が届いていない)	ネットワークが切れていて fetch が reject したとき、userAtom はどうなり、再試行はあるか
+J-36	utilities_split.mdx#Key Extractor	keyExtractor(例外と決定的でない結果)	keyExtractor が例外を投げたとき、または同じ要素に毎回違う key を返したとき、どうなるか
+J-37	utilities_async.mdx#unwrap; utilities_resettable.mdx#atomWithRefresh	unwrap と atomWithRefresh の掛け合わせ	atomWithRefresh の atom を unwrap したとき、refresh の間は fallback の prev(前の解決値)を返すか、undefined に戻るか。unwrap した atom から refresh できるか
+J-38	utilities_storage.mdx#Parameters	key は一意の文字列	key が空文字、とても長い、ほかのアプリと同じ名前のとき、どう扱われるか
+J-39	utilities_split.mdx#Key Extractor	keyExtractor は、key が一意であると保証できるときだけ使う	dispatch の insert で、すでにある要素と同じ key の要素を入れたとき、どうなるか
+J-40	utilities_async.mdx#Signature	unwrap の fallback(例外)	fallback が例外を投げたとき、どうなるか
+J-41	utilities_storage.mdx#Parameters	setItem は値をストレージに保存する	既定のストレージで localStorage.setItem が QuotaExceededError を投げたとき、atom の値とストレージはどうなるか
+J-42	utilities_split.mdx#Key Features; utilities_resettable.mdx#RESET	splitAtom と RESET の掛け合わせ	splitAtom に atomWithReset の配列 atom を渡し、元の atom を RESET したとき、要素の atom は作り直されるか。keyExtractor があれば同じ key の要素の atom は残るか
+J-43	utilities_storage.mdx#createJSONStorage util	JSON.parse は型安全でない。検証が要る	既定のストレージは読んだ値を検証しない(型の違う値がそのまま atom に入る)か
+J-44	utilities_family.mdx#Examples	get(todosAtom)[name] を読み書きする family の例	例の todosAtom は定義されていない。name を key とするオブジェクトを値に持つ atom を前提とするか
+J-45	utilities_storage.mdx#Parameters	setItem は値を保存する	initialValue と同じ値を set したとき、ストレージに書かれるか、項目が消されるか、何もしないか
+J-46	guides_async.mdx#Async read atom	非同期 atom を使う atom は promise を返す	派生 atom が await せずに get(asyncAtom) を使ったとき、値は promise オブジェクトのままか
+J-47	utilities_storage.mdx#createJSONStorage util	JSON.stringify で書き、JSON.parse で読む	Date、undefined、Map、BigInt、循環参照のある値を set したとき、読み戻すと値が変わるか、例外になるか
+J-48	utilities_split.mdx#Signature	元の atom は配列を持つ	元の値が null や配列でないとき、どうなるか
+J-49	core_atom.mdx#debugLabel property	debugLabel は一意でなくてよい	debugLabel が重複しても動作に影響しないか
+J-50	utilities_select.mdx#Signatures	equalityFn(例外)	equalityFn が例外を投げたとき、どうなるか
+J-51	guides_async.mdx(frontmatter)	文書は published: false	公開されていないこの文書の約束は、Jotai 3.1.0 でも有効か
+J-52	utilities_family.mdx#Usage	param を Object.is で比べる	param が +0 と -0 のとき、別の atom になるか
+J-53	core_atom.mdx#Signatures	write-only atom は read に値を渡す(慣習は null)	write-only atom を get や useAtom で読んだとき、第 1 引数の値(null)がそのまま返るか
+J-54	guides_using-store-outside-react.mdx(frontmatter)	文書は published: false	公開されていないこの文書の約束は、Jotai 3.1.0 でも有効か
+J-55	utilities_select.mdx(frontmatter)	文書は published: false	公開されていない selectAtom の文書は、3.1.0 でも有効か。selectAtom は 3.1.0 の jotai/utils に残っているか
+J-56	core_atom.mdx#onMount property	onMount で setAtom(c => c + 1) する例	strict mode で unmount と mount が続けて起きたとき、例の atom の値は 2 増えるか。mount のたびに増え続けるか
+J-57	core_atom.mdx#Signatures	write の戻り値は Result	非同期の write の promise は setter の呼び出し側に返るか
+J-58	utilities_family.mdx#myFamily.unstable_listen(callback)	atom を作ったときと消したときに発火する	shouldRemove で自動で消えたときも REMOVE は発火するか
+J-59	utilities_storage.mdx#Parameters	別のタブ(storage イベント)	別のタブが既定のストレージに、型の違う値や壊れた JSON を書いたとき、atom は何を受け取るか
+J-60	utilities_family.mdx#myFamily.getParams()	getParams はキャッシュにある param を反復できるもので返す	getParams で反復している途中に remove や新しい param の作成をしたらどうなるか
