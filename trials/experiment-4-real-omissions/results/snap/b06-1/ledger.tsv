@@ -1,0 +1,152 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+L001	自由	§7.3 Commands / §10	start() は実時間セッションを開始し session id を確立する	recognizing=true の間に start() がもう一度呼ばれたら、2 本目のセッションを開くのか、無視するのか、error を出すのか	黙っている
+L002	自由	§7.3 Commands	start() は実時間セッションを開始する	loading=true(前の start が処理中)の間に start() がもう一度呼ばれたら何が起きるか	黙っている
+L003	自由	§7.3 Commands	stop() は穏やかに終了する	セッションがない(recognizing=false)ときに stop() が呼ばれたら何もしないのか、error か	黙っている
+L004	自由	§7.3 Commands	abort() は即時に破棄する	セッションがないときの abort() は何もしないのか、error か	黙っている
+L005	自由	§18 Cancellation	stop() は e ack まで待って settle する	e ack 待ちの間に stop() がもう一度呼ばれたら、同じ待ちに合流するのか、別の扱いか	黙っている
+L006	自由	§18 Cancellation	stop() は e ack まで待つ	e ack 待ちの間に abort() / reset() が呼ばれたら、待っている stop() の Promise はいつ何で解決するか	黙っている
+L007	自由	§7.3 / §10	start() 成功で connected・recognizing を立てる	start の処理中に abort() が呼ばれ、その後に s の成功応答が届いたら recognizing=true になるのか	黙っている
+L008	自由	§18 Cancellation	stop() は e ack まで待つ	e ack 待ちの間に start() が呼ばれたら、待ちを打ち切るのか、待ってから開始するのか、拒むのか	黙っている
+L009	自由	§10 / §17	start() は session id を返し、失敗は reject せず error に出す	start() が失敗したとき、start() の Promise は何で解決するか(session id の代わりに何を返すか)	黙っている
+L010	自由	§10 手順 2	s の成功で connected → recognizing を立てる	WSS は開いたが s がエラー応答だったとき、connected は一度 true になるのか false のままか	黙っている
+L011	自由	§10.1	Core が始めていない上流 close は code "upstream"	s の ack 前(開始途中)に上流が閉じた場合も "upstream" として扱うのか、開始失敗として別の code か	黙っている
+L012	自由	§10 / §10.1	どちらかのチャネルが切れたら上流と相方を畳む	音声チャネルだけが予期せず切れたとき error を出すのか(§10.1 は disconnect teardown を error 対象から外しているように読める)	黙っている
+L013	自由	§17 Error contract	失敗は error に出し loading を下ろす	セッション中のエラー(p へのエラー応答、$ タイムアウトなど)の後、セッションを畳んで recognizing=false にするのか、続けるのか	黙っている
+L014	自由	§10.1 / §17	上流 close → upstream、AmiVoice 拒否 → 1 文字 code	上流がエラー応答を返した直後に閉じた場合、error は 1 回か 2 回か、どちらの code を残すか	黙っている
+L015	自由	§10.1	ドロップ後の start() は transcript に追記を続ける	通常の stop() / abort() の後の start() でも transcript・segments を引き継ぐのか、消すのか	黙っている
+L016	自由	§7.1 recognizing	recognizing は実時間セッションが動いていること	stop() の e ack 待ちの間、recognizing は true か false か	黙っている
+L017	自由	§7.3 abort	abort() はセッション・音声チャネル・マイクを捨てる	abort() 後の recognizing・connected・loading の値はそれぞれ何か	黙っている
+L018	自由	§7.3 / §18	stop は最終結果を待つ、abort は最終結果なし	stop() 完了後と abort() 後に interim を空にするのか、残すのか	黙っている
+L019	自由	§10.1	interim は処理中なので may be dropped	上流ドロップ時に interim を空にするのか、残すのか(may で決まっていない)	黙っている
+L020	自由	§7.1 error	error は最後のエラー	error は次の start() 成功で null に戻るのか、reset() でしか消えないのか	黙っている
+L021	自由	§7 / §7.3	error は合図 ami-voice:error、reset が error を消す	reset() で error が null になるとき ami-voice:error イベントを出すのか	黙っている
+L022	自由	§13	AmiVoice は audio_format を大文字小文字を区別せず受け付ける	Shell の符号化可否判定も "lsb16k" のような小文字を受け付けるのか、拒否するのか	黙っている
+L023	自由	§13	Shell は符号化できない codec を拒否する	codec が ADPCM や未知の文字列のとき	根拠あり	§13 v1 Shell encoder scope(unsupported-format で拒否、セッションを開かない)
+L024	自由	§13	upsample は拒否する	マイクの実サンプルレートが 16 kHz 未満のとき、error を出すのか、その code は何か、セッションは開くのか	黙っている
+L025	自由	§10 手順 2→3 / §16	start は上流を開いてから Shell がマイクを始める	getUserMedia が拒否された(許可なし・ユーザー操作なし)とき、error の code は何か、既に開いた上流セッションを畳むのか	黙っている
+L026	自由	§16	AudioWorklet でマイクを処理する	AudioWorklet の読み込みに失敗したとき、どう error に出し、上流セッションをどうするか	黙っている
+L027	自由	§16	マイクを捕捉し続ける	セッション中にマイクのトラックが終わった(機器が抜かれた等)とき、stop 相当か abort 相当か error か	黙っている
+L028	自由	§15 / §7.2	Core が入力を検証して所有する	Core が入力を不正と判定したとき、setWithAck を reject するのか、error に出すのか、start 時に拒むのか	黙っている
+L029	自由	§7.2 Inputs	入力は AmiVoice の各パラメータに対応する	codec 以外の入力(特に engine)の既定値は何か、engine 未設定で start() したらどうなるか	黙っている
+L030	自由	§7.2 Inputs	入力は Core の方針	認識中に入力が変わったら、現在のセッションに効くのか、次の start() からか	黙っている
+L031	自由	§7.2 noLog / §12	noLog は /nolog/ endpoint を選ぶ	ファイルモード(async v2)では noLog をどう扱うのか(§12 のファイル用 endpoint に nolog がない)	黙っている
+L032	自由	§19	recognizeFile(blob) は v2 で POST する	ファイル認識で使う engine・音声形式などの値は入力から取るのか、引数か、blob から判定するのか	黙っている
+L033	自由	§8 / §19	finalized 結果で segments・speakers・transcript・confidence を更新する	ファイル認識の結果でも confidence と speakers を更新し、interim を消すのか	黙っている
+L034	自由	§19	ポーリングは deadline で打ち切る	deadline を超えたとき、どの code の error を出すのか、上流のジョブを取り消すのか	黙っている
+L035	自由	§19 / §7.3	abort() は実時間セッションを捨てる	abort() / reset() は処理中のファイル認識を止めるのか	黙っている
+L036	自由	§11.4 Direct	start() でサーバーが 1 回用 APPKEY を発行する	発行(mint)に失敗したとき、どの code の error を出し、start の状態をどうするか	黙っている
+L037	自由	§11.4 Direct	NAT/プロキシ配下では ipa なしで短い epi にする	ipa なしのときの「短い epi」は何秒か、通常の epi は何秒か	黙っている
+L038	自由	§11.4 Direct	peer アドレスが分かる場合は ipa に結び付ける	peer アドレスが「分かる」かどうかを何で判定するのか(プロキシの転送ヘッダーを信じるか等)	黙っている
+L039	自由	§11.4 Direct	ブラウザは発行されたキーで直接 WSS を開く	1 回用キーが失効した後にブラウザが WSS を開いた場合、どの code の error になり再発行するのか	黙っている
+L040	自由	§8	finalized 結果で segment を追加する	A の text が空のとき、segments・speakers に追加するのか、捨てるのか	黙っている
+L041	自由	§8	transcript に segment の text を追記する	追記するとき区切り(空白・改行・なし)を入れるのか	黙っている
+L042	自由	§12 / §15	Core は S/E/C/U/A/G を解析する	S・E・C・G を受けたとき公開状態を変えるのか(何もしないのか)	黙っている
+L043	自由	§17	> は recognizer send(上流)失敗、client-error 部分集合に > を含む	> が上流の送信失敗とクライアント側エラー(再試行不可)の両方に分類されており、どちらが正しいか	黙っている
+L044	自由	§17	client-error 部分集合は再試行不可	再試行できるかどうかを公開の error に載せるのか	黙っている
+L045	自由	§14.2	local モードは本番 APPKEY を載せてはならない	パッケージは本番 APPKEY の local 利用を検出・拒否するのか、運用者の責任だけか	黙っている
+L046	自由	§14 運用 2	コマンドごとに認可する	認可で start が拒まれたとき、クライアントには error として見えるのか、Promise の reject か、無応答か	黙っている
+L047	自由	§14 運用 4	principal ごとの同時セッション数を制限する	上限を超えた start がどう見えるのか(error の code など)	黙っている
+L048	自由	§11.3 / §14 運用 3	生きたセッションに対応しない音声フレームは拒否する	拒否はフレームを捨てるだけか、接続を閉じるのか、Shell に知らせるのか	黙っている
+L049	自由	§6	Core は認識状態の唯一の真実	サーバー側 Core は制御接続ごとに 1 つか、複数のタブや接続で共有するのか	黙っている
+L050	自由	§16 / §18	DOM 切断で abort 相当の破棄	要素が DOM 内で移動(切断→再接続)したとき、再び proxy を作るのか、transcript は保たれるのか	黙っている
+L051	自由	§7.1 level	level はメーター用のマイク入力レベル	level の範囲と単位(0〜1 か、dB か)は何か	黙っている
+L052	自由	§7.1 level	level は Shell の射影	認識していないときの level は 0 か、最後の値のままか	黙っている
+L053	自由	§7.1 mode / §11.4	mode は "local" | "remote"	transport="direct" のとき mode は何を返すのか	黙っている
+L054	自由	§14 運用 4 / §11.2	音声の背圧は Shell 側で扱う(§11.2 / Q10)	§11.2 に背圧の記述がない。送信バッファが溢れたらフレームを捨てるのか、止めるのか、error か	黙っている
+L055	自由	§16 local	local モードでは feedAudio() に流す	セッションがないときに feedAudio() が呼ばれたら捨てるのか、例外か	黙っている
+L056	待ち	§10 手順 2	s の ack を待つ:期待した出来事	s の成功応答が届く	根拠あり	§10 手順 2(connected → recognizing)
+L057	待ち	§10 / §17	s の ack を待つ:期待外の出来事	s がエラー応答で返る	根拠あり	§10(error に出す)、§17(loading を下ろす)
+L058	待ち	§10 手順 2	s の ack を待つ:何も起きない	s の応答が来ないとき、出口(タイムアウト)はあるか、その値は	黙っている
+L059	待ち	§10 手順 2	上流 WSS の接続を待つ:何も起きない	WSS の接続が確立しないとき、出口(タイムアウト)はあるか	黙っている
+L060	待ち	§18	e の ack を待つ:期待した出来事	e の ack が届いたら settle する	根拠あり	§18 1 項
+L061	待ち	§18	e の ack を待つ:何も起きない	ack が来ない場合は約 5 秒で settle し error にしない	根拠あり	§18 1 項
+L062	待ち	§18 / §12	e の ack を待つ:期待外の出来事	e がエラー応答(e <error>)で返ったとき、error に出すのか、settle だけか	黙っている
+L063	待ち	§18 / §10.1	e の ack を待つ:期待外の出来事	ack 前に上流が閉じたとき、Core が始めた teardown とみなして error を出さないのか、upstream error か	黙っている
+L064	待ち	§18 / §11.3	e の ack を待つ:期待外の出来事	e を送った後に音声チャネルから届いたフレームを p として送るのか捨てるのか	黙っている
+L065	待ち	§19	ポーリング:期待した出来事	completed で結果を正規化して追記する	根拠あり	§19 1 項
+L066	待ち	§19 / §17	ポーリング:期待外の出来事	status が error のとき error に出す	根拠あり	§17 1 項(file recognition failures publish to error)
+L067	待ち	§12 / §19	ポーリング:期待外の出来事	queued/started/processing/completed/error 以外の status が返ったらどうするか	黙っている
+L068	待ち	§19	ポーリング:期待外の出来事	GET が通信失敗・5xx・401 のとき、再試行を続けるのか、すぐ error か	黙っている
+L069	待ち	§19	ポーリング:何も起きない	processing のまま進まない場合は deadline で出口がある	根拠あり	§19 1 項(bounded by a deadline)
+L070	待ち	§19	ポーリング:繰り返す	指数バックオフの初期値・上限・deadline の値は何か	黙っている
+L071	待ち	§10 手順 3	start 後に音声チャネルの接続を待つ:何も起きない	音声チャネルが来ない(認証しない)とき、上流セッションをいつまで保つのか	黙っている
+L072	待ち	§16	getUserMedia の許可を待つ:何も起きない	利用者が許可ダイアログに答えないとき、start は待ち続けるのか、出口はあるか	黙っている
+L073	待ち	§7.2	setWithAck の ack を待つ:何も起きない	timeoutMs で呼び出し側だけ settle した後に start() すると、どの入力値が使われるのか	黙っている
+L074	待ち	§8	結果を待つ:期待外の出来事	A の後に同じ発話の U が遅れて届いたら interim を再び立てるのか、捨てるのか	黙っている
+L075	待ち	§18	結果を待つ:期待外の出来事	stop がタイムアウトで settle した後に遅れた A が届いたら追記するのか捨てるのか	黙っている
+L076	待ち	§8	結果を待つ:期待外の出来事	同じ A(同じ utteranceid)が重複して届いたら 2 回追記するのか	黙っている
+L077	待ち	§10 手順 5 / §18	stop のタイムアウト後:繰り返すか	タイムアウトで settle した後も e ack を待ち続けるのか	根拠あり	§10 手順 5(両チャネルを畳む)
+L078	相手側	§10 手順 2	s の相手:要求が届いていない	s が上流に届かなかったとき、s を再送するのか、開始失敗にするのか	黙っている
+L079	相手側	§10 手順 2	s の相手:処理の途中	s の ack より前に C・U・A が届いたら受け付けるのか捨てるのか	黙っている
+L080	相手側	§10 手順 2	s の相手:応答だけ失われた	上流は認識を始めたが Core は ack を受け取れず失敗とみなしたとき、上流セッションを明示的に閉じるのか	黙っている
+L081	相手側	§7.3 / §10	start invoke の相手(Core):要求が届いていない	制御チャネルで start が届いたか分からないとき、利用者は start() を再試行してよいのか(重複セッションの恐れ)	黙っている
+L082	相手側	§7.3 / §18	start invoke の相手:処理の途中	呼び出し側の Promise が timeoutMs で切れても Core は start を続ける	根拠あり	§7.3、§18 4 項(上流へ取り消しは伝わらない)
+L083	相手側	§10 / §11.3	start invoke の相手:応答だけ失われた	Core はセッションを確立したが Shell が session id を受け取れないとき、上流セッションをどう片付けるのか	黙っている
+L084	相手側	§11.4 Direct	mint の相手:要求が届いていない	1 回用キーの発行要求が届かなかったとき、再試行するのか、error か	黙っている
+L085	相手側	§11.4 Direct	mint の相手:処理の途中	発行待ちの間 loading=true にするのか、その間の abort() で何を取り消すのか	黙っている
+L086	相手側	§11.4 Direct	mint の相手:応答だけ失われた	発行済みで応答だけ失われたキーをどう扱うのか、再試行で 2 本目を発行してよいのか	黙っている
+L087	相手側	§19	ファイル POST の相手:要求が届いていない	enqueue の POST が届かなかったとき、再試行するのか、すぐ error か	黙っている
+L088	相手側	§19	ファイル POST の相手:処理の途中	POST の応答待ちにも deadline は効くのか、ポーリングだけか	黙っている
+L089	相手側	§19	ファイル POST の相手:応答だけ失われた	受付済みで応答だけ失われたとき、再送すると重複ジョブ(二重課金)になるが再送するのか	黙っている
+L090	相手側	§18	e の相手:届いていない/応答だけ失われた	どちらでもフォールバックのタイムアウトで settle する	根拠あり	§18 1 項
+L091	値	§8 / §19	transcript・segments を書くのは A 処理とファイル認識	実時間認識中に recognizeFile が結果を追記すると混ざるが、それを許すのか、順序はどうなるのか	黙っている
+L092	値	§19	transcript・segments を書くのはファイル認識	recognizeFile が 2 本同時に走ったとき、追記の順序は呼んだ順か完了順か、同時実行を許すのか	黙っている
+L093	値	§7.3 reset / §19	reset が消し、ファイル認識が追記する	ファイル認識中に reset() した後に完了した結果を追記するのか捨てるのか	黙っている
+L094	値	§7.3 reset / §8	speakers は segments から作られる、reset は transcript/interim/segments/confidence/error を消す	reset の消去対象に speakers がないが、speakers も消すのか	黙っている
+L095	値	§7.1 loading	loading は start とファイル要求の両方が書く	start とファイル要求が同時に処理中のとき、一方が終わった時点で loading を false にするのか	黙っている
+L096	値	§7.1 error	error は Core と Shell の両方が書く	遠隔時に Shell 由来の error と Core 由来の error が前後したとき、どちらを残すのか	黙っている
+L097	値	§17 / §10.1 / §13	Core は code を正規化して書く、遠隔では {name,message,stack?} だけ渡る	"upstream" や "unsupported-format" などの code はクライアント側で読めるのか、どのフィールドに載るのか	黙っている
+L098	値	§7.2 / §13	codec は利用者が書き、Shell の可否判定と Core の s が読む	ack なしの set 直後に start() したとき、Shell と Core が違う codec を見る場合にどちらが優先か	黙っている
+L099	値	§13 / §15	Core が codec を決め、入力を検証して所有する	Core が codec を上書き・置換したとき、Shell はどの形式に符号化すべきかを何から知るのか	黙っている
+L100	値	§11.3	session id は start ごとに確立される	新しい start() の後も、前のセッションの音声トークンは有効なのか、いつ失効するのか	黙っている
+L101	値	§11.3	音声チャネルは session id に相関し、トークンを Sec-WebSocket-Protocol で渡す	session id と音声トークンは同じ値か、別の値か	黙っている
+L102	値	§8 / §10.1	segments に starttime・endtime を書く	再 start 後やファイル認識の segment の時刻は何を基準とするのか(segments 内で時刻が戻ってよいのか)	黙っている
+L103	値	§7.2	security-relevant な入力は setWithAck で start 前に反映する	どの入力が security-relevant なのか	黙っている
+L104	入力の構造	§7.2 / §12	s は空白区切りの key=value	profileWords の値に空白・改行・= が含まれるとき、s コマンドでどう書くのか(エスケープ・引用)	黙っている
+L105	入力の構造	§7.2 / §12	s は空白区切りの key=value	segmenterProperties の値に空白や = が含まれるとき、s コマンドでどう書くのか	黙っている
+L106	入力の構造	§7.2 / §14 運用 2	入力はクライアントが書ける	入力値に空白と authorization= などを埋め込み s に別のキーを注入できる。Core が拒否・無害化するのか	黙っている
+L107	入力の構造	§7.2 engine	engine は grammar_file_names	engine が空文字のときに s を送るのか、拒否するのか	黙っている
+L108	入力の構造	§7.2	profileId 等は key=value で送る	空文字の任意入力は key= のまま送るのか、省くのか	黙っている
+L109	入力の構造	§7.2 keepFillerToken	boolean を keepFillerToken に対応させる	boolean を s 上で何と書くのか(1/0、true/false)	黙っている
+L110	入力の構造	§7.2 resultUpdatedInterval	resultUpdatedInterval は ms の number	負数・0・NaN・小数のときに拒否するのか、そのまま送るのか	黙っている
+L111	入力の構造	§18	stop のフォールバックは約 5 秒で設定可能	既定値は正確に何 ms か、0・負数を設定したらどうなるか	黙っている
+L112	入力の構造	§11.2	音声チャネルは枠組み済みの bytes を運ぶ	16 bit PCM で奇数バイト長のフレームが届いたら捨てるのか、繋げるのか	黙っている
+L113	入力の構造	§11.2 / §12	フレームを p として送る	長さ 0 のフレームが届いたら空の p を送るのか捨てるのか	黙っている
+L114	入力の構造	§8 / §12	A は JSON	A の JSON が解析できないとき、error に出すのか、捨てて続けるのか	黙っている
+L115	入力の構造	§8 / §12	U は JSON	U の JSON が解析できないとき、error に出すのか、捨てて続けるのか	黙っている
+L116	入力の構造	§8	segment の confidence を confidence に設定する	A に confidence がない・null のとき、confidence をどうするのか	黙っている
+L117	入力の構造	§8 SpeakerSegment	label は空でない label を持つ最初の token、非話者分離なら ""	話者分離が有効なのに tokens が空・どの token にも label がない場合の label は何か	黙っている
+L118	入力の構造	§12	イベントは S/E/C/U/A/G	一覧にないイベント種別を受けたら捨てるのか error か	黙っている
+L119	入力の構造	§17	result code は一覧の 1 文字	一覧にない code を受けたとき、AmiVoiceErrorCode の何に正規化するのか	黙っている
+L120	入力の構造	§7.1 / §8	confidence は number	confidence の範囲(0〜1 か)は何か、範囲外が来たらどうするのか	黙っている
+L121	入力の構造	§8	starttime・endtime	時刻の単位(ms か)は何か	黙っている
+L122	入力の構造	§11.3	トークンは Sec-WebSocket-Protocol で渡す	トークンの文字種(サブプロトコルの規則に合うか)と、サーバーが応答でサブプロトコルを返すかは	黙っている
+L123	入力の構造	§11.3 / §14 運用 3	生きたセッションのないトークンは拒否する	失効・未知のトークン	根拠あり	§14 運用 3(handleAudioConnection rejects)
+L124	入力の構造	§11.3	音声チャネルはセッションに結び付く	同じトークンで 2 本目の音声接続が来たら、拒否するのか、置き換えるのか	黙っている
+L125	入力の構造	§19	File / Blob を渡す	0 バイトの blob を渡したら POST するのか、すぐ error か	黙っている
+L126	入力の構造	§19	File / Blob を渡す	blob のサイズ上限はあるのか、超えたらどうするのか	黙っている
+L127	入力の構造	§12 / §19	POST は sessionid を返す	POST の応答に sessionid がない・解析できないとき、どの code の error か	黙っている
+L128	入力の構造	§8	utteranceid は任意	utteranceid がない A	根拠あり	§8 RecognitionSegment(utteranceid?)
+L129	否定形の言い切り	§22 / §3 / §11.4 / §23	非目標:v1 で音声がサーバーを迂回すること	direct モード(音声がサーバーを迂回)が実装済みと書かれており、非目標と矛盾する	黙っている
+L130	否定形の言い切り	§6 / §4 / §11.4	Core が唯一の真実、全ての認識判断を持つ	direct モードではブラウザがイベントを解析するが、公開状態の持ち主はどこか	黙っている
+L131	否定形の言い切り	§14.1 / §17	APPKEY はブラウザに出ない、AmiVoice の生 message を保つ	生 message に s コマンドの一部(authorization=)が含まれうるが、それをブラウザへ渡す前に除くのか	黙っている
+L132	否定形の言い切り	§14 運用 6 / §11.4	ログには APPKEY と音声トークンが出ない	direct モードの 1 回用 APPKEY と承認済み s をログから除くのか	黙っている
+L133	否定形の言い切り	§10 / §17	start() は reject しない、前提違反は同期で throw してよい	APPKEY 欠落で provider が同期で throw したとき、start() は reject するのか、error に出すのか	黙っている
+L134	否定形の言い切り	§10 / §17	start() は reject しない	制御チャネルが未接続・切断中に start() を呼んだとき、Promise は reject するのか error に出すのか	黙っている
+L135	否定形の言い切り	§10.1	v1 は自動再接続しない	制御チャネル(@wc-bindable/remote)が切れたとき、Shell は自動再接続するのか	黙っている
+L136	否定形の言い切り	§10.1 / §10	確定済み状態は teardown で消さない	制御チャネルが切れて Core を畳むとき、transcript・segments は残るのか、再接続後に見えるのか	黙っている
+L137	否定形の言い切り	§10.1 / §17	Core が始めた teardown は error にしない	abort 後に AmiVoice が c(cancelled)を返したとき、error に出さないのか	黙っている
+L138	否定形の言い切り	§18	上流に伝わるのは stop / abort だけ	DOM 切断による破棄	根拠あり	§18 3 項(abort 相当)
+L139	否定形の言い切り	§3 / §14.2	APPKEY はブラウザに出ない	local モード	根拠あり	§14.2(開発専用、本番キー禁止)
+L140	否定形の言い切り	§13 / §11.4	Shell は形式を独自に選ばない	direct モードでブラウザが s を送る	根拠あり	§11.4(承認済み s を送る)
+L141	否定形の言い切り	§8 / §11.4	生の JSON を公開状態にしない	direct モードの結果	根拠あり	§11.4(共通の正規化)
+L142	コールバック	§14 運用 1	authenticatePeer の継ぎ目	authenticatePeer が例外を投げたら、接続を閉じるのか、ログに出すのか	黙っている
+L143	コールバック	§14 運用 1	authenticatePeer の継ぎ目	authenticatePeer が終わらない(Promise が解決しない)とき、タイムアウトはあるか	黙っている
+L144	コールバック	§14 運用 1	authenticatePeer の継ぎ目	authenticatePeer は何を返すのか(真偽値か principal か)、その値は音声チャネルの照合に使われるのか	黙っている
+L145	コールバック	§14 運用 2	authorize の継ぎ目	authorize が例外を投げたら、そのコマンドはどう扱われるのか	黙っている
+L146	コールバック	§14 運用 6	注入できる logger	logger が例外を投げたら、セッションに影響するのか	黙っている
+L147	コールバック	§14 運用 6	注入できる logger	logger が遅い・終わらないとき、音声処理を止めるのか	黙っている
+L148	コールバック	§15 / §7	Core は全ての状態変化を発行する	利用者のイベントリスナーが例外を投げたら、残りの状態更新は続くのか	黙っている
+L149	コールバック	§8 / §15	A で 5 つの更新を行う	A 処理中の changed イベント内で利用者が reset()/start() を呼んだら、途中の状態が見えるのか	黙っている
+L150	コールバック	§15	全ての状態変化を発行する	値が変わらない代入でも changed イベントを出すのか(2 回呼ばれるか)	黙っている
+L151	コールバック	§7 / §6	状態を changed イベントで知らせる	購読する前に起きた変化(遠隔で途中から繋いだ場合の初期値)はどう届くのか	黙っている

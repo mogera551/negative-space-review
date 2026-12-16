@@ -1,0 +1,123 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+L1	自由	Upload Resource	完了後もアップロード資源を「合理的な期間」利用可能に保つ(SHOULD)	合理的な期間とはどれだけか。完了後の保持期間と Upload-Limit の max-age はどう関係するか	黙っている	-
+L2	自由	Upload Resource	URI の再利用は避ける(SHOULD)	再利用された URI に古いクライアントが HEAD/PATCH を送り、別のアップロードの状態を受け取ったとき、クライアントはどう見分けるか	黙っている	-
+L3	自由	State / Offset	状態の一部を失ったら資源を非活性化し以後の操作を拒否する(MUST)	拒否にどの状態コード・問題型を使うか。クライアントは状態喪失による拒否をほかの 4xx と区別できるか	黙っている	-
+L4	自由	State / Completeness	Upload-Complete:?1 かつ内容を全部受信したら完了	内容は全部受信したが長さの指標が記録済みの長さと食い違う場合、完了とみなすか、受信データを追記するか	黙っている	-
+L5	自由	State / Length	同一要求内の指標(1)(2)の長さは一致しなければならない(MUST)	不一致のとき、サーバは要求だけを拒否するのか資源を無効にするのか、状態コードは何か	黙っている	-
+L6	自由	State / Length	複数の要求の指標値は一致しなければならない(MUST)	後の要求で別の長さが示されたとき、要求だけを拒否するのか資源を無効にするのか。記録済みの長さを保つのか	黙っている	-
+L7	自由	Limits / max-size	offset が max-size を超えたら資源を非活性化してよい	超えた要求の内容はどこまで追記されるか。クライアントにどの応答が返るか	黙っている	-
+L8	自由	Limits / min-size	長さが推定できなければ作成しないことがある	長さ不明のまま作成し、後に判明した長さが min-size 未満だった場合、サーバは何をするか	黙っている	-
+L9	自由	Limits / max-append-size	追記要求 1 回の内容の上限	作成要求の内容にも max-append-size は適用されるか	黙っている	-
+L10	自由	Limits / min-append-size	追記要求 1 回の内容の下限(完了要求は免除)	中断された追記要求で受信できた部分が min-append-size 未満でも「できるだけ追記する」のか	黙っている	-
+L11	自由	Limits	既知キーで型違いならフィールドを無視、または代わりにメッセージ全体を不正形式扱い(MUST)	二択はどちらを選ぶのか。104 中間応答が不正形式扱いになった場合、要求全体を中断するのか	黙っている	-
+L12	自由	Limits / 413	min-append-size でも 413 なら回復不能な配備不整合の可能性	その場合クライアントはアップロードを取り消すべきか、どう終えるべきか	黙っている	-
+L13	自由	Limits / OPTIONS	対応サーバは OPTIONS 応答に Accept-Patch を含める(MUST)	Accept-Patch が無い、または application/partial-upload を含まない場合、クライアントは再開可能アップロードを試みてはならないのか	黙っている	-
+L14	自由	Upload Creation / Client Behavior	最終応答の分岐は 2xx / 4xx / 5xx / 応答なし	作成要求に 3xx(307/308 を含む)の最終応答が返った場合、クライアントは何をするか	黙っている	-
+L15	自由	Upload Creation / Client Behavior	2xx かつ全データ未送信なら Location が資源を指す	2xx 応答に Location が無い、または不正な場合、クライアントは何をするか	黙っている	-
+L16	自由	Upload Creation / Client Behavior	4xx なら再試行・再開しない(SHOULD NOT)	104 で資源 URI を得た後に 4xx 最終応答が来た場合、作られた資源をクライアントは DELETE すべきか、サーバが片付けるのか	黙っている	-
+L17	自由	Upload Creation / Client Behavior	5xx / 応答なしで、104 で URI を得ていれば再開してよい	104 を受け取らず、5xx 最終応答に Location が付いていた場合、その URI で再開してよいか	黙っている	-
+L18	自由	Upload Creation / Server Behavior	サーバは再開を提供するか選べる。非対応サーバは Upload-Complete を無視する	Upload-Complete:?0 の作成要求を、再開を提供しないサーバが受けた場合、部分データが完全な表現として処理されるのを何が防ぐか。どう応答すべきか	黙っている	-
+L19	自由	Upload Creation / Server Behavior	Location の不一致を検証し、失敗なら中断して取り消す(SHOULD)	取り消す対象はどの URI か(最初の値、後の値、両方)	黙っている	-
+L20	自由	Upload Creation / Client Behavior	表現メタデータは最初の要求に含める	追記要求に Content-Encoding・Content-Disposition などの表現メタデータが付き、最初の要求と違う値だった場合どう扱うか	黙っている	-
+L21	自由	Upload Append / Server Behavior	application/partial-upload の PATCH を追記として適用する	アップロード資源に別のメディア型、または Content-Type なしの PATCH が来た場合どうするか	黙っている	-
+L22	自由	Offset Retrieval / Client Behavior	送信量より大きい offset は拒否してよい(MAY)/無効な offset は失敗(MUST)	「無効な offset」とは何か。送信量より大きい offset は MUST の失敗か MAY の拒否か	黙っている	-
+L23	自由	Offset Retrieval / Client Behavior	クライアントは合理的な長さの後戻りに対応する	合理的な長さとはどれだけか。クライアントは確認前のデータをどれだけ保持すべきか	黙っている	-
+L24	自由	Offset Retrieval / Client Behavior	応答の分岐は 2xx / 307・308 / 4xx / 5xx	301・302・303 など、ほかの 3xx を受け取ったらどうするか	黙っている	-
+L25	自由	Offset Retrieval / Client Behavior	307/308 なら新しい URI で offset 取得を再試行してよい	以後の追記・取消は新しい URI に送るのか、元の URI に送るのか	黙っている	-
+L26	自由	Offset Retrieval / Server Behavior	HEAD の成功応答は Upload-Limit で制限を示す(MUST)	制限が無い場合に Upload-Limit を省けるのか。例 B は Upload-Limit を含まず MUST と食い違う	黙っている	-
+L27	自由	Upload Append / Client Behavior	?0 または欠落時の分岐は 2xx / 307・308 / 4xx / 5xx	追記要求に 301・302・303 などほかの 3xx が返ったらどうするか	黙っている	-
+L28	自由	Upload Append / Client Behavior	307/308 なら新しい URI へ追記を再試行してよい	再試行前に新 URI で offset を取り直す必要があるか。元の URI で一部が追記された可能性をどう扱うか	黙っている	-
+L29	自由	Upload Append / Client Behavior	4xx なら再試行しない(応答の意味が許す場合を除く)	409(offset 不一致)の Upload-Offset を使ってそのまま追記を再開してよいのか	黙っている	-
+L30	自由	Upload Append / Server Behavior	offset 不一致は 409、完了済みは拒否	完了済みで、かつ offset も不一致の要求では、どちらの応答を優先するか	黙っている	-
+L31	自由	Upload Append / Server Behavior	完了済みへの長さ 0 の追記には 410 または 404	完了済みでまだ資源が利用可能な(410 でも 404 でもない)状態で長さ 0 の追記が来たら何を返すか	黙っている	-
+L32	自由	Upload Append / Server Behavior	410 応答は完了したアップロードの場所を Location で示せる	この Location は何を指すか(処理結果の資源か、アップロード資源か)	黙っている	-
+L33	自由	Upload Append / Server Behavior	offset が長さを超えたら要求を拒否し、資源を無効にし、以後の操作を拒否(MUST)	無効化後の HEAD や DELETE も拒否するのか。どの状態コードで、クライアントはどう無効化を知るのか	黙っている	-
+L34	自由	Upload Cancellation / Server Behavior	DELETE で資源を非活性化する(SHOULD)	完了済み(処理済み)のアップロードへの DELETE は処理結果に影響するか、何を返すか	黙っている	-
+L35	自由	Upload Cancellation / Server Behavior	DELETE で資源を非活性化する(SHOULD)	DELETE 後に届いた HEAD・PATCH・DELETE にどの状態コードを返すか	黙っている	-
+L36	自由	Problem Types / Completed Upload	完了済みの例は 400、追記節は 410 を例示	完了済みへの要求に 400 と 410 のどちらを使うのか、使い分けは何か	黙っている	-
+L37	自由	Integrity Digests / Representation Digests	Repr-Digest 不一致なら失敗とし処理せず失敗を伝える(SHOULD)	どの状態コード・Upload-Complete 値で伝えるか。資源は再開可能のまま残るか	黙っている	-
+L38	自由	Security Considerations	完了前に権限を再確認する(SHOULD, TOCTOU)	権限が失われていた場合、どの応答を返し、受信済みデータと資源をどうするか	黙っている	-
+L39	自由	Security Considerations	許可されたクライアントだけが資源にアクセスできるようにする(SHOULD)	後続の HEAD・PATCH・DELETE は最初の要求と同じ資格情報が必要か、URI を知っていれば足りるか	黙っている	-
+L40	自由	Draft Version Identification	版が欠落・不一致なら 104 を送らない(MUST NOT)	その要求が Upload-Complete:?0 の作成要求なら、資源を作って 201 と Location を返してよいか	黙っている	-
+L41	自由	Upgrading To Resumable Uploads	非対応サーバは Upload-Complete:?1 を無視する	非対応サーバに ?1 付きの完全な要求が届いたらどうなるか	根拠あり	Upgrading To Resumable Uploads「ignores the Upload-Complete: ?1 header. The transfer then falls back」
+L42	自由	Upload Creation / Server Behavior	?1 で全部受信したら資源は通常どおり処理する	完了後にクライアントが 104 で得た URI に HEAD したら資源は残っているか	根拠あり	Upload Resource「SHOULD keep the upload resource available for a reasonable amount of time」
+L43	待ち	Upload Creation / Client Behavior	作成要求の最終応答待ち(期待した出来事: 最終応答)	2xx / 4xx / 5xx を受けた後クライアントは何をするか。出口はあるか	根拠あり	Upload Creation / Client Behavior の最終応答の分岐
+L44	待ち	Upload Creation / Client Behavior	作成要求の最終応答待ち(期待外の出来事: 版が欠落・不一致の 104)	その 104 の Location を使ってよいか	根拠あり	Draft Version Identification「MUST ignore a 104 ... with missing or mismatching interop version」
+L45	待ち	Upload Creation / Client Behavior	作成要求の最終応答待ち(何も起きない)	何をもって「接続の問題で最終応答なし」と判断するか。処理が長引いているだけの場合とどう区別し、いつ待ちを抜けるか	黙っている	-
+L46	待ち	Optimistic Upload Creation	内容送信前に 104 を限られた時間待つ(何も起きない)	104 が来ないまま待ちが続いたら出口はあるか	根拠あり	Optimistic Upload Creation「might wait for a limited duration」「Without a 104 response, the client needs to either treat the upload as failed or retry」
+L47	待ち	Offset Retrieval / Client Behavior	5xx / 応答なしなら offset 取得を再試行してよい(MAY)	再試行に回数・間隔・打ち切りの上限はあるか。繰り返しの出口は何か	黙っている	-
+L48	待ち	Upload Append / Client Behavior	5xx / 応答なしなら offset 取得から再開してよい(MAY)	HEAD→PATCH→失敗の繰り返しで offset が進まない場合、打ち切る条件はあるか	黙っている	-
+L49	待ち	Upload Append / Client Behavior	?1 の追記への最終応答待ち(期待外の出来事: Upload-Complete の無い 2xx)	規則どおりなら「追記されたが未完了」と読むことになるが、全データを ?1 で送った後のこの応答をクライアントはどう扱うか	黙っている	-
+L50	待ち	Concurrency	ロック方式では前の要求が処理し終わるまで新しい要求を待たせる(何も起きない)	止まった要求をサーバが時間切れにするまでの上限はあるか。待たされる HEAD の出口は何か	黙っている	-
+L51	待ち	Upload Cancellation / Client Behavior	DELETE の応答待ち(何も起きない / 5xx)	DELETE を再試行してよいか、何回か。諦めた場合資源はどうなるか	黙っている	-
+L52	待ち	Limits / max-age	一時停止中に資源の寿命が尽きる	寿命後にアクセスしてよいか	根拠あり	Limits / max-age「a client SHOULD NOT attempt to access the upload resource」
+L53	待ち	Security Considerations	サーバが遅い送信を待ち続ける	サーバの待ちに出口はあるか	根拠あり	Security Considerations の Slowloris 対策(SHOULD)
+L54	相手側	Upload Creation	作成要求が届いていない(104 なし)	クライアントは再開できるか	根拠あり	Optimistic Upload Creation「the client cannot resume that upload due to the missing URI」
+L55	相手側	Upload Creation	作成要求の処理途中でクライアントが失敗とみなした	クライアントが再開するとサーバ側はどうなるか	根拠あり	Concurrency の推奨方式、Upload Creation / Server Behavior「SHOULD append as much ... as possible」
+L56	相手側	Upload Creation	処理は終えたが最終応答も 104 も失われた	クライアントが作成要求全体を再試行すると対象資源で二重に処理される。重複を防ぐ決まりはあるか	黙っている	-
+L57	相手側	Upload Append	追記要求が届いていない	HEAD は何を返し、どこから再開するか	根拠あり	Offset Retrieval、Concurrency「the offset sent by the server MUST be accepted」
+L58	相手側	Upload Append	追記の処理途中でクライアントが失敗とみなした	新しい要求が来たらサーバは前の要求をどうするか	根拠あり	Concurrency の推奨方式
+L59	相手側	Upload Append	?1 の追記を処理し終えたが応答だけ失われた	クライアントは完了を知り、応答を取り戻せるか	根拠あり	Responses to Uploads「do not offer functionality to recover the missed response」
+L60	相手側	Offset Retrieval	HEAD を処理し終えたが応答だけ失われた	再試行してよいか	根拠あり	Offset Retrieval / Client Behavior「MAY retry retrieving the offset」
+L61	相手側	Upload Cancellation	DELETE が届いていない	資源はいつまで残るか	根拠あり	Limits / max-age、Security Considerations「restricting the length of time an upload resource can exist」
+L62	相手側	Upload Cancellation	DELETE を処理し終えたが応答だけ失われた	再送した DELETE に 404 や 410 が返った場合、クライアントは取消成功とみなしてよいか	黙っている	-
+L63	相手側	Limits / 413	413 で失敗した追記の一部が既に追記されている可能性がある	小さいサイズで再試行する前に offset を取り直す必要があるか	黙っている	-
+L64	相手側	Optimistic Upload Creation	中間装置が 104 を落とした	クライアントはどうなるか	根拠あり	Optimistic Upload Creation「an intermediary dropped the interim response」
+L65	値	Upload Append / Example 2	書く側: 作成・追記・HEAD の応答の Upload-Offset。読む側: 次の追記要求の Upload-Offset	作成の 201 や追記の 2xx に Upload-Offset は必須でなく例にも無い。応答に無いとき、クライアントは次の offset を自分で数えてよいのか、HEAD が必要か	黙っている	-
+L66	値	State / Length × Limits / max-size	書く側: 追記要求の Upload-Length。読む側: max-size の判定	追記要求で初めて示された長さが max-size を超える場合、その時点で拒否・非活性化してよいのか、offset が超えるまで待つのか	黙っている	-
+L67	値	State / Length × Offset	書く側: 追記要求の長さ指標。読む側: offset が長さを超えたかの判定	既に受信済みの offset より小さい長さが示された場合、資源を直ちに無効にするのか、長さ不一致として要求だけを拒否するのか	黙っている	-
+L68	値	Upload Creation × Upload Append	書く側: 最終応答の Upload-Complete(追記では必須、作成では必須でない)	作成要求(?1)への 4xx/5xx が、アップロード自体の失敗か表現の処理エラーかを、クライアントはどう区別するか	黙っている	-
+L69	値	Limits / max-age	書く側: 応答ごとの max-age(応答生成時点からの残り秒数)。読む側: クライアント	クライアントは応答の生成時刻をどう知るのか。受信時刻で代用してよいか	黙っている	-
+L70	値	Limits / max-age	書く側: 各応答の max-age。読む側: クライアントとサーバの資源寿命	追記や HEAD などの活動で寿命は延びるのか、作成時に固定なのか	黙っている	-
+L71	値	Limits	書く側: 104・201・HEAD・OPTIONS の Upload-Limit。読む側: クライアント	メッセージ間で値が変わったらクライアントは何をするか	根拠あり	Limits「SHOULD NOT change ...」「SHOULD stop the current request immediately and cancel the upload」
+L72	値	Upload Creation / Server Behavior	書く側: 中断された ?1 要求の長さ指標。読む側: 以後の長さ検査	中断された要求の長さも記録するか	根拠あり	Upload Creation / Server Behavior「MUST record the length ... if the Upload-Length or Upload-Complete: ?1 header fields are included」
+L73	値	Content Codings	書く側: Content-Encoding。読む側: offset と長さの計算	offset は符号化前後のどちらで数えるか	根拠あり	Content Codings「compute ... on the content coded data」
+L74	入力の構造	State / Offset × Upload Append	Upload-Offset の不正値はフィールドごと無視(MUST)。追記要求には Upload-Offset が必須(MUST)	追記要求で Upload-Offset が欠落または無視された場合、サーバは 409 と 400 のどちらで拒否するのか	黙っている	-
+L75	入力の構造	Offset Retrieval	HEAD の成功応答には Upload-Offset が必須(MUST)	HEAD の 2xx 応答に Upload-Offset が無い、または不正で無視された場合、クライアントは何をするか	黙っている	-
+L76	入力の構造	Upload Append	追記要求には Upload-Complete が必須(MUST)	追記要求で Upload-Complete が欠落または不正値で無視された場合、サーバはどう扱うか	黙っている	-
+L77	入力の構造	Upload Creation	Upload-Complete の不正値はフィールドごと無視(MUST)	作成要求の Upload-Complete が書き間違いで無視されたら、サーバは通常のアップロードとして処理するのか。?0 のつもりの部分データが完全な表現として処理されないか	黙っている	-
+L78	入力の構造	Limits	各制限の値は Integer	max-size などに負の整数が来た場合、無視するのか不正形式扱いか	黙っている	-
+L79	入力の構造	Limits	min-* と max-* が併存する	min-size > max-size や min-append-size > max-append-size のように矛盾する場合の扱い	黙っている	-
+L80	入力の構造	Limits / max-age	max-age は残りの寿命	max-age=0 は何を意味し、クライアントは何をすべきか	黙っている	-
+L81	入力の構造	State / Offset・Length	Upload-Offset・Upload-Length は Structured Field の Integer	Integer で表せる範囲を超える大きさの表現をどう扱うか	黙っている	-
+L82	入力の構造	State	Upload-Offset・Upload-Complete・Upload-Length は Item	Item にパラメータが付いていた場合、値だけを使うのか、「ほかの値」としてフィールドごと無視するのか	黙っている	-
+L83	入力の構造	Upload Creation	104 / 201 の Location が資源を指す	Location が要求先と別のオリジンを指す場合、クライアントはそこへデータを送ってよいか	黙っている	-
+L84	入力の構造	Offset Retrieval / Upload Append	307/308 の転送先へ再試行してよい(MAY)	転送が輪になった場合、追従の回数に上限はあるか	黙っている	-
+L85	入力の構造	Offset Retrieval	削除済み資源への HEAD に 404	クライアントは再試行するか	根拠あり	Offset Retrieval / Client Behavior の 4xx の分岐
+L86	入力の構造	Upload Append	要求の Upload-Offset が現在の offset と違う	サーバは何を返すか	根拠あり	Upload Append / Server Behavior「MUST reject the request with a 409」
+L87	入力の構造	Upload Creation	内容が空で ?1 の作成要求	空の表現として扱うか	根拠あり	Upload Creation / Client Behavior「the client intends to upload an empty representation」
+L88	入力の構造	Upload Append	Upload-Length: 0 の後に内容を追記	offset が長さを超えたらどうなるか	根拠あり	Upload Append / Server Behavior「MUST prevent the offset from exceeding the upload length」
+L89	入力の構造	Limits	Upload-Limit に未知のキー	無視するか	根拠あり	Limits「a member with an unknown key MUST be ignored」
+L90	入力の構造	Transfer Codings	Content-Length と Transfer-Encoding が併存	offset の計算はどうするか	根拠あり	Transfer Codings
+L91	否定形の言い切り	State / Offset × Limits / max-age	応答の Upload-Offset は「再送が不要になる保証」	資源が寿命切れや非活性化で失われた場合も保証は続くのか。保証を信じてデータを解放したクライアントはどうすべきか	黙っている	-
+L92	否定形の言い切り	Content Digests × Upload Append	Content-Digest 不一致なら追記しない / 中断時はできるだけ追記する	Content-Digest 付きの要求が中断され検証できない場合、受信済み部分を追記するのか	黙っている	-
+L93	否定形の言い切り	Status Code 104 × Content Digests	104 の Upload-Offset で受信を確認すれば再送不要 / Content-Digest 不一致なら追記しない	104 で受信済みと報告した後に Content-Digest 不一致が判明した場合、offset を減らせない以上どちらを優先するか	黙っている	-
+L94	否定形の言い切り	Concurrency	並行転送は無いので前の試みは失敗したとみなしてよい	ネットワークで遅れて届いた古い追記要求が、現行の正しい要求を打ち切ってしまう。打ち切る前に Upload-Offset を検証するのか	黙っている	-
+L95	否定形の言い切り	State / Offset	offset は減らない(MUST NOT)× 状態の喪失	状態を失って offset が戻る場合どうするか	根拠あり	State / Offset「it MUST deactivate the upload resource」
+L96	否定形の言い切り	Completeness × Concurrency	完了後は追記できない × 遅れて届いた追記	完了後に届いた追記をどうするか	根拠あり	Upload Append / Server Behavior「MUST NOT modify the upload resource and MUST reject the request」
+L97	否定形の言い切り	Status Code 104	104 を送ったことを理由に 100 を省かない(MUST NOT)	100-continue と 104 の関係	根拠あり	Status Code 104 節
+L98	否定形の言い切り	Offset Retrieval × Status Code 104	進行中に offset を取得しない(MUST NOT)× 進捗を知りたい	進行中の進捗はどう知るか	根拠あり	Status Code 104「indicate the current upload progress」
+L99	否定形の言い切り	Upload Append × Upload Creation	追記中の 104 は Location を含めない(MUST NOT)/作成の 104 は Location を含める(MUST)	PATCH による作成要求(作成は PATCH でも可)の 104 では Location を含めるのか。サーバは PATCH の作成と追記をどう見分けるのか	黙っている	-
+L100	コールバック	Upload Append	完了時に呼ぶ対象資源の処理(例外)	処理が失敗したら何が返るか	根拠あり	Upload Append / Client Behavior「4xx ... or 5xx ... indicate ... an error occurred while processing it」
+L101	コールバック	Offset Retrieval × Upload Append	対象資源の処理(終わらない)	全データ受信後、処理が終わる前の HEAD は Upload-Complete:?1 を返すのか ?0 を返すのか	黙っている	-
+L102	コールバック	Concurrency	対象資源の処理(再入・割り込み)	処理中の完了要求も「進行中の要求」として新しい要求で打ち切るのか。打ち切られた処理の結果はどうなるか	黙っている	-
+L103	コールバック	Upload Append	対象資源の処理(2 回呼ばれる)	サーバの再起動などで同じアップロードの処理が 2 回実行されるのを防ぐ必要があるか	黙っている	-
+L104	コールバック	Upload Append	対象資源の処理(呼ばれない)	完了とマークされたのに処理が実行されなかった場合、資源の状態とクライアントへの扱いはどうなるか	黙っている	-
+L105	コールバック	Upload Creation / Server Behavior	対象資源の処理が返す応答の Location	処理結果の Location がアップロード資源と違ってもよいか	根拠あり	Upload Creation / Server Behavior「final responses including the Upload-Complete: ?1 header field are exempt」
+L106	コールバック	Upgrading To Resumable Uploads	透過的なライブラリは最後に受けた応答を利用者に渡す	最終応答が失われ、最後に受けたのが HEAD(完了)だった場合、利用者に何を渡すのか	黙っている	-
+L107	コールバック	Upload Append / Server Behavior	完了時、最初の要求先が生成したはずの応答を生成する(SHOULD)	作成時から完了時までに対象資源が消えたり設定が変わったりした場合、どの応答を生成するか	黙っている	-
+L108	コールバック	Responses to Uploads	処理結果の応答を失ったクライアントが完了要求を再送する(2 回呼ばれる)	サーバは処理結果をもう一度返すか	根拠あり	Responses to Uploads「do not offer functionality to recover the missed response」
+L109	値	Upload Creation / Server Behavior	書く側: 104 の Location と最終応答の Location。読む側: クライアントの一致検証。免除は Upload-Complete:?1 付きの最終応答だけ	?1 の作成要求の処理結果(例 A の 200 OK など)は Upload-Complete を付ける義務がないため、処理結果として別の Location を返すと MUST 違反になり、クライアントは取消に進むのではないか	黙っている	-
+L110	値	Offset Retrieval / Server Behavior × State / Length	書く側: 長さの指標(無い場合もある)。読む側: HEAD 応答の Upload-Length	長さの指標なしで完了した(長さが完了時に初めて分かった)アップロードの HEAD 応答に Upload-Length を含めるのか	黙っている	-
+L111	自由	Draft Version Identification	版の検査は 104 の送信についてだけ定める	HEAD・PATCH・DELETE の要求で版が欠落・不一致の場合、サーバは要求を処理するのか拒否するのか	黙っている	-
+L112	自由	Integrity Digests / Representation Digests	Repr-Digest は作成要求に含める	追記要求に Repr-Digest が付いていた場合、または作成時と違う値だった場合の扱い	黙っている	-
+L113	自由	Upload Resource	完了後すぐ片付ける場合はアプリケーション固有の確認手段を用意する	その代替手段の存在や場所をクライアントはどう知るのか	黙っている	-
+L114	値	Limits × Content Codings	書く側: max-size などの制限値。読む側: offset・長さとの比較(offset と長さは符号化後で数える)	制限値は符号化後のデータで数えるのか、符号化前の大きさで数えるのか	黙っている	-
+L115	自由	Upload Creation / Examples	104 は制限があれば Upload-Limit を含める(MUST)	例 B の 104 は Upload-Limit を含まないが 201 には max-size がある。制限は 104 の時点で存在しなかったのか、例が誤りか	黙っている	-
+L116	自由	Upload Append / Server Behavior × Upload Creation	offset が長さを超えたら拒否・無効化する(MUST)は追記節にだけある	作成要求の内容が Upload-Length を超えた場合にも同じ拒否と無効化を行うのか	黙っている	-
+L117	自由	Upload Cancellation / Client Behavior	クライアントは DELETE を送れる	DELETE に 307/308 や 4xx が返った場合、クライアントは新しい URI に再送するのか、取消済みとみなすのか	黙っている	-
+L118	入力の構造	Upload Creation / Server Behavior	同じ要求の中間応答と最終応答の Location は同一でなければならない(MUST)	相対参照と絶対 URI のように書き方だけが違う Location は「同一」か。比較は文字列か解決後の URI か	黙っている	-
+L119	自由	Limits / min-append-size	追記要求 1 回の内容の下限	作成要求の内容にも min-append-size は適用されるか	黙っている	-
+L120	否定形の言い切り	Limits / max-age	max-age は減らさない(SHOULD NOT decrease)× max-age は応答生成時点からの残り秒数	残り秒数は時間とともに自然に減る。「減らさない」は残り秒数のことか、資源の期限時刻のことか	黙っている	-
+L121	入力の構造	Offset Retrieval	HEAD の成功応答には Upload-Complete が必須(MUST)	HEAD の 2xx に Upload-Complete が無い、または不正値で無視された場合、クライアントは完了・未完了のどちらとみなすか	黙っている	-
+L122	値	Upload Append / Client Behavior	書く側: クライアントの Upload-Complete:?0。読む側: 最終応答の Upload-Complete:?1	?0 で送った追記に Upload-Complete:?1 の最終応答が返った場合、クライアントは完了とみなすのか、矛盾として扱うのか	黙っている	-

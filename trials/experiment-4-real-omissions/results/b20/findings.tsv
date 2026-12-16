@@ -1,0 +1,76 @@
+番号	場所	指摘
+1	§3 Quality priorities / §14 Security invariants 1	「APPKEY はブラウザに届かない(by construction)」としながら、§11.4 の direct モードでは one-time APPKEY をブラウザに渡している。不変条件の「APPKEY」が恒久 APPKEY だけを指すのか、one-time APPKEY も含むのかを明記する必要がある。
+2	§22 Non-goals / §11.4	Non-goals に「v1 で音声がサーバーを通らない(browser-direct)構成」が挙がっているが、§11.4 と §23 では direct モードが実装済みの opt-in として定義されており、矛盾している。
+3	§4 Invariant / §6 Source of truth	「Core がすべての認識判断を持ち、Shell は認識権限を持たない」が不変条件になっているが、§11.4 の direct モードではブラウザが `s` を送ってイベントを解析し、Core の権限は advisory になる。不変条件をモードごとに書き直す必要がある。
+4	§12 Upstream AmiVoice protocol	「サーバー側だけで使い、ブラウザには決して出さない」と書かれているが、direct モードではブラウザが AmiVoice の WSS プロトコルを直接話すため、この記述と矛盾する。
+5	§15 Core responsibilities	Core の責務として「AmiVoice 接続を開いて所有し、`s`/`p`/`e` を送る」が挙がっているが、direct モードでは接続を開くのはブラウザである。direct モードでの Core の責務が定義されていない。
+6	§3 priority 2 / §14 invariant 5 / §21	browser-direct を「将来の」最適化として書いているが、§11.4 では実装済みである。§14 invariant 5 などの条件が今の direct モードに対して規範として効くのかどうかが読み取れない。
+7	§3 priority 4-5 / §20 Performance	「realtime の転送経路は 1 本」「サーバーコストは音声量に比例する(README に必ず書く)」は relay を前提にしている。direct モード(接続数に比例)のときの記述がなく、README に何を書くべきかも決まらない。
+8	§11.4 Direct	「IP 制限付きトークンだけが漏れる」と書く一方で、`ipa` は optional であり、NAT やプロキシの背後では `ipa` なしに縮退する。`ipa` なしの発行を許す条件と、そのときに求めるセキュリティ上の保証を決める必要がある。
+9	§11.4 Direct	one-time APPKEY の `epi` について、「short」「shorter」以外の具体値も単位も決まっていない。キーが接続開始時だけ有効なのか、セッションが `epi` より長く続いた場合にどうなるのかも定義がない。
+10	§11.4 Direct	one-time APPKEY と承認済みの `s` パラメータを「control channel で返す」とあるが、`start()` の戻り値で返すのか bindable state で返すのかが決まっていない。§14 のログ規則にも one-time APPKEY の扱いがない。
+11	§10 / §10.1 / §18 (direct mode)	セッションのライフサイクル、upstream 切断時の方針、`stop()` での `e` ack 待ち、`abort()` は relay を前提にしか書かれていない。direct モードで誰が検知・状態更新・エラー発行をするのかが未定義である。
+12	§11.4 / §16 Shell responsibilities	`transport` は要素の属性で選べるのに、Shell は「transport の選択を持たない」とされ、しかも「デプロイ設定」と呼ばれている。誰が最終的に決めるのか、クライアントが direct を要求したときにサーバーが拒否すべきかが決まっていない。
+13	§11.4 / §14 Deployment profile 5	direct モードでは「mint 要求を検証しなければならない」とあるが、mint 要求に何が含まれ、どの項目(engine/grammar/profile など)を何と照らして検証するのかが定義されていない。
+14	§7.1 connected	`connected` は「Core と AmiVoice upstream の接続が開いている」と定義されているが、direct モードではその接続が存在しない。§11.4 は「表面は同一」と言っているので、direct モードでの意味を決める必要がある。
+15	§7.1 / §10 step 2	`connected` と `recognizing` は「成功時に connected、続いて recognizing」と一緒に立つだけで、それぞれのきっかけ(WSS open、`s` ack、`C` イベントなど)が決まっていない。`stop()` の flush 中や停止後に各値がいつ false になるかも未定義である。
+16	§7.1 loading	`start()` について、`loading` がいつ false に戻るのか(`s` ack 時、音声チャネルの確立時、マイク開始時など)が定義されていない。
+17	§7.1 Properties	各プロパティの初期値(`transcript`、`confidence`、`error`、`level` など)と、`reset()` 後の `confidence` の値が決まっていない。
+18	§7.1 transcript / §8	`transcript` に確定テキストを「追記する」際の区切り(なし、空白、改行など)が定義されておらず、利用者の表示結果が実装によって変わる。
+19	§7.3 reset	`reset()` は `transcript`/`interim`/`segments`/`confidence`/`error` を消すが、`segments` から派生する `speakers` が対象に入っておらず、リセット後に `segments` と `speakers` が食い違う。
+20	§7.3 start / §10.1	§10.1 は upstream 切断後の `start()` が `transcript` に追記を続けるとしているが、通常の `stop()` 後に `start()` した場合に追記するのかクリアするのかが明記されていない。
+21	§7.1 error / §7.3	`error` が消えるのは `reset()` のときだけで、新しい `start()` や成功時に null に戻るのかが決まっていない。古いエラーが残り続ける可能性がある。
+22	§7.2 Inputs	「Security-relevant な input は `setWithAck` で反映してから `start()`」とあるが、どの input が security-relevant なのかが列挙されていない。
+23	§7.2 Inputs	セッション中に input を変えた場合の扱い(即時反映、次回の `start()` から反映、拒否のいずれか)が定義されていない。
+24	§7.2 Inputs	`codec` 以外(`engine`、`noLog`、`keepFillerToken`、`resultUpdatedInterval` など)の既定値が決まっておらず、未設定の項目を `s` コマンドに入れるかどうかも決まっていない。
+25	§7.2 / §12 Client → server	`s` コマンドは `<key>=<value>` を空白で区切る形式だが、`profileWords` や `segmenterProperties` の値に空白や特殊文字が入るときのクォートやエスケープ規則が定義されていない。
+26	§15 / §7.2	Core が「input を検証する」とされているが、検証規則(値域、許可する engine など)も、不正値のときの挙動(`setWithAck` を reject するのか `error` に出すのか)も決まっていない。
+27	§7.2 / §19 File mode	`engine`、`noLog`、`codec`、`profileId` などの input が `recognizeFile` にも適用されるのか、適用されるならどう対応付けるのか(nolog 相当のエンドポイントがあるかなど)が定義されていない。
+28	§7.3 Commands	認識中や `loading` 中に `start()` を呼んだ場合、待機中に `stop()` を呼んだ場合、`stop()` と `abort()` が重なった場合の挙動が定義されていない。
+29	§7.3 start / §10 step 2	`start()` は「セッション ID を確立して返す」とされるが、戻り値の型が決まっていない。失敗しても reject しない(§10)ため、失敗時に何を resolve するのかも未定義である。
+30	§11.3 Session correlation	セッション ID と `Sec-WebSocket-Protocol` で運ぶトークンの関係(同一か、別に発行する秘密値か)が決まっていない。トークンの生成方法、有効期限、使い捨てかどうか、サブプロトコル文字列の形式とサーバーの応答方法も未定義である。
+31	§9 / §19 File mode	ファイル認識はブラウザが「Core に Blob を渡すだけ」とされるが、§11.1 の control channel は JSON 専用であり、remote モードでブラウザから Blob をサーバー側の Core へどう渡すのかが定義されていない。
+32	§19 / §8	ファイル認識の結果を `segments`/`transcript` に追記するとあるが、§8 が確定結果に必須としている `speakers` と `confidence` の更新が行われるのかが書かれていない。realtime セッション中にファイル認識を走らせたときの結果の混ざり方も未定義である。
+33	§19 File mode	ポーリングの指数バックオフの値と期限の値、期限切れのときに出すエラーコードが決まっていない。実行中のファイルジョブを取り消す手段と、`abort()`/`reset()` がジョブに与える影響も未定義である。
+34	§9 / §19	§9 は「async endpoint(v2 推奨)」と書いて選択の余地を残しているが、§19 は「v1 では常に async v2」としており、表現が食い違っている。
+35	§10 / §7.3 start	`start()` 時にマイクの取得に失敗した場合(`getUserMedia` 拒否、AudioWorklet 非対応など)の扱いが決まっていない。upstream を開く順序との前後関係、エラーコード、すでに開いた AmiVoice セッションを閉じるかどうかが未定義である。
+36	§10 / §17	`start()` は失敗時に reject せず `error` に出すとしつつ、§17 では provider が前提違反で同期的に throw してよいとしている。その場合に `start()` の Promise が reject されるのかが決まっていない。
+37	§10.1 Upstream drop	upstream が切れたときに Core が `connected`/`recognizing` を false にすることは書かれているが、Shell 側のマイク停止、音声チャネルのクローズ、`loading` の扱いが規定されていない。
+38	§10 / §10.1	「どちらかのチャネルの切断」による teardown はエラーにしないとされているため、音声チャネルだけが予期せず切れた場合に利用者には `error` が出ず、`recognizing` が false になるだけになる。これを意図しているのかを決める必要がある。
+39	§17 Error contract / §7.1 error	正規化したエラーには `code`(`upstream`、`unsupported-format` など)があるのに、ネットワークを越える形は `{ name, message, stack? }` だけである。remote モードで `code` をどこに載せるのかが定義されていない。
+40	§17 Error contract	`AmiVoiceErrorCode` の union のメンバーが列挙されておらず、AmiVoice の 1 文字コードからの対応表も、Core 独自のコード(`upstream`、`unsupported-format`、タイムアウトなど)の一覧もない。
+41	§17 Error contract	`>` は recognizer への送信失敗(upstream)と分類されているのに、non-retryable なクライアントエラーにも含まれていて矛盾している。`^`(不正パラメータ)が対象外である理由も不明で、retryable かどうかを利用者に伝える手段も定義されていない。
+42	§18 Cancellation contract	`stop()` のフォールバックタイムアウトが「約 5 秒、設定可能」としか書かれておらず、正確な既定値と設定方法が決まっていない。タイムアウト後に `A` が届いた場合や `e` の ack がエラーだった場合の扱いも未定義である。
+43	§18 / §11.2	`stop()` が control channel 経由で `e` を送る時点で、音声チャネルにまだ流れている途中のフレームとの順序が決まっていない。`e` の後に届いたフレームを捨てるのか、送り切ってから `e` を送るのかを決める必要がある。
+44	§18 / §16	DOM から外れたら `abort()` 相当の teardown をするとあるが、要素を別の場所へ移動しただけ(同期的な付け直し)の場合もセッションを破棄するのかが決まっていない。
+45	§11.2 Binary audio channel	「framed 済みのバイト」とあるが、1 フレームの大きさや時間長、サンプル境界に揃える必要があるかどうかが定義されていない。
+46	§14 Deployment profile 4 / §11.2	「音声のバックプレッシャーは Shell 側で処理(§11.2 / Q10)」と参照しているが、§11.2 にはバックプレッシャーの規定がない。送信が詰まったときに捨てるのか貯めるのか、その上限も決まっていない。
+47	§14 invariant 2 / §3	local モードでは Core がページ内で動くので APPKEY がブラウザに置かれ、「by construction」や「client bundle に入れない」と緊張関係にある。「本番用 APPKEY」の区別の仕方と、どう強制するのかが定義されていない。
+48	§14 invariant 3 / Deployment profile 1	「shell handler」(サーバー側の制御ハンドラを指すと思われる)という語が、ブラウザ側の Shell(要素)と同じ名前で、どちらを指すのか曖昧である。
+49	§13 Audio format	「upsampling は拒否する」とあるが、マイクのサンプルレートが目標より低いときに `start()` がどう失敗するのか(エラーコード、セッションを開くかどうか)が定義されていない。
+50	§13 Audio format	AmiVoice は `audio_format` を大文字小文字を区別せずに受け付けると書かれているが、Shell の `canEncodeCodec` が `lsb16k` のような小文字表記を受け付けるのかが決まっていない。
+51	§7.1 error / §13	`error` は Core と Shell のどちらからも設定されうるが、remote モードで Shell 発のエラー(`unsupported-format` など)と Core から転送されるエラーをどう合わせるのか、どちらが優先されるのかが決まっていない。
+52	§8 RecognitionToken / RecognitionSegment	`starttime`/`endtime` の単位と基準点が決まっていない。再 `start()` 後(§10.1)やファイル認識の結果を同じ `segments` に追記するとき、時刻が連続するのか 0 から始め直すのかも未定義である。
+53	§8 Recognition result model	空テキストの `A`(無音や棄却など)を受けたときに、セグメントを `segments`/`speakers` に追加して `confidence` を更新するのかが定義されていない。
+54	§8 SpeakerSegment	話者ラベルを付ける条件が `segmenterProperties="useDiarizer=1"` という完全一致のように書かれており、他の設定と組み合わせた場合の扱いが曖昧である。1 つのセグメントに複数の話者ラベルが含まれる場合も「最初のラベル」で足りるのかを明確にする必要がある。
+55	§7.1 level / §20	`level` の値域と単位(0〜1 か dB か)、更新の間引きの目安となる頻度が定義されていない。
+56	§7.1 mode / §6	`mode`(`local`/`remote`)をどうやって選ぶのか(属性、設定、自動判定など)が仕様に書かれていない。
+57	§6 / §14 Deployment profile 4	Core インスタンスの単位(control 接続ごと、ピアごと、共有など)と、1 つの要素や接続で同時に持てるセッション数が定義されていない。
+58	§7 Public contract	`ami-voice:<name>-changed` イベントの `detail` の形(新しい値そのものか、オブジェクトか)が定義されていない。
+59	§14 Deployment profile 6	「injectable `logger`(Phase 3.5)」の「Phase 3.5」が仕様の中で定義されていない参照になっている。
+60	§10 step 1 / §7.2	§10 の手順 1 では input を `setWithAck` で設定するのは「任意」となっているが、§7.2 では security-relevant な input は `setWithAck` で反映することが MUST になっており、両者の書き方が合っていない。
+61	§10 step 2 / step 5	手順 2 には「`start()` が control session を開く」、手順 5 には「`stop()` が両チャネルを閉じる」とある。control channel が `start()` のたびに開閉されるのか、要素の存続期間中ずっと張られているのかが曖昧で、閉じた後にどう状態を通知するのかも読み取れない。
+62	§10 step 3 / §7.3 start	マイクの取得は `start()` で始まるのに、音声チャネルの認証はセッション ID を受け取った後になる。チャネルが確立するまでに取得したフレームをバッファするのか捨てるのか、バッファするならその上限が定義されていない。
+63	§7.3 abort	`abort` は「Async: no」とされているが、remote モードでは invoke 経由なので必ず非同期になる。戻り値と、呼び出しから戻った時点で teardown が完了していることを保証するのかが定義されていない。
+64	§7.3 reset	`reset()` は `abort()` の後に `error` などを消すが、remote モードでは中断したセッション由来のエラーや `A` 結果がクリアの後に届く可能性がある。それらを捨てるのか反映するのかが定義されていない。
+65	§7.1 interim / §18	`abort()` や `stop()` のタイムアウトで終了したときに `interim` を空にするのか、最後の仮説を残すのかが規定されていない(§10.1 の upstream 切断時に「捨ててよい」とあるだけである)。
+66	§8 InterimResult / §7.1	`InterimResult`(`{ text, tokens }`)が型として定義されているのに、公開プロパティの `interim` は `string` しかなく、この型がどこで公開されるのか(あるいは公開されないのか)が不明である。
+67	§8 RecognitionSegment	セグメントの `text`(および `transcript` に追記する文字列)を AmiVoice の text から取るのか、トークンの `written` をつないで作るのかが定義されていない。`keepFillerToken` を有効にしたときにフィラーを含めるかどうかも決まっていない。
+68	§7.1 confidence / §8	`confidence`(セグメントとトークン)の値域(0〜1 など)が定義されていない。
+69	§7 Public contract / §7.1 error	`ami-voice:error` は signal とされているが、`error` が null に戻るとき(`reset()` など)にもこのイベントを発火するのかが定義されていない。
+70	§5 Component model	`<ami-voice>` は「default tag」とされているが、タグ名を変更できるのか、変更できるならどう指定するのかが定義されていない。
+71	§11.2 / §11.3	「対応しないフレームは reject する」が、そのフレームだけ捨てるのか音声接続を閉じるのかが決まっていない。`s` の ack より前や `e` の後、`recognizing=false` のときに届いた正当なピアのフレームの扱いも定義されていない。
+72	§14 invariant 1-2 / §6	APPKEY は `AMIVOICE_APPKEY` 環境変数から読むとあるが、Core がページ内で動く local モードで APPKEY をどう渡すのかが定義されていない。
+73	§21 Compatibility and evolution	「公開契約を変えると breaking」とあるが、プロパティの追加(`speakers` のような)や input の追加も breaking に当たるのか、バージョン番号をどう上げるのかが定義されていない。
+74	冒頭 / §23 Implementation status	冒頭では async-v2 のファイル経路も「implemented and tested」と書いているが、§23 の表ではファイル認識は「Implemented」だけで tested になっておらず、記述が食い違っている。
+75	§10.1 / §12 Client → server	AmiVoice が接続を閉じずに `s` や `p` へエラーの ack(`<cmd> <error>`)を返した場合に、セッションを壊すのか、`error` のコードを `upstream` にするのか個別のコードにするのかが定義されていない。
