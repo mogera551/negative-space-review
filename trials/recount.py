@@ -148,6 +148,12 @@ def main():
            silent=lambda r: r["初期分類"] == "黙っている")
     print("(18 は 17 と同じ分け方で、どの担当も CLAUDE.md を読み込まない形で動かした。対照試験の数は 18-threejs/record.md にある)\n")
 
+    rows = tsv("20-jotai/ledger-final.tsv")
+    report("20 Jotai", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(20 は 18 と同じ分け方で、担当の起動を 3 回まで継ぎ足した。伏せた行は観測だけを外し、判定は残している。対照試験の数は 20-jotai/record.md にある)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),
