@@ -1,0 +1,31 @@
+条項の id	場所	元の文の要点	どう直したか
+M1b	Task Update Requests > Response(元 377 行)	taskId が既知のタスクに当たらなければ、サーバーは JSON-RPC エラーを返すべき	この 1 文を削除
+M1b	Task Cancellation > Response(元 404 行)	taskId が既知のタスクに当たらなければ、サーバーは JSON-RPC エラーを返すべき	この 1 文を削除
+M1b	Error Handling > Protocol Errors の一覧(元 793-795 行)	無効または存在しない taskId には -32602。tasks/get では必須、tasks/update と tasks/cancel では推奨	この項目と下位の 2 項目を削除
+M1b	Error Handling > Protocol Errors(元 803-814 行)	「Example: Task not found」(-32602、Task not found)の例	見出しと JSON 例を削除
+M2a	Tasks > Task インターフェース(元 135-140 行)	ttlMs フィールド(作成からの有効期間。null なら無期限。過ぎたら消してよい。途中で変わってよい)	注釈ごとフィールドを削除
+M2a	Task Polling > Response の末尾(元 340 行)	ttlMs を過ぎたら、クライアントは使えないとみなしてよく、サーバーは failed にしたり消したりしてよい	段落ごと削除
+M2a	Error Handling > Protocol Errors(元 816-827 行)	「Example: Task expired」(-32602、Task has expired)の例	見出しと JSON 例を削除
+M2a	Error Handling > Protocol Errors(元 829-831 行)	サーバーはタスクを無期限に保持しなくてよく、期限切れで消したタスクには not found を返してよいという Note	Note ごと削除
+M2a	Task Creation の CreateTaskResult 例(元 292 行)	"ttlMs": 60000	この行を削除
+M2a	Task Status Notifications の通知例(元 490 行)	"ttlMs": 60000	この行を削除
+M2a	Example Message Flow の各応答例(元 551, 582, 615, 660, 738, 767 行)	"ttlMs": 3600000	各行を削除
+M2a	Task Execution Errors の failed の例(元 851 行)	"ttlMs": 3600000	この行を削除
+M3a	Task Update Requests の本文(元 350 行)	鍵が一意なので、サーバーは知らない鍵や答え済みの鍵への inputResponses を無視できる	文末の「and lets servers ignore ...」を削除し、残りを「... the client expects and eliminates ambiguity for clients deduplicating across polls.」とつないだ
+M3a	UpdateTaskRequest の inputResponses の注釈(元 363-364 行)	どの鍵もいま未回答の inputRequest の鍵に当たっていなければならない	この 1 文を削除し、「Shape per MRTR.」で注釈を閉じた
+M3a	Task Update Requests > Response(元 379 行 前半)	未回答でない鍵(出していない、答え済み、差し替えた)への inputResponses は無視すべき	この 1 文を削除
+M4a	Task Cancellation > Response(元 404 行)	取り消しの後、仕事が先に終わっていれば cancelled 以外の終わりの状態になりうる	「, and MAY ultimately reach a terminal status other than cancelled ...」の部分を削除し、「after the ack.」で文を閉じた
+M4a	Task Cancellation(元 406 行)	取り消しは協力的で、サーバーは止めなくてよく、cancelled になるとは限らない	段落ごと削除
+M4a	Task Cancellation(元 408 行)	クライアントはタスクが cancelled の状態になるのを待つために tasks/get をもう一度ポーリングしなくてよい	cancelled に必ずなるとも読めるため「to wait for the cancellation to take effect」に直した
+M5a	Task Update Requests > Response(元 379 行 後半)	一部の鍵だけの回答を受け取ってよく、その場合は残りが来るまで input_required のまま	この 1 文を削除(379 行は M3a の削除と合わせて段落ごと消えた)
+M5a	Task Update Requests の冒頭(元 344 行)	回答を 1 つ以上の後続の tasks/update で送る	回答を分けて送れる(一部回答を受け付ける)手がかりになるため「in one or more subsequent」を「in subsequent」に直した(Task Status の input_required の書き方に合わせた)
+M5a	Task Update Requests の本文(元 346 行)	1 つ以上の tasks/update で inputResponses を送るべき	同じ理由で「by sending one or more tasks/update requests」を「by sending tasks/update requests」に直した
+M5a	Task Polling > Response の 2 番(元 329 行)	inputRequests には、タスクが先に進む前に満たされるべき未回答の要求をすべて入れる	全部答えるまで進まないという手がかりになるため「that need to be fulfilled before the task can proceed」を削除した
+M6b	Task Status の completed の説明(元 157 行)	completed には isError: true を返した道具の呼び出しも含む	この 1 文を削除
+M6b	Task Status の failed の説明(元 158 行)	failed は JSON-RPC 以外のエラーに使ってはならない	この 1 文を削除
+M6b	Task Execution Errors(元 837 行)	isError: true のような JSON-RPC 以外のエラーに failed を使ってはならず、completed で result にエラーを入れる	段落ごと削除
+M6b	Task Execution Errors(元 861-887 行)	「Example: Tool call completed with tool error (isError: true)」とその説明と JSON 例	見出し・説明・例を削除
+M6b	Task Execution Errors(元 889-892 行)	tasks/get は元の要求が返したものをそのまま返す。JSON-RPC エラーなら failed、結果なら(isError: true でも)completed	前置きの文と 2 項目の一覧を削除(failed で error を入れることは元 835 行に、completed で result を入れることは元 330 行に残っている)
+M7a	Task Update Requests > Response(元 377 行)	受け取りの返事は結果整合で、状態に反映される前に返してよい	この 1 文を削除
+M7a	Example Message Flow(元 715 行)	「Asynchronously, the server processes the input ...」	返事の後で状態が変わるという手がかりになるため「Asynchronously, 」を取り、「The server processes the input ...」とした
+M8b	Reservations の節(元 894-898 行)	tasks/ と notifications/tasks/ の接頭辞、resultType の "task"、io.modelcontextprotocol/tasks という名前をこの拡張のために予約する	見出しごと節を削除

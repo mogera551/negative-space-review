@@ -1,0 +1,61 @@
+番号	判定	根拠
+16	書いていない	Squid と Squidie の関係や、エントリ名のアトム表記と素の表記の対応を定めた記述がない。
+25	書いていない	Journal Storage Boundary にはホスト設定で呼び出しごとのオプションが不要になるとあるだけで、両方が食い違うときの優先順位は書かれていない。
+28	書いていない	Journal Storage Boundary の「without per-call runtime options」と Manual Boundaries の「with `runtime: :journal`」の関係や優先順位が書かれていない。
+41	書いていない	Commit Order には食い違う intent が「anomalies」とあるだけで、どちらを採用するか、実行するかは書かれていない。
+59	書いていない	Claims, Leases, And Heartbeats には「selects the next visible attempt」とあるだけで、選ぶ順序は書かれていない。
+104	書いていない	チェックポイントは「optional」「rebuild accelerators」とあるだけで、書く主体・タイミングや無効化できるかは書かれていない。
+130	書いていない	step が例外や exit を起こしたときに executor が attempt_failed を追記するかや、失敗理由の記録方法は書かれていない。
+145	書いていない	Commit Order は通知成功時に :live_wakeup_emitted を追記するとだけあり、同じ attempt の重複通知の扱いは書かれていない。
+151	書いていない	recover/4 は planned で未 scheduled の intent だけを扱う。completed のあと applied の前にクラッシュした場合の復旧手順は書かれていない。
+170	書いていない	Completion And Retry には retry scheduling が durable fact であるとあるだけで、fail/7 が同時に追記するのか、別の主体が追記するのかは書かれていない。
+173	書いていない	依存関係に輪がある場合の扱いは書かれていない。
+178	書いていない	応答が失われて再送したときの :conflict が自分の書き込みによるものかを見分ける方法は書かれていない。
+191	書いていない	intent が一致するかを比べる「scheduled fields」の中身(タイムスタンプを含むか)や、復旧で作る intent の値の決め方は書かれていない。
+202	書いていない	Manual Boundaries には「Duplicate pause facts are idempotent when they match」とあるだけで、比べるフィールドは書かれていない。
+208	書いていない	本文の「instead of changing the current state」と状態図の Anomaly への遷移を、どちらが正しいか整合させる記述がない。Paused 中の stale resolution や Terminal のあとのイベントも定義されていない。
+218	書いてある	Journal Storage Boundary「Adapters used behind the boundary must honor Jido's optimistic `:expected_rev` option, return `{:error, :conflict}` for stale appends」。必要なストレージ性質の一覧にも「optimistic append conflict detection through `:expected_rev`」とある。アダプタの競合検出は条件なしで必須。
+230	書いていない	複数のホストやテナントがストレージを共有するときのスレッド ID 名前空間の分け方は書かれていない。
+238	書いていない	anomaly や誤ったエントリで止まった run を運用者が直す手順は書かれていない。
+240	書いていない	存在しない run を recover/4 や apply_result/4 に渡したときの戻り値は書かれていない。
+244	書いていない	notifier の中からの再入(claim_next など)を許すか禁止するかは書かれていない。
+249	書いていない	join の依存が止まったままの場合の期限などの出口は書かれていない。
+253	書いてある	Journal Runtime Support「the required storage properties are summarized here and defined in full in Storage strategy」に、production の条件(ordered thread append、`:expected_rev` による conflict detection、checkpoint overwrite、durable reload、trusted host-owned configuration)が並び、これを満たせないものは「should not be used as a production journal backend」とある。
+270	書いていない	Claims, Leases, And Heartbeats には「valid only before the current lease expires」とあるだけで、期限後に追記前に拒むのか、呼び出し側に何を返すのかは書かれていない。
+273	書いていない	復旧や retry scheduling のあとに notifier を呼ぶかや、ポーリングが必須かは書かれていない。
+279	書いていない	2 つ目の manual 境界が anomaly になったあと、そのステップや run がどうなるかは書かれていない。
+295	書いていない	エントリの timestamp を付ける主体や、エントリ共通のメタデータは定義されていない。
+300	書いていない	フェンスが古い場合やリース切れのときのエラー値は書かれていない(`{:error, :conflict}` は追記の競合についてだけ書かれている)。
+340	書いていない	Paused の間に別の枝の結果を apply_result/4 で適用してよいかは書かれていない。
+346	書いていない	結果をどのエントリに保存するか、サイズの上限、redaction の規則は書かれていない。
+353	書いていない	結果を適用したあと、次の planned runnables を追記する主体・タイミングや、1 回の追記で書くかは書かれていない。
+367	書いていない	schedule_pending_dispatches が使う visible_at などの値の出どころや、まとめて追記するかは書かれていない。
+374	書いていない	永続化できない metadata や大きすぎる metadata の扱いは書かれていない。
+375	書いていない	Completion And Retry には重複した適用が冪等とあるだけで、以前と違う結果で適用した場合の扱いは書かれていない。
+377	書いていない	リース切れ後、まだ再 claim されていないときの heartbeat に API が何を返すか、anomaly を記録するかは書かれていない。
+379	書いていない	global run-catalog thread は Threads 節の一覧にもスレッド ID の例にもなく、ID の形式は書かれていない。
+387	書いてある	Manual Boundaries「A second active manual boundary or a stale resolution becomes a projection anomaly instead of changing the current state」。先に解決したほうが有効で、あとから来た resolution は stale として anomaly になる。
+391	書いていない	notifier の設定がないときの動きは「a configured notifier」から推測できる程度で、notifier のインターフェース(コールバック、戻り値、タイムアウト)は書かれていない。
+396	書いていない	新しいスレッドへ最初に追記するときの :expected_rev の値は書かれていない。
+413	書いていない	runnable_applied のあとに次の runnable を planned にして dispatch へ流すコンポーネントや API は書かれていない。
+423	書いていない	claim_next の選ぶ順序、run 間の公平性、絞り込みの可否は書かれていない。
+426	書いていない	run のキャンセルや中断の操作と、そのとき書くエントリは定義されていない。
+434	書いてある	Manual Boundaries「A second active manual boundary or a stale resolution becomes a projection anomaly instead of changing the current state」。並行する 2 つ目の manual 境界は anomaly になる。
+437	書いていない	heartbeat が拒まれたときに executor が step を止めるか続けるかは書かれていない。
+456	書いていない	pause や approval のステップが dispatch される runnable か、解決後に何を追記してワークフローを進めるかは書かれていない。
+470	書いていない	エントリ種別と必須フィールドの一覧はない。
+473	書いていない	追記前にフェンスを検証することと、射影で stale を無視することはどちらも書かれているが、フェンスが合わないときのエラー値(`:conflict` と別か)は書かれていない。
+516	書いていない	anomaly をどこに記録・表示するか、run の進行を止めるかは書かれていない。
+556	書いていない	journal path の inspection が返す中身は定義されていない。
+565	書いていない	操作と境界の種別が合わない場合(:pause に approve など)の扱いは書かれていない。
+587	書いていない	run-catalog thread は Threads 節の一覧とスレッド ID の例になく、スレッド種別と ID 形式をまとめた定義もない。
+591	書いていない	ステップ実行時間の上限や、heartbeat が続く限りリースが延びるかは書かれていない。
+608	書いていない	resolution と境界を照合する方法や、重複 pause を比べるフィールドは書かれていない。
+616	範囲の外	Claims, Leases, And Heartbeats「the protocol only requires the lease, heartbeat, conflict, retry, and recovery semantics described above」。dead-letter は Backend Lease Alignment で Bedrock の動作として触れられるだけで、プロトコルが求める semantics に入っていない。backend 側が持つ挙動である。
+621	書いていない	built-in の :pause や :approval ステップが dispatch スレッドを通るか、resolution のあとに runnable_applied を書くかや、次のステップの scheduling は書かれていない。
+626	書いていない	タイムアウト後に遅れて commit された追記を呼び出し側が知る方法や、投影の合わせ方は書かれていない。
+627	書いていない	同じ境界への同時操作で、あとから来た呼び出しが受け取る値(conflict、no-op など)は書かれていない。
+630	書いていない	Commit Order の「already become durable」が attempt_completed を指すのか runnable_applied を指すのかは書かれていない。
+633	書いていない	retry を判断する主体、最大試行回数、backoff、諦めたときの fact は書かれていない。
+640	書いていない	スレッド ID に区切り文字が含まれるときの扱いやエスケープは書かれていない。
+643	書いてある	Claims, Leases, And Heartbeats「`DispatchAgent.claim_next/4`, `heartbeat/6`, `complete/7`, and `fail/7` are the current durable claim lifecycle boundaries」。順序も「Claiming selects the next visible attempt ... Heartbeat, completion, and failure appends validate the current claim fence」と書かれ、`Squidie.execute_next/1` が claim token を持つとある。
