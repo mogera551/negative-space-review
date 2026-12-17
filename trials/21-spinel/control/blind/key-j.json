@@ -1,0 +1,518 @@
+[
+ {
+  "blind": "B-01",
+  "arm": "L",
+  "src_id": "F-21",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-02",
+  "arm": "R",
+  "src_id": "F-17",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-03",
+  "arm": "L",
+  "src_id": "F-27",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-04",
+  "arm": "R",
+  "src_id": "F-38",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-05",
+  "arm": "L",
+  "src_id": "F-10",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-06",
+  "arm": "R",
+  "src_id": "F-26",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-07",
+  "arm": "R",
+  "src_id": "F-46",
+  "src": "rounds/R-r3-report.md"
+ },
+ {
+  "blind": "B-08",
+  "arm": "R",
+  "src_id": "F-32",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-09",
+  "arm": "L",
+  "src_id": "F-39",
+  "src": "rounds/L2-r3-report.md"
+ },
+ {
+  "blind": "B-10",
+  "arm": "R",
+  "src_id": "F-15",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-11",
+  "arm": "L",
+  "src_id": "F-38",
+  "src": "rounds/L2-r3-report.md"
+ },
+ {
+  "blind": "B-12",
+  "arm": "L",
+  "src_id": "F-28",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-13",
+  "arm": "R",
+  "src_id": "F-16",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-14",
+  "arm": "L",
+  "src_id": "F-8",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-15",
+  "arm": "L",
+  "src_id": "F-24",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-16",
+  "arm": "L",
+  "src_id": "F-18",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-17",
+  "arm": "R",
+  "src_id": "F-35",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-18",
+  "arm": "R",
+  "src_id": "F-22",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-19",
+  "arm": "R",
+  "src_id": "F-45",
+  "src": "rounds/R-r3-report.md"
+ },
+ {
+  "blind": "B-20",
+  "arm": "L",
+  "src_id": "F-30",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-21",
+  "arm": "R",
+  "src_id": "F-40",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-22",
+  "arm": "R",
+  "src_id": "F-34",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-23",
+  "arm": "L",
+  "src_id": "F-2",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-24",
+  "arm": "L",
+  "src_id": "F-19",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-25",
+  "arm": "R",
+  "src_id": "F-06",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-26",
+  "arm": "L",
+  "src_id": "F-40",
+  "src": "rounds/L2-r3-report.md"
+ },
+ {
+  "blind": "B-27",
+  "arm": "L",
+  "src_id": "F-34",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-28",
+  "arm": "R",
+  "src_id": "F-27",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-29",
+  "arm": "R",
+  "src_id": "F-07",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-30",
+  "arm": "R",
+  "src_id": "F-21",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-31",
+  "arm": "L",
+  "src_id": "F-14",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-32",
+  "arm": "L",
+  "src_id": "F-4",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-33",
+  "arm": "L",
+  "src_id": "F-33",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-34",
+  "arm": "L",
+  "src_id": "F-25",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-35",
+  "arm": "L",
+  "src_id": "F-22",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-36",
+  "arm": "R",
+  "src_id": "F-12",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-37",
+  "arm": "R",
+  "src_id": "F-37",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-38",
+  "arm": "L",
+  "src_id": "F-32",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-39",
+  "arm": "R",
+  "src_id": "F-23",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-40",
+  "arm": "L",
+  "src_id": "F-26",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-41",
+  "arm": "L",
+  "src_id": "F-20",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-42",
+  "arm": "R",
+  "src_id": "F-36",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-43",
+  "arm": "R",
+  "src_id": "F-04",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-44",
+  "arm": "R",
+  "src_id": "F-30",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-45",
+  "arm": "R",
+  "src_id": "F-28",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-46",
+  "arm": "R",
+  "src_id": "F-14",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-47",
+  "arm": "R",
+  "src_id": "F-05",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-48",
+  "arm": "L",
+  "src_id": "F-29",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-49",
+  "arm": "R",
+  "src_id": "F-13",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-50",
+  "arm": "L",
+  "src_id": "F-3",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-51",
+  "arm": "R",
+  "src_id": "F-20",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-52",
+  "arm": "L",
+  "src_id": "F-36",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-53",
+  "arm": "R",
+  "src_id": "F-42",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-54",
+  "arm": "R",
+  "src_id": "F-01",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-55",
+  "arm": "R",
+  "src_id": "F-44",
+  "src": "rounds/R-r3-report.md"
+ },
+ {
+  "blind": "B-56",
+  "arm": "R",
+  "src_id": "F-41",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-57",
+  "arm": "R",
+  "src_id": "F-39",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-58",
+  "arm": "L",
+  "src_id": "F-12",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-59",
+  "arm": "L",
+  "src_id": "F-13",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-60",
+  "arm": "L",
+  "src_id": "F-16",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-61",
+  "arm": "R",
+  "src_id": "F-19",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-62",
+  "arm": "L",
+  "src_id": "F-17",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-63",
+  "arm": "L",
+  "src_id": "F-1",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-64",
+  "arm": "R",
+  "src_id": "F-18",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-65",
+  "arm": "R",
+  "src_id": "F-43",
+  "src": "rounds/R-r3-report.md"
+ },
+ {
+  "blind": "B-66",
+  "arm": "L",
+  "src_id": "F-15",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-67",
+  "arm": "L",
+  "src_id": "F-31",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-68",
+  "arm": "R",
+  "src_id": "F-31",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-69",
+  "arm": "L",
+  "src_id": "F-35",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-70",
+  "arm": "R",
+  "src_id": "F-29",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-71",
+  "arm": "R",
+  "src_id": "F-25",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-72",
+  "arm": "R",
+  "src_id": "F-10",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-73",
+  "arm": "R",
+  "src_id": "F-24",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-74",
+  "arm": "R",
+  "src_id": "F-08",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-75",
+  "arm": "L",
+  "src_id": "F-9",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-76",
+  "arm": "L",
+  "src_id": "F-6",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-77",
+  "arm": "R",
+  "src_id": "F-02",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-78",
+  "arm": "L",
+  "src_id": "F-5",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-79",
+  "arm": "L",
+  "src_id": "F-23",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-80",
+  "arm": "R",
+  "src_id": "F-09",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-81",
+  "arm": "L",
+  "src_id": "F-37",
+  "src": "rounds/L2-r2-report.md"
+ },
+ {
+  "blind": "B-82",
+  "arm": "L",
+  "src_id": "F-7",
+  "src": "rounds/L2-r1-report.md"
+ },
+ {
+  "blind": "B-83",
+  "arm": "R",
+  "src_id": "F-11",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-84",
+  "arm": "R",
+  "src_id": "F-03",
+  "src": "rounds/R-r1-report.md"
+ },
+ {
+  "blind": "B-85",
+  "arm": "R",
+  "src_id": "F-33",
+  "src": "rounds/R-r2-report.md"
+ },
+ {
+  "blind": "B-86",
+  "arm": "L",
+  "src_id": "F-11",
+  "src": "rounds/L2-r1-report.md"
+ }
+]

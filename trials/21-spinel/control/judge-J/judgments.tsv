@@ -1,0 +1,87 @@
+J番号	妥当性	種類	重さ	グループ	待ち・応答なし・重なり	確かめ方	観測と理由
+B-01	妥当	文書が決めていない	低	G-43	いいえ	動かした+読んだ	SPINEL_WORKERS=abc は 1 と同じ所要時間、4x は 4 相当。atoi(sp_sched.c 3836-3842)で警告なし。性能にだけ効く
+B-02	妥当	文書が決めていない	中	G-29	いいえ	動かした	Fiber 内の Thread.current[:a] が外の 1 を返し、Fiber 内で書いた :b が外に見える(CRuby は nil、nil)。文書の「fiber-local / thread-local」は決めていない
+B-03	妥当	文書と実装の違い	低	G-03	いいえ	動かした	ゲート on で iso8601、Pathname()、BigDecimal() がコンパイル時の内部診断「unsupported call: node N」になる。表は NoMethodError。CRuby 4.0 は iso8601 と Pathname() を require なしで実行
+B-04	妥当	文書と実装の違い	中	G-30	いいえ	動かした	t.name = 5 と :sym を受け付け、そのまま返す。CRuby は TypeError。文書は「a string or nil」
+B-05	妥当	文書が決めていない	中	G-08	いいえ	動かした	send(:require_relative,"lib/a") は警告も例外もなくファイルをつながない。defined?(f) は nil、const_defined?(:A) は false(CRuby は読み込む)
+B-06	一部妥当	実装の誤り	中	G-31	はい	動かした	wakeup は型の決まる受け手では動き、配列経由(poly)の受け手で NoMethodError。Thread.stop したスレッドの value は CRuby が fatal Deadlock、Spinel は検出せず止まらない(124)
+B-07	妥当	文書が決めていない	低	G-09	いいえ	動かした	require "./lib/b" は警告付きでコンパイルが通り、実行時 LoadError(終了 1)。CRuby は読み込む。$LOAD_PATH.unshift 後の require "a" は解決。警告があり黙ってはいない
+B-08	妥当	実装の誤り	高	G-62	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-09	妥当	文書が決めていない	低	G-24	いいえ	動かした+読んだ	--cc に -ffp-contract=fast を入れると、cc の引数でその後に -ffp-contract=off が付き後勝ちになる(main.c 1680-1711)。正しさのための選択だが文書に記載なし
+B-10	妥当	文書と実装の違い	中	G-06	いいえ	動かした	p $LOAD_PATH が ["/opt/spinel/lib"]。require.md の「starts empty」と違う(limitations.md 112 行のとおり)
+B-11	妥当	文書と実装の違い	低	G-46	いいえ	動かした	値型クラスだけのプログラムに sp_gc_alloc と sp_gc_collect がリンクされ、生成 C に sp_gc_mark_globals_hook と sp_gc_alloc。puts 1+2 でも sp_gc_ 記号が 160 個
+B-12	妥当	文書どうしの矛盾	低	G-47	いいえ	読んだだけ	README 509 行「CRuby is not needed to build」と 578 行「Build time: ... CRuby (bootstrap only)」が食い違う
+B-13	妥当	文書と実装の違い	低	G-03	いいえ	動かした	ゲート on の StringIO は「...provided by the bundled stringio library...」、winsize と BigDecimal() は「unsupported call: node N」。文書の例の文面と違う
+B-14	妥当	文書と実装の違い	中	G-02	いいえ	動かした+読んだ	ゲート off でも require なしの StringIO、StringScanner、JSON、Pathname、Base64 がコンパイルエラー。codegen.c 21482- の表はゲートを見ない。Monitor と iso8601 は通る
+B-15	一部妥当	実装の誤り	低	G-55	いいえ	動かした	"abc".method(name)(name は変数)は実行時に「undefined method 'method' for String」。トップレベルはコンパイル時の unsupported call、ユーザークラス内は動く
+B-16	妥当	文書どうしの矛盾	低	G-48	いいえ	動かした	openssl を使うバイナリは libssl.so.3、libcrypto.so.3(ほかに libz、libzstd)を動的リンク。README の「libc + libm だけ」と require.md が食い違う
+B-17	妥当	文書と実装の違い	中	G-10	いいえ	動かした	--no-bigint で ("\xff"*8).unpack1("Q") が 18446744073709551615 を返し、バイナリに sp_bigint 記号 12 個。文書の「no sp_bigint_* symbol」に反する
+B-18	妥当	文書が決めていない	低	G-21	いいえ	動かした	wrap で x**50 と M.pow(2) は RangeError、1<<63 は wrap。文書は wrap の ** を決めておらず、シフトの記述も揃っていない。例外が出るので黙ってはいない
+B-19	妥当	実装の誤り	低	G-32	いいえ	動かした	別スレッドが握る Mutex の unlock が「not locked」(CRuby は locked by another thread/fiber)。引数なし th.raise の message が "RuntimeError"(CRuby 4.0 は "")
+B-20	一部妥当	文書が決めていない	低	G-56	いいえ	動かした	--rbs の (Integer) に "x" や [1] を渡すと 0、2.5 は 2 と読む。(String) に Integer は TypeError、(Float) に "zz" は ArgumentError。README は「reinterpreted」とは書いている
+B-21	妥当	実装の誤り	中	G-58	いいえ	動かした+読んだ	範囲外の ; 参照を :"" に、版 4.9 のデータを 1 として受け入れる(CRuby は ArgumentError、TypeError)。範囲外読みはなし(589-592 で添字を検査)
+B-22	妥当	実装の誤り	高	G-17	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-23	妥当	文書と実装の違い	高	G-12	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-24	妥当でない	その他	-	G-45	いいえ	読んだだけ	thread.md は実装に work stealing があり(11 行)、始まったスレッドは最初のワーカーにとどまると書く。実装は未開始のスレッドだけを盗む(sp_sched.c 1196、1903)。矛盾しない
+B-25	妥当	文書と実装の違い	高	G-12	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-26	妥当	実装の誤り	低	G-66	はい	動かした+読んだ	setsid で包んだ spinel -E のグループに SIGINT:プログラムは trap して exit 7、spinel は rc 1。子だけなら rc 7。system() の結果を WIFEXITED でしか見ない(main.c 2036-2040)
+B-27	妥当	文書が決めていない	中	G-41	はい	動かした	最初の Thread より前の trap("URG") は消え、自分への kill でも呼ばれない。後に trap すると WORKERS=2 の取り合いで先取りの合図ごとに 5 回呼ばれる。CRuby は 1 回
+B-28	妥当	その他	低	G-51	いいえ	動かした	Fiber.current[:k] は CRuby 4.0 で NoMethodError、Spinel は 1 を返す。README が CRuby にない API を対応と書いている
+B-29	妥当	文書と実装の違い	中	G-25	いいえ	動かした	(2.0**60).floor(-1) と変数の桁数で 1152921504606846976(CRuby は ...970)。2**53 を超えると 10 の倍数にならない値を黙って返す
+B-30	妥当	その他	低	G-57	いいえ	動かした	--help は「(advisory)」、README は「assertion, not a hint」。実装は固定する(B-20)。help の文は文書に数えないので種類はその他
+B-31	妥当	文書と実装の違い	中	G-10	いいえ	動かした	--no-bigint で Marshal.load(2**70 のデータ)が 1180591620717411303424 を返し、sp_bigint 記号 21 個。unpack も同じ(B-17)
+B-32	妥当	文書と実装の違い	低	G-27	いいえ	動かした	1234.5.round(*[-1]) が 1230(Integer)、round(*[]) も Integer で CRuby と同じ。文書の「splat は静的に Float」は古い
+B-33	妥当	文書が決めていない	中	G-42	いいえ	動かした	finalizer の proc の例外を Spinel は何も出さずに捨てる。CRuby は「warning: Exception in finalizer」と例外を出す。エラーが黙って消える
+B-34	妥当	実装の誤り	中	G-33	いいえ	動かした	sleep(-1) と sleep(NaN) が 0 を返す(CRuby は ArgumentError、RangeError)。スレッドの中でも同じ
+B-35	妥当	実装の誤り	中	G-59	いいえ	動かした	File.open(path,"w"){ write; raise } の後、File.read が ""(CRuby は "hello")、closed? が false。書いた内容が黙って失われる
+B-36	妥当	文書と実装の違い	中	G-02	いいえ	動かした+読んだ	ゲート off で StringIO、StringScanner、JSON、Pathname、Base64、Time.parse がコンパイルエラー。iso8601、winsize、Monitor は通る。ゲートを見ない表
+B-37	妥当	文書が決めていない	低	G-56	いいえ	動かした	attr_reader :n #: Integer に "x" を入れると .n で TypeError。メソッドの引数の固定は黙って読み替える。README はこの違いに触れない
+B-38	妥当	文書が決めていない	中	G-07	いいえ	動かした	require "set" の後も $".size が 0(CRuby は 56)。$" を見るコードが黙って違う結果になる
+B-39	妥当	実装の誤り	低	G-16	いいえ	動かした	"-9223372036854775808".to_i の gcd(1) が RangeError「integer overflow in -@」(CRuby は 1)。定数の (-2**63).gcd(1) は 1。例外なので黙ってはいない
+B-40	妥当	その他	低	G-69	いいえ	動かした	sleep 1 のバイナリに kill -SEGV、-BUS を送っても「survived」で rc 0。CRuby は SEGV で 139
+B-41	妥当	文書が決めていない	低	G-44	いいえ	動かした+読んだ	SPINEL_FIBER_STACK=1G と 18446744073709551615 で深さ 3000 の再帰が SystemStackError(1M は通る)。sp_fiber.c 39-58 のとおり。Ruby の例外で気づける
+B-42	妥当	文書と実装の違い	低	G-46	いいえ	動かした	B-11 と同じ。値型だけでも GC の実行時がリンクされ、生成 C にも GC の参照が出る
+B-43	妥当	実装の誤り	高	G-13	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-44	妥当	実装の誤り	高	G-18	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-45	妥当	その他	低	G-50	いいえ	読んだだけ	require.md 131-142 行に fileutils、tmpdir、zlib、benchmark が 2 回ずつ。packages/ の cgi、ipaddr、securerandom、tempfile、weakref などは一覧にない
+B-46	妥当	文書と実装の違い	中	G-05	いいえ	動かした	ゲート off で見つからない require_relative は警告だけでコンパイルが通り、実行時 LoadError(終了 1)。表の「always compile error」とも 224 行の「ignored」とも違う
+B-47	妥当	実装の誤り	高	G-14	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-48	妥当	実装の誤り	高	G-15	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-49	妥当	文書と実装の違い	低	G-04	いいえ	動かした	CRuby 4.0.10 は require なしで Pathname.new と Pathname() が動く(pathname.so が読込済み)。Spinel はゲート off でもコンパイルエラー
+B-50	妥当	文書と実装の違い	中	G-26	いいえ	動かした	1.5.round(-400) と 12.0.round(-400) が RangeError「float NaN」(CRuby は 0)。桁数が変数の -400 なら 0
+B-51	妥当	文書どうしの矛盾	低	G-52	いいえ	動かした	p (1...10).step(3) が [1, 4, 7](CRuby は ((1...10).step(3)))。limitations.md には書いてあり、README の「whole type surface」が言い過ぎ
+B-52	一部妥当	実装の誤り	高	G-13	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-53	妥当	その他	低	G-53	いいえ	動かした	入れ子 2 万、4 万、8 万段の inspect が 0.18、0.60、3.06 秒。2 乗以上で伸びるがいずれ終わる。性能
+B-54	妥当	文書と実装の違い	中	G-34	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-55	妥当	文書が決めていない	中	G-61	いいえ	動かした	offset が -4、定数 OFF、1+1 のどれも 0 として読み、ffi_write_u8 の -1 は先頭を 99 に書き換えた。警告も拒否もない
+B-56	妥当	文書と実装の違い	低	G-35	いいえ	動かした	main スレッドで Timeout.timeout(0.3) の sleep 2 と while true がどちらも Timeout::Error。文書の「not on the main thread yet」は古い
+B-57	妥当	文書が決めていない	中	G-07	いいえ	動かした	B-38 と同じ。require や require_relative の後も $LOADED_FEATURES が空
+B-58	妥当	実装の誤り	中	G-60	いいえ	動かした	11 群で $10、$11、$~[10] が nil(CRuby は "j"、"k"、"j")。9 群の $+ が "h"(CRuby は "i")。m[10] は正しい
+B-59	妥当	実装の誤り	中	G-65	いいえ	動かした	拡張子なしの prog、-o a.rb、既存の notes を ELF で黙って上書きしソースが失われる。-c だけに上書きの拒否がある
+B-60	妥当	文書と実装の違い	低	G-54	いいえ	動かした	method_missing、実行時の名前の send と public_send、define_method、Church 数と Y コンビネータが CRuby と同じ結果。README の制限が古い
+B-61	妥当	文書どうしの矛盾	低	G-49	いいえ	動かした	lib/sp_runtime.h はなく spinel_rt.h。test/*.rb は 12,084、benchmark/bm_*.rb は 74。README の 3,651 と 2,959、62 と 61 は食い違い
+B-62	妥当	文書と実装の違い	低	G-35	いいえ	動かした	B-56 と同じ。main スレッドの sleep も CPU ループも 0.3 秒ほどで Timeout::Error
+B-63	妥当	実装の誤り	高	G-13	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-64	妥当	文書どうしの矛盾	低	G-54	いいえ	動かした	B-60 と同じ。README の Limitations が limitations.md 55 行と実装の両方と合わない
+B-65	妥当	実装の誤り	中	G-33	いいえ	動かした	sleep(-1) と sleep(NaN) が 0、スレッドの中も 0。同じ実行時の Mutex#sleep(-1) は ArgumentError で揃っていない
+B-66	妥当	文書が決めていない	低	G-23	いいえ	動かした	wrap で出した C を define なしで作ると raise の動き、RAISE を付けても raise、両方付けると wrap。cc は通り何も言わない。手順から外れた場合
+B-67	妥当	文書と実装の違い	低	G-67	はい	動かした	回数を数えるプログラムで ruby は 0、spinel は 1、終了時の count は 3。同じフォルダで 3 回動き nondeterministic と誤分類。README は「runs twice」
+B-68	妥当	実装の誤り	高	G-64	いいえ	動かした+読んだ	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-69	一部妥当	文書が決めていない	低	G-40	はい	動かした	select の待ち中に close すると [[#<IO:(closed)>], [], []] を返す。ただし CRuby 4.0 はこの場面で返らず(8 秒で打ち切り)、IOError にはならなかった
+B-70	妥当	実装の誤り	中	G-36	はい	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-71	一部妥当	文書と実装の違い	低	G-20	いいえ	動かした	promote で 1.0e19.round(-2)、(2.0**70).floor(-1)、定数 M >> -1 が RangeError。to_i(2) は正しく、大きなリテラルも動いた。どれも例外が出る
+B-72	妥当	実装の誤り	低	G-28	いいえ	動かした	x.round(d, half: :bogus)(d は変数)で gcc が「incompatible types ... sp_RbVal from double」で止まる。正しい half の値なら動く
+B-73	妥当	文書どうしの矛盾	低	G-22	いいえ	動かした	30.times { r = r * (j+1) } は既定で RangeError、while の q = q * k は昇格。README の書き方はブロックの形も含むと読める。例外が出る
+B-74	妥当	実装の誤り	中	G-26	いいえ	動かした	12.0.round(-400) が RangeError NaN、1.5.round(2**40) が 1.5(CRuby は RangeError)、floor(15) と ceil(15) が 0.868 など CRuby と違う値
+B-75	妥当	文書どうしの矛盾	中	G-06	いいえ	動かした	require.md は「starts empty / looks nothing up」。実装は ["/opt/spinel/lib"] で始まり、unshift 後の require "a" を解決する(limitations.md 112 行のとおり)
+B-76	妥当	実装の誤り	低	G-32	いいえ	動かした	B-19 の (a) と同じ。ほかのスレッドが持つ Mutex の unlock が「not locked」
+B-77	妥当	実装の誤り	高	G-63	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-78	妥当	実装の誤り	中	G-37	はい	動かした	lock したまま終わったスレッドの Mutex が locked? true のまま残り、別スレッドの lock が join(1) で終わらない。CRuby は外れて false
+B-79	妥当	文書が決めていない	低	G-38	はい	動かした	4 スレッドの String << で 80000 が 66566 に減り、Set#add で double free の abort 134。文書は落ちうる型に String と Set を挙げていない
+B-80	妥当	文書と実装の違い	低	G-27	いいえ	動かした	B-32 と同じ。splat は実行時に分かれて CRuby と同じ class を返す
+B-81	妥当	文書が決めていない	低	G-68	いいえ	動かした	spinel diff --timeout 2 で、spawn した sleep 77 が ppid 1 のまま 2 つ残った
+B-82	妥当	文書が決めていない	低	G-39	いいえ	動かした	空の Queue#pop が ThreadError「deadlock detected」になり rescue => e で捕まる。CRuby は fatal で終了 1
+B-83	妥当	文書と実装の違い	中	G-11	いいえ	動かした	--no-bigint で p 2**64 と puts 2**65 が通って Bignum を出し、sp_bigint 記号 8 個。x = 2**64 は拒否される
+B-84	妥当	文書と実装の違い	高	G-01	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-85	一部妥当	実装の誤り	高	G-19	いいえ	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+B-86	妥当	文書どうしの矛盾	中	G-05	いいえ	動かした	表は「else a compile error」、節は「gate off は警告」。実装は警告と実行時 LoadError(require "ripper" など)

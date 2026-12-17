@@ -1,0 +1,11 @@
+#!/bin/bash
+# spcmp [spinel のオプション...] [-- 実行時の引数...] < prog.rb
+# 同じプログラムを CRuby 4.0 と spinel で動かし、出力と終了コードを並べる。
+opts=(); args=()
+while [ $# -gt 0 ]; do
+  if [ "$1" = "--" ]; then shift; args=("$@"); break; fi
+  opts+=("$1"); shift
+done
+src=$(cat)
+echo "######## CRuby 4.0"; printf '%s\n' "$src" | rbrun -- "${args[@]}" 2>&1 | sed 's/^/ruby| /'
+echo "######## spinel";   printf '%s\n' "$src" | sprun "${opts[@]}" -- "${args[@]}" 2>&1 | sed 's/^/spnl| /'

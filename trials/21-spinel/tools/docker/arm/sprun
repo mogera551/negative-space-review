@@ -1,0 +1,17 @@
+#!/bin/bash
+# sprun [spinel のオプション...] [-- 実行時の引数...] < prog.rb
+# 標準入力の Ruby を /work/run.XXXX/main.rb に置き、spinel でコンパイルして動かす。
+# 実行は SPRUN_TIMEOUT 秒(既定 20)で打ち切る。打ち切ったときの終了コードは 124。
+opts=(); args=()
+while [ $# -gt 0 ]; do
+  if [ "$1" = "--" ]; then shift; args=("$@"); break; fi
+  opts+=("$1"); shift
+done
+d=$(mktemp -d /work/run.XXXXXX); cat > "$d/main.rb"
+cd "$d"
+timeout "${SPRUN_COMPILE_TIMEOUT:-120}" /opt/spinel/spinel main.rb -o main "${opts[@]}" > compile.out 2>&1; c=$?
+echo "== spinel compile: exit $c ($d)"; cat compile.out
+if [ $c -ne 0 ] || [ ! -x main ]; then exit $c; fi
+timeout "${SPRUN_TIMEOUT:-20}" ./main "${args[@]}"; r=$?
+echo "== run: exit $r"
+exit $r

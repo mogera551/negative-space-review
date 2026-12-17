@@ -154,6 +154,12 @@ def main():
            silent=lambda r: r["初期分類"] == "黙っている")
     print("(20 は 18 と同じ分け方で、担当の起動を 3 回まで継ぎ足した。伏せた行は観測だけを外し、判定は残している。対照試験の数は 20-jotai/record.md にある)\n")
 
+    rows = tsv("21-spinel/ledger-final.tsv")
+    report("21 Spinel", rows, "出どころ", "判定",
+           fixed=lambda r: not r["追加の段階"] and r["出どころ"] != "実装から",
+           silent=lambda r: r["初期分類"] == "黙っている")
+    print("(21 は 20 と同じ分け方。判定は「見ていない」を含む。伏せた行は観測などを外し、判定は残している。対照試験の数は 21-spinel/record.md にある)\n")
+
     rows = md_table("csbc-webauthn/rows-repo.md")
     report("webauthn", rows, "出どころ", "判定",
            fixed=lambda r: not r["ID"].startswith("E-"),

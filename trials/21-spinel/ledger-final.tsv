@@ -1,0 +1,338 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	自由	README.md Quick Start / Building	make deps が rubygems.org から prism gem を取ってくる	ネットワークにつながらないとき、make deps は何を出し、どの終了コードで止まるか	黙っている				見ていない	見ていない				
+F-02	自由	README.md Building	PRISM_DIR=/path/to/prism で prism の場所を指定できる	PRISM_DIR が存在しないフォルダや prism でないフォルダを指すとき、自動検出に戻るのか、ビルドが止まるのか	黙っている				見ていない	見ていない				
+F-03	自由	README.md Building / Dependencies	Building は CRuby をビルドにも実行にも要らないと書き、Dependencies はビルド時に CRuby(bootstrap only)を挙げる	CRuby の入っていない機械で make deps と make は通るのか(二つの記述が食い違う)	黙っている				文書内の食い違い	読んだだけ	Building は CRuby 不要、Dependencies は bootstrap に要ると書く	I-28	低	文書どうしの整合を見る検査がない
+F-04	自由	README.md Single files	./spinel app.rb は ./app を作る	app.rb が別のフォルダ(dir/app.rb)にあるとき、実行ファイルはカレントに出るのか、ソースの隣に出るのか	黙っている				実装だけ	動かした	dir/app.rb からカレントに ./app を作る			
+F-05	自由	README.md Single files	./spinel app.rb は ./app を作る	出力先に同じ名前のファイルやフォルダがすでにあるとき、上書きするのか、エラーにするのか	黙っている				未決	動かした	spinel の出力でない既存ファイルも黙って上書き(-c は断る)	I-13	中	上書きの保護は -c の経路だけで、実行ファイルの出力に検査がない
+F-06	自由	README.md Single files	-o myapp で出力の名前を指定する	-o が指す親フォルダが存在しないとき何が起きるか	黙っている				実装だけ	動かした	ld が失敗し rc 1、C を /tmp に残す			
+F-07	自由	README.md Portability	-c は app.c をソースの隣に書く	ソースのフォルダに書き込めないとき何が起きるか	黙っている				見ていない	見ていない				
+F-08	自由	README.md Single files / Portability	-S は C を標準出力へ出す	-S と -o を同時に渡したとき、どちらが効くか	黙っている				実装だけ	動かした	-S が勝ち標準出力へ、-o のファイルは作らない			
+F-09	自由	README.md Single files	-E app.rb a b c はコンパイルし、ARGV を渡して動かし、バイナリを捨てる	動かしたプログラムの終了コードは spinel の終了コードとして返るのか	黙っている				実装だけ	動かした	-E はプログラムの終了コード 3 を返す			
+F-10	自由	README.md Single files	-E はバイナリを捨てる	プログラムがクラッシュやシグナルで終わったとき、バイナリは消されるのか	黙っている				実装だけ	動かした	-E で KILL されて rc 137 でもバイナリは消える			
+F-11	自由	README.md Single files	-e 'puts 42' でインラインのソースをコンパイルする	-e のとき、出力するバイナリの名前と場所は何か	黙っている				実装だけ	動かした	-e はカレントに ./a を作り、実行はしない			
+F-12	自由	README.md Single files	--incremental は変わっていない C の単位をキャッシュする	キャッシュの置き場所はどこか、spinel の版が変わったときにキャッシュは捨てられるのか	黙っている				見ていない	見ていない				
+F-13	自由	README.md Single files / Architecture	リリースビルドは単一の単位にとどまる(src/csplit.c は --jobs で分割する)	--jobs を渡したリリースビルドは単位を分けるのか、そのとき単位をまたぐインライン化は失われるのか	黙っている				見ていない	見ていない				
+F-14	自由	README.md RBS type signatures	--rbs DIR で RBS を読み、解析器に種を与える	DIR が存在しないとき、エラーか、無視か	黙っている				実装だけ	動かした	抽出器がエラーを出すがビルドは続き rc 0			
+F-15	自由	README.md RBS type signatures	--rbs DIR で RBS を読む	DIR に *.rbs が一つもないとき、警告は出るか	黙っている				実装だけ	動かした	*.rbs のないフォルダでも黙って rc 0			
+F-16	自由	README.md RBS type signatures	パースできない RBS ファイルはビルドを止める	パースできない .rbs ファイルが一つあるとき、ビルドは続くか	根拠あり	README.md RBS type signatures			文書どおり	動かした	パースできない .rbs でビルドが rc 1 で止まる			
+F-17	自由	README.md RBS type signatures	Spinel が表せないシグネチャは捨てられ、推論に戻る	捨てたことを警告で知らせるか	黙っている				実装だけ	動かした	interface を含む署名は警告なしで捨て、推論で動く			
+F-18	自由	README.md RBS type signatures	実行時に間違いとわかった値は、広げずに読み替える	読み替えた結果は何になるのか(例外か、壊れた値か、未定義動作か)	黙っている				未決	動かした	(Integer) に固定した引数へ実行時に Array や String を渡すと黙って 1。固定なしは TypeError	I-30	中	推定: 固定した型と違う値が実行時に入る形のテストがない
+F-19	自由	README.md RBS type signatures	インラインの RBS コメントも毎回同じように適用する	--rbs のファイルとインラインのコメントが同じメソッドに食い違う型を付けたとき、どちらが勝つか、コンパイルエラーか	黙っている				実装だけ	動かした	.rbs とインラインが食い違うとコンパイルエラー			
+F-20	自由	README.md Single files	--warn-widen は untyped に広がった引数と戻り値ごとに警告する	警告があるとき、終了コードは変わるのか(エラー扱いにできるのか)	黙っている				実装だけ	動かした	警告を出しても rc 0			
+F-21	自由	README.md Quick Start	spinel --version はリリース名、+N、git の版を示す	git の履歴がない配布アーカイブからビルドしたとき、括弧の中の版は何になるか	黙っている				実装だけ	動かした	git も .spinel-dist もないと unreleased (unknown)			
+F-22	自由	README.md Contributing	spinel diff の終了コードは、違いなし 0、違いあり 1、ビルド失敗 2、クラッシュ 3、ツール自身のエラー 4	ラベルが timeout のとき、終了コードはいくつか	黙っている				実装だけ	動かした	timeout のラベルで rc 1			
+F-23	自由	README.md Contributing	spinel diff の終了コードの対応	ラベルが nondeterministic のとき、終了コードはいくつか	黙っている				実装だけ	動かした	nondeterministic のラベルで rc 1			
+F-24	自由	README.md Contributing	spinel diff の終了コードの対応	ラベルが link-error のとき、終了コードは 2(ビルドできなかった)か	黙っている				文書どおり	動かした	無い FFI 関数で link-error を出し、spinel diff は rc 2(diff_classify.rb 54)			
+F-25	自由	README.md Contributing	spinel diff は同じプログラムを CRuby と Spinel で動かす(--ruby PATH)	--ruby の指す ruby がない、または起動しないとき、ラベルと終了コードは何か	黙っている				実装だけ	動かした	cannot find と出して rc 4			
+F-26	自由	README.md Contributing	spinel diff は同じプログラムを CRuby と Spinel で動かす	CRuby の側がクラッシュしたとき、ラベルは crash か、終了コードは 3 か	黙っている				実装だけ	動かした	CRuby 側の SIGSEGV は output-diff で rc 1			
+F-27	自由	README.md Contributing	spinel diff ではプログラムが二度動く	標準入力を読むプログラムに、二回の実行で同じ入力を渡すのか	黙っている				実装だけ	動かした	標準入力を与えると same(両方が同じ入力を読む)			
+F-28	自由	README.md Contributing	spinel diff ではプログラムが二度動く	一回目の実行がファイルを書き換えたとき、二回目はその影響を受けた状態で比べるのか	黙っている				未決	動かした	CRuby 1 回と Spinel 2 回を同じフォルダで続けて動かし、書いたファイルが持ち越されて nondeterministic と出る	I-31	低	推定: ファイルを書くプログラムでの diff のテストがない
+F-29	自由	README.md Limitations	eval と instance_eval("str") は使えない	書いたとき、コンパイルエラーか、実行時の例外か	黙っている				実装だけ	動かした	文字列の eval はコンパイル時に断る rc 1			
+F-30	自由	README.md Limitations	method_missing は使えない	プログラムが method_missing を定義したとき、コンパイルエラーか、黙って無視されるのか	黙っている				食い違い	動かした	method_missing は CRuby どおり動く(README は非対応)	I-16	低	README の制限の節を照らすテストがない
+F-31	自由	README.md Limitations	実行時に計算した名前の send は使えない	書いたとき、コンパイルエラーか、実行時の NoMethodError か	黙っている				食い違い	動かした	実行時に決まる名前の send も CRuby どおり動く	I-16	低	README の制限の節を照らすテストがない
+F-32	自由	README.md Limitations	エンコーディングは扱わず、UTF-8 か ASCII を仮定する	ソースファイルが Shift_JIS や不正な UTF-8 のとき何が起きるか	黙っている				実装だけ	動かした	不正な UTF-8 は CRuby と同じく構文エラー			
+F-33	自由	README.md Supported Ruby Features (I/O)	system() とバッククォートに対応する	コマンドが見つからないとき、system は nil を返すか、例外か	黙っている				実装だけ	動かした	ないコマンドは nil(CRuby と同じ)			
+F-34	自由	README.md Regexp	組み込みの NFA 正規表現エンジン	後方参照、先読み、後読み、名前付き捕獲など対応外の構文を書いたとき、コンパイルエラーか、実行時のエラーか	黙っている				実装だけ	動かした	先読みと後方参照は CRuby と同じに動く			
+F-35	自由	README.md Regexp	$1 から $9 に対応する	$10 以降の捕獲を読んだとき何が起きるか	黙っている				未決	動かした	=~ のあとの $10 と $~[10] が nil(CRuby は j)	I-12	中	$n の展開は 1..9 に決め打ちで、10 群以上を =~ で読むテストがない
+F-36	自由	README.md Types	Marshal (dump/load) に対応する	Spinel の Marshal.dump の出力を CRuby の Marshal.load で読めるか、その逆はどうか	黙っている				実装だけ	動かした	Marshal.dump のバイト列が CRuby と一致			
+F-37	自由	README.md Threads / thread.md Supported API	Thread.report_on_exception に対応する	既定値は true か false か	黙っている				実装だけ	動かした	既定は true(CRuby と同じ)			
+F-38	自由	thread.md Supported API	Thread の API の表	Thread.abort_on_exception、#join(timeout)、#wakeup、#run は使えるのか	黙っている				実装だけ	動かした	join(t)、wakeup、run は使え CRuby と同じ			
+F-39	自由	require.md require vs require_relative	表では、require "name" の機能が存在しなければコンパイルエラー	ゲートが off のとき、知らない名前の require はエラーか警告か	根拠あり	require.md Unsatisfiable requires(ゲート off では警告。表の「when」列の記述と食い違う)			文書内の食い違い	動かした	ゲート off は警告だけで、実行時に LoadError	I-11	低	表と Unsatisfiable の節の整合を見るものがない
+F-40	自由	require.md Unsatisfiable requires	ゲート off では、満たせない require は警告になる	警告で通ったプログラムが実行時にその require を通ると、何が起きるか(LoadError か、何もしないか)	黙っている				実装だけ	動かした	実行時にその require で LoadError			
+F-41	自由	require.md require vs require_relative	require は実行時のファイル読み込みではない	require の戻り値(true/false)は何か、同じ名前を二度 require したとき false を返すか	黙っている				実装だけ	動かした	2 度目の require_relative は false			
+F-42	自由	require.md require vs require_relative	すべての require はコンパイル時にわかっている	require に変数や式を渡したとき(require name)、コンパイルエラーか	黙っている				実装だけ	動かした	変数で渡した require_relative も解決した			
+F-43	自由	require.md require vs require_relative	Kernel.require と ::Kernel.require は bare の require と同じで、ほかの受け手は普通のメソッド呼び出し	send(:require, "x") や method(:require).call("x") は、どちらとして扱われるか	黙っている				未決	動かした	send(:require_relative) は黙って何もせず、ファイルがつながらない	I-10	中	推定: テストは直接の形と Kernel. の形だけで、send を通す形がない
+F-44	自由	require.md require vs require_relative	$LOAD_PATH は空で始まり、変えても何も探さない	プログラムが $LOAD_PATH に足してから require したとき、コンパイル時の解決はそれを使うか	根拠あり	require.md require vs require_relative			食い違い	動かした	$LOAD_PATH は [/opt/spinel/lib] で始まり、足すと解決される	I-9	中	実装は limitations.md に合わせてあり、require.md の記述を照らすテストがない
+F-45	自由	require.md require vs require_relative	require は実行時のファイル読み込みではない	$LOADED_FEATURES ($") の中身は何か	黙っている				未決	動かした	require "json" の後も $" が空(CRuby は json を含む)	I-32	中	推定: $" の中身を見るテストがない
+F-46	自由	require.md Strict require	spin build はいつもゲートを on にしてコンパイルする	spin build でゲートを切る方法はあるか	黙っている				実装だけ	読んだだけ	tools/spin.rb 1397 で常に --strict-require。切る手段はない			
+F-47	自由	require.md Require-only stdlib	require "json" で JSON.generate と JSON.dump が使える	require "json" のあと、JSON.parse は使えるのか	黙っている				実装だけ	動かした	require json のあと JSON.parse が使える			
+F-48	自由	require.md Require-only stdlib	require "bigdecimal" がないとき、BigDecimal() は NoMethodError	ゲート on で、require せずに BigDecimal 定数を名指ししたとき何が起きるか	黙っている				実装だけ	動かした	require なしの BigDecimal() は unsupported call でコンパイル時に断る			
+F-49	自由	require.md Pre-installed packages	pty は wasm32-wasi にない	wasm32-wasi で require "pty" と書いたとき、満たせない require としてコンパイルエラーになるか	黙っている				見ていない	見ていない				
+F-50	自由	require.md Pre-installed packages	fiddle は libffi のあるところで使える	libffi のない環境のビルドで require "fiddle" と書いたとき何が起きるか	黙っている				見ていない	見ていない				
+F-51	自由	require.md Pre-installed packages	rexml は DOCTYPE を扱わない	DOCTYPE を含む文書を読ませたとき、例外か、読み飛ばすのか	黙っている				見ていない	見ていない				
+F-52	自由	require.md Unsatisfiable requires	コンパイル時に固定の条件で除かれる分岐の require は、解決の前に刈る	条件が固定だと証明できないとき(ENV を見る、メソッドを呼ぶ)、その require はゲート on でエラーになるか	黙っている				実装だけ	動かした	ENV で守った require はゲート on でコンパイルエラー			
+F-53	自由	require.md Unsatisfiable requires	autoload も、固定の条件で除かれる分岐なら刈る	刈られない autoload :X, "x" はどう解決されるか(コンパイル時に取り込むのか)	黙っている				実装だけ	動かした	autoload の ./foo は解決されずコンパイルエラー、__dir__ の形は可			
+F-54	自由	require.md Providing your own feature	-I の根は同梱のパッケージより先に探し、lib/ は最初で上書きされない	-I の根に stringio.rb を置いたとき、require "stringio" はどちらに届くか、C で用意された StringIO 定数とはどう関わるか	黙っている				文書どおり	動かした	-I の根の stringio.rb が組み込みより先に届く(CRuby と同じ出力)			
+F-55	自由	require.md Providing your own feature	根を間違えると require は警告つきで無視される(ゲート on では拒否)	無視されたあと、その機能の定数やメソッドを使う場所はコンパイルエラーになるか	黙っている				実装だけ	動かした	警告して実行時に LoadError。rescue の後の定数は NameError(CRuby と同じ)			
+F-56	自由	require.md Providing your own feature	--link は繰り返し指定できる	--link のオブジェクトが別の幅や別のコンパイラで作られていたとき、どう知らせるか	黙っている				見ていない	見ていない				
+F-57	自由	float-rounding.md The rule spinel uses	ndigits がリテラルの整数なら、値に応じて型を決める	round(half: :even) のようにキーワード引数があるとき、型と値は何か	黙っている				実装だけ	動かした	half: 付きも CRuby と同じ型と値			
+F-58	自由	float-rounding.md The rule spinel uses	Float の ceil、floor、round、truncate の規則	受け手が Integer のとき(1234.round(-1))や、Integer か Float かわからない poly のとき、同じ規則か	黙っている				未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+F-59	自由	float-rounding.md Non-literal ndigits	x.round(*args) は静的に Float とする	args が [-1] のとき、CRuby は Integer を返すが、Spinel は Float を返すのか	根拠あり	float-rounding.md Non-literal ndigits(型は Float と明記)			食い違い	動かした	round(*args) は実行時に分けて Integer 1230 を返す(文書は Float)	I-4	低	文書と実装のコメントが古いままで、照らすテストがない
+F-60	自由	int-overflow.md The width is the target's	32 ビットでは 64 ビットの C 型の FFI 受け渡しをしない	32 ビットの対象で 64 ビット型の FFI 関数を宣言したとき、コンパイルエラーか、黙って切り詰めるか	黙っている				見ていない	見ていない				
+F-61	自由	README.md Supported Ruby Features (Global Variables)	$name の型の食い違いはコンパイル時に検出する	枝ごとに別の型を代入したとき、エラーにするのか、poly に広げるのか	黙っている				実装だけ	動かした	枝ごとに別の型でもエラーにせず広げる。出力は CRuby と同じ			
+F-62	自由	README.md Optimizations	定数伝播で N = 100 を使う場所に埋め込む	プログラムが後で N に再代入したとき(CRuby は警告して変える)、埋め込んだ場所は古い値を使うか	黙っている				実装だけ	動かした	再代入後は 200(CRuby と同じ値、警告は出ない)			
+F-63	自由	README.md Optimizations	短いメソッドは static inline にする	オープンクラスで後から同じメソッドを定義し直したとき、どちらの定義が使われるか	黙っている				実装だけ	動かした	定義し直した後は新しい定義([1, 2]、CRuby と同じ)			
+F-64	自由	README.md What analyze does	呼び出し側どうしの型が食い違うときだけ poly に広げる	method(:name) や proc、リテラルの send(:name) を通した呼び出しも、引数の型を広げる材料に数えるか	黙っている				実装だけ	動かした	method と send で String と Float を渡しても CRuby と同じ			
+F-65	自由	README.md Symbols / Optimizations	静的なシンボルは SPS_ 定数、動的なものは実行時のプール	"a".to_sym(動的)と :a(静的)を比べたとき等しいか、Hash のキーとして同じか	黙っている				実装だけ	動かした	to_sym と :a は等しく、Hash のキーとしても同じ			
+F-66	自由	README.md Supported Ruby Features (Strings)	<< は可変の文字列に自動で昇格する	# frozen_string_literal: true のもとで文字列リテラルに << したとき、FrozenError になるか	黙っている				実装だけ	動かした	FrozenError(コンパイル時に警告も出る)			
+F-67	自由	README.md Supported Ruby Features (Control Flow)	case/in(パターンマッチ)に対応する	どの節にも合わないとき、NoMatchingPatternError を出すか	黙っている				実装だけ	動かした	NoMatchingPatternError			
+F-68	自由	README.md Supported Ruby Features (Control Flow)	catch/throw に対応する	対応する catch のない throw は UncaughtThrowError になるか	黙っている				実装だけ	動かした	UncaughtThrowError			
+F-69	自由	README.md Single files	--emit-rbs、--emit-types、--emit-symbol-map は解析のモード	これらのモードでも実行ファイルを作るのか、出力はどこへ行くのか	黙っている				実装だけ	動かした	.rbs、.types.json、.symbols.json をソースの隣に書き、バイナリは作らない			
+F-70	自由	README.md FFI / thread.md The execution model	ffi_func に blocking: true と offload: true を宣言できる	両方を宣言したとき、どちらが効くか、エラーか	黙っている				見ていない	見ていない				
+F-71	自由	thread.md Environment variables	SPINEL_SCHED_STATS は終了時や 5 秒ごとに出力する	出力先は標準エラーか標準出力か(spinel diff が比べる出力に混ざるか)	黙っている				実装だけ	動かした	[sched] の行は終了時に stderr に出る			
+F-72	自由	require.md Require-only stdlib	require "io/console" で IO#winsize が使える	標準出力が端末でないとき、winsize は何を返すか、例外か	黙っている				実装だけ	動かした	端末でないと Errno::ENOTTY(CRuby と同じ)			
+F-73	自由	require.md Pre-installed packages	Time.parse か Time.strptime を呼ぶプログラムだけに time.rb をつなぐ	send(:parse) や method(:strptime) で呼んだとき、time.rb はつながれるか	黙っている				実装だけ	動かした	send(:parse) と method(:strptime) でも time.rb がつながる			
+F-74	自由	README.md Quick Start	spin new myapp でプロジェクトを作る	myapp というフォルダがすでにあるとき何をするか	黙っている				実装だけ	動かした	already exists で rc 1。中身は残る			
+W-01	待ち	README.md What analyze does	反復の精緻化は、署名が変わらなくなると止まる	期待外の出来事: 署名が二つの状態を行き来して収束しないとき、反復に上限はあるか、コンパイルは止まるか	黙っている				実装だけ	読んだだけ	上限で打ち切り、警告して未確定の型のまま出力(analyze.c 57532)			
+W-02	待ち	thread.md Supported API (Thread)	#join は相手が終わるまで待つ	何も起きない: 相手のスレッドが終わらないとき、join に出口(タイムアウト)はあるか	黙っている				実装だけ	動かした	join(0.1) は nil で戻る(出口あり)			
+W-03	待ち	thread.md Supported API (Thread)	#join は相手が終わるまで待つ	期待外の出来事: Thread.current.join(自分を待つ)のとき、ThreadError か、永久に待つか	黙っている				実装だけ	動かした	ThreadError(CRuby と同じ文言)			
+W-04	待ち	thread.md Supported API (Thread)	#join は未処理の例外を呼び出し側で送出し直す	同じスレッドを二度 join したとき、例外は二度送出されるか	黙っている				実装だけ	動かした	2 度目の join でも再び送出する			
+W-05	待ち	thread.md Supported API (Thread)	#value は join に加えてブロックの結果を返す	kill されたスレッドの #value は何を返すか	黙っている				実装だけ	動かした	kill したスレッドの value は nil			
+W-06	待ち	thread.md Synchronization primitives	Queue#pop は要素が来るまで待つ	何も起きない: すべてのスレッドが待ちに入ったとき(デッドロック)、検出して例外を出すか、永久に止まるか	黙っている				食い違い	動かした	検出して ThreadError を出す(CRuby は fatal)	I-7	低	推定: 例外のクラスを CRuby と比べるテストがない
+W-07	待ち	thread.md Synchronization primitives	Queue#pop(timeout:) は期限が来ると nil を返す	期待外の出来事: 待っている間に別のスレッドが Queue を close したとき、pop は nil を返すか	黙っている				実装だけ	動かした	待っている pop は close で nil を返す			
+W-08	待ち	thread.md Synchronization primitives	Queue#close と #closed? がある	閉じた Queue に push したとき、ClosedQueueError か	黙っている				実装だけ	動かした	ClosedQueueError			
+W-09	待ち	thread.md Synchronization primitives	SizedQueue#push(timeout:) は満杯のまま期限が来ると nil を返す	期待外の出来事: 待っている間に close されたとき何が起きるか	黙っている				実装だけ	動かした	待っている push は close で ClosedQueueError			
+W-10	待ち	thread.md Synchronization primitives	SizedQueue#push(timeout なし)は空きができるまで待つ	何も起きない: 受け手のスレッドが死んで誰も pop しないとき、出口はあるか	黙っている				食い違い	動かした	受け手が死ぬと ThreadError で抜ける(CRuby は fatal)	I-7	低	推定: 例外のクラスを CRuby と比べるテストがない
+W-11	待ち	thread.md Synchronization primitives	ConditionVariable#wait(mutex[, timeout])。nil なら無期限に待つ	期待外の出来事: 合図がないのに起きること(spurious wakeup)はあるか	黙っている				実装だけ	動かした	期限で nil を返し、出口がある。偽の目覚めは観測していない			
+W-12	待ち	thread.md Synchronization primitives	ConditionVariable#signal	wait より前に signal したとき、その合図は失われるか	黙っている				実装だけ	動かした	先に送った signal は失われ、wait は期限で戻る			
+W-13	待ち	thread.md Synchronization primitives	ConditionVariable#wait にタイムアウトを渡せる	タイムアウトで戻ったとき、戻り値は何か、mutex は持ち直しているか	黙っている				実装だけ	動かした	期限で戻ったあと mutex を持ち直している			
+W-14	待ち	thread.md Synchronization primitives	ConditionVariable#wait(mutex)	mutex を持っていないスレッドが wait したとき何が起きるか	黙っている				実装だけ	動かした	ThreadError(CRuby と同じ文言)			
+W-15	待ち	thread.md Synchronization primitives	Mutex は再帰しない	同じスレッドが二度 lock したとき、ThreadError か、永久に待つか	黙っている				実装だけ	動かした	ThreadError recursive locking			
+W-16	待ち	thread.md Synchronization primitives	Mutex#unlock	持ち主でないスレッドが unlock したとき何が起きるか	黙っている				食い違い	動かした	他人の mutex の unlock が not locked と言う(CRuby は locked by another)	I-6	低	推定: 持ち主でない側から unlock するテストの文言を比べていない
+W-17	待ち	thread.md Synchronization primitives	Mutex#lock は空くまで待つ	何も起きない: 持ち主のスレッドが mutex を持ったまま死んだとき、待っている側は永久に待つか	黙っている				食い違い	動かした	死んだ持ち主の mutex が外れず、ほかのスレッドが終わるまで待つ	I-5	中	推定: mutex を持ったままスレッドが終わる形のテストがない
+W-18	待ち	thread.md Supported API	sleep は期限が来ると監視スレッドが起こす	引数なしの sleep(永久)から起こす手段(#wakeup、#run)はあるか	黙っている				実装だけ	動かした	wakeup と run で引数なしの sleep から起きる			
+W-19	待ち	thread.md Supported API	sleep は期限が来ると監視スレッドが起こす	期待外の出来事: 壁時計が巻き戻ったり進んだりしたとき、期限は単調時計で測るのか	黙っている				実装だけ	読んだだけ	期限は CLOCK_MONOTONIC で測る(sp_sched.c 106)			
+W-20	待ち	require.md Pre-installed packages	Timeout.timeout は Thread#raise で割り込み、メインスレッドではまだ使えない	メインスレッドで Timeout.timeout を使ったとき、例外か、期限が来ても割り込まないのか	黙っている				食い違い	動かした	メインスレッドでも 0.2 秒で Timeout::Error(文書は不可と書く)	I-17	低	文書とパッケージの冒頭の注記が古いまま
+W-21	待ち	require.md Pre-installed packages / thread.md Preemption	Timeout.timeout は Thread#raise で割り込む	ブロックが安全点のない長い実行時の呼び出しや blocking: true の FFI の中にいるとき、割り込みはいつ届くか	黙っている				文書どおり	動かした	組み込みのイテレータの中では割り込みが届かず、打ち切りまで続いた			
+W-22	待ち	thread.md The execution model (Preemption)	一つの実行時の呼び出しの中にいる間は、戻るまで譲らない	その間に GC が世界を止めようとしたとき、ほかのスレッドの割り当ては呼び出しが終わるまで止まるか	黙っている				見ていない	見ていない				
+W-23	待ち	thread.md The execution model (Preemption)	組み込みのイテレータのブロックは、イテレータ自身のループで動き poll しない	loop do ... end、Integer#times、upto は組み込みのイテレータか(内側にループのないブロックなら永久に譲らないか)	黙っている				実装だけ	動かした	1 ワーカーでも loop、times、(1..).each、cycle は先取りされた			
+W-24	待ち	thread.md The execution model	blocking: true の FFI が C を動かす間、同じワーカーのグリーンスレッドは待つ	何も起きない: C の関数が戻らないとき、同じワーカーのスレッドに出口はあるか	黙っている				見ていない	見ていない				
+W-25	待ち	thread.md Supported API	名前の解決は別の OS スレッドで動き、答えない resolver は尋ねたスレッドだけを止める	何も起きない: resolver が答えないとき、尋ねたスレッドの待ちにタイムアウトはあるか	黙っている				見ていない	見ていない				
+W-26	待ち	thread.md Supported API	Process::WNOHANG は一度だけ尋ね、動いている子には nil を返す	子がまだ動いているとき、WNOHANG は待つか	根拠あり	thread.md Supported API			文書どおり	動かした	WNOHANG は動いている子に nil			
+W-27	待ち	README.md Contributing	spinel diff の --timeout SEC が各実行を区切る(既定 30)	時間切れのとき、プログラムが作った孫プロセスも止めるか	黙っている				未決	動かした	時間切れの後も、孫の sleep が 2 つ(ppid 1)残る	I-37	低	推定: 孫プロセスを作るプログラムの diff のテストがない
+W-28	待ち	README.md Single files	-E はコンパイルしてから動かす	期待外の出来事: 実行中に Ctrl-C で止めたとき、シグナルはプログラムに届くか、バイナリは消されるか	黙っている				未決	動かした	プロセスグループに INT を送ると、trap は動いて exit 7 だが -E の rc は 1。子だけに送ると rc 7。どちらもバイナリは消える	I-40	低	推定: -E にシグナルを送るテストがない
+W-29	待ち	thread.md A note on allocation-heavy threads	明示の GC.start はスイープを待ってから戻る	GC.start から戻ったとき、スイープは終わっているか	根拠あり	thread.md A note on allocation-heavy threads			文書どおり	読んだだけ	GC.start は戻った(スイープの完了は観測していない)			
+W-30	待ち	thread.md Environment variables (SPINEL_GC_TRIM_SEC)	trim の間、歩いている arena から割り当てるワーカーは待つ	trim の途中で同じ arena から割り当てるワーカーは待つか	根拠あり	thread.md Environment variables			文書どおり	読んだだけ				
+W-31	待ち	thread.md The execution model / Supported API	GC は安全点ですべてのワーカーを止める	普通の C の呼び出し(flock など)で止まったワーカーがあるとき、GC とほかのスレッドの割り当ては待ち続けるか	根拠あり	thread.md Supported API(「Why this matters」の段落)			文書どおり	読んだだけ				
+W-32	待ち	README.md Supported Ruby Features (Fiber)	Fiber#resume に対応する	終わった Fiber を resume したとき、FiberError か	黙っている				実装だけ	動かした	FiberError			
+W-33	待ち	README.md Supported Ruby Features (Fiber)	外部 Enumerator は Fiber の仕組みに乗る	尽きた外部 Enumerator に next したとき、StopIteration か	黙っている				実装だけ	動かした	StopIteration			
+W-34	待ち	thread.md Supported API	IO.select は fd か期限の早いほうで起きる	期待外の出来事: 待っている fd を別のスレッドが close したとき、select は何を返すか	黙っている				未決	動かした	select の待ち中に別スレッドが close すると [[closed IO]] を返す(CRuby は IOError)	I-35	中	推定: 待っている最中に close するテストがない
+P-01	相手側	README.md How It Works	spinel はシステムの cc を呼ぶ	要求が届いていない: cc が PATH にないとき、何を出し、終了コードはいくつか	黙っている				実装だけ	動かした	cc: not found と出して rc 1、C を残す			
+P-02	相手側	README.md How It Works	spinel はシステムの cc を呼ぶ	処理の途中: cc が途中で殺されたとき、作りかけの実行ファイルや .c が残るか	黙っている				見ていない	見ていない				
+P-03	相手側	README.md How It Works	spinel はシステムの cc を呼ぶ	cc がリンクで失敗したとき、spinel はどの終了コードで何を出すか	黙っている				実装だけ	動かした	C compilation failed と出して rc 1			
+P-04	相手側	int-overflow.md The width is the target's	--cc で別のコンパイラを指すと、一度だけ -dM -E で尋ねる	要求が届いていない: そのコンパイラが起動しないとき、幅は何として扱われるか	黙っている				実装だけ	動かした	起動しない --cc では not found と出して rc 1			
+P-05	相手側	int-overflow.md The width is the target's	--cc で別のコンパイラを指すと、一度だけ -dM -E で尋ねる	応答はあるが、ポインタの幅を示すマクロがない(読めない)とき、幅をどう決めるか	黙っている				見ていない	見ていない				
+P-06	相手側	int-overflow.md The width is the target's	64 ビットの機械で --cc='cc -m32' とすると正しい 32 ビットのプログラムを作る	libspinel_rt.a が 64 ビット向けに作られているとき、リンクで止まるのか、知らせるのか	黙っている				見ていない	見ていない				
+P-07	相手側	README.md Architecture	unit_cache は --incremental で cc を並列に呼んでリンクする	処理の途中: 単位の一つで cc が失敗したとき、成功したほかの単位はキャッシュに残るか	黙っている				見ていない	見ていない				
+P-08	相手側	README.md Architecture	--incremental のオブジェクトのキャッシュ	処理の途中: キャッシュの書き込み中に spinel が殺されたとき、次のビルドは壊れたキャッシュを使うか	黙っている				見ていない	見ていない				
+P-09	相手側	README.md Architecture	--incremental のオブジェクトのキャッシュ	二つの spinel が同じキャッシュを同時に使ったとき何が起きるか	黙っている				見ていない	見ていない				
+P-10	相手側	thread.md Supported API	名前の解決は別の OS スレッドで動く	応答だけ失われた: 答えが届く前に尋ねたスレッドが kill や raise されたとき、答えと資源はどうなるか	黙っている				見ていない	見ていない				
+P-11	相手側	thread.md The execution model	offload: true の呼び出しは別の OS スレッドで C の関数を動かす	処理の途中: 呼び出し側のスレッドが kill されたとき、C の関数は動き続けるか、結果は捨てられるか	黙っている				見ていない	見ていない				
+P-12	相手側	thread.md Supported API	system、バッククォート、Process.waitpid2 は、子を待つ間ワーカーを持たない	子をほかの誰か(別スレッドの Process.wait(-1)、SIGCHLD の無視)が先に刈り取ったとき、待っているスレッドは例外か、永久に待つか	黙っている				実装だけ	動かした	先に刈られると Errno::ECHILD(CRuby と同じ、止まらない)			
+P-13	相手側	thread.md The execution model (Preemption)	先取りのシグナルは SIGURG	プログラムが Signal.trap("URG") を設定したとき、先取りと利用者のハンドラはどうなるか	黙っている				未決	動かした	最初の Thread より前の trap("URG") は消え、後に置くと先取りの合図で 17 回呼ばれる	I-34	中	推定: 利用者の trap と先取りの合図を合わせたテストがない
+P-14	相手側	thread.md The execution model (Preemption)	先取りのシグナルは SIGURG	ソケットの帯域外データでカーネルが SIGURG を送ったとき、先取りの合図と区別されるか	黙っている				見ていない	見ていない				
+P-15	相手側	thread.md The execution model (Preemption)	監視スレッドがシグナルで忙しいワーカーを先取りする	FFI で呼んだ C ライブラリがシグナルをブロックしたとき、先取りは起きないのか	黙っている				見ていない	見ていない				
+P-16	相手側	require.md Pre-installed packages	keg-only の OpenSSL では、ライブラリのフォルダを記録してリンクする	make のあと Homebrew の更新でそのフォルダが消えたとき、リンクはどう失敗し、何を出すか	黙っている				見ていない	見ていない				
+P-17	相手側	thread.md The execution model	環境変数がなければ、オンラインのコア数を自動検出する	affinity mask やコンテナの CPU 割り当てで使えるコアが少ないとき、ワーカー数はオンラインのコア数のままか	黙っている				実装だけ	読んだだけ	affinity と cgroup の cpu.max でコア数を絞る(sp_sched.c 3793-3840)			
+P-18	相手側	thread.md A note on allocation-heavy threads	単一 CPU と判定したら(affinity mask、CPU 割り当て)スイーパーを起こさない	実行中に affinity が変わったとき、スイーパーの有無は見直されるか	黙っている				見ていない	見ていない				
+P-19	相手側	thread.md Environment variables (SPINEL_GC_TRIM_SEC)	glibc が持つバッファを malloc_trim で OS に返す	glibc でない環境(macOS、musl)では、この変数は無視されるか	黙っている				見ていない	見ていない				
+P-20	相手側	thread.md By design (C stack)	スレッドごとに 256 KB のスタックと 256 KB のガードを map する	mmap が失敗したとき(32 ビットのアドレス空間を使い切ったとき)、Thread.new は例外か、プロセスが落ちるか	黙っている				実装だけ	動かした	巨大な SPINEL_FIBER_STACK では FiberError の例外で戻る			
+P-21	相手側	README.md Quick Start	spin test は CRuby を正解として比べる	CRuby が入っていないとき、spin test は何をするか	黙っている				見ていない	見ていない				
+P-22	相手側	README.md Contributing	spinel diff の各実行を --timeout で区切る	CRuby の側だけが時間切れになったとき、ラベルは timeout か	黙っている				実装だけ	動かした	CRuby の側だけ時間切れでもラベルは timeout、rc 1			
+V-01	値	int-overflow.md Using it when you compile the C yourself	生成したコードと実行時の mode は一致しなければならず、-c のときは自分で -D を渡す	-D を渡し忘れた、または違う mode を渡したとき、コンパイルエラーで止まるのか、黙って食い違うのか	黙っている				未決	動かした	define なしでも cc は通り、黙って raise として動く	I-15	中	推定: -c の C に食い違った define を渡すテストがない
+V-02	値	README.md Single files / int-overflow.md	--incremental のキャッシュと --int-overflow	前のビルドと mode を変えたとき、キャッシュした単位は作り直されるか	黙っている				実装だけ	動かした	--incremental で mode を変えると作り直す(wrap は 0、promote は Bignum)			
+V-03	値	README.md Portability / int-overflow.md The width is the target's	-c で出した .c を別の機械でコンパイルする。リテラルの幅は対象に従って分類する	64 ビットの機械で出した .c を 32 ビットの対象でコンパイルしたとき、sp_int を超えるリテラルの分類は合うか	黙っている				見ていない	見ていない				
+V-04	値	README.md Portability	生成した .c を lib/ のヘッダと libspinel_rt.a でコンパイルする	別の版の spinel で作った libspinel_rt.a とリンクしたとき、食い違いを検出するか	黙っている				見ていない	見ていない				
+V-05	値	thread.md Environment variables	SPINEL_WORKERS は最初の Thread.new のときに読む	最初の Thread.new のあとでプログラムが値を変えたとき、効かないのか	根拠あり	thread.md Environment variables(最初の Thread.new で読むとだけ書く)			文書どおり	読んだだけ	最初の Thread.new で読む(sp_worker_count)			
+V-06	値	thread.md By design (C stack)	SPINEL_FIBER_STACK は、その実行が作るすべての fiber の大きさを決める	プログラムが ENV で SPINEL_FIBER_STACK を変えたとき、いつ読まれるか(起動時か、最初の Fiber か、最初の Thread.new か)	黙っている				実装だけ	読んだだけ	最初の fiber を作るときに一度だけ読む(sp_fiber.c)			
+V-07	値	thread.md By design (C stack)	-O 0、-O 1、--debug のビルドは 1 MB を求める	SPINEL_FIBER_STACK も設定したとき、どちらが勝つか	黙っている				実装だけ	読んだだけ	環境変数があればビルドの 1 MB の指定より勝つ			
+V-08	値	thread.md By design (Data races)	語の大きさの ivar は裂けない	32 ビットの対象で Float の ivar(8 バイト)は語の大きさに入るのか、裂けうるのか	黙っている				見ていない	見ていない				
+V-09	値	thread.md By design (Data races) / int-overflow.md Modes	語の大きさの ivar は裂けない。nullable な Integer の nil は語の横の旗	Integer | nil の ivar で、値と旗が別々の書き込みから来ることはないか	黙っている				見ていない	見ていない				
+V-10	値	thread.md By design (Data races)	語の大きさの ivar は裂けない	poly(タグ付き共用体)の ivar や、Bigint に昇格した Integer の ivar は裂けうるか	黙っている				見ていない	見ていない				
+V-11	値	README.md Memory / thread.md By design	小さなクラスはスタックの値型になる	値型のインスタンスを二つのスレッドで共有して書き換えたとき、同じものを見るのか、写しを見るのか	黙っている				実装だけ	動かした	スレッドで書いた ivar を外から見られる(同じもの)			
+V-12	値	README.md Optimizations	長さの持ち上げは、本体で受け手を変えるとやめる	別名の変数や呼んだメソッドの中、別のスレッドから配列を変えたとき、持ち上げた長さを使い続けるか	黙っている				実装だけ	動かした	別名で push すると長さを読み直す(CRuby と同じ)			
+V-13	値	README.md Optimizations / Strings	ループの中の fields = line.split(",") は同じ配列を使い回す	fields を外の配列に保存したりブロックで捕まえたりしたとき、次の回で中身が書き換わるか	黙っている				実装だけ	動かした	保存した split の配列は回ごとに別のもの			
+V-14	値	README.md Supported Ruby Features (Fiber)	Fiber[:k] は Fiber.new のときに親から浅い写しを受け継ぐ	Thread.new も親の Fiber の記憶を受け継ぐか	黙っている				実装だけ	動かした	Thread.new は Fiber[:k] を受け継ぐ(CRuby と同じ)			
+V-15	値	thread.md Supported API (Thread)	Thread#[] は fiber-local / thread-local の記憶	スレッドの中の Fiber で Thread#[] を読んだとき、Fiber ごとの値か、スレッドごとの値か	黙っている				ほかの文書だけ	動かした	Thread#[] はスレッド単位で Fiber からも見える(limitations.md に記載)			
+V-16	値	int-overflow.md Modes	-2**63 は普通の Integer で、nil には読めない	-2**63 を nullable な Integer の場所に入れたとき、nil に読めるか	根拠あり	int-overflow.md Modes			文書どおり	動かした	-2**63 を入れても nil とは読めない			
+V-17	値	int-overflow.md The width is the target's	poly の場所から Integer へ読む Bignum は、収まらなければ RangeError(32 ビットの節)	64 ビットの対象でも、成長パターンで作られた Bignum を Integer の場所に読むと RangeError になるか	黙っている				実装だけ	動かした	64 ビットの promote でも、Bignum を Integer の場所に読むと RangeError			
+V-18	値	float-rounding.md Non-literal ndigits	変数の ndigits で丸めた結果は poly の値	その結果を Integer を期待する引数に渡したとき、型が広がるのか、例外か	黙っている				実装だけ	動かした	poly の結果を Integer の引数に渡して 1231			
+V-19	値	int-overflow.md promote	メソッド引数、クロージャ、一部の容器を通るあふれは、昇格せず raise する	昇格せず raise するのは、どの容器か	黙っている				実装だけ	動かした	試した経路(引数、ブロック、配列、Hash、ivar)はすべて昇格した			
+V-20	値	thread.md By design	StringIO の write、print、<<、putc、puts は一つの値ごとに錠の中で書く	puts(a, b) や write(a, b) のように値が複数のとき、全体がまとまって書かれるか	黙っている				実装だけ	動かした	puts(a,b) と write(c,d) の結果は CRuby と同じ(並行は未確認)			
+V-21	値	thread.md Environment variables	SPINEL_GC_THRESHOLD_OBJ_KB は SPINEL_GC_THRESHOLD_KB の床を上書きする	両方を設定したとき、どちらが床になるか	根拠あり	thread.md Environment variables			文書どおり	読んだだけ				
+V-22	値	thread.md Environment variables / A note on allocation-heavy threads	SPINEL_GC_AGE はリストにだけ効き、スラブが on なら切れる	SPINEL_GC_AGE を設定し、スラブが on のとき、AGE は効くか	根拠あり	thread.md A note on allocation-heavy threads			文書どおり	読んだだけ				
+V-23	値	thread.md Environment variables (SPINEL_GC_PAR_MARK)	SPINEL_GC_MARKERS の既定は min(workers, 4)	ワーカー数より大きい値を設定したとき何が起きるか	黙っている				実装だけ	動かした	ワーカー数を超える 64 もそのまま使い、動く			
+V-24	値	int-overflow.md No Bignum at all	--no-bigint と --int-overflow=promote の組は拒む(exit 2)	--no-bigint と --int-overflow=promote を一緒に渡したとき何が起きるか	根拠あり	int-overflow.md No Bignum at all			文書どおり	動かした	オプションの順によらず rc 2 で断る			
+S-01	入力の構造	require.md require vs require_relative	require_relative はファイルをプログラムにつなぐ	a.rb と b.rb が互いに require_relative するとき(輪)、一度だけつなぐのか、止まるのか	黙っている				実装だけ	動かした	輪は一度ずつつなぎ、CRuby と同じ順で読む			
+S-02	入力の構造	require.md require vs require_relative	require_relative はファイルをプログラムにつなぐ	同じファイルを二つのファイルから require_relative したとき(菱形)、二度つながるか	黙っている				実装だけ	動かした	菱形でも一度だけつなぐ			
+S-03	入力の構造	require.md Providing your own feature	require "name" はパッケージのファイルをつなぐ	同じ機能を二度 require したとき、二度つながるか	黙っている				実装だけ	動かした	thing.rb と thing の 2 度の require で一度だけつなぐ			
+S-04	入力の構造	require.md require vs require_relative	require_relative "path" はプロジェクトの中のファイル	パスはどこから相対か(書いたファイルか、カレントか、-e のときはどこか)	黙っている				実装だけ	動かした	書いたファイルから相対で解決する			
+S-05	入力の構造	require.md Providing your own feature	機能の名前はパスとして探す	require "thing.rb" のように拡張子を付けたとき、同じ機能に解決されるか	黙っている				実装だけ	動かした	thing.rb と thing は同じ機能に解決する			
+S-06	入力の構造	require.md Providing your own feature	機能の名前はパスとして探す	require "/abs/thing" や "../thing" のような絶対パスや親へのパスは解決されるか	黙っている				実装だけ	動かした	絶対パスの require はつながらず、実行時に LoadError			
+S-07	入力の構造	require.md Providing your own feature	機能の名前はパスとして探す	require "thing.so" のようにネイティブ拡張を名指ししたとき何が起きるか	黙っている				実装だけ	動かした	警告して実行時に LoadError(CRuby と同じ)			
+S-08	入力の構造	require.md Providing your own feature	一つの根で thing.rb と thing/thing.rb の二つの形を探す	同じ根に両方の形があるとき、どちらが選ばれるか	黙っている				実装だけ	動かした	両方あると単一ファイルの形が勝つ(CRuby と同じ)			
+S-09	入力の構造	require.md Providing your own feature	-I の根で機能を探す	二つの -I の根に同じ名前があるとき、先に書いた根が勝つか	黙っている				実装だけ	動かした	先に書いた -I が勝つ			
+S-10	入力の構造	require.md Providing your own feature	-I <dir> で機能を探す根を足す	存在しないフォルダを -I に渡したとき、警告か、エラーか	黙っている				実装だけ	動かした	存在しない -I は黙って無視する(CRuby と同じ)			
+S-11	入力の構造	require.md Providing your own feature	機能の名前はパス	大文字と小文字を区別しないファイルシステム(macOS)で、require "StringIO" は stringio に届くか	黙っている				見ていない	見ていない				
+S-12	入力の構造	require.md require vs require_relative	require_relative のファイルをつなぐ	つないだファイルに文法の誤りがあるとき、どのファイルの何行目として報告されるか	黙っている				実装だけ	動かした	lib/bad.rb:2:3 として報告する(見出しは main.rb)			
+S-13	入力の構造	thread.md Environment variables	SPINEL_WORKERS の最小は 1	0 や負の数のとき、1 に切り上げるのか、エラーか	黙っている				文書どおり	動かした	0 と -1 は 1 に切り上げる			
+S-14	入力の構造	thread.md Environment variables	SPINEL_WORKERS は OS ワーカーの数	数でない値("abc"、空、"4x")のとき何が起きるか	黙っている				未決	動かした	abc は黙って 1、4x は 4 として動く(atoi)	I-21	低	推定: 不正な値の環境変数のテストがない
+S-15	入力の構造	thread.md Environment variables	SPINEL_WORKERS は OS ワーカーの数	コア数よりずっと大きい値(1000)のとき、その数の OS スレッドを作るか	黙っている				実装だけ	動かした	1000 でも動いた(SP_MAX_WORKERS が上限)			
+S-16	入力の構造	thread.md Environment variables	RUBY_THREAD_TIMESLICE はミリ秒の時間片(既定 10)	0、負、数でない値のとき何が起きるか	黙っている				検査なし	動かした	0、-5、abc でも警告なく動く(値の扱いは未確認)			
+S-17	入力の構造	thread.md By design (C stack)	SPINEL_FIBER_STACK=<bytes>(K と M の接尾辞)	小文字の k、G、0、ページより小さい値、数でない値のとき何が起きるか	黙っている				未決	動かした	1G は 1 バイト扱いで 1 ページ、最大値は折り返して 1 ページ	I-20	低	推定: 接尾辞が K、M 以外の値や桁あふれのテストがない
+S-18	入力の構造	thread.md Environment variables	SPINEL_PREEMPT_SIGNAL で先取りのシグナルを変える	値は "SIGUSR1"、"USR1"、番号のどれで書くのか、知らない名前や SIGKILL のとき何が起きるか	黙っている				実装だけ	動かした	KILL、9、知らない名前は警告して SIGURG、USR1 は受ける			
+S-19	入力の構造	thread.md Environment variables	SPINEL_WAKE_PREEMPT=1 で起きたスレッドを前に置く	1 以外の値(2、true、空)のとき、on か off か	黙っている				検査なし	動かした	"1" だけが on。2 などは黙って off			
+S-20	入力の構造	thread.md Environment variables	SPINEL_GC_OBJ_BUDGET は fixed、obj、walk	ほかの値のとき何が起きるか	黙っている				検査なし	動かした	規則外の値は黙って既定の方式になる			
+S-21	入力の構造	thread.md Environment variables	SPINEL_GC_TRIM_SEC(0 なら返さない)	負や小数のとき何が起きるか	黙っている				検査なし	動かした	負は返さない扱い。0.5 は atof で効く。警告なし			
+S-22	入力の構造	thread.md Environment variables	SPINEL_GC_SLAB_MB は wasm32-wasi だけで、4 に切り下げ、4 未満ならスラブは off	4 未満の値を設定したとき何が起きるか	根拠あり	thread.md Environment variables			文書どおり	読んだだけ	SLAB_MB を読むのは #ifdef __wasi__ の中だけ(sp_slab.c 279)。ネイティブで =1 を渡しても普通に動いた。wasm は動かしていない			
+S-23	入力の構造	require.md Strict require	SPINEL_STRICT_REQUIRE=1 でゲートが on	0、true、yes、空のとき、on か off か	黙っている				実装だけ	動かした	0、空、true でも、設定があればゲートが on(有無だけを見る)			
+S-24	入力の構造	require.md Strict require	--strict-require と SPINEL_STRICT_REQUIRE=1 は同じスイッチ	環境変数が 0 でフラグがあるとき(あるいはその逆)、どちらが勝つか	黙っている				実装だけ	動かした	環境変数が 0 でもフラグがあれば on			
+S-25	入力の構造	require.md Unsatisfiable requires	-D NAME[=VALUE] で固定の条件を与える	VALUE を省いたときの値は何か、= を書き間違えたときどう扱うか	黙っている				実装だけ	動かした	-D FOO は true、FOO=1 は Integer の 1			
+S-26	入力の構造	int-overflow.md / README.md Integer overflow	--int-overflow=MODE は raise、wrap、promote	綴りを誤ったとき(Wrap、promoted)や = が抜けたとき、エラーで止まるか	黙っている				実装だけ	動かした	綴りの誤りと空の値は rc 2 で止まる、空白区切りは受ける			
+S-27	入力の構造	int-overflow.md	--int-overflow=MODE	違う mode を二度渡したとき、後のものが勝つか	黙っている				実装だけ	動かした	後に書いたものが勝つ			
+S-28	入力の構造	int-overflow.md The width is the target's	SPINEL_INT_OVERFLOW は make test-corpus で mode を選ぶ	spinel 本体も環境変数 SPINEL_INT_OVERFLOW を読むのか	黙っている				実装だけ	動かした	spinel 本体は SPINEL_INT_OVERFLOW を読まない			
+S-29	入力の構造	README.md Contributing	spinel diff --timeout SEC	0、負、小数、数でない値のとき何が起きるか	黙っている				実装だけ	動かした	0、負、abc は rc 4 で拒む			
+S-30	入力の構造	README.md Single files	-E app.rb a b c の後ろはプログラムの ARGV	プログラムへの引数が "-o" のように - で始まるとき、spinel のオプションとして読まれるか	黙っている				実装だけ	動かした	ファイルの後ろの -o x は ARGV に渡る			
+S-31	入力の構造	README.md Single files	spinel app.rb の出力名は拡張子を除いた名前	my.app.rb や拡張子のないファイルのとき、出力名は何になるか	黙っている				未決	動かした	拡張子のないソースは、同じ名前の実行ファイルで上書きされる	I-13	中	推定: 出力名のテストは .rb の入力だけ
+S-32	入力の構造	int-overflow.md Modes	-2**63 は -9223372036854775807 - 1 などで作れる	リテラルで -9223372036854775808 と書いたとき、Integer か、Bignum か、raise か	黙っている				実装だけ	動かした	リテラルの -9223372036854775808 は Integer			
+S-33	入力の構造	int-overflow.md Modes	mode は +、-、*、単項の - に効く(** とシフトは promote のときだけ)	raise と wrap で、実行時の ** があふれたとき何が起きるか	黙っている				文書どおり	動かした	raise と wrap では実行時の ** は RangeError			
+S-34	入力の構造	int-overflow.md Modes	符号ビットちょうどに届くシフトは mode に従う	1 << 64、1 << 100、3 << 62 のように語の外へ出るシフトは、raise と wrap で何になるか	黙っている				実装だけ	動かした	リテラルの 1<<64 と 3<<62 は Bignum、実行時は RangeError			
+S-35	入力の構造	int-overflow.md Modes	シフトは mode に従う	負のシフト量(1 << -1)のとき何になるか	黙っている				実装だけ	動かした	1<<-1 は 0、1>>-1 は 2(CRuby と同じ)			
+S-36	入力の構造	int-overflow.md Modes	割り算には mode が効かない	-2**63 / -1 は何になるか(C では未定義)	黙っている				実装だけ	動かした	raise で RangeError、wrap で -2**63、promote で Bignum			
+S-37	入力の構造	int-overflow.md Modes	割り算には mode が効かない	-2**63 % -1 や (-2**63).divmod(-1) は何になるか	黙っている				実装だけ	動かした	% は 0、divmod は raise で RangeError			
+S-38	入力の構造	int-overflow.md Modes	1 / 0 はいつも ZeroDivisionError	5 % 0 や 5.divmod(0) も ZeroDivisionError か	黙っている				実装だけ	動かした	% と divmod も ZeroDivisionError			
+S-39	入力の構造	int-overflow.md Modes	単項の - に mode が効く	(-2**63).abs は raise で RangeError になるか	黙っている				実装だけ	動かした	raise で RangeError(integer overflow in abs)			
+S-40	入力の構造	int-overflow.md raise	範囲外の Float を Integer にすると RangeError	NaN.to_i や Infinity.round は何を出すか(CRuby は FloatDomainError)	黙っている				実装だけ	動かした	FloatDomainError(CRuby と同じ)			
+S-41	入力の構造	float-rounding.md The rule spinel uses	ndigits <= 0 の結果は、float の式を sp_int にキャストする	1e300.round(-1) のように sp_int を超えるとき、RangeError になるか	黙っている				文書どおり	動かした	1e300.round(-1) は RangeError			
+S-42	入力の構造	float-rounding.md The rule spinel uses	ndigits はリテラルの整数	x.round(400) や x.round(-400) のような大きなリテラルのとき何が起きるか	黙っている				食い違い	動かした	リテラルの round(-400) が RangeError float NaN(CRuby は 0)	I-3	低	推定: リテラルの大きな負の ndigits のテストがない
+S-43	入力の構造	float-rounding.md The rule spinel uses	ndigits はリテラルの整数	x.round(1.5) や x.round(nil) のように整数でない ndigits のとき、型と値は何か	黙っている				実装だけ	動かした	1.5 と nil は CRuby と同じ結果			
+S-44	入力の構造	README.md Supported Ruby Features (Strings)	s[i] == "c" は char 配列への直接のアクセスにする	i が範囲外(長さ以上、負)のとき、CRuby と同じく false になるか	黙っている				実装だけ	動かした	範囲外は false			
+S-45	入力の構造	README.md Strings / Limitations	s[i] == "c" は char 配列への直接のアクセス。エンコーディングは UTF-8 を仮定	s に多バイトの文字があるとき、s[i] は文字か、バイトか	黙っている				実装だけ	動かした	多バイトの文字でも文字として比べる			
+S-46	入力の構造	thread.md By design (C stack)	256 KB のガードに当たると SystemStackError	ガードより大きなフレーム(大きな局所配列)がガードを飛び越えたとき何が起きるか	黙っている				見ていない	見ていない				
+S-47	入力の構造	int-overflow.md The width is the target's	32 ビットの glibc では time_t が 64 ビット	glibc でない 32 ビットの対象(wasm32 など)で、2038 年より後の Time はどうなるか	黙っている				見ていない	見ていない				
+S-48	入力の構造	README.md Supported Ruby Features (Fiber)	文脈の切り替えは x86-64 と arm64 のアセンブリ	i386(cc -m32)やほかの CPU で、Fiber と Thread は動くか	黙っている				見ていない	見ていない				
+S-49	入力の構造	thread.md Synchronization primitives	Queue#pop(timeout:)	0、負、Float の timeout のとき何が起きるか	黙っている				実装だけ	動かした	0、-1、0.05 のどれも nil(CRuby と同じ)			
+S-50	入力の構造	README.md Supported Ruby Features (I/O)	I/O の一覧には ENV[] だけがある	プログラムは ENV[]= を使えるか	根拠あり	thread.md Environment variables(SPINEL_WORKERS の行の例が ENV に代入する)			文書どおり	動かした	ENV[]= で書け、子プロセスにも渡る			
+S-51	入力の構造	README.md Types	nullable な型 T?	nil の入った T? にメソッドを呼んだとき、NoMethodError か、クラッシュか	黙っている				実装だけ	動かした	NoMethodError(CRuby と同じ)			
+S-52	入力の構造	README.md Types / int-overflow.md Modes	型の付いた Integer の配列	範囲外の添字で読んだとき、nil を返すか、0 を返すか	黙っている				実装だけ	動かした	nil			
+S-53	入力の構造	README.md Symbols	シンボルをキーにした Hash は sp_SymIntHash	ないキーを読んだとき、nil を返すか、0 を返すか	黙っている				実装だけ	動かした	nil			
+S-54	入力の構造	README.md Supported Ruby Features (Fiber)	Fiber[:k] はシンボルをキーにする	文字列のキー Fiber["k"] を渡したとき、TypeError か	黙っている				実装だけ	動かした	Fiber["k"] は nil(CRuby と同じ)			
+N-01	否定形の言い切り	README.md Dependencies / require.md Pre-installed packages	生成したバイナリは libc と libm だけを要する。openssl は -lssl -lcrypto でリンクする	openssl を使うプログラムを libssl のない機械で動かしたとき、動くのか(静的リンクか動的リンクか)	黙っている				文書内の食い違い	動かした	openssl を使うバイナリは libssl と libcrypto を動的に要る	I-18	低	README の Dependencies を照らすテストがない
+N-02	否定形の言い切り	README.md Dependencies / require.md Pre-installed packages / README.md FFI	生成したバイナリは libc と libm だけを要する。zlib、fiddle(libffi)、syslog、FFI(sqlite3)がある	これらを使うバイナリは、libc と libm のほかに何を要るか	黙っている				実装だけ	動かした	zlib を使うバイナリは libc と libm だけ(fiddle は未確認)			
+N-03	否定形の言い切り	README.md Dependencies / README.md Threads	生成したバイナリは libc と libm だけを要する。Thread は OS ワーカーで動く	スレッドを使うバイナリは、libc と libm のほかに共有ライブラリを要るか	黙っている				実装だけ	動かした	スレッドを使うバイナリも libc と libm だけ			
+N-04	否定形の言い切り	README.md Single files / RBS type signatures	spinel は連鎖する補助バイナリを使わない。--rbs は spinel_rbs_extract を動かす	spinel_rbs_extract は別のバイナリか、見つからないとき --rbs は何をするか	黙っている				実装だけ	読んだだけ	別のバイナリで、ないときは警告する(main.c)			
+N-05	否定形の言い切り	README.md Integer overflow / int-overflow.md raise	raise は安全で、決して黙って間違えない	20 桁の数字の文字列を to_i や Integer() にしたとき、raise か、Bignum か、黙って切り詰めるか	黙っている				文書どおり	動かした	20 桁の to_i と Integer() は RangeError			
+N-06	否定形の言い切り	README.md Integer overflow / int-overflow.md raise	raise は安全で、決して黙って間違えない	実行時の組み込み(Array#sum、inject(:+)、Range#sum)の中の足し算のあふれも RangeError になるか	黙っている				食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+N-07	否定形の言い切り	README.md Integer overflow / README.md FFI	raise は安全で、決して黙って間違えない	FFI が INT64_MAX を超える符号なし 64 ビットの値を返したとき何が起きるか	黙っている				見ていない	見ていない				
+N-08	否定形の言い切り	README.md Integer overflow / int-overflow.md The width is the target's	raise は安全。32 ビットでは unpack の Q が Bignum を作る	64 ビットの対象で 2**63 以上の値を unpack("Q") したとき、Bignum か、負の数か	黙っている				実装だけ	動かした	unpack("Q") は Bignum(CRuby と同じ)			
+N-09	否定形の言い切り	README.md Integer overflow / int-overflow.md No Bignum at all	wrap は暗黙に Integer を広げない。一方で raise でもリテラルや定数の累乗は Bignum を作り、--no-bigint は wrap と組める	wrap のとき、sp_int を超えるリテラルや定数の 2**70 は Bignum になるか、折り返すか	黙っている				実装だけ	動かした	wrap でも大きなリテラルと定数の累乗は Bignum			
+N-10	否定形の言い切り	int-overflow.md promote / No Bignum at all	promote ではとても大きな整数リテラルをまだ表せない。raise では sp_int を超えるリテラルは Bignum 定数	promote のもとで大きなリテラルを書いたとき、コンパイルエラーか、切り詰めか	黙っている				実装だけ	動かした	promote で 24 桁のリテラルは表せた(上限は未確認)			
+N-11	否定形の言い切り	int-overflow.md No Bignum at all / The width is the target's	--no-bigint は Bignum にしかなりえない値をコンパイルエラーにする	--no-bigint のとき、実行時に Bignum を要する値(unpack、to_i、Marshal.load)が来たら何が起きるか	黙っている				食い違い	動かした	--no-bigint でも unpack と Marshal.load で Bignum ができ、sp_bigint を 24 個リンク	I-14	中	no-bigint-test はループとリテラルの 2 本だけで、実行時に Bignum を作る形を見ない
+N-12	否定形の言い切り	int-overflow.md No Bignum at all	--no-bigint のバイナリには sp_bigint_* が入らない	明示的に大きな整数を扱うパッケージ(bigdecimal など)を require したとき、コンパイルエラーか	黙っている				実装だけ	動かした	--no-bigint でも bigdecimal は通り、CRuby と同じ値			
+N-13	否定形の言い切り	int-overflow.md Modes	1 / 0 は mode によらず ZeroDivisionError	promote で Bignum を 0 で割ったときも ZeroDivisionError か	黙っている				実装だけ	動かした	promote で Bignum を 0 で割っても ZeroDivisionError			
+N-14	否定形の言い切り	thread.md The execution model / README.md Threads	Thread を使わないプログラムには、スケジューラの機構をリンクしない	Thread.new を書かず Mutex や Queue だけを使う、または timeout を require するプログラムは、どちらのアーカイブとリンクされるか	黙っている				実装だけ	動かした	Mutex と Queue だけでもスケジューラをリンクする			
+N-15	否定形の言い切り	thread.md The execution model / README.md Threads	スレッドの実行時は、プログラムが実際に Thread を使うときだけリンクする	通らない枝にだけ Thread.new がある、または require "thread" だけがあるとき、スレッドの実行時は入るか	黙っている				実装だけ	動かした	通らない枝の Thread.new でもリンクし、require thread だけなら入らない			
+N-16	否定形の言い切り	thread.md The execution model (Preemption)	譲らずにループするスレッドもほかを飢えさせない。ただし組み込みのイテレータは poll しない	巨大な配列の each や sort_by の間、同じワーカーのほかのスレッドは飢えるか	根拠あり	thread.md The execution model(イテレータは戻るときに譲る)			文書どおり	読んだだけ				
+N-17	否定形の言い切り	thread.md Supported API	ソケット、パイプ、端末のすべての読み込みは待つ間ワーカーを手放す	満杯のパイプやソケットへの write は、ワーカーを持ったまま止まり GC も止めるか	黙っている				実装だけ	動かした	満杯のパイプへの write の間も、ほかのスレッドは進む			
+N-18	否定形の言い切り	thread.md Supported API	ソケット、パイプ、端末のすべての読み込みは待つ間ワーカーを手放す	TCPServer#accept や、SSL でない TCPSocket.new の connect の待ちは、スケジューラに譲るか	黙っている				実装だけ	動かした	SPINEL_WORKERS=1 で accept を待つ間も、ほかのスレッドが進む			
+N-19	否定形の言い切り	thread.md Supported API	ソケット、パイプ、端末のすべての読み込みは待つ間ワーカーを手放す	名前付きパイプを File.open で開くときや、遅いファイルシステムの通常ファイルを読むとき、ワーカーは止まるか	黙っている				見ていない	見ていない				
+N-20	否定形の言い切り	thread.md Supported API	system、バッククォート、Process.waitpid2、Process.wait2 は子を待つ間ワーカーを手放す	Process.wait、Process.waitall、Process.detach も、待つ間ワーカーを手放すか	黙っている				実装だけ	動かした	Process.wait と detach は待つ間ワーカーを手放す。waitall はコンパイル時に断る			
+N-21	否定形の言い切り	thread.md By design	暗黙の錠は StringIO の書き込みだけで、危ない容器として Array、Hash、IO::Buffer を挙げる	二つのスレッドが同じ可変の String に << したとき何が起きるか(取りこぼしか、クラッシュか)	黙っている				未決	動かした	4 スレッドが String に << すると、80 万のうち 43 万だけ残る	I-23	低	推定: String の並行書き込みのテストがない
+N-22	否定形の言い切り	thread.md By design	暗黙の錠は StringIO の書き込みだけ	二つのスレッドが同じ Set に add したとき、Hash と同じくプロセスを落としうるか	黙っている				未決	動かした	4 スレッドが同じ Set に add すると SIGSEGV	I-23	低	推定: Set の並行書き込みのテストがない
+N-23	否定形の言い切り	thread.md By design	StringIO の書き込みは丸ごとで、$stdout のように使われる	複数のスレッドが本物の $stdout に puts したとき、行が裂けたり混ざったりするか	黙っている				実装だけ	動かした	8 スレッドで 16000 行を puts しても行は裂けない			
+N-24	否定形の言い切り	README.md Threads / thread.md The execution model	README は work stealing と書き、thread.md はスレッドが最初に動いたワーカーに一生とどまり、ほかのワーカーは動かさないと書く	暇なワーカーが、忙しいワーカーの待ち行列からスレッドを盗むことはあるか(二つの記述が食い違う)	根拠あり	thread.md The execution model(盗まない側の記述。README Threads と食い違う)			文書内の食い違い	読んだだけ	README は work stealing、thread.md は盗まない。実装は未開始のスレッドだけ盗む	I-19	低	文書どうしの整合を見る検査がない
+N-25	否定形の言い切り	thread.md By design (Data races) / README.md Memory	オブジェクトは ivar を失わない。小さなクラスは値型になる	値型のフィールドに二つのスレッドが同時に書いたとき、書き込みは失われうるか	黙っている				実装だけ	動かした	同期なしの += でも落ちない(取りこぼしは By design)			
+N-26	否定形の言い切り	require.md Require-only stdlib / Pre-installed packages	ライブラリは自分だけを読み込み、ほかを読まない。Time.parse を使うと time.rb が date を持ち込む	Time.parse を使い、date を require していないプログラムから Date を名指しできるか	黙っている				文書どおり	動かした	Time.parse を使うと、date の require なしで Date を名指せる			
+N-27	否定形の言い切り	require.md Require-only stdlib / Pre-installed packages	ライブラリは自分だけを読み込み、ほかを読まない。net/http がある	require "net/http" だけで TCPSocket を名指しできるか	黙っている				実装だけ	動かした	net/http だけで TCPSocket が使える(CRuby と同じ)			
+N-28	否定形の言い切り	require.md Pre-installed packages	Set を名指しすると、暗黙に require "set" をつなぐ	利用者が自分で Set というクラスを定義したとき、暗黙の require "set" はつながれて衝突するか	黙っている				実装だけ	動かした	利用者が定義した Set が使われ、衝突しない			
+N-29	否定形の言い切り	require.md Pre-installed packages	Set を名指しすると、暗黙に require "set" をつなぐ	Set を const_get("Set") や文字列の中だけで名指ししたとき、つながれるか	黙っている				実装だけ	動かした	const_get("Set") も Set を返す			
+N-30	否定形の言い切り	require.md Require-only stdlib	socket はゲートが off でも require が必須	ゲート off で require "socket" なしに TCPSocket を使ったとき何が起きるか	根拠あり	require.md Require-only stdlib			文書どおり	動かした	ゲート off でも、require なしの TCPSocket は NameError			
+N-31	否定形の言い切り	README.md Limitations / require.md require vs require_relative	eval はない。require は実行時のファイル読み込みではない	load "file.rb" を書いたとき何が起きるか	黙っている				実装だけ	動かした	load はコンパイル時に断る(unsupported call)			
+N-32	否定形の言い切り	require.md Planned / README.md Portability	機能のフォルダには成果物を書かない(予定)。-c は .c をソースの隣に書く	今の版で -I の根の中のファイルを直接コンパイルしたとき、根の中に何かを書くか	黙っている				見ていない	見ていない				
+N-33	否定形の言い切り	README.md Inspect / p	p、inspect、to_s、式展開はすべて一致する(CRuby では to_s と inspect が違う)	利用者が to_s だけを定義したとき、p はそれを使うのか、CRuby と同じ #<Foo ...> を出すのか	黙っている				実装だけ	動かした	to_s だけを定義しても、p は #<Foo ...> を出す			
+N-34	否定形の言い切り	README.md Limitations / Blocks	実行時に計算した名前の send は使えない。method(:name) は使える	method(sym) に変数のシンボルを渡したとき何が起きるか	黙っている				未決	動かした	method(変数) はコンパイルが通り、実行時に undefined method 'method'	I-24	低	推定: 変数のシンボルを渡す形のテストがない
+N-35	否定形の言い切り	int-overflow.md raise	範囲外の Float の変換は、promote 以外のすべての mode で RangeError	promote で 1e300.round のように範囲外の Float を Integer にしたとき何を返すか	根拠あり	int-overflow.md raise			文書どおり	動かした	promote で 1e300.round は 301 桁の Integer			
+N-36	否定形の言い切り	thread.md By design (C stack) / Environment variables	ガードは決して触れられない。SPINEL_FIBER_STACK_CACHE でスタックを再利用する	再利用したスタックにガードは残っているか	根拠あり	thread.md Environment variables(SPINEL_FIBER_STACK_CACHE)			文書どおり	読んだだけ				
+N-37	否定形の言い切り	README.md Memory	値型だけのプログラムは GC の実行時を出さない	値型だけで Thread を使うプログラムに、GC は入るか	黙っている				食い違い	動かした	整数だけ、値型だけのどちらでも sp_gc_collect がリンクされる。Thread の有無は関係ない	I-38	低	推定: 出来上がったバイナリの中身を見るテストがない
+N-38	否定形の言い切り	README.md Core / Integer overflow	組み込みの型もオープンクラスにできる。整数の演算は機械語(あふれの検査つき)	利用者が Integer#+ を定義し直したとき、整数の足し算はそれを呼ぶか	黙っている				実装だけ	動かした	Integer#+ の再定義が 1 + 2 にも効く(CRuby と同じ)			
+C-01	コールバック	thread.md Supported API (Thread)	Thread.new のブロックの未処理の例外は、join で送出し直す	ブロックが例外を出したあと join したとき、例外は呼び出し側に届くか	根拠あり	thread.md Supported API			文書どおり	動かした	join で RuntimeError が呼び出し側に届く			
+C-02	コールバック	thread.md Supported API (Thread)	report_on_exception で未処理の例外を報告する	join しないまま例外で終わったスレッドは、何かを出すか、何も出さないか	黙っている				実装だけ	動かした	join しなくても標準エラーに報告を出す(バックトレースは出ない)			
+C-03	コールバック	thread.md Supported API (Thread)	Thread.new のブロック	ブロックの中で return や break をしたとき何が起きるか	黙っている				実装だけ	動かした	break は LocalJumpError			
+C-04	コールバック	thread.md Supported API (Thread)	Thread.new のブロック	ブロックが終わらないうちにメインが終わったとき、ほかのスレッドは殺されるか、待たれるか	黙っている				実装だけ	動かした	メインが終わるとほかのスレッドも止まる			
+C-05	コールバック	thread.md Supported API (Thread)	#kill、#exit、#terminate でスレッドを終わらせる	kill されたスレッドの ensure は動くか	黙っている				実装だけ	動かした	kill すると ensure が動く			
+C-06	コールバック	thread.md Supported API (Thread)	#raise でスレッドに例外を送る	相手のスレッドが ensure の中にいるときに raise が届いたら、どうなるか	黙っている				実装だけ	動かした	ensure の中の sleep で raise が届く(CRuby と同じ並び)			
+C-07	コールバック	README.md Exceptions / thread.md	ensure、at_exit とスレッド	at_exit のブロックは、ほかのスレッドが動いている間に動くのか、止めてから動くのか	黙っている				実装だけ	動かした	at_exit はメインが終わったあとに動く			
+C-08	コールバック	README.md Threads	Mutex#synchronize	ブロックが例外を出したとき、mutex は外されるか	黙っている				実装だけ	動かした	例外が出ると mutex は外れる			
+C-09	コールバック	README.md Threads / thread.md Synchronization primitives	Mutex#synchronize。Mutex は再帰しない	ブロックの中で同じ mutex の synchronize を呼んだとき(再入)、ThreadError か、デッドロックか	黙っている				実装だけ	動かした	ThreadError recursive locking			
+C-10	コールバック	require.md Require-only stdlib	Monitor#synchronize	ブロックの中で同じ Monitor の synchronize を呼んだとき、CRuby と同じく再入できるか	黙っている				実装だけ	動かした	ゲート off では Monitor に再入できる			
+C-11	コールバック	thread.md Synchronization primitives	ConditionVariable#wait	wait の中のスレッドが kill されたとき、ensure の前に mutex を取り直すか	黙っている				実装だけ	動かした	kill されても ensure の前に mutex を持ち直す			
+C-12	コールバック	thread.md Synchronization primitives	Queue#pop	pop で待っているスレッドが kill されたとき、そのあと push された要素は失われるか	黙っている				実装だけ	動かした	kill したあとに push した要素は残る			
+C-13	コールバック	README.md Blocks	sort_by	ブロックが比べられない値(nil や型の混ざり)を返したとき、ArgumentError か	黙っている				実装だけ	動かした	ArgumentError(文言の主語が CRuby と逆)			
+C-14	コールバック	README.md Blocks	sort_by	ブロックが途中で例外を出したとき、受け手の配列は変わらないか	黙っている				実装だけ	動かした	sort_by! の途中で例外が出ても配列は変わらない			
+C-15	コールバック	README.md Blocks	each、map	ブロックが繰り返している最中の配列に push や delete をしたとき何が起きるか	黙っている				実装だけ	動かした	繰り返しの中の push と delete は CRuby と同じ結果			
+C-16	コールバック	README.md Blocks / Core	利用者が定義する <=>(ブロックのメソッドの一覧に sort はない)	<=> が nil を返したとき、sort や比較はどうなるか	黙っている				実装だけ	動かした	比べられないと ArgumentError			
+C-17	コールバック	README.md Types	Hash	利用者が定義した hash と eql? は、Hash のキーの比較に使われるか	黙っている				実装だけ	動かした	利用者の hash と eql? がキーの比較に使われる			
+C-18	コールバック	README.md Types	利用者が定義する ==	Array#include? や配列どうしの == で、それが呼ばれるか	黙っている				実装だけ	動かした	include? が利用者の == を呼ぶ			
+C-19	コールバック	README.md Inspect / p	利用者が inspect を定義していればそれを使う	利用者が inspect を定義したとき、p はそれを使うか	根拠あり	README.md Inspect / p			文書どおり	動かした	p は利用者の inspect を使う			
+C-20	コールバック	README.md Inspect / p	利用者が定義する inspect	inspect が例外を出したり、String でない値を返したりしたとき何が起きるか	黙っている				実装だけ	動かした	String でない値を返す inspect は CRuby と同じ出力			
+C-21	コールバック	README.md Types	利用者が定義する coerce	1 + MyNum.new のとき、coerce は呼ばれるか	黙っている				実装だけ	動かした	coerce が呼ばれて 11			
+C-22	コールバック	README.md Core	include(ミックスイン)	Enumerable や Comparable を include して each や <=> を定義したクラスで、map、select、< は使えるか	黙っている				実装だけ	動かした	Comparable の < が使える			
+C-23	コールバック	README.md Supported Ruby Features (Fiber)	Fiber	最後まで resume されなかった Fiber の ensure は動くか	黙っている				実装だけ	動かした	resume されない Fiber の ensure は動かない(CRuby と同じ)			
+C-24	コールバック	README.md Supported Ruby Features (Fiber) / thread.md	Fiber とスレッド	別のスレッドで作った Fiber を resume したとき何が起きるか	黙っている				実装だけ	動かした	別のスレッドで作った Fiber の resume は FiberError			
+C-25	コールバック	thread.md The execution model	blocking: true の FFI から呼ばれたコールバックが眠ると、そのスレッドは待ちに入り、ほかを動かす	コールバックが sleep したとき、同じワーカーのほかのスレッドは動くか	根拠あり	thread.md The execution model			文書どおり	読んだだけ				
+C-26	コールバック	thread.md The execution model / README.md FFI	FFI のコールバック	コールバックが Ruby の例外を出して C のフレームを越えるとき何が起きるか	黙っている				見ていない	見ていない				
+C-27	コールバック	thread.md A note on allocation-heavy threads	死んだオブジェクトの finalizer はスイープで動く	ObjectSpace.define_finalizer で利用者が渡した finalizer は、プログラムと並んで動くスイープのどのスレッドで動くか、例外を出したらどうなるか	黙っている				未決	動かした	finalizer の例外を黙って捨てる(CRuby は警告)。finalizer は GC の中で動く	I-33	低	推定: 例外を出す finalizer のテストがない
+C-28	コールバック	README.md I/O	File.open(ブロック付き)	ブロックが例外を出したとき、ファイルは閉じられるか	黙っている				食い違い	動かした	ブロックが raise すると閉じず、書いた "b" が失われる	I-22	中	推定: File.open のブロックのテストは正常に終わる形だけ
+C-29	コールバック	thread.md Supported API (Thread)	Thread.new(*args) の引数はブロックの引数になる	引数の数がブロックの引数の数と合わないとき何が起きるか	黙っている				実装だけ	動かした	余る引数は捨てる(CRuby と同じ)			
+C-30	コールバック	require.md Pre-installed packages	Timeout.timeout	ブロックが rescue Exception で割り込みの例外を飲み込んだとき、timeout は何を返すか	黙っている				実装だけ	動かした	飲み込むとブロックの値 :swallowed を返す			
+F-75	自由	int-overflow.md Using it when you compile the C yourself	-c で出した C を自分の cc でコンパイルするときは、--int-overflow と同じ -DSP_INT_OVERFLOW_MODE_* を渡す	define を渡し忘れたとき、コンパイルエラーで止まるか、黙ってどれかのモードの振る舞いになるか	黙っている				未決	動かした	define なしでも cc は通り、黙って raise として動く	I-15	中	推定: define を渡し忘れる形のテストがない
+F-76	自由	int-overflow.md Using it when you compile the C yourself	生成コードと runtime はモードがそろっていなければならない	--int-overflow=wrap で出した C に -DSP_INT_OVERFLOW_MODE_RAISE を渡す(食い違わせる)と、その食い違いは見つかるか	黙っている				未決	動かした	wrap の C に RAISE を渡すと raise、PROMOTE を渡すと RangeError。検出はない	I-15	中	推定: 食い違った define のテストがない
+F-77	自由	int-overflow.md Using it when you compile the C yourself	モードごとの define を 1 つ渡す	-DSP_INT_OVERFLOW_MODE_WRAP と -DSP_INT_OVERFLOW_MODE_PROMOTE を同時に渡したとき、何が起きるか	黙っている				未決	動かした	WRAP と PROMOTE を同時に渡すと、黙って wrap として動く	I-15	中	推定: 二重の define のテストがない
+P-23	相手側	int-overflow.md Using it when you compile the C yourself / README.md Portability	生成コードは libspinel_rt.a をリンクする	libspinel_rt.a を生成コードと違うモードの define で作っていたとき、リンクで失敗するか、実行時に誤った値になるか	黙っている				未決	動かした	promote の C を WRAP でつなぐと、c*3 も max も黙って誤る	I-15	中	推定: mode をそろえない組み合わせのテストがない
+V-25	値	int-overflow.md Using it when you compile the C yourself / README.md Portability	--int-overflow=MODE は通常の流れではドライバが define にして cc へ渡す。-S は C を標準出力に出す	-S で出した C は、モードを C の中に持つか、あとで define を外から渡す必要があるか	黙っている				未決	動かした	-S の C も mode を持たない(-c と同じ生成)	I-15	中	推定: 生成した C が mode を持たないことを検査するものがない
+F-78	自由	README.md Portability	spinel app.rb -c はソースの隣に app.c を書く	同じ名前の app.c がすでにあるとき、黙って上書きするか	黙っている				実装だけ	動かした	spinel の出力でない app.c は、上書きを断って rc 1			
+S-55	入力の構造	README.md Portability	-c -o で出力先を指定できる	-o に指定したフォルダがないとき、または書けないとき、どんなエラーになるか	黙っている				実装だけ	動かした	-o の親フォルダがないと ld のエラーで rc 1(-c は未確認)			
+S-56	入力の構造	README.md Portability	-c -o で出力先を指定できる	-o に入力と同じパス(app.rb)を指定したとき、ソースを上書きするか、拒むか	黙っている				未決	動かした	-o にソースと同じパスを渡すと、ソースを ELF で上書きして rc 0	I-13	中	上書きの保護は -c の経路だけ
+F-79	自由	README.md Portability	出力は自己完結した 1 本の .c で、対象機に CRuby も spinel 本体も要らない	対象機の lib/ ヘッダや libspinel_rt.a が、C を生成した spinel と違う版のときも動くか	黙っている				見ていない	見ていない				
+F-80	自由	README.md Portability	--gc-sections で使わない部分が落とされる	下流が --gc-sections を付けずにリンクしたとき、大きくなるだけで振る舞いは同じか	黙っている				見ていない	見ていない				
+N-39	否定形の言い切り	README.md Portability / require.md Pre-installed packages	対象機に CRuby も spinel 本体も要らない	プログラムが pre-installed package や FFI のライブラリを使うとき、対象機には libspinel_rt.a のほかに何が要るか	黙っている				見ていない	見ていない				
+S-57	入力の構造	README.md Building	make install PREFIX=$HOME/.local で入れる先を変えられる	PREFIX が存在しないフォルダや、空白を含むパスのとき、どうなるか	黙っている				見ていない	見ていない				
+F-81	自由	README.md Building / Portability	make install は spinel と spin を PATH に入れる	make install のあと、-c で出した C をコンパイルするのに要る lib/ ヘッダと libspinel_rt.a はどこにあるか(-Ilib の指す先)	黙っている				見ていない	見ていない				
+F-82	自由	README.md Building	prism gem が入っていれば、ビルドが自動で見つける	入っている prism gem と vendor/prism の版が違うとき、どちらを使うか	黙っている				見ていない	見ていない				
+W-35	待ち	README.md Building	make deps は rubygems.org から prism gem の tarball を取ってくる	ダウンロードが応答しない(何も起きない)とき、時間切れの出口はあるか	黙っている				見ていない	見ていない				
+P-24	相手側	README.md Building	make deps は tarball を取ってきて vendor/prism に展開する	ダウンロードや展開が途中で切れたとき、make deps をやり直せば直るか、壊れた vendor/prism が残るか	黙っている				見ていない	見ていない				
+F-83	自由	README.md Limitations	リテラルの send(:name) は動く	send("name") のように文字列リテラルを渡したとき動くか	黙っている				実装だけ	動かした	send("upcase") は動く			
+F-84	自由	README.md Limitations	リテラルの send(:name) は動く	send(:name) で private メソッドを呼んだとき、CRuby と同じく呼べるか	黙っている				実装だけ	動かした	send で private のメソッドも呼べる(CRuby と同じ)			
+N-40	否定形の言い切り	README.md Limitations	method_missing には対応しない	method_missing を定義したクラスで、定義のないメソッドを呼んだとき、コンパイルエラーか、実行時の NoMethodError か	黙っている				食い違い	動かした	定義のないメソッドで method_missing が呼ばれる(README は非対応)	I-16	低	README の制限の節を照らすテストがない
+N-41	否定形の言い切り	README.md Limitations	エンコーディングには対応せず、UTF-8 か ASCII とみなす	force_encoding や encode を呼んだとき、コンパイルエラーか、何もしないか	黙っている				ほかの文書だけ	動かした	リテラルが凍っていて force_encoding は FrozenError(limitations.md)			
+N-42	否定形の言い切り	README.md Limitations	深く入れ子にした -> x { } を [] で呼ぶ形には対応しない	どの深さから対応しないのか。対応しないとき、コンパイルエラーになるか、誤ったコードを出すか	黙っている				実装だけ	動かした	3 段の入れ子のラムダは動く(どの深さで断るかは未確認)			
+N-43	否定形の言い切り	README.md Limitations / int-overflow.md promote	Integer#** の指数が Rational のとき、Rational ではなく Float を返す	--int-overflow=promote のときも Float を返すか	黙っている				文書どおり	動かした	promote でも 2**Rational(1,2) は Float			
+F-85	自由	int-overflow.md raise	64 ビットの範囲を外れる Float を Integer にすると、promote のほかのモードでは RangeError	NaN や Infinity を to_i したとき、RangeError になるか、ほかの例外になるか	黙っている				実装だけ	動かした	NaN と Infinity は FloatDomainError(CRuby と同じ)			
+F-86	自由	int-overflow.md promote	promote でも、一部の経路は昇格せずに raise する	昇格できずに raise するときの例外の種類とメッセージは、raise モードのときと同じか	黙っている				実装だけ	動かした	promote で "a" * 大 は RangeError、文言も CRuby と同じ			
+C-31	コールバック	int-overflow.md promote	クロージャを通るあふれは、昇格せずに raise することがある	promote で each や map のブロックの中であふれたとき、昇格するか raise するか(どのブロックの形が当たるか)	黙っている				実装だけ	動かした	promote では map と each のブロックの中でも昇格した			
+S-58	入力の構造	thread.md Environment variables (SPINEL_GC_MINOR)	SPINEL_GC_MINOR=0 で世代別のマークを切り、毎回ヒープ全体をマークする(既定はオン)	SPINEL_GC_MINOR が 0 でも 1 でもない値("off"、空文字、"2")のとき、オンのままか、オフになるか、起動時にエラーになるか	黙っている				検査なし	動かした	"0" で始まる値だけ off。"off" は黙ってオンのまま			
+S-59	入力の構造	thread.md Environment variables (SPINEL_GC_MINOR)	SPINEL_GC_FULL_INTERVAL=N で full の周期を固定する	N が 0、負の数、数字でない文字列のとき、full を毎回走らせるか、走らせないか、無視するか、エラーか	黙っている				検査なし	動かした	0、負、数でない値、4096 超は黙って無視			
+F-87	自由	thread.md Environment variables (SPINEL_GC_MINOR)	SPINEL_GC_VERIFY_GEN=1 は minor のたびにヒープ全体をマークし直し、barrier が見落とした保持者を名指す	見落としを見つけたとき、名指したあとプログラムを続けるのか、止めるのか。出力先は stderr か stdout か	黙っている				見ていない	見ていない				
+F-88	自由	thread.md Environment variables (SPINEL_GC_MINOR)	SPINEL_GC_VERIFY_GEN は SPINEL_GC_MINOR がオンのときの検証	SPINEL_GC_MINOR=0(minor がない)で SPINEL_GC_VERIFY_GEN=1 を指定したとき、何もしないのか、警告を出すのか	黙っている				実装だけ	動かした	VERIFY_GEN=1 が MINOR=0 を黙って上書きし minor をオンにする(sp_gc.c 326)			
+V-26	値	thread.md Environment variables (SPINEL_GC_HEADROOM_KB / SPINEL_GC_THRESHOLD_KB)	HEADROOM_KB は適応的な閾値の上乗せ分の上限で、THRESHOLD_KB は下限	HEADROOM を足した値が THRESHOLD_KB の下限より小さいとき、どちらが勝つか	根拠あり	thread.md Environment variables の SPINEL_GC_HEADROOM_KB の行(The floor still applies)			文書どおり	読んだだけ				
+V-27	値	thread.md Environment variables (SPINEL_GC_SLAB / SPINEL_FIBER_STACK_CACHE)	FIBER_STACK_CACHE は AddressSanitizer の下では切れる。SLAB は malloc の種類によらず既定でオンで、ASAN で use-after-free を見るには 0 が要る	ASAN でビルドし SPINEL_GC_SLAB を指定しないとき、slab は自動で切れるのか、オンのままで use-after-free が隠れるのか	黙っている				見ていない	見ていない				
+F-89	自由	thread.md Environment variables (SPINEL_SLAB_HUGE)	slab はアリーナに transparent huge pages を求める(madvise)。効くのは transparent_hugepage が madvise か always のとき	transparent_hugepage が never の環境や madvise が失敗した環境で、黙って続けるのか、警告するのか、slab を切るのか	黙っている				見ていない	見ていない				
+N-44	否定形の言い切り	thread.md Environment variables (SPINEL_GC_CONC)	検証(SPINEL_GC_VERIFY、SPINEL_GC_VERIFY_GEN)と aging(SPINEL_GC_AGE)は自前で barrier の下で sweep する	SPINEL_GC_CONC を 0 にしなくても、検証や aging を有効にすると並行の sweep が止まるか	根拠あり	thread.md Environment variables の SPINEL_GC_CONC の行			文書どおり	読んだだけ				
+S-60	入力の構造	thread.md Environment variables (SPINEL_GC_SWEEPERS)	sweeper の数は既定で worker の数、最大 8	SPINEL_GC_SWEEPERS に 8 を超える値(64)を明示したとき、8 に切り詰めるのか、そのまま使うのか	黙っている				実装だけ	動かした	名指しの 64 を 8 に切り詰めない(上限は既定のときだけ)			
+S-61	入力の構造	thread.md Environment variables (SPINEL_GC_SWEEPERS)	SPINEL_GC_SWEEPERS で sweeper の数を変えられる	値が 0、負の数、数字でない文字列のとき、何が起きるか	黙っている				検査なし	動かした	0、負、数でない値は黙って既定に戻る			
+F-90	自由	thread.md Environment variables (SPINEL_GC_SWEEPERS)	プロセスが CPU を 1 つしか使えないときは sweeper を置かず、barrier の下で sweep する	CPU が 1 つの環境で SPINEL_GC_SWEEPERS=4 を明示したとき、明示した値が勝つのか	黙っている				実装だけ	読んだだけ	数を名指しすると CPU が 1 つでも sweeper を起こす(sp_sched.c 2752-2760)			
+V-28	値	thread.md Environment variables (SPINEL_GC_SWEEPERS / SPINEL_GC_OWNER)	SPINEL_GC_OWNER=0 は若いリストも sweeper に渡す	sweeper がいないとき(CPU が 1 つ、SPINEL_GC_CONC=0 など)に SPINEL_GC_OWNER=0 を指定すると、若いリストは誰が sweep するのか	黙っている				実装だけ	動かした	sweeper がなく OWNER=0 でも動き、rc 0			
+F-91	自由	thread.md Environment variables (末尾の段落)	SPINEL_GC_STATS=1 の trigger 欄は、プール全体の予算を MB で出す	出力先(stderr か stdout か)と出す時機(毎回の collection か、終了時か)	黙っている				実装だけ	動かした	[gc] の行は stderr に出る			
+F-92	自由	thread.md Environment variables (末尾の段落)	GC stress のときは、worker 数に応じた伸縮と閾値の調整を行わない	GC stress を有効にする方法は何か。そのときの閾値は何か	黙っている				見ていない	見ていない				
+N-45	否定形の言い切り	int-overflow.md (32 ビット対象の箇条)	i386 では、x87 の 80 ビットの丸めを避けるため、ドライバが -msse2 -mfpmath=sse を足す	利用者が --cc に -mfpmath=387 を明示したとき、ドライバの指定と利用者の指定のどちらが勝つか	黙っている				未決	読んだだけ	main.c 1680 で --cc を先に置き、1711 で -mfpmath=sse を足すので後勝ちで上書き。-m32 は環境になく動かせず	I-39	低	推定: --cc に浮動小数のフラグを含めるテストがない
+F-93	自由	int-overflow.md (32 ビット対象の箇条 SPINEL_INT_BITS)	$(CC) が 32 ビットのコンパイラなら、common.mk が runtime の compile にも同じ指定を足す	runtime を 64 ビットでビルドし、プログラムを --cc='cc -m32' でコンパイルしたとき、食い違いを検出してエラーにするか	黙っている				見ていない	見ていない				
+S-62	入力の構造	int-overflow.md (32 ビット対象の箇条)	32 ビット対象では、Q と q の unpack が収まらない値を Bignum にし、poly から Integer に読み出すとき収まらなければ RangeError	unpack で得た Bignum を Integer を期待する引数に渡すと、RangeError になるか	根拠あり	int-overflow.md 32 ビット対象の箇条(a Bignum read out of a poly slot into an Integer is a RangeError)			文書どおり	動かした	64 ビットで Q の Bignum を Integer の引数に渡すと RangeError(32 ビットは未確認)			
+F-94	自由	float-rounding.md The rule spinel uses	ndigits がリテラルの整数なら、符号で型を決める	ndigits が定数(N = 2 として x.round(N))のとき、リテラルとして扱うのか、リテラルでないものとして実行時に分岐するのか	黙っている				実装だけ	動かした	定数 N=2 で Float、M=-1 で Integer(CRuby と同じ)			
+F-95	自由	float-rounding.md Non-literal ndigits	x.round(*[]) は静的に Float とする	引数のない x.round(*[]) は CRuby では Integer を返す。Spinel では #class が Float になり、CRuby と食い違うか	根拠あり	float-rounding.md Non-literal ndigits(x.round(*[]) は静的に Float)			食い違い	動かした	x.round(*[]) は Integer 1235(文書は Float)	I-4	低	文書と実装のコメントが古いままで、照らすテストがない
+C-32	コールバック	float-rounding.md Non-literal ndigits	リテラルでない ndigits は、実行時に符号で分岐する	n が to_int を定義した利用者のオブジェクトのとき、to_int を呼ぶのか、何回呼ぶのか、呼ばずに例外にするのか	黙っている				実装だけ	動かした	to_int を 1 回呼び、Integer 1230			
+X-01	実装から	src/codegen_expr.c 3431 行($+ の展開)	$+ は最後に合った捕獲の群	9 群以上の正規表現で、$+ は最後の群を返すか	黙っている		照合	F-35 の照合で codegen を読むと、$+ の走査が 9 から始まり添字が 1 ずれていた	未決	動かした	9 群で h(CRuby は i)、11 群でも h	I-12	中	推定: back_ref.rb の $+ は群の少ない形だけ
+X-02	実装から	src/codegen.c 21470-21515 行(PKG の表)	require.md Strict require: ゲート off は以前の常に使える動きを保つ	ゲート off で require なしに StringIO、JSON、CSV、Pathname、StringScanner を名指したら使えるか	黙っている	require.md Strict require	照合	ゲートを見ない断りをコードで見つけた	食い違い	動かした	ゲート off でもコンパイル時に断る(Monitor と Time#iso8601 は使える)	I-8	中	推定: この断りのテストはゲートの有無で分けていない
+X-03	実装から	require.md Require-only stdlib の表	require "time" で Time#iso8601、require "pathname" で Pathname() が使える(なしなら NoMethodError)	ゲート on で require がないとき、どう失敗するか。CRuby 4.0 との関係はどうか	黙っている	require.md Require-only stdlib	照合	ゲート on の実行で見た	食い違い	動かした	unsupported call: node 4 でコンパイル時に断る。CRuby 4.0 は require なしで動く	I-27	低	推定: 断りの文言と CRuby 4.0 の core 化を見るテストがない
+X-04	実装から	lib(Kernel#sleep の実行時)	thread.md: Kernel#sleep はスケジューラに従う	sleep(-1) は ArgumentError か	黙っている		照合	待ちの行を試す中で、不正な引数を足した	食い違い	動かした	sleep(-1) が 0 を返す(CRuby は ArgumentError)	I-25	低	推定: 負の値の sleep のテストがない
+X-05	実装から	lib(ガードの SIGSEGV ハンドラ。場所は推定)	thread.md: ガードでの違反は SystemStackError	外から送られた SIGSEGV、SIGBUS でプロセスは止まるか	黙っている		照合	spinel diff の crash ラベルを試して気づいた	未決	動かした	自分に kill -SEGV と -BUS を送っても続行して rc 0	I-26	低	推定: 外からのシグナルのテストがない
+X-06	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-07	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	黙っている	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	未決	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-08	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	根拠あり	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-09	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	根拠あり	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-10	実装から	README.md RBS type signatures	インラインの RBS コメントも毎回同じように適用する	トップレベルの def の上の #: は適用されるか	黙っている	alldocs/inline-rbs.md 166 行	照合	F-18 を試すときに警告が出た	ほかの文書だけ	動かした	適用されない。def があるのに「次の行に対応する宣言がない」と警告する			
+X-11	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	根拠あり	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-12	実装から	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	根拠あり	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	照合	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	食い違い	動かした	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)	(伏せた)	(伏せた)	(伏せた項目のため外しました。扱いが決まるまで中身を書きません)
+X-13	実装から	src/main.c 1680-1692	float-rounding: ドライバは -ffp-contract=off を足す	利用者が --cc に -ffp-contract=fast を書いたとき、どちらが効くか	黙っている		照合	N-45 で、--cc のフラグを先に置く順番に気づいた	実装だけ	動かした	--cc='cc -mfma -ffp-contract=fast' でも a*b-1.0 は 0.0(CRuby と同じ)。融合させた場合の対照はしていない	I-39	低	
+X-14	実装から	tools/diff_classify.rb 51-57	README Contributing: 終了コードは、違いがあれば 1、ビルドできなければ 2、落ちれば 3	ラベルが timeout や nondeterministic のとき、終了コードはいくつか	黙っている		照合	F-24 で対応表を読んで気づいた	実装だけ	読んだだけ	timeout も nondeterministic も 1(「違い」の扱い)			
+X-15	実装から	thread.md × int-overflow.md	raise モードでは、あふれると RangeError	スレッドの中や、型が広がる経路(配列や Hash を通す)であふれたとき、join と value に届くか	黙っている		照合	掛け合わせを、まだ誰も見ていなかった	文書どおり	動かした	直接書いた場合も、配列や Hash を通した場合も RangeError が value と join に届く。wrap モードはスレッドの中でも折り返す			
+X-16	実装から	require.md × thread.md	require は AOT で解決する	Thread や Mutex の中に書いた require_relative で、読み込んだファイルの最上位はいつ動くか	黙っている		照合	掛け合わせを、まだ誰も見ていなかった	実装だけ	動かした	出力の順番は CRuby と同じ(before、in thread、loaded)。2 度目の require は動かない。$" は空(既にある I-32)			
