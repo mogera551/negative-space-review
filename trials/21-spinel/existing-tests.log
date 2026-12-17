@@ -1,0 +1,187 @@
+d=build/spinel-timeout.tmp.$$; trap 'rm -rf $d' 0; mkdir $d && \
+cc -O2 -Wno-all -Wno-unknown-warning-option -Wno-alloc-size-larger-than -Wno-format-truncation -ffp-contract=off  scripts/spinel-timeout.c  -o $d/spinel-timeout && mv $d/spinel-timeout build/spinel-timeout
+cc -O1 -g -DSP_CEXT -Iinclude -Ilib test/cext/handles.c lib/libspinel_cext_rt.a -lcrypt -lm -o build/cext/handles-test
+cc -O2 -DSP_CEXT -DSP_THREADS -Iinclude -Ilib test/cext/threads/lock.c lib/sp_cext_thread.c -pthread -o build/cext/cxl-lock-test
+bin/spinel -c --no-line-map test/cext/host.rb -o build/cext/host.c
+Wrote build/cext/host.c
+cc -O2 -Wno-all -Wno-unknown-warning-option -Wno-alloc-size-larger-than -Wno-format-truncation -ffp-contract=off  -O1 -g -DSP_CEXT -Iinclude -Ilib test/cext/exceptions.c lib/libspinel_cext_rt.a -lcrypt -lm -Wl,--gc-sections -o build/cext/exceptions-test
+./build/cext/handles-test
+cext-gc-test: pass
+SPINEL_GC_MINOR=1 SPINEL_GC_VERIFY_GEN=1 ./build/cext/handles-test
+cext-gc-test: pass
+SPINEL_GC_SLAB=0 ./build/cext/handles-test
+cext-gc-test: pass
+SPINEL_GC_STRESS=1 ./build/cext/handles-test
+cext-gc-test: pass
+./build/cext/cxl-lock-test
+CC="cc" ruby test/cext/threads-test.rb
+cext-header-test: pass
+./build/cext/exceptions-test
+cext-exceptions-test: pass
+SPINEL_GC_STRESS=1 ./build/cext/exceptions-test
+cext-exceptions-test: pass
+concat-repr-test: pass (O0, stress 2, verifier 0)
+concat-repr-test: pass (O0, stress 2, verifier 1)
+concat-repr-test: pass (O2, stress 2, verifier 0)
+concat-repr-test: pass (O2, stress 2, verifier 1)
+CXL threaded bridge: CRuby oracle and GC stress passed
+cext-recorder-test: pass
+C extension compiler bridge: CRuby oracle and GC modes passed
+C extension send table: CRuby oracle and GC modes passed
+cc -O2 -Wno-all -Wno-unknown-warning-option -Wno-alloc-size-larger-than -Wno-format-truncation -ffp-contract=off  -Werror=implicit-function-declaration -Ivendor/prism/include -U SPINEL_INLINE_RBS -c src/spinel_parse.c -o build/csrc/sp_parse_no_rbs.o
+package-facts-check: ok (3 at boot, 1 add-on)
+RBS extractor tests: 26 pass
+node-kinds-check: ok (151 Prism node types, 2 of Spinel's own)
+value-edges-check: ok (108 annotated nodes, 43 childless)
+implied-calls-check: ok (89 calls of 61 node kinds, 90 kinds with none, 2 supers)
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -fPIC -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_compile.c -o build/pic/regexp/re_compile.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -fPIC -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_exec.c -o build/pic/regexp/re_exec.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -fPIC -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_utf8.c -o build/pic/regexp/re_utf8.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -fPIC -Ilib/regexp -Ilib/regexp/shim lib/regexp/unicase.c -o build/pic/regexp/unicase.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -fPIC -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_spinel.c -o build/pic/regexp/re_spinel.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_bigint.c -o build/pic/sp_bigint.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_crypto.c -o build/pic/sp_crypto.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_pack.c -o build/pic/sp_pack.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_time.c -o build/pic/sp_time.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_core.c -o build/pic/sp_core.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_net.c -o build/pic/sp_net.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_system.c -o build/pic/sp_system.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_gc.c -o build/pic/sp_gc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_slab.c -o build/pic/sp_slab.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_alloc.c -o build/pic/sp_alloc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_dtoa.c -o build/pic/sp_dtoa.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_marshal.c -o build/pic/sp_marshal.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_format.c -o build/pic/sp_format.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_string.c -o build/pic/sp_string.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_inspect.c -o build/pic/sp_inspect.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_poly_cold.c -o build/pic/sp_poly_cold.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_array.c -o build/pic/sp_array.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_str.c -o build/pic/sp_str.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_str_cold.c -o build/pic/sp_str_cold.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_str_crypt.c -o build/pic/sp_str_crypt.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_hash.c -o build/pic/sp_hash.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_proc.c -o build/pic/sp_proc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_exc.c -o build/pic/sp_exc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_re.c -o build/pic/sp_re.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_random.c -o build/pic/sp_random.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_fiber.c -o build/pic/sp_fiber.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_sched.c -o build/pic/sp_sched.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_io.c -o build/pic/sp_io.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_iobuffer.c -o build/pic/sp_iobuffer.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_cold.c -o build/pic/sp_cold.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_enum_str.c -o build/pic/sp_enum_str.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_process.c -o build/pic/sp_process.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_process_status.c -o build/pic/sp_process_status.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_rtclass.c -o build/pic/sp_rtclass.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -DSP_THREADS -fPIC  -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_compile.c -o build/mt-pic/regexp/re_compile.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -DSP_THREADS -fPIC  -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_exec.c -o build/mt-pic/regexp/re_exec.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -DSP_THREADS -fPIC  -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_utf8.c -o build/mt-pic/regexp/re_utf8.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -DSP_THREADS -fPIC  -Ilib/regexp -Ilib/regexp/shim lib/regexp/unicase.c -o build/mt-pic/regexp/unicase.o
+cc -c -O2 -ffunction-sections -fdata-sections -ffp-contract=off   -DSP_THREADS -fPIC  -Ilib/regexp -Ilib/regexp/shim lib/regexp/re_spinel.c -o build/mt-pic/regexp/re_spinel.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_bigint.c -o build/mt-pic/sp_bigint.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_crypto.c -o build/mt-pic/sp_crypto.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_pack.c -o build/mt-pic/sp_pack.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_time.c -o build/mt-pic/sp_time.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_core.c -o build/mt-pic/sp_core.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_net.c -o build/mt-pic/sp_net.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_system.c -o build/mt-pic/sp_system.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_gc.c -o build/mt-pic/sp_gc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_slab.c -o build/mt-pic/sp_slab.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_alloc.c -o build/mt-pic/sp_alloc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_dtoa.c -o build/mt-pic/sp_dtoa.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_marshal.c -o build/mt-pic/sp_marshal.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_format.c -o build/mt-pic/sp_format.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_string.c -o build/mt-pic/sp_string.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_inspect.c -o build/mt-pic/sp_inspect.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_poly_cold.c -o build/mt-pic/sp_poly_cold.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_array.c -o build/mt-pic/sp_array.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_str.c -o build/mt-pic/sp_str.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_str_cold.c -o build/mt-pic/sp_str_cold.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_str_crypt.c -o build/mt-pic/sp_str_crypt.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_hash.c -o build/mt-pic/sp_hash.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_proc.c -o build/mt-pic/sp_proc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_exc.c -o build/mt-pic/sp_exc.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_re.c -o build/mt-pic/sp_re.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_random.c -o build/mt-pic/sp_random.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_fiber.c -o build/mt-pic/sp_fiber.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_sched.c -o build/mt-pic/sp_sched.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_io.c -o build/mt-pic/sp_io.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_iobuffer.c -o build/mt-pic/sp_iobuffer.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_cold.c -o build/mt-pic/sp_cold.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_enum_str.c -o build/mt-pic/sp_enum_str.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_process.c -o build/mt-pic/sp_process.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_process_status.c -o build/mt-pic/sp_process_status.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -DSP_THREADS -fPIC  -Ilib -Ilib/regexp -Ilib/regexp/shim lib/sp_rtclass.c -o build/mt-pic/sp_rtclass.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/json packages/json/sp_json.c -o packages/json/sp_json_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/stringio packages/stringio/sp_stringio.c -o packages/stringio/sp_stringio_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/strscan packages/strscan/sp_strscan.c -o packages/strscan/sp_strscan_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/base64 packages/base64/sp_base64.c -o packages/base64/sp_base64_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/tmpdir packages/tmpdir/sp_tmpdir.c -o packages/tmpdir/sp_tmpdir_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/etc packages/etc/sp_etc.c -o packages/etc/sp_etc_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/syslog packages/syslog/sp_syslog.c -o packages/syslog/sp_syslog_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/zlib packages/zlib/sp_zlib.c -o packages/zlib/sp_zlib_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/pty packages/pty/sp_pty.c -o packages/pty/sp_pty_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/openssl packages/openssl/sp_openssl.c -o packages/openssl/sp_openssl_pic.o
+cc -c -O2 -Wno-all -ffunction-sections -fdata-sections -ffp-contract=off  -fPIC  -Ilib -Ipackages/ffi packages/ffi/sp_ffi.c -o packages/ffi/sp_ffi_pic.o
+cc -O2 -Wno-all -Wno-unknown-warning-option -Wno-alloc-size-larger-than -Wno-format-truncation -ffp-contract=off  build/csrc/node_table.o build/csrc/types.o build/csrc/compiler.o build/csrc/ffi_spec.o build/csrc/ct_value.o build/csrc/ct_eval.o build/csrc/analyze_ct.o build/csrc/analyze.o build/csrc/analyze_util.o build/csrc/analyze_infer.o build/csrc/analyze_infer_recv.o build/csrc/analyze_cext.o build/csrc/analyze_scope.o build/csrc/analyze_pass.o build/csrc/analyze_desugar.o build/csrc/analyze_nil.o build/csrc/analyze_raise.o build/csrc/analyze_cls.o build/csrc/analyze_arm.o build/csrc/analyze_const.o build/csrc/analyze_program.o build/csrc/analyze_elab.o build/csrc/analyze_lower.o build/csrc/analyze_share.o build/csrc/repr.o build/csrc/holder.o build/csrc/codegen.o build/csrc/codegen_util.o build/csrc/ty_traits_check.o build/csrc/codegen_fold.o build/csrc/codegen_call.o build/csrc/codegen_call_poly.o build/csrc/codegen_call_method.o build/csrc/codegen_call_io.o build/csrc/codegen_call_kernel.o build/csrc/codegen_call_exception.o build/csrc/codegen_call_module.o build/csrc/codegen_call_string.o build/csrc/codegen_call_class.o build/csrc/codegen_call_operator.o build/csrc/codegen_call_object.o build/csrc/codegen_ops.o build/csrc/codegen_call_concurrency.o build/csrc/codegen_call_numeric.o build/csrc/codegen_call_hash.o build/csrc/codegen_call_array.o build/csrc/codegen_view.o build/csrc/builtin_ops.o build/csrc/builtin_names.o build/csrc/codegen_call_recv.o build/csrc/codegen_iter.o build/csrc/call_plan.o build/csrc/value_pos.o build/csrc/implied_calls.o build/csrc/implicit_calls.o build/csrc/codegen_poly_plan.o build/csrc/codegen_str.o build/csrc/codegen_expr.o build/csrc/codegen_stmt.o build/csrc/csplit.o build/csrc/main.o build/csrc/decide.o build/csrc/method_table_check.o build/csrc/order_plan.o build/csrc/sha256.o build/csrc/unit_cache.o build/csrc/pre_const.o build/csrc/sp_parse_no_rbs.o build/csrc/re_lit_check.o build/regexp/re_compile.o build/regexp/re_exec.o build/regexp/re_utf8.o build/regexp/unicase.o build/regexp/re_spinel.o build/libprism.a  -lm -lcrypt  -o build/spinel-no-rbs
+implied-calls-test: ok
+magic-comment-test: pass
+check-stores-test: pass
+value-pos-check: ok
+value-pos-test: ok
+string-minus-reject-test: pass
+link-names-test: pass
+re-lit-test: pass
+forwarding-large-ast-test: pass
+int-min-test: pass
+source-marker-test: pass
+signal-default-test: pass
+backtrace-test: pass
+timing-test: pass
+reach-test: pass
+defer-refusals-test: pass
+cli-opts-test: pass
+ZERO_AR_DATE=1 ar rcs lib/libspinel_rt_pic.a build/pic/regexp/re_compile.o build/pic/regexp/re_exec.o build/pic/regexp/re_utf8.o build/pic/regexp/unicase.o build/pic/regexp/re_spinel.o build/pic/sp_bigint.o build/pic/sp_crypto.o build/pic/sp_pack.o build/pic/sp_time.o build/pic/sp_core.o build/pic/sp_net.o build/pic/sp_system.o build/pic/sp_gc.o build/pic/sp_slab.o build/pic/sp_alloc.o build/pic/sp_dtoa.o build/pic/sp_marshal.o build/pic/sp_format.o build/pic/sp_string.o build/pic/sp_inspect.o build/pic/sp_poly_cold.o build/pic/sp_array.o build/pic/sp_str.o build/pic/sp_str_cold.o build/pic/sp_str_crypt.o build/pic/sp_hash.o build/pic/sp_proc.o build/pic/sp_exc.o build/pic/sp_re.o build/pic/sp_random.o build/pic/sp_fiber.o build/pic/sp_sched.o build/pic/sp_io.o build/pic/sp_iobuffer.o build/pic/sp_cold.o build/pic/sp_enum_str.o build/pic/sp_process.o build/pic/sp_process_status.o build/pic/sp_rtclass.o
+ZERO_AR_DATE=1 ar rcs lib/libspinel_rt_mt_pic.a build/mt-pic/regexp/re_compile.o build/mt-pic/regexp/re_exec.o build/mt-pic/regexp/re_utf8.o build/mt-pic/regexp/unicase.o build/mt-pic/regexp/re_spinel.o build/mt-pic/sp_bigint.o build/mt-pic/sp_crypto.o build/mt-pic/sp_pack.o build/mt-pic/sp_time.o build/mt-pic/sp_core.o build/mt-pic/sp_net.o build/mt-pic/sp_system.o build/mt-pic/sp_gc.o build/mt-pic/sp_slab.o build/mt-pic/sp_alloc.o build/mt-pic/sp_dtoa.o build/mt-pic/sp_marshal.o build/mt-pic/sp_format.o build/mt-pic/sp_string.o build/mt-pic/sp_inspect.o build/mt-pic/sp_poly_cold.o build/mt-pic/sp_array.o build/mt-pic/sp_str.o build/mt-pic/sp_str_cold.o build/mt-pic/sp_str_crypt.o build/mt-pic/sp_hash.o build/mt-pic/sp_proc.o build/mt-pic/sp_exc.o build/mt-pic/sp_re.o build/mt-pic/sp_random.o build/mt-pic/sp_fiber.o build/mt-pic/sp_sched.o build/mt-pic/sp_io.o build/mt-pic/sp_iobuffer.o build/mt-pic/sp_cold.o build/mt-pic/sp_enum_str.o build/mt-pic/sp_process.o build/mt-pic/sp_process_status.o build/mt-pic/sp_rtclass.o
+no-bigint-test: pass
+gc-nogc-poll-test: pass (192 collections)
+gc-none-test: pass
+gc-phases-test: pass
+no-alloc-report-test: pass
+gc-locality-test: pass
+byref-capture-test: pass
+thread-puts-test: pass
+ext-cruby-test: pass
+threaded-render-test: pass
+gc-stress-test: pass
+grep: test/data_after_end_nul.rb: binary file matches
+grep: test/data_after_end_nul.rb: binary file matches
+decl-test: pass
+parse-warnings-test: OK
+symbol-map-test: pass
+inline-rbs-no-parser-test: pass
+gc-minor-test: pass
+reject-test: pass
+rbs-seed-scale-test: signatures add -9.6 ms at 1000 methods, -27.1 ms at 4000 (ratio -1.4x over at least 20 ms, limit 8x)
+rbs-seed-scale-test: pass
+rbs-seed-test: pass
+inline-rbs-test: pass
+FAIL: pkg.tmpdir.tmpdir_expand_usable
+=== stdout diff (expected vs actual) ===
+--- /tmp/spinel-test.9ONsJB/expected.n	2026-12-17 10:44:37.916765662 +0000
++++ /tmp/spinel-test.9ONsJB/actual.n	2026-12-17 10:44:37.926347574 +0000
+@@ -1,3 +1,3 @@
++false
+ true
+-true
+-true
++false
+=== stderr diff (expected vs actual) ===
+Tests: 12620 pass, 1 fail, 0 error
+make[1]: *** [Makefile:1824: test-corpus-summary] Error 1
+make[1]: *** Waiting for unfinished jobs....
+decisions-test: pass
+ext-test: pass
+analysis-forms-test: pass (223 programs)
+load-graph-test: pass
+make: *** [Makefile:1800: test] Error 2

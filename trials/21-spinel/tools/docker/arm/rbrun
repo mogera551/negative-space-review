@@ -1,0 +1,11 @@
+#!/bin/bash
+# rbrun [ruby のオプション...] [-- 引数...] < prog.rb : CRuby 4.0 で動かす。RBRUN_TIMEOUT 秒(既定 20)で打ち切る。
+opts=(); args=()
+while [ $# -gt 0 ]; do
+  if [ "$1" = "--" ]; then shift; args=("$@"); break; fi
+  opts+=("$1"); shift
+done
+d=$(mktemp -d /work/rb.XXXXXX); cat > "$d/main.rb"; cd "$d"
+timeout "${RBRUN_TIMEOUT:-20}" ruby "${opts[@]}" main.rb "${args[@]}"; r=$?
+echo "== ruby: exit $r"
+exit $r

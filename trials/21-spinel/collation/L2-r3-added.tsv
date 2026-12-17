@@ -1,0 +1,5 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所	追加の段階	追加の理由	判定	確かめ方	観測	項目	重さ	見逃した理由
+X-13	実装から	src/main.c 1680-1692	float-rounding: ドライバは -ffp-contract=off を足す	利用者が --cc に -ffp-contract=fast を書いたとき、どちらが効くか	黙っている		照合	N-45 で、--cc のフラグを先に置く順番に気づいた	実装だけ	動かした	--cc='cc -mfma -ffp-contract=fast' でも a*b-1.0 は 0.0(CRuby と同じ)。融合させた場合の対照はしていない	I-39	低	
+X-14	実装から	tools/diff_classify.rb 51-57	README Contributing: 終了コードは、違いがあれば 1、ビルドできなければ 2、落ちれば 3	ラベルが timeout や nondeterministic のとき、終了コードはいくつか	黙っている		照合	F-24 で対応表を読んで気づいた	実装だけ	読んだだけ	timeout も nondeterministic も 1(「違い」の扱い)			
+X-15	実装から	thread.md × int-overflow.md	raise モードでは、あふれると RangeError	スレッドの中や、型が広がる経路(配列や Hash を通す)であふれたとき、join と value に届くか	黙っている		照合	掛け合わせを、まだ誰も見ていなかった	文書どおり	動かした	直接書いた場合も、配列や Hash を通した場合も RangeError が value と join に届く。wrap モードはスレッドの中でも折り返す			
+X-16	実装から	require.md × thread.md	require は AOT で解決する	Thread や Mutex の中に書いた require_relative で、読み込んだファイルの最上位はいつ動くか	黙っている		照合	掛け合わせを、まだ誰も見ていなかった	実装だけ	動かした	出力の順番は CRuby と同じ(before、in thread、loaded)。2 度目の require は動かない。$" は空(既にある I-32)			

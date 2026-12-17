@@ -1,0 +1,53 @@
+id	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-10	実装だけ	動かした	-E で KILL されて rc 137 でもバイナリは消える			
+F-17	実装だけ	動かした	interface を含む署名は警告なしで捨て、推論で動く			
+F-18	未決	動かした	(Integer) に固定した引数へ実行時に Array や String を渡すと黙って 1。固定なしは TypeError	I-30	中	推定: 固定した型と違う値が実行時に入る形のテストがない
+F-19	実装だけ	動かした	.rbs とインラインが食い違うとコンパイルエラー			
+F-28	未決	動かした	CRuby 1 回と Spinel 2 回を同じフォルダで続けて動かし、書いたファイルが持ち越されて nondeterministic と出る	I-31	低	推定: ファイルを書くプログラムでの diff のテストがない
+F-32	実装だけ	動かした	不正な UTF-8 は CRuby と同じく構文エラー			
+F-45	未決	動かした	require "json" の後も $" が空(CRuby は json を含む)	I-32	中	推定: $" の中身を見るテストがない
+F-46	実装だけ	読んだだけ	tools/spin.rb 1397 で常に --strict-require。切る手段はない			
+F-54	文書どおり	動かした	-I の根の stringio.rb が組み込みより先に届く(CRuby と同じ出力)			
+F-55	実装だけ	動かした	警告して実行時に LoadError。rescue の後の定数は NameError(CRuby と同じ)			
+F-61	実装だけ	動かした	枝ごとに別の型でもエラーにせず広げる。出力は CRuby と同じ			
+F-63	実装だけ	動かした	定義し直した後は新しい定義([1, 2]、CRuby と同じ)			
+F-64	実装だけ	動かした	method と send で String と Float を渡しても CRuby と同じ			
+F-69	実装だけ	動かした	.rbs、.types.json、.symbols.json をソースの隣に書き、バイナリは作らない			
+F-71	実装だけ	動かした	[sched] の行は終了時に stderr に出る			
+F-72	実装だけ	動かした	端末でないと Errno::ENOTTY(CRuby と同じ)			
+F-73	実装だけ	動かした	send(:parse) と method(:strptime) でも time.rb がつながる			
+F-74	実装だけ	動かした	already exists で rc 1。中身は残る			
+F-86	実装だけ	動かした	promote で "a" * 大 は RangeError、文言も CRuby と同じ			
+F-88	実装だけ	動かした	VERIFY_GEN=1 が MINOR=0 を黙って上書きし minor をオンにする(sp_gc.c 326)			
+F-90	実装だけ	読んだだけ	数を名指しすると CPU が 1 つでも sweeper を起こす(sp_sched.c 2752-2760)			
+F-91	実装だけ	動かした	[gc] の行は stderr に出る			
+S-07	実装だけ	動かした	警告して実行時に LoadError(CRuby と同じ)			
+S-19	検査なし	動かした	"1" だけが on。2 などは黙って off			
+S-20	検査なし	動かした	規則外の値は黙って既定の方式になる			
+S-21	検査なし	動かした	負は返さない扱い。0.5 は atof で効く。警告なし			
+S-58	検査なし	動かした	"0" で始まる値だけ off。"off" は黙ってオンのまま			
+S-59	検査なし	動かした	0、負、数でない値、4096 超は黙って無視			
+S-60	実装だけ	動かした	名指しの 64 を 8 に切り詰めない(上限は既定のときだけ)			
+S-61	検査なし	動かした	0、負、数でない値は黙って既定に戻る			
+S-62	文書どおり	動かした	64 ビットで Q の Bignum を Integer の引数に渡すと RangeError(32 ビットは未確認)			
+V-02	実装だけ	動かした	--incremental で mode を変えると作り直す(wrap は 0、promote は Bignum)			
+V-11	実装だけ	動かした	スレッドで書いた ivar を外から見られる(同じもの)			
+V-17	実装だけ	動かした	64 ビットの promote でも、Bignum を Integer の場所に読むと RangeError			
+V-23	実装だけ	動かした	ワーカー数を超える 64 もそのまま使い、動く			
+V-28	実装だけ	動かした	sweeper がなく OWNER=0 でも動き、rc 0			
+N-12	実装だけ	動かした	--no-bigint でも bigdecimal は通り、CRuby と同じ値			
+N-17	実装だけ	動かした	満杯のパイプへの write の間も、ほかのスレッドは進む			
+N-18	実装だけ	動かした	SPINEL_WORKERS=1 で accept を待つ間も、ほかのスレッドが進む			
+N-20	実装だけ	動かした	Process.wait と detach は待つ間ワーカーを手放す。waitall はコンパイル時に断る			
+N-23	実装だけ	動かした	8 スレッドで 16000 行を puts しても行は裂けない			
+N-25	実装だけ	動かした	同期なしの += でも落ちない(取りこぼしは By design)			
+C-06	実装だけ	動かした	ensure の中の sleep で raise が届く(CRuby と同じ並び)			
+C-27	未決	動かした	finalizer の例外を黙って捨てる(CRuby は警告)。finalizer は GC の中で動く	I-33	低	推定: 例外を出す finalizer のテストがない
+P-13	未決	動かした	最初の Thread より前の trap("URG") は消え、後に置くと先取りの合図で 17 回呼ばれる	I-34	中	推定: 利用者の trap と先取りの合図を合わせたテストがない
+P-17	実装だけ	読んだだけ	affinity と cgroup の cpu.max でコア数を絞る(sp_sched.c 3793-3840)			
+P-22	実装だけ	動かした	CRuby の側だけ時間切れでもラベルは timeout、rc 1			
+W-01	実装だけ	読んだだけ	上限で打ち切り、警告して未確定の型のまま出力(analyze.c 57532)			
+W-11	実装だけ	動かした	期限で nil を返し、出口がある。偽の目覚めは観測していない			
+W-19	実装だけ	読んだだけ	期限は CLOCK_MONOTONIC で測る(sp_sched.c 106)			
+W-27	未決	動かした	時間切れの後も、孫の sleep が 2 つ(ppid 1)残る	I-37	低	推定: 孫プロセスを作るプログラムの diff のテストがない
+W-34	未決	動かした	select の待ち中に別スレッドが close すると [[closed IO]] を返す(CRuby は IOError)	I-35	中	推定: 待っている最中に close するテストがない
