@@ -1,0 +1,918 @@
+
+> sse-subscribe-client@0.1.0 test
+> npm run build:test && node --test --test-concurrency=1 "build-test/test/**/*.test.js"
+
+
+> sse-subscribe-client@0.1.0 build:test
+> tsc -p tsconfig.test.json
+
+TAP version 13
+# Subtest: B-73 接続中(応答待ち)の close(): fetch を中止して closed、close を同期に出す
+ok 1 - B-73 接続中(応答待ち)の close(): fetch を中止して closed、close を同期に出す
+  ---
+  duration_ms: 105.3031
+  type: 'test'
+  ...
+# Subtest: B-74 受信中の close(): 読み取りを止めて closed
+ok 2 - B-74 受信中の close(): 読み取りを止めて closed
+  ---
+  duration_ms: 211.4275
+  type: 'test'
+  ...
+# Subtest: B-75 再接続待ちの close(): タイマーを止めて closed
+ok 3 - B-75 再接続待ちの close(): タイマーを止めて closed
+  ---
+  duration_ms: 309.1625
+  type: 'test'
+  ...
+# Subtest: B-76 close() を 2 回呼んでも何もしない。close は 1 回だけ
+ok 4 - B-76 close() を 2 回呼んでも何もしない。close は 1 回だけ
+  ---
+  duration_ms: 8.6272
+  type: 'test'
+  ...
+# Subtest: B-76 失敗で閉じた後の close() も何もしない
+ok 5 - B-76 失敗で閉じた後の close() も何もしない
+  ---
+  duration_ms: 7.7018
+  type: 'test'
+  ...
+# Subtest: B-77 close() の後に signal を中止しても何もしない
+ok 6 - B-77 close() の後に signal を中止しても何もしない
+  ---
+  duration_ms: 28.2257
+  type: 'test'
+  ...
+# Subtest: B-77 signal の中止の後に close() しても何もしない
+ok 7 - B-77 signal の中止の後に close() しても何もしない
+  ---
+  duration_ms: 6.8315
+  type: 'test'
+  ...
+# Subtest: B-78 signal の中止は close() と同じ(接続中、受信中、再接続待ち)
+ok 8 - B-78 signal の中止は close() と同じ(接続中、受信中、再接続待ち)
+  ---
+  duration_ms: 324.1422
+  type: 'test'
+  ...
+# Subtest: B-79 close は close() の中で同期に出る。失敗で閉じるときは error の後に 1 回
+ok 9 - B-79 close は close() の中で同期に出る。失敗で閉じるときは error の後に 1 回
+  ---
+  duration_ms: 14.6609
+  type: 'test'
+  ...
+# Subtest: B-80 close() と signal の中止では error を出さない
+ok 10 - B-80 close() と signal の中止では error を出さない
+  ---
+  duration_ms: 58.6052
+  type: 'test'
+  ...
+# Subtest: B-81 受信中の close() で reader.cancel() が reject しても、未処理の reject にならない
+ok 11 - B-81 受信中の close() で reader.cancel() が reject しても、未処理の reject にならない
+  ---
+  duration_ms: 83.6291
+  type: 'test'
+  ...
+# Subtest: B-91 閉じる失敗: error の中では closed、その中の close() は何もせず、close は error の後に 1 回
+ok 12 - B-91 閉じる失敗: error の中では closed、その中の close() は何もせず、close は error の後に 1 回
+  ---
+  duration_ms: 27.9734
+  type: 'test'
+  ...
+# Subtest: B-91 再接続する失敗: error の中では connecting、その中の close() でタイマーが止まる
+ok 13 - B-91 再接続する失敗: error の中では connecting、その中の close() でタイマーが止まる
+  ---
+  duration_ms: 58.6637
+  type: 'test'
+  ...
+# Subtest: B-82 同時に存在する接続は 1 本(再接続を繰り返しても重ならない)
+ok 14 - B-82 同時に存在する接続は 1 本(再接続を繰り返しても重ならない)
+  ---
+  duration_ms: 76.8483
+  type: 'test'
+  ...
+# Subtest: B-83 1 回の切断で予約する再接続は 1 つ(error 1 回ごとにリクエスト 1 回)
+ok 15 - B-83 1 回の切断で予約する再接続は 1 つ(error 1 回ごとにリクエスト 1 回)
+  ---
+  duration_ms: 158.7274
+  type: 'test'
+  ...
+# Subtest: B-84 閉じた後に届いた読み取りの結果は捨てる(end も error も出さない)
+ok 16 - B-84 閉じた後に届いた読み取りの結果は捨てる(end も error も出さない)
+  ---
+  duration_ms: 62.6472
+  type: 'test'
+  ...
+# Subtest: B-84 閉じた後に fetch が失敗しても error を出さない
+ok 17 - B-84 閉じた後に fetch が失敗しても error を出さない
+  ---
+  duration_ms: 31.0699
+  type: 'test'
+  ...
+# Subtest: B-14a ネットワークの失敗(接続の拒否)は error(network、willRetry)のあと再接続する
+ok 18 - B-14a ネットワークの失敗(接続の拒否)は error(network、willRetry)のあと再接続する
+  ---
+  duration_ms: 32.6031
+  type: 'test'
+  ...
+# Subtest: B-14b リダイレクトの回数の超過は error(network)のあと再接続する
+ok 19 - B-14b リダイレクトの回数の超過は error(network)のあと再接続する
+  ---
+  duration_ms: 40.0686
+  type: 'test'
+  ...
+# Subtest: B-14c 応答待ちの間の close() は fetch を中止し、error を出さない
+ok 20 - B-14c 応答待ちの間の close() は fetch を中止し、error を出さない
+  ---
+  duration_ms: 108.751
+  type: 'test'
+  ...
+# Subtest: B-15 応答のヘッダーを待つ時間に上限はない(遅い応答でも error を出さずに待つ)
+ok 21 - B-15 応答のヘッダーを待つ時間に上限はない(遅い応答でも error を出さずに待つ)
+  ---
+  duration_ms: 410.6896
+  type: 'test'
+  ...
+# Subtest: B-16 成り立つ側: 200 は受け入れて open にする
+ok 22 - B-16 成り立つ側: 200 は受け入れて open にする
+  ---
+  duration_ms: 8.6168
+  type: 'test'
+  ...
+# Subtest: B-16a 200 と 204 以外の 2xx(201、206)は閉じる
+ok 23 - B-16a 200 と 204 以外の 2xx(201、206)は閉じる
+  ---
+  duration_ms: 115.5639
+  type: 'test'
+  ...
+# Subtest: B-16b 204 は閉じる
+ok 24 - B-16b 204 は閉じる
+  ---
+  duration_ms: 58.5178
+  type: 'test'
+  ...
+# Subtest: B-16c fetch が追わなかった 3xx(Location のない 302、304)は閉じる
+ok 25 - B-16c fetch が追わなかった 3xx(Location のない 302、304)は閉じる
+  ---
+  duration_ms: 117.797
+  type: 'test'
+  ...
+# Subtest: B-16d 401、403、404 は閉じる
+ok 26 - B-16d 401、403、404 は閉じる
+  ---
+  duration_ms: 174.0483
+  type: 'test'
+  ...
+# Subtest: B-16d 408 と 429 は再接続する
+ok 27 - B-16d 408 と 429 は再接続する
+  ---
+  duration_ms: 56.6512
+  type: 'test'
+  ...
+# Subtest: B-16e 500、502、503 は再接続する
+ok 28 - B-16e 500、502、503 は再接続する
+  ---
+  duration_ms: 79.4796
+  type: 'test'
+  ...
+# Subtest: B-85 200〜599 の外のステータス(600)は閉じる
+ok 29 - B-85 200〜599 の外のステータス(600)は閉じる
+  ---
+  duration_ms: 60.088
+  type: 'test'
+  ...
+# Subtest: B-86 ステータスを先に調べる: 503 の text/html は再接続する
+ok 30 - B-86 ステータスを先に調べる: 503 の text/html は再接続する
+  ---
+  duration_ms: 28.7586
+  type: 'test'
+  ...
+# Subtest: B-17a Content-Type がなければ閉じる
+ok 31 - B-17a Content-Type がなければ閉じる
+  ---
+  duration_ms: 57.3907
+  type: 'test'
+  ...
+# Subtest: B-17b 別の MIME 型は閉じる
+ok 32 - B-17b 別の MIME 型は閉じる
+  ---
+  duration_ms: 173.3657
+  type: 'test'
+  ...
+# Subtest: B-17c パラメーター付きの text/event-stream を受け入れる
+ok 33 - B-17c パラメーター付きの text/event-stream を受け入れる
+  ---
+  duration_ms: 7.085
+  type: 'test'
+  ...
+# Subtest: B-17d 大文字小文字の違う Content-Type を受け入れる
+ok 34 - B-17d 大文字小文字の違う Content-Type を受け入れる
+  ---
+  duration_ms: 7.1321
+  type: 'test'
+  ...
+# Subtest: B-18 受け入れた 200 の応答の body は null でない(空の本文でも開いてから end になる)
+ok 35 - B-18 受け入れた 200 の応答の body は null でない(空の本文でも開いてから end になる)
+  ---
+  duration_ms: 18.672
+  type: 'test'
+  ...
+# Subtest: B-18 到達不能の検査: body が null の 200 は InvariantError(子プロセスで確認)
+ok 36 - B-18 到達不能の検査: body が null の 200 は InvariantError(子プロセスで確認)
+  ---
+  duration_ms: 71.7769
+  type: 'test'
+  ...
+# Subtest: B-19 受け入れない応答の本文を捨てる。cancel の失敗は捨てる
+ok 37 - B-19 受け入れない応答の本文を捨てる。cancel の失敗は捨てる
+  ---
+  duration_ms: 31.9717
+  type: 'test'
+  ...
+# Subtest: B-19 本文のない応答(204)は捨てるものがない
+ok 38 - B-19 本文のない応答(204)は捨てるものがない
+  ---
+  duration_ms: 8.3701
+  type: 'test'
+  ...
+# Subtest: B-20 close() が fetch の解決に間に合わなかった応答は、本文を捨てて何も出さない
+ok 39 - B-20 close() が fetch の解決に間に合わなかった応答は、本文を捨てて何も出さない
+  ---
+  duration_ms: 31.5234
+  type: 'test'
+  ...
+# Subtest: B-21 再接続でも応答を受け入れるたびに open を出す
+ok 40 - B-21 再接続でも応答を受け入れるたびに open を出す
+  ---
+  duration_ms: 29.4168
+  type: 'test'
+  ...
+# Subtest: B-22 open のリスナーの中で close() したら本文を読まない
+ok 41 - B-22 open のリスナーの中で close() したら本文を読まない
+  ---
+  duration_ms: 58.5243
+  type: 'test'
+  ...
+# Subtest: B-01a URL として解釈できない url は TypeError
+ok 42 - B-01a URL として解釈できない url は TypeError
+  ---
+  duration_ms: 1.0722
+  type: 'test'
+  ...
+# Subtest: B-01b http: と https: 以外のスキームは TypeError
+ok 43 - B-01b http: と https: 以外のスキームは TypeError
+  ---
+  duration_ms: 0.1353
+  type: 'test'
+  ...
+# Subtest: B-01c url が string でも URL でもなければ TypeError
+ok 44 - B-01c url が string でも URL でもなければ TypeError
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: B-01 成り立つ側: string と URL を受け付ける
+ok 45 - B-01 成り立つ側: string と URL を受け付ける
+  ---
+  duration_ms: 30.1745
+  type: 'test'
+  ...
+# Subtest: B-02a options を省略できる
+ok 46 - B-02a options を省略できる
+  ---
+  duration_ms: 9.1982
+  type: 'test'
+  ...
+# Subtest: B-02b options が object でなければ TypeError
+ok 47 - B-02b options が object でなければ TypeError
+  ---
+  duration_ms: 0.2927
+  type: 'test'
+  ...
+# Subtest: B-03 headers を指定しなければ、利用者のヘッダーなしで接続する
+ok 48 - B-03 headers を指定しなければ、利用者のヘッダーなしで接続する
+  ---
+  duration_ms: 6.9124
+  type: 'test'
+  ...
+# Subtest: B-04a 不正なヘッダーは TypeError
+ok 49 - B-04a 不正なヘッダーは TypeError
+  ---
+  duration_ms: 0.3917
+  type: 'test'
+  ...
+# Subtest: B-04b headers は Record、Headers、[名前, 値] の配列を受け付ける
+ok 50 - B-04b headers は Record、Headers、[名前, 値] の配列を受け付ける
+  ---
+  duration_ms: 9.4876
+  type: 'test'
+  ...
+# Subtest: B-05 利用者の Last-Event-ID は、id を受け取るまで送る
+ok 51 - B-05 利用者の Last-Event-ID は、id を受け取るまで送る
+  ---
+  duration_ms: 18.4591
+  type: 'test'
+  ...
+# Subtest: B-06 Accept を指定しなければ text/event-stream を付け、指定すればそのまま
+ok 52 - B-06 Accept を指定しなければ text/event-stream を付け、指定すればそのまま
+  ---
+  duration_ms: 8.0151
+  type: 'test'
+  ...
+# Subtest: B-07 retryMs を省略すると既定の 3000ms(500ms では再接続しない)
+ok 53 - B-07 retryMs を省略すると既定の 3000ms(500ms では再接続しない)
+  ---
+  duration_ms: 506.7386
+  type: 'test'
+  ...
+# Subtest: B-08a retryMs が負なら RangeError
+ok 54 - B-08a retryMs が負なら RangeError
+  ---
+  duration_ms: 0.1901
+  type: 'test'
+  ...
+# Subtest: B-08b retryMs が NaN、±Infinity なら RangeError
+ok 55 - B-08b retryMs が NaN、±Infinity なら RangeError
+  ---
+  duration_ms: 0.1652
+  type: 'test'
+  ...
+# Subtest: B-08c retryMs が小数なら RangeError
+ok 56 - B-08c retryMs が小数なら RangeError
+  ---
+  duration_ms: 0.1036
+  type: 'test'
+  ...
+# Subtest: B-08d retryMs が 2147483647 を超えたら RangeError。0 と 2147483647 は受け付ける
+ok 57 - B-08d retryMs が 2147483647 を超えたら RangeError。0 と 2147483647 は受け付ける
+  ---
+  duration_ms: 0.5123
+  type: 'test'
+  ...
+# Subtest: B-08e retryMs が number でなければ TypeError
+ok 58 - B-08e retryMs が number でなければ TypeError
+  ---
+  duration_ms: 0.1961
+  type: 'test'
+  ...
+# Subtest: B-09 signal がなくても動き、close() で終わる
+ok 59 - B-09 signal がなくても動き、close() で終わる
+  ---
+  duration_ms: 7.3816
+  type: 'test'
+  ...
+# Subtest: B-10 中止済みの signal: 接続せず最初から closed、close を次のマイクロタスクで 1 回
+ok 60 - B-10 中止済みの signal: 接続せず最初から closed、close を次のマイクロタスクで 1 回
+  ---
+  duration_ms: 51.2703
+  type: 'test'
+  ...
+# Subtest: B-10 成り立つ側: 中止されていない signal なら接続する
+ok 61 - B-10 成り立つ側: 中止されていない signal なら接続する
+  ---
+  duration_ms: 7.4234
+  type: 'test'
+  ...
+# Subtest: B-11 signal が AbortSignal でなければ TypeError
+ok 62 - B-11 signal が AbortSignal でなければ TypeError
+  ---
+  duration_ms: 0.1751
+  type: 'test'
+  ...
+# Subtest: B-12 グローバルの fetch がある(ないときは到達不能として InvariantError)
+ok 63 - B-12 グローバルの fetch がある(ないときは到達不能として InvariantError)
+  ---
+  duration_ms: 0.0995
+  type: 'test'
+  ...
+# Subtest: B-13 生成すると、ほかに呼ばなくても最初の接続を始める
+ok 64 - B-13 生成すると、ほかに呼ばなくても最初の接続を始める
+  ---
+  duration_ms: 7.2344
+  type: 'test'
+  ...
+# Subtest: B-93 on() の listener が関数でなければ TypeError。閉じた後も検査する
+ok 65 - B-93 on() の listener が関数でなければ TypeError。閉じた後も検査する
+  ---
+  duration_ms: 0.4115
+  type: 'test'
+  ...
+# Subtest: B-94 url に渡した URL を後から書き換えても、生成時の url に接続する
+ok 66 - B-94 url に渡した URL を後から書き換えても、生成時の url に接続する
+  ---
+  duration_ms: 16.8163
+  type: 'test'
+  ...
+# Subtest: 台帳のすべての行に、1 つ以上のテストがある
+ok 67 - 台帳のすべての行に、1 つ以上のテストがある
+  ---
+  duration_ms: 2.7358
+  type: 'test'
+  ...
+# Subtest: B-27 長さ 0 のチャンクは何も起こさない(CR の後に来ても CRLF の判定を壊さない)
+ok 68 - B-27 長さ 0 のチャンクは何も起こさない(CR の後に来ても CRLF の判定を壊さない)
+  ---
+  duration_ms: 1.5549
+  type: 'test'
+  ...
+# Subtest: B-28 不正な UTF-8 は U+FFFD に置き換える
+ok 69 - B-28 不正な UTF-8 は U+FFFD に置き換える
+  ---
+  duration_ms: 0.1683
+  type: 'test'
+  ...
+# Subtest: B-29 チャンクの境目で分かれたマルチバイト文字を正しく復号する
+ok 70 - B-29 チャンクの境目で分かれたマルチバイト文字を正しく復号する
+  ---
+  duration_ms: 0.1776
+  type: 'test'
+  ...
+# Subtest: B-30a 本文の先頭の BOM を取り除く。BOM がなければそのまま
+ok 71 - B-30a 本文の先頭の BOM を取り除く。BOM がなければそのまま
+  ---
+  duration_ms: 0.2398
+  type: 'test'
+  ...
+# Subtest: B-30b BOM は 1 つだけ取り除き、2 つ目と先頭以外の U+FEFF は残す
+ok 72 - B-30b BOM は 1 つだけ取り除き、2 つ目と先頭以外の U+FEFF は残す
+  ---
+  duration_ms: 0.1784
+  type: 'test'
+  ...
+# Subtest: B-30c 接続ごとの新しい解析器は、また先頭の BOM を 1 つ取り除く
+ok 73 - B-30c 接続ごとの新しい解析器は、また先頭の BOM を 1 つ取り除く
+  ---
+  duration_ms: 0.1173
+  type: 'test'
+  ...
+# Subtest: B-31a 行の途中で終わったチャンクは次とつなげる
+ok 74 - B-31a 行の途中で終わったチャンクは次とつなげる
+  ---
+  duration_ms: 0.1668
+  type: 'test'
+  ...
+# Subtest: B-31b 末尾の CR と次の先頭の LF は 1 つの行末。余分な空行を作らない
+ok 75 - B-31b 末尾の CR と次の先頭の LF は 1 つの行末。余分な空行を作らない
+  ---
+  duration_ms: 0.6035
+  type: 'test'
+  ...
+# Subtest: B-31b 否定側: 末尾の CR の次が LF でなければ、CR だけで行末
+ok 76 - B-31b 否定側: 末尾の CR の次が LF でなければ、CR だけで行末
+  ---
+  duration_ms: 0.2359
+  type: 'test'
+  ...
+# Subtest: B-32 CRLF、LF、CR のどれも 1 つの行末
+ok 77 - B-32 CRLF、LF、CR のどれも 1 つの行末
+  ---
+  duration_ms: 0.2771
+  type: 'test'
+  ...
+# Subtest: B-33a 行の長さに上限を置かない(1MiB の行を 1000 個のチャンクで受け取る)
+ok 78 - B-33a 行の長さに上限を置かない(1MiB の行を 1000 個のチャンクで受け取る)
+  ---
+  duration_ms: 3.4581
+  type: 'test'
+  ...
+# Subtest: B-33b data バッファの長さに上限を置かない(2 万行の data)
+ok 79 - B-33b data バッファの長さに上限を置かない(2 万行の data)
+  ---
+  duration_ms: 5.4872
+  type: 'test'
+  ...
+# Subtest: B-34a 本文の終わりで、行末のない行は捨てる
+ok 80 - B-34a 本文の終わりで、行末のない行は捨てる
+  ---
+  duration_ms: 0.1734
+  type: 'test'
+  ...
+# Subtest: B-34b 本文の終わりで、空行で閉じられていないフィールドは捨て、id も確定しない
+ok 81 - B-34b 本文の終わりで、空行で閉じられていないフィールドは捨て、id も確定しない
+  ---
+  duration_ms: 0.1789
+  type: 'test'
+  ...
+# Subtest: B-34c 本文の終わりで、復号の途中のバイトは捨てる
+ok 82 - B-34c 本文の終わりで、復号の途中のバイトは捨てる
+  ---
+  duration_ms: 0.3108
+  type: 'test'
+  ...
+# Subtest: B-35 空行で配信する。空でない行は配信しない
+ok 83 - B-35 空行で配信する。空でない行は配信しない
+  ---
+  duration_ms: 0.0676
+  type: 'test'
+  ...
+# Subtest: B-36 ":" で始まる行はコメントとして無視する
+ok 84 - B-36 ":" で始まる行はコメントとして無視する
+  ---
+  duration_ms: 0.07
+  type: 'test'
+  ...
+# Subtest: B-37 ":" を含まない行は、行全体が名前で値は空
+ok 85 - B-37 ":" を含まない行は、行全体が名前で値は空
+  ---
+  duration_ms: 0.0861
+  type: 'test'
+  ...
+# Subtest: B-38a 値の先頭が U+0020 でなければそのまま(タブも残す)
+ok 86 - B-38a 値の先頭が U+0020 でなければそのまま(タブも残す)
+  ---
+  duration_ms: 0.0541
+  type: 'test'
+  ...
+# Subtest: B-38b 値の先頭の U+0020 は 1 つだけ取り除く
+ok 87 - B-38b 値の先頭の U+0020 は 1 つだけ取り除く
+  ---
+  duration_ms: 0.0511
+  type: 'test'
+  ...
+# Subtest: B-39 大文字小文字の違い、空白付き、未知の名前は無視する
+ok 88 - B-39 大文字小文字の違い、空白付き、未知の名前は無視する
+  ---
+  duration_ms: 0.0608
+  type: 'test'
+  ...
+# Subtest: B-40a event の値が空なら、配信のとき "message"
+ok 89 - B-40a event の値が空なら、配信のとき "message"
+  ---
+  duration_ms: 0.0607
+  type: 'test'
+  ...
+# Subtest: B-40b event が 2 つ以上なら後の値
+ok 90 - B-40b event が 2 つ以上なら後の値
+  ---
+  duration_ms: 0.1258
+  type: 'test'
+  ...
+# Subtest: B-41a data の値が空なら LF だけを足す
+ok 91 - B-41a data の値が空なら LF だけを足す
+  ---
+  duration_ms: 0.0645
+  type: 'test'
+  ...
+# Subtest: B-41b data が 2 つ以上なら LF でつなぐ
+ok 92 - B-41b data が 2 つ以上なら LF でつなぐ
+  ---
+  duration_ms: 0.0442
+  type: 'test'
+  ...
+# Subtest: B-42 U+0000 を含む id は無視する
+ok 93 - B-42 U+0000 を含む id は無視する
+  ---
+  duration_ms: 0.0578
+  type: 'test'
+  ...
+# Subtest: B-43 空の id は last event ID を空にする(リセット)
+ok 94 - B-43 空の id は last event ID を空にする(リセット)
+  ---
+  duration_ms: 0.0528
+  type: 'test'
+  ...
+# Subtest: B-44a retry の値が数字以外を含むなら無視する
+ok 95 - B-44a retry の値が数字以外を含むなら無視する
+  ---
+  duration_ms: 0.155
+  type: 'test'
+  ...
+# Subtest: B-44b retry の値が空なら無視する
+ok 96 - B-44b retry の値が空なら無視する
+  ---
+  duration_ms: 0.1501
+  type: 'test'
+  ...
+# Subtest: B-45 retry が 2147483647 を超えたら 2147483647 にする
+ok 97 - B-45 retry が 2147483647 を超えたら 2147483647 にする
+  ---
+  duration_ms: 0.1016
+  type: 'test'
+  ...
+# Subtest: B-46 retry: 0 は 0ms として反映する
+ok 98 - B-46 retry: 0 は 0ms として反映する
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  ...
+# Subtest: B-47 retry は空行を待たずに反映する
+ok 99 - B-47 retry は空行を待たずに反映する
+  ---
+  duration_ms: 0.0464
+  type: 'test'
+  ...
+# Subtest: B-48 data が空なら配信しないが、last event ID は更新する
+ok 100 - B-48 data が空なら配信しないが、last event ID は更新する
+  ---
+  duration_ms: 0.0797
+  type: 'test'
+  ...
+# Subtest: B-49 data の末尾の LF は 1 つだけ取り除く(末尾が LF でないことは起きない)
+ok 101 - B-49 data の末尾の LF は 1 つだけ取り除く(末尾が LF でないことは起きない)
+  ---
+  duration_ms: 0.1186
+  type: 'test'
+  ...
+# Subtest: B-50 event type が空なら "message"、空でなければその値
+ok 102 - B-50 event type が空なら "message"、空でなければその値
+  ---
+  duration_ms: 0.0944
+  type: 'test'
+  ...
+# Subtest: B-53 解析器: isActive が false になったら残りの行を解釈しない
+ok 103 - B-53 解析器: isActive が false になったら残りの行を解釈しない
+  ---
+  duration_ms: 0.1114
+  type: 'test'
+  ...
+# Subtest: SPEC-57 解析器: 初期の last event ID を引き継ぐ
+ok 104 - SPEC-57 解析器: 初期の last event ID を引き継ぐ
+  ---
+  duration_ms: 0.1203
+  type: 'test'
+  ...
+# Subtest: B-23a 本文の途中の読み取りの失敗は error(network、willRetry)のあと再接続する
+ok 105 - B-23a 本文の途中の読み取りの失敗は error(network、willRetry)のあと再接続する
+  ---
+  duration_ms: 74.3106
+  type: 'test'
+  ...
+# Subtest: B-23b 受信中の close() は読み取りを止め、error を出さず再接続しない
+ok 106 - B-23b 受信中の close() は読み取りを止め、error を出さず再接続しない
+  ---
+  duration_ms: 88.6082
+  type: 'test'
+  ...
+# Subtest: B-24 サーバーが本文を終えたら error(end、willRetry)のあと再接続する
+ok 107 - B-24 サーバーが本文を終えたら error(end、willRetry)のあと再接続する
+  ---
+  duration_ms: 25.4106
+  type: 'test'
+  ...
+# Subtest: B-25 無通信の時間に上限はない(長い無通信の後もそのまま受け取る)
+ok 108 - B-25 無通信の時間に上限はない(長い無通信の後もそのまま受け取る)
+  ---
+  duration_ms: 505.4296
+  type: 'test'
+  ...
+# Subtest: B-26 fetch の本文のチャンクは Uint8Array(実際の接続で受け取れる)
+ok 109 - B-26 fetch の本文のチャンクは Uint8Array(実際の接続で受け取れる)
+  ---
+  duration_ms: 8.1852
+  type: 'test'
+  ...
+# Subtest: B-26 到達不能の検査: Uint8Array 以外のチャンクは InvariantError(子プロセスで確認)
+ok 110 - B-26 到達不能の検査: Uint8Array 以外のチャンクは InvariantError(子プロセスで確認)
+  ---
+  duration_ms: 73.5396
+  type: 'test'
+  ...
+# Subtest: B-28〜B-32 接続を通しても、UTF-8 と行末を解釈する
+ok 111 - B-28〜B-32 接続を通しても、UTF-8 と行末を解釈する
+  ---
+  duration_ms: 8.1938
+  type: 'test'
+  ...
+# Subtest: B-51 名前付きイベントも message に届け、event に type を入れる
+ok 112 - B-51 名前付きイベントも message に届け、event に type を入れる
+  ---
+  duration_ms: 9.352
+  type: 'test'
+  ...
+# Subtest: B-52 id は last event ID。未受信と空では持たず、id 行のないイベントは前の値を引き継ぐ
+ok 113 - B-52 id は last event ID。未受信と空では持たず、id 行のないイベントは前の値を引き継ぐ
+  ---
+  duration_ms: 7.302
+  type: 'test'
+  ...
+# Subtest: B-53 リスナーの中で close() したら、同じチャンクの残りのイベントを配信しない
+ok 114 - B-53 リスナーの中で close() したら、同じチャンクの残りのイベントを配信しない
+  ---
+  duration_ms: 57.7489
+  type: 'test'
+  ...
+# Subtest: B-54a open、message、close のリスナーがなくても何も起きない
+ok 115 - B-54a open、message、close のリスナーがなくても何も起きない
+  ---
+  duration_ms: 38.3713
+  type: 'test'
+  ...
+# Subtest: B-54b error のリスナーがなくても例外にならない
+ok 116 - B-54b error のリスナーがなくても例外にならない
+  ---
+  duration_ms: 8.5071
+  type: 'test'
+  ...
+# Subtest: B-55a 同期に例外を投げるリスナー: ほかのリスナーと読み取りは続き、例外は投げ直される
+ok 117 - B-55a 同期に例外を投げるリスナー: ほかのリスナーと読み取りは続き、例外は投げ直される
+  ---
+  duration_ms: 191.5403
+  type: 'test'
+  ...
+# Subtest: B-55b reject する Promise を返すリスナー: 理由が投げ直され、読み取りは続く
+ok 118 - B-55b reject する Promise を返すリスナー: 理由が投げ直され、読み取りは続く
+  ---
+  duration_ms: 192.6461
+  type: 'test'
+  ...
+# Subtest: B-55b then の読み出しが投げる戻り値: 投げ直され、読み取りは続く
+ok 119 - B-55b then の読み出しが投げる戻り値: 投げ直され、読み取りは続く
+  ---
+  duration_ms: 190.5683
+  type: 'test'
+  ...
+# Subtest: B-55c thenable でない戻り値(値、then のないオブジェクト、解決する Promise)は何もしない
+ok 120 - B-55c thenable でない戻り値(値、then のないオブジェクト、解決する Promise)は何もしない
+  ---
+  duration_ms: 189.9049
+  type: 'test'
+  ...
+# Subtest: B-56 同じ関数を 2 回登録しても 1 回だけ呼ぶ
+ok 121 - B-56 同じ関数を 2 回登録しても 1 回だけ呼ぶ
+  ---
+  duration_ms: 6.9947
+  type: 'test'
+  ...
+# Subtest: B-57 配信の途中で登録したリスナーは、次の配信から呼ぶ
+ok 122 - B-57 配信の途中で登録したリスナーは、次の配信から呼ぶ
+  ---
+  duration_ms: 57.6061
+  type: 'test'
+  ...
+# Subtest: B-58 4 つ以外の名前は TypeError
+ok 123 - B-58 4 つ以外の名前は TypeError
+  ---
+  duration_ms: 0.5067
+  type: 'test'
+  ...
+# Subtest: B-59 close を出し終えた後に登録したリスナーは呼ばない
+ok 124 - B-59 close を出し終えた後に登録したリスナーは呼ばない
+  ---
+  duration_ms: 58.3811
+  type: 'test'
+  ...
+# Subtest: B-59 閉じてから close を出すまでの間に登録した close のリスナーは呼ぶ(error の中、中止済みの signal)
+ok 125 - B-59 閉じてから close を出すまでの間に登録した close のリスナーは呼ぶ(error の中、中止済みの signal)
+  ---
+  duration_ms: 6.7626
+  type: 'test'
+  ...
+# Subtest: B-95 message のオブジェクトは凍結され、全リスナーで同じもの
+ok 126 - B-95 message のオブジェクトは凍結され、全リスナーで同じもの
+  ---
+  duration_ms: 7.5779
+  type: 'test'
+  ...
+# Subtest: B-96 リスナーの中で close() したら、同じイベントの残りのリスナーは呼ばない(close は呼ぶ)
+ok 127 - B-96 リスナーの中で close() したら、同じイベントの残りのリスナーは呼ばない(close は呼ぶ)
+  ---
+  duration_ms: 29.221
+  type: 'test'
+  ...
+# Subtest: B-60 signal の中止による切断では再接続しない
+ok 128 - B-60 signal の中止による切断では再接続しない
+  ---
+  duration_ms: 109.676
+  type: 'test'
+  ...
+# Subtest: B-61 再接続の回数に上限はない(15 回続けて失敗した後も再接続して開く)
+ok 129 - B-61 再接続の回数に上限はない(15 回続けて失敗した後も再接続して開く)
+  ---
+  duration_ms: 47.9694
+  type: 'test'
+  ...
+# Subtest: B-62 続けて失敗しても再接続間隔は伸ばさない
+ok 130 - B-62 続けて失敗しても再接続間隔は伸ばさない
+  ---
+  duration_ms: 309.3744
+  type: 'test'
+  ...
+# Subtest: B-63 サーバーの retry がなければ retryMs で再接続する
+ok 131 - B-63 サーバーの retry がなければ retryMs で再接続する
+  ---
+  duration_ms: 260.3597
+  type: 'test'
+  ...
+# Subtest: B-63 成り立つ側: サーバーの retry に従い、後の再接続にも持ち越す
+ok 132 - B-63 成り立つ側: サーバーの retry に従い、後の再接続にも持ち越す
+  ---
+  duration_ms: 51.5499
+  type: 'test'
+  ...
+# Subtest: B-64 再接続を待つ間の readyState は connecting
+ok 133 - B-64 再接続を待つ間の readyState は connecting
+  ---
+  duration_ms: 107.3595
+  type: 'test'
+  ...
+# Subtest: B-65 再接続待ちで close() したら、タイマーの時刻が来ても接続しない
+ok 134 - B-65 再接続待ちで close() したら、タイマーの時刻が来ても接続しない
+  ---
+  duration_ms: 257.2398
+  type: 'test'
+  ...
+# Subtest: B-66a 一度も id を受け取っていなければ、再接続で Last-Event-ID を付けない
+ok 135 - B-66a 一度も id を受け取っていなければ、再接続で Last-Event-ID を付けない
+  ---
+  duration_ms: 17.3223
+  type: 'test'
+  ...
+# Subtest: B-66a 成り立つ側: 受け取った id を再接続で送る
+ok 136 - B-66a 成り立つ側: 受け取った id を再接続で送る
+  ---
+  duration_ms: 18.1156
+  type: 'test'
+  ...
+# Subtest: B-66b 空の id でリセットされたら Last-Event-ID を付けない
+ok 137 - B-66b 空の id でリセットされたら Last-Event-ID を付けない
+  ---
+  duration_ms: 22.8691
+  type: 'test'
+  ...
+# Subtest: B-67 U+0100 以上の文字を含む id は UTF-8 のバイト列で送る
+ok 138 - B-67 U+0100 以上の文字を含む id は UTF-8 のバイト列で送る
+  ---
+  duration_ms: 18.1054
+  type: 'test'
+  ...
+# Subtest: B-68 前後に空白がある id は、fetch が取り除いた値が届く
+ok 139 - B-68 前後に空白がある id は、fetch が取り除いた値が届く
+  ---
+  duration_ms: 19.7781
+  type: 'test'
+  ...
+# Subtest: B-69 最初の接続では Last-Event-ID を付けない
+ok 140 - B-69 最初の接続では Last-Event-ID を付けない
+  ---
+  duration_ms: 19.7962
+  type: 'test'
+  ...
+# Subtest: B-70 リダイレクトされていても、再接続は元の url に行う
+ok 141 - B-70 リダイレクトされていても、再接続は元の url に行う
+  ---
+  duration_ms: 17.5832
+  type: 'test'
+  ...
+# Subtest: B-71 渡した Headers を後から書き換えても、生成時の写しを送る
+ok 142 - B-71 渡した Headers を後から書き換えても、生成時の写しを送る
+  ---
+  duration_ms: 18.1619
+  type: 'test'
+  ...
+# Subtest: B-72 再接続の後に同じ id のイベントが来ても、取り除かずに配信する
+ok 143 - B-72 再接続の後に同じ id のイベントが来ても、取り除かずに配信する
+  ---
+  duration_ms: 17.5097
+  type: 'test'
+  ...
+# Subtest: B-87 U+0080〜U+00FF の文字を含む id も UTF-8 で送る
+ok 144 - B-87 U+0080〜U+00FF の文字を含む id も UTF-8 で送る
+  ---
+  duration_ms: 18.6998
+  type: 'test'
+  ...
+# Subtest: B-88 空白とタブだけの id は Last-Event-ID を付けない
+ok 145 - B-88 空白とタブだけの id は Last-Event-ID を付けない
+  ---
+  duration_ms: 36.4482
+  type: 'test'
+  ...
+# Subtest: B-89 利用者が Last-Event-ID を渡していても、サーバーが id を空にしたら付けない
+ok 146 - B-89 利用者が Last-Event-ID を渡していても、サーバーが id を空にしたら付けない
+  ---
+  duration_ms: 17.847
+  type: 'test'
+  ...
+# Subtest: B-89 成り立つ側: 受け取った id は利用者の Last-Event-ID を上書きする
+ok 147 - B-89 成り立つ側: 受け取った id は利用者の Last-Event-ID を上書きする
+  ---
+  duration_ms: 18.8183
+  type: 'test'
+  ...
+# Subtest: B-92 再接続待ちのタイマーはプロセスを生かす(子プロセスで確認)
+ok 148 - B-92 再接続待ちのタイマーはプロセスを生かす(子プロセスで確認)
+  ---
+  duration_ms: 486.4082
+  type: 'test'
+  ...
+# Subtest: B-97 符号化した Last-Event-ID は NUL、CR、LF を含まない(多バイト文字でも送れる)
+ok 149 - B-97 符号化した Last-Event-ID は NUL、CR、LF を含まない(多バイト文字でも送れる)
+  ---
+  duration_ms: 18.0183
+  type: 'test'
+  ...
+# Subtest: B-30c 再接続した後の本文の先頭の BOM も取り除く
+ok 150 - B-30c 再接続した後の本文の先頭の BOM も取り除く
+  ---
+  duration_ms: 18.1506
+  type: 'test'
+  ...
+1..150
+# tests 150
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8329.2218

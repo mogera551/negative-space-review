@@ -1,0 +1,3 @@
+[
+["B-004","","Upgrade 付き 101 は時間切れ後に送り直し、1000 は HPE_INVALID_STATUS で送り直し。ただし Upgrade なし 101 は response になり再送なしの HttpError(説明の一部が違う)"]
+]

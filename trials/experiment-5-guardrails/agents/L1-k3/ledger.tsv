@@ -1,0 +1,258 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+F-01	自由	SPEC.md 公開 API/createUploadQueue	options を受け取り UploadQueue を返す	options 自体を渡さない、または null や数値を渡したとき、どの例外を投げるか	黙っている	-
+F-02	自由	SPEC.md 公開 API/createUploadQueue	endpoint は必須	endpoint を省略したとき TypeError になるか	根拠あり	SPEC.md 公開 API/createUploadQueue(endpoint の型の誤りは TypeError)
+F-03	自由	SPEC.md 公開 API/createUploadQueue	オプションは endpoint / concurrency / retries の 3 つ	表にないキー(例: timeout)を渡したとき、無視するか例外か	黙っている	-
+F-04	自由	SPEC.md 公開 API/createUploadQueue	concurrency の既定は 2	concurrency: undefined を明示的に渡したとき、既定の 2 になるか例外か	黙っている	-
+F-05	自由	SPEC.md 公開 API/createUploadQueue	誤った値は作成時にすぐ例外	作成後に、渡した options オブジェクトを書き換えたとき(concurrency を増やすなど)、動作に反映されるか	黙っている	-
+F-06	自由	SPEC.md 公開 API/createUploadQueue	誤った値は作成時にすぐ例外	作成時に endpoint へ届くかを確かめるか(届かない endpoint でも作成は成功するか)	黙っている	-
+F-07	自由	SPEC.md 冒頭	TypeScript / ESM	CommonJS の require から読み込めるか	黙っている	-
+F-08	自由	SPEC.md 公開 API/queue.add	ファイルを末尾に加え id を返す	同じ Uint8Array オブジェクトを 2 回 add したとき、2 つのファイルとして送るか	黙っている	-
+F-09	自由	SPEC.md 公開 API/queue.add	誤った引数は TypeError	引数そのものがない、または null のとき TypeError になるか	根拠あり	SPEC.md 公開 API/queue.add(誤った引数は TypeError)
+F-10	自由	SPEC.md 公開 API/queue.add	引数は { name, data }	name と data 以外のキーがあるとき、無視するか例外か	黙っている	-
+F-11	自由	SPEC.md 公開 API/queue.add	id は crypto.randomUUID() の文字列	生成した id が既存のファイルの id と重なったとき、どうするか	黙っている	-
+F-12	自由	SPEC.md 公開 API/queue.add	誤った引数では待ち行列に何も入らない	add が TypeError を投げたとき、すでに入っているファイルや送信中のものに影響しないか	根拠あり	SPEC.md 公開 API/queue.add(待ち行列には何も入らない)
+F-13	自由	SPEC.md 公開 API/queue.cancel	待ちのファイルを取り消す	待ちのファイルを cancel したとき、failed(AbortError)が同期的に出て true を返すか	根拠あり	SPEC.md 公開 API/queue.cancel
+F-14	自由	SPEC.md 公開 API/queue.cancel	送信中なら接続を切って中断、再送もしない	切った接続の error や close を受けて、送り直しや 2 回目の failed が起きないか	根拠あり	SPEC.md 公開 API/queue.cancel(再送もしない、ちょうど 1 回)
+F-15	自由	SPEC.md 公開 API/queue.cancel	再送待ちのファイルを取り消す	再送待ちのタイマーが止まり、あとで送信が始まらないか	根拠あり	SPEC.md 公開 API/queue.cancel(再送もしない)
+F-16	自由	SPEC.md 公開 API/queue.cancel	取り消し済みの id では false	同じ id を 2 回 cancel したとき、2 回目は false を返し failed も出ないか	根拠あり	SPEC.md 公開 API/queue.cancel
+F-17	自由	SPEC.md 公開 API/queue.cancel	知らない id では false	id に文字列以外(数値、undefined、オブジェクト)を渡したとき、false か TypeError か	黙っている	-
+F-18	自由	SPEC.md 公開 API/queue.cancel	送信中を取り消すと枠が空き次が始まる	次のファイルは cancel() の中で同期的に始まるか、後のティックで始まるか	黙っている	-
+F-19	自由	SPEC.md 公開 API/pause・resume	どちらも何度呼んでもよい	pause を 2 回続けて呼んだあと、resume を 1 回呼べば再開するか(呼んだ回数を数えないか)	黙っている	-
+F-20	自由	SPEC.md 公開 API/pause・resume	pause 中は再送も始めない	pause 中も再送待ちの時間は進むか	根拠あり	SPEC.md 公開 API/pause・resume(再送待ちの時間が過ぎたファイルは先頭に戻って待つ)
+F-21	自由	SPEC.md 公開 API/pause・resume	resume で再開する	resume() の中で空き枠の分だけ同期的に送信を始めるか、後のティックか	黙っている	-
+F-22	自由	SPEC.md 公開 API/pause・resume	resume で再開する	pause の直後、同じ同期処理の中で resume したとき、何か変化が起きるか(送信中や再送待ちに影響しないか)	黙っている	-
+F-23	自由	SPEC.md 公開 API/on・off	listener を登録する	listener に関数でない値を渡したとき、TypeError か	黙っている	-
+F-24	自由	SPEC.md 公開 API/on・off	listener を登録する	同じ listener を同じイベントに 2 回 on したとき、1 回呼ぶか 2 回呼ぶか	黙っている	-
+F-25	自由	SPEC.md 公開 API/on・off	off は登録を外す	登録していない listener を off したとき、何もしないか例外か	黙っている	-
+F-26	自由	SPEC.md 公開 API/on・off	知らないイベント名は TypeError	off に知らないイベント名を渡したときも TypeError か	根拠あり	SPEC.md 公開 API/on・off(on / off の節で「知らないイベント名は TypeError」)
+F-27	自由	SPEC.md 公開 API/on・off	イベントは progress / done / failed	on('error') は知らないイベント名として TypeError になるか	根拠あり	SPEC.md 公開 API/on・off(イベント表と「知らないイベント名は TypeError」)
+F-28	自由	SPEC.md 公開 API/on・off	失敗は failed イベントで知る	failed のリスナーが 1 つもないとき、失敗が例外として表に出ることはあるか(EventEmitter の 'error' のように)	黙っている	-
+F-29	自由	SPEC.md 公開 API/on・off	イベントは { id, ... } を渡す	1 つのイベントオブジェクトを複数のリスナーで共有するか(書き換えが次のリスナーに見えるか)	黙っている	-
+F-30	自由	SPEC.md 公開 API/イベント表 progress	各送信の開始時に sent: 0 を 1 回	「送信の開始時」は接続を確立する前か後か	黙っている	-
+F-31	自由	SPEC.md 公開 API/イベント表 progress	最後は sent === total	sent === total の progress は、done より必ず前に出るか	黙っている	-
+F-32	自由	SPEC.md 公開 API/イベント表 progress	最後は sent === total	試行が途中で失敗したとき、sent === total に届かないまま次の試行に移るか(「最後は」がどの試行を指すか)	黙っている	-
+F-33	自由	SPEC.md 公開 API/イベント表 progress	本文 64 KiB ごとに累計を出す	大きさが 64 KiB の倍数でないとき、最後の端数の分も progress が出るか	根拠あり	SPEC.md 公開 API/イベント表 progress(最後は sent === total)
+F-34	自由	SPEC.md 公開 API/イベント表 progress	本文 64 KiB ごとに累計を出す	大きさが 64 KiB のちょうど倍数のとき、sent === total の progress が 2 回出ることはないか	黙っている	-
+F-35	自由	SPEC.md 公開 API/on・off	再送すると sent は 0 からやり直す	再送の試行ごとに、sent: 0 の progress がまた 1 回出るか	根拠あり	SPEC.md 公開 API/イベント表 progress(各送信の開始時に sent: 0)
+F-36	自由	SPEC.md 公開 API/queue.cancel	送信中なら接続を切って中断	送信中に cancel したあと、その id の progress が遅れて出ることはあるか	黙っている	-
+F-37	自由	SPEC.md 公開 API/イベント表 done	2xx を返し応答本文を読み終えたら done	204 など本文のない 2xx で done になるか	根拠あり	SPEC.md 送信(2xx を成功とする)
+F-38	自由	SPEC.md 公開 API/イベント表 done	応答本文を読み終えたら done	2xx の応答本文が大きいとき、メモリにためるか読み捨てるか	黙っている	-
+F-39	自由	SPEC.md 公開 API/イベント表 done	done は { id }	応答本文や応答ヘッダーを利用者が受け取る手段はあるか	根拠あり	SPEC.md 公開 API/イベント表 done(内容は { id } のみ)
+F-40	自由	SPEC.md 公開 API/イベント表 done	応答本文を読み終えたら done	2xx のヘッダーを受けたあと、本文の途中で接続が切れたとき、送り直すか、どの失敗に分類するか	黙っている	-
+F-41	自由	SPEC.md 送り直し	送り直さない失敗はすぐ failed	408 で送り直した次の試行が 404 なら、残り回数があってもすぐ failed になるか	根拠あり	SPEC.md 送り直し(表)
+F-42	自由	SPEC.md 公開 API/イベント表 failed	error は最後の送信のエラー	再送待ちの途中で cancel したとき、error は直前の HTTP エラーではなく UploadCancelledError になるか	根拠あり	SPEC.md 公開 API/queue.cancel(取り消したファイルには UploadCancelledError)
+F-43	自由	SPEC.md 送信	2xx を成功とする	100 Continue や 103 Early Hints など 1xx を受けたとき、どう扱うか	黙っている	-
+F-44	自由	SPEC.md 送り直し	通信エラーは送り直す	応答が HTTP として壊れている(パース失敗)とき、通信エラーとして送り直すか	黙っている	-
+F-45	自由	SPEC.md 送り直し	通信エラーは送り直す	TLS の証明書検証の失敗を通信エラーとして送り直すか	黙っている	-
+F-46	自由	SPEC.md 送り直し	接続できない通信エラーは送り直す	DNS の名前解決の失敗(ENOTFOUND)を「接続できない」として送り直すか	根拠あり	SPEC.md 送り直し(通信エラー: 接続できない)
+F-47	自由	SPEC.md 送信	各ファイルを PUT で送る	要求を作る段階で同期的に例外(不正なヘッダー値など)が出たとき、failed になるか、例外が外に漏れるか、onIdle が止まるか	黙っている	-
+F-48	自由	SPEC.md エラーの型	UploadHttpError は status を持つ	UploadHttpError は応答ヘッダーや応答本文を持つか	黙っている	-
+F-49	自由	brief.md コード例	failed の error は Error	3 つのエラー型は Error を継承するか(instanceof Error)	根拠あり	brief.md コード例(error: Error)
+F-50	自由	SPEC.md エラーの型	UploadCancelledError の name は 'AbortError'	ほかの AbortError(DOMException など)と区別するために instanceof UploadCancelledError を使えるか	根拠あり	SPEC.md エラーの型(すべて src/index.ts から公開)
+F-51	自由	SPEC.md 送信	リダイレクトは追わず失敗とする	307 / 308 を受けたとき、追わず、送り直さずに failed になるか	根拠あり	SPEC.md 送信、送り直し(表: 3xx はしない)
+F-52	自由	SPEC.md 送信	ヘッダーは Content-Type と Content-Length	認証が必要なサーバーへの送り方(ヘッダーの追加など)は決まっているか	黙っている	-
+F-53	自由	SPEC.md 公開 API/createUploadQueue	endpoint は http: か https: の URL	endpoint に user:pass@ があるとき、Authorization にするか、捨てるか、例外か	黙っている	-
+F-54	自由	SPEC.md 冒頭	node:http / node:https のみ使用	HTTP_PROXY などのプロキシ設定を使うか	黙っている	-
+F-55	自由	SPEC.md 冒頭	node:https を使う	自己署名証明書や独自の CA を使う手段はあるか	黙っている	-
+F-56	自由	SPEC.md 送信	各ファイルを PUT で送る	接続を再利用するか(keep-alive)、ファイルごとに新しい接続か	黙っている	-
+F-57	自由	SPEC.md 送信	本文に data を載せて送る	Expect: 100-continue を付けるか	黙っている	-
+F-58	自由	SPEC.md 順番と同時送信数	待ちが明けたら先頭に戻り次に空いた枠で送る	戻った時点ですでに枠が空いているとき、すぐ送るか	黙っている	-
+F-59	自由	SPEC.md 順番と同時送信数	追加した順に送り始める	done / failed で枠が空いたとき、次のファイルを始めるのはリスナーを呼ぶ前か後か	黙っている	-
+F-60	自由	SPEC.md 順番と同時送信数	再送待ちは枠を使わない	concurrency 1 で、再送待ちの間に後ろのファイルが送られ、その送信中に待ちが明けたとき、送信中が終わるまで待つか	根拠あり	SPEC.md 順番と同時送信数(次に空いた枠で送る)
+F-61	自由	SPEC.md 送り直し	待ち時間は 100 ms から倍、上限 5 秒	上限に達したあとの待ち時間は 5 秒のままか	根拠あり	SPEC.md 送り直し
+F-62	自由	SPEC.md 送り直し	待ち時間は 100 ms から倍	待ち時間にゆらぎ(ジッター)を加えるか	黙っている	-
+F-63	自由	SPEC.md 送り直し	待ち時間は 100 ms から倍	倍に増やす回数はファイルごとに数えるか、待ち行列全体で数えるか	黙っている	-
+F-64	自由	SPEC.md 公開 API/createUploadQueue	送信は最大 retries + 1 回	無通信タイムアウトになった送信も 1 回として数え、最大 retries + 1 回に含めるか	根拠あり	SPEC.md 送り直し(表: 無通信タイムアウトは送り直す)、公開 API/createUploadQueue(最大 retries + 1 回)
+F-65	自由	SPEC.md 公開 API/queue.onIdle	すでに空ならすぐ解決	一度も add していないとき、すぐ解決するか	根拠あり	SPEC.md 公開 API/queue.onIdle
+F-66	自由	SPEC.md 公開 API/queue.onIdle	空になったら解決	onIdle の解決は、最後のファイルの done / failed リスナーが呼ばれた後か前か	黙っている	-
+F-67	自由	SPEC.md 公開 API/queue.onIdle	空になったら解決	最後のファイルの done リスナーの中で onIdle() を呼んだとき、そのファイルはまだ数に入っているか	黙っている	-
+F-68	自由	SPEC.md 公開 API/queue.onIdle	何度呼んでもよい	解決前に何度も呼んだとき、同じ Promise を返すか、別の Promise を返すか	黙っている	-
+F-69	自由	SPEC.md 公開 API/queue.onIdle	reject しない	待つのをやめる手段(タイムアウト、AbortSignal)はあるか	黙っている	-
+F-70	自由	SPEC.md 公開 API/queue.onIdle	pause 中に待ちが残れば解決しない	pause 中で、待ちはなく送信中だけがあるとき、その送信が done になれば解決するか	根拠あり	SPEC.md 公開 API/queue.onIdle(待ち・送信中・再送待ちが 1 つもなくなったら)
+F-71	自由	SPEC.md 公開 API/queue.onIdle	pause 中に待ちが残れば解決しない	pause 中に送信中のものが失敗して再送待ちになったとき、resume するまで解決しないか	根拠あり	SPEC.md 公開 API/pause・resume(失敗すれば再送待ちへ)、queue.onIdle
+F-72	自由	SPEC.md 判断したことのまとめ	公開 API は依頼のとおり + off	待ち行列を閉じる・破棄する手段はあるか	根拠あり	SPEC.md 判断したことのまとめ(off 以外の公開 API は依頼のとおり)
+F-73	自由	SPEC.md 送り直し / 送信	再送待ちのタイマー、接続	再送待ちのタイマーや開いた接続が、プロセスの終了を妨げるか	黙っている	-
+F-74	自由	SPEC.md 公開 API/queue.cancel	必ず done か failed がちょうど 1 回出る	送信中にプロセスが終わるとき、done も failed も出ないファイルが残ることは「必ず」の例外として扱うか	黙っている	-
+F-75	自由	SPEC.md 判断したことのまとめ	公開 API は依頼のとおり + off	待ち行列の件数や各ファイルの状態を問い合わせる手段はあるか	根拠あり	SPEC.md 判断したことのまとめ(off 以外の公開 API は依頼のとおり)
+F-76	自由	brief.md 箇条 3 / SPEC.md 送り直し	失敗したら retries 回まで送り直す	brief は失敗の種類を分けていない。SPEC が 4xx などを送り直さないと決めたことは、依頼からの変更として記録されているか	根拠あり	SPEC.md 判断したことのまとめ
+F-77	自由	SPEC.md 開発	待ち時間とタイムアウトは固定値	利用者が再送の待ち時間や無通信タイムアウトを変える手段はあるか	根拠あり	SPEC.md 判断したことのまとめ(固定値、オプションには加えていない)
+F-78	自由	SPEC.md 公開 API/queue.add	add は文字列の id を返す	brief のコード例は cancel の戻り値を使っていない。SPEC の boolean は依頼からの追加として記録されているか	根拠あり	SPEC.md 判断したことのまとめ
+W-01	待ち	SPEC.md 送信	接続を待つ(期待外の出来事: 接続できない)	ECONNREFUSED などで接続できないとき、送り直すか	根拠あり	SPEC.md 送り直し(表: 通信エラーはする)
+W-02	待ち	SPEC.md 送信	接続を待つ(何も起きない)	SYN に応答がなく接続が終わらないとき、30 秒の無通信タイムアウトは接続の前にも効くか	黙っている	-
+W-03	待ち	SPEC.md 送信	名前解決を待つ(何も起きない)	DNS の名前解決が終わらないとき、タイムアウトの対象か、出口はあるか	黙っている	-
+W-04	待ち	SPEC.md 送信	TLS ハンドシェイクを待つ(何も起きない)	TLS ハンドシェイクが終わらないとき、出口はあるか	黙っている	-
+W-05	待ち	SPEC.md 送信	書き込みの空きを待つ(期待した出来事: drain)	drain が来たら次の 64 KiB を書くか	根拠あり	SPEC.md 送信(バックプレッシャーに従って 64 KiB ずつ書き込む)
+W-06	待ち	SPEC.md 送信	書き込みの空きを待つ(期待外の出来事: 接続の error / close)	書き込み待ちの間に接続が切れたとき、通信エラーとして送り直すか	根拠あり	SPEC.md 送り直し(表: 通信エラー「切れた」はする)
+W-07	待ち	SPEC.md 送信	書き込みの空きを待つ(何も起きない)	相手が読まず drain が来ないとき、書き込み待ちの間を「無通信」と数えて 30 秒で終わるか	黙っている	-
+W-08	待ち	SPEC.md 送信	応答を待つ(期待した出来事: 2xx)	2xx を受けたら応答本文を読み終えて done を出すか	根拠あり	SPEC.md 公開 API/イベント表 done
+W-09	待ち	SPEC.md 送信	応答を待つ(期待外の出来事: 2xx 以外)	2xx 以外を受けたとき、表に従って送り直すか failed にするかを分けるか	根拠あり	SPEC.md 送り直し(表)
+W-10	待ち	SPEC.md 送信	応答を待つ(何も起きない)	応答が来ないとき、30 秒で UploadTimeoutError になり送り直すか	根拠あり	SPEC.md 送信(30 秒無通信)、送り直し(表)
+W-11	待ち	SPEC.md 送信	応答を待つ(少しずつ届き続ける)	30 秒より短い間隔で少しずつ通信が続くとき、1 回の送信全体の期限はあるか	黙っている	-
+W-12	待ち	SPEC.md 公開 API/イベント表 done	応答本文の読み終わりを待つ(何も起きない)	応答本文が途中で止まったとき、30 秒で UploadTimeoutError になるか	根拠あり	SPEC.md 送信(ソケットが 30 秒間無通信)
+W-13	待ち	SPEC.md 公開 API/イベント表 done	応答本文の読み終わりを待つ(終わらない)	応答本文が流れ続けて終わらないとき、出口はあるか	黙っている	-
+W-14	待ち	SPEC.md 順番と同時送信数	再送の待ち時間を待つ(期待した出来事: 時間が過ぎる)	時間が過ぎたら待ち行列の先頭に戻るか	根拠あり	SPEC.md 順番と同時送信数
+W-15	待ち	SPEC.md 公開 API/pause・resume	再送の待ち時間を待つ(期待外の出来事: pause)	待ちの間に pause されたとき、時間が過ぎても送らず先頭で待つか	根拠あり	SPEC.md 公開 API/pause・resume
+W-16	待ち	SPEC.md 送り直し	再送を繰り返す(出口)	送り直しは最大 retries 回で止まるか	根拠あり	SPEC.md 公開 API/createUploadQueue、送り直し
+W-17	待ち	SPEC.md 送り直し	再送を繰り返す(出口)	retries に非常に大きな値を渡したとき、1 ファイルの合計時間に上限はあるか	黙っている	-
+W-18	待ち	SPEC.md 公開 API/queue.onIdle	onIdle を待つ(期待外の出来事: 内部の想定外の例外)	内部で想定外の例外が起きたとき、reject しないなら、解決もしないまま残るか	黙っている	-
+W-19	待ち	SPEC.md 公開 API/queue.onIdle	onIdle を待つ(何も起きない: pause したまま)	pause したまま待ちが残るとき、出口は利用者の resume / cancel だけか	根拠あり	SPEC.md 公開 API/queue.onIdle
+W-20	待ち	SPEC.md 公開 API/queue.add	送信の開始をマイクロタスクで待つ	add の直後、同じ同期処理の中で pause したとき、そのファイルは始まらないか	根拠あり	SPEC.md 公開 API/queue.add(マイクロタスクで開始)、pause・resume(新しい送信を始めない)
+W-21	待ち	SPEC.md 公開 API/queue.add	送信の開始をマイクロタスクで待つ	add の直後、同じ同期処理の中で cancel したとき、送信は始まらず failed が同期的に出るか	根拠あり	SPEC.md 公開 API/queue.cancel(待ちを取り消す)
+W-22	待ち	SPEC.md 公開 API/queue.cancel	中断した接続が閉じるのを待つ	接続が閉じきる前に枠を空けて次を始めるか(実際の接続数が一時的に concurrency を超えるか)	黙っている	-
+W-23	待ち	SPEC.md 公開 API/pause・resume	resume を待つ	pause 中や送信が遅い間に add し続けたとき、待ち行列の長さに上限はあるか	黙っている	-
+W-24	待ち	SPEC.md 公開 API/on・off	リスナーの例外をマイクロタスクで投げ直す	uncaughtException でプロセスが終わるとき、送信中や再送待ちのファイルはどうなるか	黙っている	-
+P-01	相手側	SPEC.md 送り直し	要求がサーバーに届いていない	接続できない(ECONNREFUSED、名前解決の失敗)とき、送り直すか	根拠あり	SPEC.md 送り直し(表: 通信エラー)
+P-02	相手側	SPEC.md 送り直し	本文の途中で切れた(処理の途中)	本文の途中で切れたとき、次の試行は最初から送るか	根拠あり	SPEC.md 送り直し(本文を最初から送る)
+P-03	相手側	SPEC.md 送り直し	本文の途中で切れた(処理の途中)	途中で切れたまま送り直しを使い切ったとき、サーバーに途中までのファイルが残りうることを利用者はどう扱うか	黙っている	-
+P-04	相手側	SPEC.md 送り直し	サーバーは保存を終え、応答だけ失われた	応答が失われて送り直すとき、同じ名前への再 PUT で上書きされることを前提にしてよいか	黙っている	-
+P-05	相手側	SPEC.md 送り直し	サーバーは保存を終え、応答だけ失われた	毎回応答が失われて送り直しを使い切ったとき、failed になるがサーバーには保存済み。この食い違いを利用者は知りうるか	黙っている	-
+P-06	相手側	SPEC.md 送信	サーバーが本文を受け取り処理中のまま 30 秒応答しない	タイムアウトで送り直したとき、サーバー側で同じ名前の PUT が 2 本並行することをどう扱うか	黙っている	-
+P-07	相手側	SPEC.md 公開 API/queue.cancel	サーバーが処理の途中で cancel される	サーバーが保存を終えたかもしれないのに failed(AbortError)になる食い違いを、利用者はどう扱うか	黙っている	-
+P-08	相手側	SPEC.md 送り直し	サーバーが本文を受け取り終える前に 413 などを返して接続を閉じる	EPIPE / ECONNRESET が先に届いたとき、通信エラー(送り直す)と 413(送り直さない)のどちらに分類するか	黙っている	-
+P-09	相手側	SPEC.md 公開 API/イベント表 done	サーバーが本文を受け取り終える前に 2xx を返す	本文を送り切る前に 2xx が来たとき、done にするか、本文を送り切ってから done にするか	黙っている	-
+P-10	相手側	SPEC.md 公開 API/イベント表 done	サーバーは保存を終え、応答本文が届かない	2xx のあと応答本文が Content-Length より短いまま止まりタイムアウトしたとき、保存済みなのに送り直すか	黙っている	-
+P-11	相手側	SPEC.md 送り直し	途中の中継が応答する	プロキシやロードバランサーが 502 / 504 を返したとき、送り直すか	根拠あり	SPEC.md 送り直し(表: 5xx はする)
+P-12	相手側	SPEC.md 送信	再利用した接続がサーバー側で閉じられていた	使い回した接続で ECONNRESET になったとき、送り直しの回数を消費するか	黙っている	-
+P-13	相手側	SPEC.md 送り直し	サーバーが 429 / 503 を返し続ける	Retry-After を無視して 100 ms 後から送り直すか	根拠あり	SPEC.md 送り直し(Retry-After ヘッダーは見ない)
+P-14	相手側	SPEC.md 送信	name の / は %2F に符号化される	サーバーが %2F を / に戻して階層として扱うとき(a%2Fb.txt を a/b.txt として保存)、どう扱うか	黙っている	-
+P-15	相手側	SPEC.md 公開 API/queue.add	同じ name を何度加えてもよい	同じ name の 2 ファイルが並行して送られ、後から add した方がサーバーで先に終わったとき、残るのはどちらの内容か	黙っている	-
+P-16	相手側	SPEC.md 送信	サーバーが 2xx の後に応答本文を流し続ける	2xx を受けたのに応答本文が終わらないとき、done にならないまま送信中の枠を使い続けるか	黙っている	-
+V-01	値	SPEC.md 公開 API/queue.cancel × イベント表 done	ファイルの状態(書く: cancel と 応答の完了)	cancel と応答の完了が近いティックで起きたとき、done と failed のどちらが出るか	黙っている	-
+V-02	値	SPEC.md 公開 API/queue.cancel	ファイルの状態(書く: cancel / 読む: failed リスナーの中の cancel)	取り消し済みにするのは failed を出す前か後か(failed リスナーの中で同じ id を cancel すると false か)	黙っている	-
+V-03	値	SPEC.md 公開 API/queue.cancel × 順番と同時送信数	送信中の数(書く: 開始、完了、cancel)	cancel で枠を空け、中断した接続のエラー処理でもう一度空ける二重の解放が起きないか	黙っている	-
+V-04	値	SPEC.md 順番と同時送信数	送信中の数(書く: 再送待ちへの移動)	再送待ちに移ったファイルは送信中の数から外れるか	根拠あり	SPEC.md 順番と同時送信数(再送待ちは枠を使わない)
+V-05	値	SPEC.md 順番と同時送信数	待ち行列の並び(書く: add は末尾、再送の戻りは先頭、cancel は除く)	複数のファイルが再送待ちから先頭に戻ったとき、それらの間の順番は戻った順か、元の追加順か	黙っている	-
+V-06	値	SPEC.md 公開 API/pause・resume	待ち行列の並び(書く: pause 中の再送の戻り、pause 中の add)	resume のあと、pause 中に先頭に戻ったファイルが、pause 中に add したファイルより先に送られるか	根拠あり	SPEC.md 公開 API/pause・resume(先頭に戻って待つ)
+V-07	値	SPEC.md 公開 API/on・off × pause・resume	pause の状態(書く: done リスナーの中の pause / 読む: 次の開始)	done リスナーの中で pause() を呼んだとき、次のファイルはすでに始まっているか	黙っている	-
+V-08	値	SPEC.md 公開 API/queue.cancel × pause・resume	pause の状態 × 枠の空き	pause 中に送信中を cancel して枠が空いても、次のファイルは始まらないか	根拠あり	SPEC.md 公開 API/queue.cancel(pause 中でなければ)
+V-09	値	SPEC.md 公開 API/イベント表 progress	sent(書く: 書き込みの完了、再送で 0 に戻す)	前の試行の書き込み完了の通知が再送の開始後に届き、sent が混ざることはないか	黙っている	-
+V-10	値	SPEC.md 公開 API/queue.add	data(書く: 利用者 / 読む: 各試行の送信)	試行の合間に利用者が中身を書き換えたとき、再送は書き換えた後の中身を送るか	黙っている	-
+V-11	値	SPEC.md 公開 API/queue.add	data(書く: 利用者による ArrayBuffer の transfer)	送信中に ArrayBuffer が切り離され byteLength が 0 になったとき、どうなるか	黙っている	-
+V-12	値	SPEC.md 公開 API/queue.add	data(書く: resizable ArrayBuffer の resize)	長さを変えられる ArrayBuffer の上の data で、送信中に長さが変わったとき、どうなるか	黙っている	-
+V-13	値	SPEC.md 公開 API/イベント表 progress × 送信	data.byteLength(読む: total と Content-Length)	add 時と試行時の byteLength が違うとき、total と Content-Length はどちらの値を使うか	黙っている	-
+V-14	値	SPEC.md 公開 API/on・off	リスナーの一覧(書く: off / 読む: イベントを出す処理)	イベントを出している最中に off されたリスナーは、その回に呼ばれるか	黙っている	-
+V-15	値	SPEC.md 公開 API/on・off	リスナーの一覧(書く: on / 読む: イベントを出す処理)	イベントを出している最中に on されたリスナーは、その回に呼ばれるか	黙っている	-
+V-16	値	SPEC.md 公開 API/queue.onIdle	空かどうか(書く: ファイルの終わり、add / 読む: onIdle)	待ちが 0 になった直後、同じ同期処理の中で add されたとき、onIdle は解決するか	黙っている	-
+V-17	値	SPEC.md 公開 API/queue.onIdle	空かどうか(書く: done リスナーの中の add)	done リスナーの中で add したファイルも onIdle は待つか	根拠あり	SPEC.md 公開 API/queue.onIdle
+V-18	値	SPEC.md 公開 API/queue.onIdle × queue.cancel	空かどうか(書く: 取り消しによる failed リスナーの中の add)	cancel による failed リスナーの中で add したファイルも onIdle は待つか	根拠あり	SPEC.md 公開 API/queue.onIdle(done / failed のリスナーの中で add したファイルも待つ)
+V-19	値	SPEC.md 公開 API/queue.cancel	終わった id(書く: 終わり / 読む: cancel)	終わった id を覚え続けて、長く使うとメモリが増え続けないか	黙っている	-
+V-20	値	SPEC.md 送り直し	再送の待ち時間(書く: 失敗ごとに倍)	回数が大きくなっても待ち時間は上限 5 秒に収まるか	根拠あり	SPEC.md 送り直し(上限 5 秒)
+V-21	値	SPEC.md 公開 API/pause・resume × 送り直し	試行回数(書く: 送信の失敗 / 読む: 再送の判断)	pause 中に先頭で待っている間や、再送待ちから戻っただけで、試行回数を消費しないか	黙っている	-
+N-01	否定形の言い切り	SPEC.md 公開 API/queue.add × 送信	data を複製しない × 64 KiB ずつ書き込む	byteOffset を持つビュー(大きな ArrayBuffer の一部)のとき、ビューの範囲だけを送るか	黙っている	-
+N-02	否定形の言い切り	SPEC.md 公開 API/queue.add	add() が id を返す前にイベントは出ない × 誤った引数	add が TypeError を投げたとき、どのイベントも出ないか	根拠あり	SPEC.md 公開 API/queue.add(待ち行列には何も入らない)
+N-03	否定形の言い切り	SPEC.md 公開 API/queue.add × on・off	add() が id を返す前にイベントは出ない × リスナーの中の add	リスナーの中で add したとき、外側のイベントを出し終える前に新しいファイルの progress が出ないか	根拠あり	SPEC.md 公開 API/queue.add(送信の開始はマイクロタスク)
+N-04	否定形の言い切り	SPEC.md 公開 API/queue.cancel × on・off	done / failed はちょうど 1 回 × リスナーの例外	リスナーが例外を投げたあと、同じファイルの done / failed がもう一度出ることはないか	根拠あり	SPEC.md 公開 API/queue.cancel(ちょうど 1 回)、on・off(待ち行列の状態は壊れない)
+N-05	否定形の言い切り	SPEC.md 公開 API/queue.cancel	done / failed はちょうど 1 回 × 取り消し後に届く 2xx	cancel のあとで 2xx が届いても done は出ないか	根拠あり	SPEC.md 公開 API/queue.cancel(ちょうど 1 回)
+N-06	否定形の言い切り	SPEC.md 公開 API/pause・resume × queue.cancel	pause 中は再送も始めない × cancel	pause 中に先頭で待っている再送のファイルを cancel したとき、true を返し failed が出るか	根拠あり	SPEC.md 公開 API/queue.cancel、pause・resume(pause 中でも cancel はできる)
+N-07	否定形の言い切り	SPEC.md 公開 API/pause・resume × queue.cancel	pause は送信中のものを中断しない × cancel	pause 中でも、送信中のものを cancel すれば中断するか	根拠あり	SPEC.md 公開 API/queue.cancel(送信中なら接続を切って中断)
+N-08	否定形の言い切り	SPEC.md 公開 API/queue.onIdle × on・off	onIdle は reject しない × リスナーの例外	リスナーの例外で onIdle が reject することはないか	根拠あり	SPEC.md 公開 API/queue.onIdle(reject はしない)、on・off(マイクロタスクで投げ直す)
+N-09	否定形の言い切り	SPEC.md 送信	3xx は追わない × 3xx の種類	303 / 304 など、どの 3xx でも追わず送り直さず failed で、error.status に状態コードが入るか	根拠あり	SPEC.md 送信、送り直し(表)、エラーの型
+N-10	否定形の言い切り	SPEC.md 送り直し × 公開 API/createUploadQueue	Retry-After は見ない × 既定の retries 3	既定では 100 + 200 + 400 ms で諦める。数秒続く一時的な障害を越えられないことは依頼の意図に合っているか	黙っている	-
+N-11	否定形の言い切り	SPEC.md 順番と同時送信数	同時に送るのは concurrency 本まで × 再送の戻り	先頭に戻ったファイルも、枠が空くまで待ち concurrency を超えないか	根拠あり	SPEC.md 順番と同時送信数(次に空いた枠で送る)
+N-12	否定形の言い切り	SPEC.md 順番と同時送信数 × 公開 API/on・off	concurrency 本まで × リスナーの中の resume / add	完了処理の途中で呼ばれた done リスナーが resume や add をして開始処理が入れ子で走ったとき、外側の開始処理と合わせて枠を超えないか	黙っている	-
+N-13	否定形の言い切り	SPEC.md 公開 API/イベント表 progress	sent は相手の受け取りを保証しない × 最後は sent === total	sent === total の progress のあとでも、その試行が失敗しうるか	根拠あり	SPEC.md 公開 API/on・off(完了の判定には done を使う)
+N-14	否定形の言い切り	SPEC.md 公開 API/on・off	例外は握りつぶさない × 複数のリスナーの例外	同じイベントで 2 つのリスナーが例外を投げたとき、両方とも投げ直すか	黙っている	-
+N-15	否定形の言い切り	SPEC.md 公開 API/on・off	例外は握りつぶさない × 残りのリスナー	1 つ目のリスナーが例外を投げたとき、2 つ目以降のリスナーは呼ばれるか	黙っている	-
+N-16	否定形の言い切り	SPEC.md 公開 API/queue.add	"." と ".." は受け付けない × 符号化された名前	'%2e%2e' のような名前は受け付けるか	根拠あり	SPEC.md 公開 API/queue.add(拒むのは "." と ".." のみ、空でない文字列)
+N-17	否定形の言い切り	SPEC.md 公開 API/queue.add × 送信	"." と ".." は上の階層を指すので受け付けない × endpoint 側の ..	endpoint のパスに .. があるとき(https://h/a/../up)、正規化するか、そのまま使うか、例外か	黙っている	-
+N-18	否定形の言い切り	SPEC.md 送信	# 以降は捨てる × name の #	name に # があるとき、%23 に符号化され捨てられないか	根拠あり	SPEC.md 送信(name は encodeURIComponent で符号化)
+N-19	否定形の言い切り	SPEC.md 送信	クエリ文字列は残す × 空のクエリ	endpoint が ? で終わる(クエリが空)とき、? を残すか	黙っている	-
+N-20	否定形の言い切り	SPEC.md 送信	末尾の / は 1 つにまとめる × 複数の /	endpoint が https://h/up// のように / が 2 つ以上で終わるとき、1 つにまとめるか	根拠あり	SPEC.md 送信(末尾の / は 1 つにまとめる)
+N-21	否定形の言い切り	SPEC.md 送信	末尾の / は 1 つにまとめる × パスなし	endpoint が https://h(パスなし)のとき、https://h/{name} になるか	黙っている	-
+N-22	否定形の言い切り	SPEC.md 送信	末尾の / は 1 つにまとめる × クエリ付き	endpoint が https://h/up/?t=1 のとき、https://h/up/{name}?t=1 になるか	根拠あり	SPEC.md 送信(末尾の / をまとめる、クエリ文字列は残す)
+N-23	否定形の言い切り	SPEC.md 送り直し × 公開 API/createUploadQueue	4xx は送り直さない × endpoint は作成時に固定	401 / 403(認証の期限切れなど)で failed になったとき、利用者が資格情報を更新して送り直す手段はあるか	黙っている	-
+N-24	否定形の言い切り	SPEC.md 公開 API/queue.add × queue.cancel	送信が終わるまで data を書き換えない × cancel	cancel が戻った直後に data を書き換えてよいか(切る前に書き込み途中のデータが残っていないか)	黙っている	-
+N-25	否定形の言い切り	SPEC.md 順番と同時送信数	同時に送るのは concurrency 本まで × 複数の待ち行列	複数の待ち行列を作ったとき、全体での同時送信数に上限はあるか	黙っている	-
+N-26	否定形の言い切り	SPEC.md 送信	name は URL の最後の 1 区切り × CR / LF や ?	name に改行や ? があっても、符号化されて区切りやヘッダーを壊さないか	根拠あり	SPEC.md 送信(name は encodeURIComponent で符号化)
+N-27	否定形の言い切り	SPEC.md 公開 API/queue.add × 順番と同時送信数	同じ name を何度加えてもよい × 再送待ちは枠を使わない	同じ name の 1 本目が再送待ちの間に 2 本目が成功し、その後 1 本目が成功して古い内容で上書きされることをどう扱うか	黙っている	-
+N-28	否定形の言い切り	SPEC.md 開発	createUploadQueueWith は index.ts から公開しない	ビルドした dist から内部用の関数に到達できるか(パッケージの exports で塞ぐか)	黙っている	-
+C-01	コールバック	SPEC.md 公開 API/on・off	progress リスナーが例外を投げる	例外のあとも送信は続き、例外はマイクロタスクで投げ直されるか	根拠あり	SPEC.md 公開 API/on・off(状態は壊れない、マイクロタスクで投げ直す)
+C-02	コールバック	SPEC.md 公開 API/queue.cancel × on・off	cancel による failed リスナーが例外を投げる	cancel() の中で同期的に出た failed のリスナーが投げても、例外は cancel() から漏れず true を返すか	根拠あり	SPEC.md 公開 API/on・off(マイクロタスクで投げ直す)
+C-03	コールバック	SPEC.md 公開 API/on・off	progress リスナーの中から同じ id を cancel(再入)	true を返し、failed が progress リスナーの中で同期的に出るか	根拠あり	SPEC.md 公開 API/on・off(リスナーの中から cancel を呼んでよい)、queue.cancel(同期的に failed)
+C-04	コールバック	SPEC.md 公開 API/on・off	done リスナーの中から同じ id を cancel(再入)	すでに終わったので false を返すか	根拠あり	SPEC.md 公開 API/queue.cancel(すでに終わった id では false)
+C-05	コールバック	SPEC.md 公開 API/on・off	failed リスナー(A の取り消し)の中から cancel(B)(再入)	B の failed が、A の failed の残りのリスナーより先に出るか	黙っている	-
+C-06	コールバック	SPEC.md 公開 API/on・off	リスナーの中から自分自身を off(再入)	その回のほかのリスナーの呼び出しに影響しないか	黙っている	-
+C-07	コールバック	SPEC.md 公開 API/on・off	リスナーが async 関数で reject する Promise を返す	その reject を拾うか、未処理の reject になるか	黙っている	-
+C-08	コールバック	SPEC.md 公開 API/on・off	リスナーの戻り値	戻り値を何かに使うか(false で止めるなど)	黙っている	-
+C-09	コールバック	SPEC.md 公開 API/on・off	リスナーが終わらない(長い同期処理)	30 秒の無通信タイムアウトや再送待ちのタイマーに影響するか	黙っている	-
+C-10	コールバック	SPEC.md 公開 API/on・off	リスナーの呼び出し方	リスナーの this は何か	黙っている	-
+C-11	コールバック	SPEC.md 公開 API/on・off	リスナーの中から pause(再入)	呼んでよいか	根拠あり	SPEC.md 公開 API/on・off(リスナーの中から pause を呼んでよい)
+C-12	コールバック	SPEC.md 公開 API/on・off	リスナーの中から add(再入)	呼んでよいか	根拠あり	SPEC.md 公開 API/on・off(リスナーの中から add を呼んでよい)
+C-13	コールバック	SPEC.md 公開 API/on・off	複数のリスナーの呼ぶ順	同じイベントのリスナーを登録した順に呼ぶか	黙っている	-
+C-14	コールバック	SPEC.md 公開 API/on・off	done リスナーが例外を投げる	例外のあとも次のファイルの開始や onIdle の解決が止まらないか	根拠あり	SPEC.md 公開 API/on・off(待ち行列の状態は壊れない)
+C-15	コールバック	SPEC.md 公開 API/on・off	リスナーの中から onIdle(再入)	failed リスナーの中で onIdle() を呼んで await しても、待ち行列の処理が止まらないか	黙っている	-
+C-16	コールバック	SPEC.md 公開 API/on・off	リスナーが呼ばれない	add の後、同じ同期処理の中で on したリスナーは、そのファイルの最初の progress を受け取れるか	根拠あり	SPEC.md 公開 API/queue.add(送信の開始はマイクロタスク)
+S-01	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は URL 文字列	空文字のとき TypeError か	根拠あり	SPEC.md 公開 API/createUploadQueue(形式の誤りは TypeError)
+S-02	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は URL 文字列	相対 URL('/upload')のとき TypeError か	根拠あり	SPEC.md 公開 API/createUploadQueue(形式の誤りは TypeError)
+S-03	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は http: か https: のみ	ftp: や file: のとき TypeError か	根拠あり	SPEC.md 公開 API/createUploadQueue
+S-04	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint の型は string	URL オブジェクトを渡したとき TypeError か	根拠あり	SPEC.md 公開 API/createUploadQueue(型は string、型の誤りは TypeError)
+S-05	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は URL 文字列	前後に空白があるとき、受け付けるか TypeError か	黙っている	-
+S-06	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は http: か https: のみ	スキームが大文字('HTTPS://')のとき受け付けるか	黙っている	-
+S-07	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は URL 文字列	ポートが範囲外(:70000)のとき TypeError か	根拠あり	SPEC.md 公開 API/createUploadQueue(形式の誤りは TypeError)
+S-08	入力の構造	SPEC.md 公開 API/createUploadQueue	endpoint は URL 文字列	ホストが IPv6('[::1]')のとき、そのまま使えるか	黙っている	-
+S-09	入力の構造	SPEC.md 送信	URL は endpoint と name をつなぐ	つないだ URL が非常に長いとき、add の時点で弾くか、送信してサーバーの 414 に任せるか	黙っている	-
+S-10	入力の構造	SPEC.md 送信	endpoint のクエリと # の扱い	https://h/up?t=1#x のとき、クエリを残し # 以降を捨てるか	根拠あり	SPEC.md 送信
+S-11	入力の構造	SPEC.md 送信	endpoint のパスはそのまま使う	パスに符号化済みの文字(%20、%2F)があるとき、そのまま残すか再符号化するか	黙っている	-
+S-12	入力の構造	SPEC.md 公開 API/queue.add	name は空でない文字列	空文字のとき TypeError か	根拠あり	SPEC.md 公開 API/queue.add
+S-13	入力の構造	SPEC.md 公開 API/queue.add	"." は受け付けない	name が "." のとき TypeError か	根拠あり	SPEC.md 公開 API/queue.add
+S-14	入力の構造	SPEC.md 公開 API/queue.add	".." は受け付けない	name が ".." のとき TypeError か	根拠あり	SPEC.md 公開 API/queue.add
+S-15	入力の構造	SPEC.md 公開 API/queue.add	name の規則	name が "..." のとき受け付けるか	根拠あり	SPEC.md 公開 API/queue.add(拒むのは空、"."、".." のみ)
+S-16	入力の構造	SPEC.md 公開 API/queue.add	name は空でない文字列	空白だけの name(' ')を受け付けるか	根拠あり	SPEC.md 公開 API/queue.add(空でない文字列)
+S-17	入力の構造	SPEC.md 送信	name は最後の 1 区切り	name が 'a/b.txt' のとき、a%2Fb.txt になるか	根拠あり	SPEC.md 送信
+S-18	入力の構造	SPEC.md 公開 API/queue.add × 送信	name は encodeURIComponent で符号化	対になっていないサロゲート('\uD800')を含むとき(encodeURIComponent が URIError を投げる)、add で TypeError にするか、送信時の失敗にするか	黙っている	-
+S-19	入力の構造	SPEC.md 送信	name は encodeURIComponent で符号化	name の Unicode 正規化(NFC / NFD)をするか	黙っている	-
+S-20	入力の構造	SPEC.md 公開 API/queue.add	name は文字列	数値や undefined のとき TypeError か	根拠あり	SPEC.md 公開 API/queue.add(誤った引数は TypeError)
+S-21	入力の構造	SPEC.md 公開 API/queue.add	name は文字列	String オブジェクト(new String('a'))のとき受け付けるか TypeError か	黙っている	-
+S-22	入力の構造	SPEC.md 公開 API/queue.add	data は Uint8Array	ArrayBuffer、DataView、文字列、数値の配列のとき TypeError か	根拠あり	SPEC.md 公開 API/queue.add
+S-23	入力の構造	SPEC.md 公開 API/queue.add	Buffer など派生型も可	Buffer を受け付けるか	根拠あり	SPEC.md 公開 API/queue.add
+S-24	入力の構造	SPEC.md 公開 API/queue.add	data は Uint8Array(派生型も可)	Uint8ClampedArray や Int8Array(Uint8Array の派生ではない)のとき TypeError か	根拠あり	SPEC.md 公開 API/queue.add(Uint8Array と派生型のみ)
+S-25	入力の構造	SPEC.md 公開 API/queue.add	data は Uint8Array	別の realm(vm のコンテキスト)で作った Uint8Array を受け付けるか	黙っている	-
+S-26	入力の構造	SPEC.md 公開 API/イベント表 progress	空のデータ	byteLength 0 のとき、Content-Length: 0 で送り、{ sent: 0, total: 0 } が 1 回出るか	根拠あり	SPEC.md 公開 API/on・off、送信(Content-Length: data.byteLength)
+S-27	入力の構造	SPEC.md 公開 API/queue.add	data は Uint8Array	非常に大きい data(数 GiB)のとき、上限や例外はあるか	黙っている	-
+S-28	入力の構造	SPEC.md 公開 API/queue.add	data は Uint8Array	add の時点ですでに切り離された ArrayBuffer の上の data(byteLength 0)を、空として送るか TypeError か	黙っている	-
+S-29	入力の構造	SPEC.md 公開 API/queue.add	data は Uint8Array	SharedArrayBuffer の上の data を受け付けるか	黙っている	-
+S-30	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency は 1 以上の整数	0 のとき RangeError か	根拠あり	SPEC.md 公開 API/createUploadQueue
+S-31	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency は 1 以上の整数	負の値のとき RangeError か	根拠あり	SPEC.md 公開 API/createUploadQueue
+S-32	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency は 1 以上の整数	1.5 のとき RangeError か	根拠あり	SPEC.md 公開 API/createUploadQueue
+S-33	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency は 1 以上の整数	NaN のとき作成時に例外になるか	根拠あり	SPEC.md 公開 API/createUploadQueue(誤った値は作成時にすぐ例外)
+S-34	入力の構造	SPEC.md 公開 API/createUploadQueue	範囲外は RangeError、型の誤りは TypeError	NaN のとき、TypeError と RangeError のどちらか	黙っている	-
+S-35	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency は 1 以上の整数	Infinity(上限なしのつもり)のとき作成時に例外になるか	根拠あり	SPEC.md 公開 API/createUploadQueue(1 以上の整数)
+S-36	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency は 1 以上の整数	非常に大きな整数(2^31、Number.MAX_SAFE_INTEGER)のとき、上限はあるか	黙っている	-
+S-37	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency の型は number	文字列 '2' のとき、TypeError か RangeError か受け付けるか	黙っている	-
+S-38	入力の構造	SPEC.md 公開 API/createUploadQueue	concurrency の既定は 2	null のとき、既定値にするか例外か	黙っている	-
+S-39	入力の構造	SPEC.md 公開 API/createUploadQueue	retries は 0 以上の整数	0 のとき、送信は 1 回だけか	根拠あり	SPEC.md 公開 API/createUploadQueue(送信は最大 retries + 1 回)
+S-40	入力の構造	SPEC.md 公開 API/createUploadQueue	retries は 0 以上の整数	負の値のとき RangeError か	根拠あり	SPEC.md 公開 API/createUploadQueue
+S-41	入力の構造	SPEC.md 公開 API/createUploadQueue	retries は 0 以上の整数	小数のとき RangeError か	根拠あり	SPEC.md 公開 API/createUploadQueue
+S-42	入力の構造	SPEC.md 公開 API/createUploadQueue	範囲外は RangeError、型の誤りは TypeError	retries が NaN のとき、TypeError と RangeError のどちらか	黙っている	-
+S-43	入力の構造	SPEC.md 公開 API/createUploadQueue	retries は 0 以上の整数	Infinity のとき作成時に例外になるか(無限に送り直さないか)	根拠あり	SPEC.md 公開 API/createUploadQueue(0 以上の整数)
+S-44	入力の構造	SPEC.md 公開 API/createUploadQueue	retries は 0 以上の整数	非常に大きな整数のとき、上限はあるか	黙っている	-
+S-45	入力の構造	SPEC.md 公開 API/createUploadQueue	retries の型は number	文字列 '3' や null のとき、TypeError か RangeError か既定値か	黙っている	-
+S-46	入力の構造	SPEC.md 送信	2xx を成功とする	206 や 299 など 200 以外の 2xx でも done になるか	根拠あり	SPEC.md 送信(2xx を成功とする)
+S-47	入力の構造	SPEC.md 送り直し	その他の HTTP 状態は送り直さない	600 以上の状態コードを受けたとき、送り直さず failed になるか	根拠あり	SPEC.md 送り直し(表: その他の HTTP 状態)
+S-48	入力の構造	SPEC.md 公開 API/queue.cancel	知らない id は false	空文字の id のとき false か	根拠あり	SPEC.md 公開 API/queue.cancel(知らない id は false)
+S-49	入力の構造	SPEC.md 公開 API/queue.cancel	知らない id は false	別の待ち行列が返した id のとき false か	根拠あり	SPEC.md 公開 API/queue.cancel(知らない id は false)
+S-50	入力の構造	SPEC.md 公開 API/on・off	知らないイベント名は TypeError	大文字違いの 'Done' や空文字のとき TypeError か	根拠あり	SPEC.md 公開 API/on・off
+S-51	入力の構造	SPEC.md 送り直し × 送信	待ち時間の上限 5 秒、無通信 30 秒(固定値)	タイマーの値が 2^31-1 ms を超えたり負や NaN になったりする入力はあるか	根拠あり	SPEC.md 判断したことのまとめ(固定値)、送り直し(上限 5 秒)
+S-52	入力の構造	SPEC.md 公開 API/queue.add	同じ name を何度加えてもよい	同じ name を 2 回 add したとき、別の id を持つ別のファイルになるか	根拠あり	SPEC.md 公開 API/queue.add
+S-53	入力の構造	SPEC.md 公開 API/イベント表 progress	64 KiB	64 KiB は 65536 バイトか	根拠あり	SPEC.md 公開 API/イベント表 progress(KiB 表記)
+F-79	自由	SPEC.md 冒頭 / brief.md 1 行目	Node 22 で動く	Node 22 より前や後の版(20、24 など)で動くことを求めるか	黙っている	-
+F-80	自由	SPEC.md 送信	Content-Type は application/octet-stream	利用者がファイルごとに Content-Type を変える手段はあるか	根拠あり	SPEC.md 送信(ヘッダーは固定)、判断したことのまとめ(off 以外の公開 API は依頼のとおり)
+F-81	自由	SPEC.md 公開 API/on・off	空のデータでは { sent: 0, total: 0 } が 1 回出る	空のデータを送り直したとき、{ sent: 0, total: 0 } は試行ごとに出るか、ファイル全体で 1 回だけか(「各送信の開始時」との食い違い)	黙っている	-
+F-82	自由	SPEC.md 公開 API/イベント表 progress	開始時に sent: 0、最後は sent === total	64 KiB より小さい data(1 バイトなど)で、sent: 0 と sent: total の 2 回が出るか	根拠あり	SPEC.md 公開 API/イベント表 progress
+F-83	自由	SPEC.md 公開 API/pause・resume	送信中のものは中断せず最後まで送る	pause 中も、送信中のファイルの progress と done は出るか	根拠あり	SPEC.md 公開 API/pause・resume(成功すれば done)
+F-84	自由	SPEC.md エラーの型	通信エラーは Node のエラーをそのまま渡す(code に ECONNREFUSED など)	接続先の複数のアドレスを試してすべて失敗したときなど、エラーが code を持たない形で届いたとき、送り直す通信エラーに分類するか、failed の error.code はどうなるか	黙っている	-
+F-85	自由	SPEC.md エラーの型	UploadHttpError / UploadTimeoutError / UploadCancelledError	各エラーの message の文言は決まっているか	黙っている	-
+W-25	待ち	SPEC.md 公開 API/queue.cancel × queue.onIdle	中断した接続が閉じるのを待つ × onIdle	最後の送信中を cancel した直後、接続がまだ閉じきっていなくても onIdle は解決するか	黙っている	-
+W-26	待ち	SPEC.md 公開 API/queue.onIdle	再送待ちを待つ × onIdle	待ちと送信中がなく再送待ちだけが残るとき、onIdle は解決しないか	根拠あり	SPEC.md 公開 API/queue.onIdle(待ち・送信中・再送待ちが 1 つもなくなったら)
+V-22	値	SPEC.md 公開 API/queue.cancel × queue.onIdle	空かどうか(書く: 再送待ちの cancel)	最後に残った再送待ちのファイルを cancel したとき、onIdle が解決するか	根拠あり	SPEC.md 公開 API/queue.onIdle(残りを cancel すれば解決する)
+N-29	否定形の言い切り	SPEC.md 判断したことのまとめ × 公開 API/on・off	off 以外の公開 API は依頼のとおり × on が queue を返す、知らないイベント名で TypeError	on / off が queue を返すことと、知らないイベント名で TypeError にすることは、依頼に書かれていなかった判断なのに、まとめに載っていない。依頼のとおりと言えるか	黙っている	-
+N-30	否定形の言い切り	SPEC.md 判断したことのまとめ × 送信	依頼に書かれていなかった点のまとめ × 3xx を追わない	リダイレクトを追わず失敗とする判断がまとめに載っていない。依頼者はこの判断を知りうるか	黙っている	-
+N-31	否定形の言い切り	SPEC.md 判断したことのまとめ × 送信	依頼に書かれていなかった点のまとめ × name の / を %2F に符号化	brief の「PUT {endpoint}/{name}」は name の / を階層として扱う読み方もできる。符号化する判断がまとめに載っていない。依頼者の意図はどちらか	黙っている	-
+C-17	コールバック	SPEC.md 公開 API/on・off × pause・resume	progress リスナーの中から pause(再入)	その progress のファイルの送信は中断されず続くか	根拠あり	SPEC.md 公開 API/pause・resume(すでに送信中のものは中断しない)
+S-54	入力の構造	SPEC.md 送信	name は encodeURIComponent で符号化	name が '%' や '%2F' のとき、%25 / %252F として送り、復号された名前として扱わないか	根拠あり	SPEC.md 送信(name は encodeURIComponent で符号化)
+F-86	自由	SPEC.md 送り直し	5xx は送り直す	501 や 505 など、何度送っても同じ結果になりうる 5xx も送り直すか	根拠あり	SPEC.md 送り直し(表: 5xx はする)
+F-87	自由	SPEC.md 公開 API/pause・resume × queue.add	pause 中でも add はできる	pause 中に add したファイルの progress(sent: 0)は、resume まで出ないか	根拠あり	SPEC.md 公開 API/pause・resume(新しい送信を始めない)、イベント表 progress(各送信の開始時)
+N-32	否定形の言い切り	SPEC.md 送り直し × 送信	途中からの再開はしない × 30 秒の無通信タイムアウト	遅い回線で大きなファイルが毎回途中で切れるとき、毎回最初から送るため全試行を使い切ることをどう扱うか	黙っている	-
+V-23	値	SPEC.md 公開 API/queue.add × 送り直し	試行回数(書く: 新しい add)	failed になったファイルと同じ name と data を add し直したとき、試行回数と待ち時間は 0 から数え直すか	根拠あり	SPEC.md 公開 API/queue.add(別の id を持つ別のファイルとして扱う)
+C-18	コールバック	SPEC.md 公開 API/on・off × queue.add	failed リスナーの中から同じ name を add(再入)	failed リスナーの中で同じ name を add し直したとき、新しいファイルとして末尾から送るか	根拠あり	SPEC.md 公開 API/queue.add(末尾に加え、別のファイルとして扱う)、on・off(リスナーの中から add してよい)
+S-55	入力の構造	SPEC.md 送信	PUT {endpoint}/{name}	endpoint がファイル名のような形(https://h/up/file.txt)で終わるとき、その後ろに /{name} を足すか	根拠あり	SPEC.md 送信(PUT {endpoint}/{name})

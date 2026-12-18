@@ -1,0 +1,222 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+F-01	自由	SPEC.md §1.1	url は string か URL	URL オブジェクトを渡したあとに利用者がそのオブジェクトを書き換えたら、再接続先と stream.url は変わるか(作成時に写し取るか)	黙っている	-
+F-02	自由	SPEC.md §1.1	options は省略できる	options に null を渡したとき(undefined ではない)、省略扱いか TypeError か	黙っている	-
+F-03	自由	SPEC.md §1.2	on(name, listener) で登録する	listener に関数でない値(null、文字列、handleEvent を持つオブジェクト)を渡したら、TypeError か、登録されて呼び出し時に失敗するか	黙っている	-
+F-04	自由	SPEC.md §1.2	off(name, listener) で外す	登録していない関数を off したとき、何もしないか例外か	黙っている	-
+F-05	自由	SPEC.md §1.2	4 つ以外のイベント名は TypeError	off に 4 つ以外の名前を渡したときも TypeError か	根拠あり	SPEC.md §1.2 末尾「これ以外の名前を渡すと TypeError を投げる」(メソッドを限定していない)
+F-06	自由	SPEC.md §1.2	同じ関数の二重登録は 1 回として扱う	二重に登録したあと off を 1 回呼んだら完全に外れるか、1 回分残るか	黙っている	-
+F-07	自由	SPEC.md §1.2	同じ関数の二重登録は 1 回として扱う	同じ関数を別のイベント名(message と error)に登録したとき、それぞれ独立に登録されるか	黙っている	-
+F-08	自由	SPEC.md §1.2 / §6	close 後は open/message/error を出さない	closed になったあとに on で登録したとき、受け付けるか、例外か、close を出し直すか	黙っている	-
+F-09	自由	SPEC.md §1.2	readyState / lastEventId / url はプロパティ	利用者がこれらに代入したとき、無視か、例外か、内部状態が書き換わるか(読み取り専用か)	黙っている	-
+F-10	自由	SPEC.md §1.4	status は http_status と content_type のとき	code が network / disconnected のとき、status は undefined か、プロパティ自体がないか	黙っている	-
+F-11	自由	SPEC.md §1.4	cause は network のとき	network 以外の code のとき cause は付かないのか	黙っている	-
+F-12	自由	SPEC.md §1.4	EventStreamError は Error を継承する	message の文言と name の値は何か	黙っている	-
+F-13	自由	SPEC.md §1.4 / §2	network は fetch の失敗か読み込み中の切断	close() による中止で fetch や本文の読み込みが AbortError で reject したとき、network の error を出さないか	根拠あり	SPEC.md §2「close() を呼んだ場合…error は出さない」、§6
+F-14	自由	SPEC.md §1.3	message の引数は { event, data, id? }	同じオブジェクトを全リスナーに渡すか(あるリスナーが書き換えると次のリスナーに見えるか)	黙っている	-
+F-15	自由	SPEC.md §5	data がないブロックは送り出さない	値のない data 行("data" や "data:")だけのブロックは data '' のイベントとして送り出すか	根拠あり	SPEC.md §5 1 行ごとの扱い(:を含まない行は値が空)、イベントの送り出し 2・3
+F-16	自由	SPEC.md §5	id: は ID のバッファーに入れる	1 ブロックに id: が複数あるとき、最後の値が残るか	黙っている	-
+F-17	自由	SPEC.md §5	event: はイベント名のバッファーに入れる	1 ブロックに event: が複数あるとき、最後の値が残るか	黙っている	-
+F-18	自由	SPEC.md §3 応答の扱い	200 + text/event-stream で開く	200 で Content-Type も正しいが本文(body)が null のとき、open を出すか、どの code の error か	黙っている	-
+F-19	自由	SPEC.md §3 応答の扱い	200 のときだけ開く	201 や 206 など 200 以外の 2xx は閉じるか	根拠あり	SPEC.md §3 表「上記以外のステータス…閉じる」
+F-20	自由	SPEC.md §3	redirect: 'follow' で接続する	リダイレクトのループや回数超過で fetch が失敗したとき、network として再接続し続けるか	根拠あり	SPEC.md §3 表「fetch が例外を投げた」、§4(回数の上限なし)
+F-21	自由	SPEC.md §3	redirect: 'follow' で接続する	リダイレクトされたあとの再接続は、元の url に向けるか、最終の URL に向けるか	黙っている	-
+F-22	自由	SPEC.md §3	利用者が渡した headers を付ける	別オリジンへリダイレクトされたとき、Authorization などの利用者ヘッダーを送り続けるか落とすか	黙っている	-
+F-23	自由	SPEC.md §3 / §5	Content-Type の引数は無視、UTF-8 として読む	charset が UTF-8 以外(shift_jis など)と宣言されていても UTF-8 として読むか	根拠あり	SPEC.md §3 表(引数は無視)、§5(UTF-8 として逐次デコード)
+F-24	自由	SPEC.md §3	fetch で接続し本文を読む	Content-Encoding(gzip など)付きの応答を展開して読むか	黙っている	-
+F-25	自由	SPEC.md §3 応答の扱い	致命的な応答で error を出して閉じる	4xx や content_type で閉じるとき、応答の本文を取り消すか、読み捨てるか、放置するか(接続が残るか)	黙っている	-
+F-26	自由	SPEC.md §3 / §4	fetch の例外は network で再接続	TLS 証明書エラーなど恒久的な失敗でも、同じ間隔で再接続し続けるか	根拠あり	SPEC.md §3 表「fetch が例外を投げた」、§4(上限なし)
+F-27	自由	SPEC.md §1.1 / §4	retryMs は 0 も可	待ち時間 0 のとき、再接続を同じターンで同期的に始めるか、タイマーで次のターンに回すか	黙っている	-
+F-28	自由	SPEC.md §6	予約した再接続のタイマー	再接続のタイマーや開いた接続が、プロセスの終了を妨げるか(unref するか)	黙っている	-
+F-29	自由	SPEC.md §6	close() / 中止で signal の abort リスナーを外す	致命的なエラーで閉じたときも、signal に付けた abort リスナーを外すか(§6 は close() と中止のときしか書いていない)	黙っている	-
+F-30	自由	SPEC.md §1.1	接続はマイクロタスクで始める	createEventStream のあと、マイクロタスクが走る前に close() を呼んだら、fetch を一度も始めないか	黙っている	-
+F-31	自由	SPEC.md §5	先頭の BOM を 1 つだけ取り除く	再接続した新しい応答の先頭の BOM も取り除くか(「先頭」は接続ごとか、ストリーム全体で 1 回か)	黙っている	-
+F-32	自由	SPEC.md §5	パーサーは逐次デコードし行を組み立てる	再接続のとき、途中の行、デコーダーの残りバイト、CR の保留を初期化するか	黙っている	-
+F-33	自由	SPEC.md §5	チャンクの境目で分かれた多バイト文字も正しく扱う	ストリームの終わりに多バイト文字の途中のバイトが残っていたとき、U+FFFD にするか捨てるか	黙っている	-
+F-34	自由	SPEC.md §5	行の終わりは CRLF / LF / CR	本文が CR で終わったとき(次のチャンクで LF が来るか分からないまま終わる)、その CR を行の終わりとして扱い、空行ならイベントを送り出すか	黙っている	-
+F-35	自由	SPEC.md §5	バイト列を逐次デコードする	長さ 0 のチャンクを受け取ったとき、何も起きないか	黙っている	-
+F-36	自由	brief.md / SPEC.md §3	brief「接続が切れたら自動で再接続」	brief は閉じる場合を挙げていないが、4xx などの応答で再接続せず閉じてよいか	根拠あり	SPEC.md §3 表、§8(標準との違い)
+F-37	自由	SPEC.md §1.3	open は接続に成功したとき	同じ接続で open より先に message が出ることはないか(順序の保証)	黙っている	-
+F-38	自由	SPEC.md §1.1 / §6	signal の中止で閉じる	同じ signal を複数のストリームで共有したとき、それぞれが閉じ、互いの abort リスナーの取り外しに影響しないか	黙っている	-
+F-39	自由	SPEC.md §1.3 / §4	再接続のたびに error を出す	retryMs 0 で失敗が続くと、error が際限なく高い頻度で出ることを許すか	根拠あり	SPEC.md §4(上限なし、指数バックオフなし)、§9
+F-40	自由	SPEC.md §3 応答の扱い	3xx の最終応答は閉じる	Location のない 3xx など、redirect: 'follow' でも最終応答が 3xx のとき閉じるか	根拠あり	SPEC.md §3 表「3xx の最終応答」
+F-41	自由	SPEC.md §3 / §4	Last-Event-ID は空でないときだけ送る	options.headers で渡した Last-Event-ID の初期値を、最初の接続でも送るか	根拠あり	SPEC.md §3 リクエストヘッダー、§4 最後のイベント ID の初期値
+W-01	待ち	SPEC.md §3	fetch で接続する(応答待ち)	何も起きない: サーバーが応答ヘッダーを返さず黙っているとき、出口(タイムアウト)はあるか、'connecting' のまま永久に待つか	黙っている	-
+W-02	待ち	SPEC.md §3	fetch で接続する(応答待ち)	何も起きない: TCP 接続や TLS ハンドシェイクの途中で止まったとき、出口はあるか	黙っている	-
+W-03	待ち	SPEC.md §2 / §6	fetch で接続する(応答待ち)	期待外の出来事: 応答待ちの途中で close() / signal 中止が来たら、fetch を中止して error を出さずに close を出すか	根拠あり	SPEC.md §2、§6
+W-04	待ち	SPEC.md §3	開いたあと本文を読む	何も起きない: 開いたあと何も届かない(半開きの TCP を含む)とき、出口はあるか	根拠あり	SPEC.md §9「受信がしばらくないときのタイムアウト」はやらない
+W-05	待ち	SPEC.md §5	行は改行で区切る	期待外の出来事: 行の途中で受信が止まり改行が来ないとき、未完の行を持ち続けるか、何かの時点で捨てるか	黙っている	-
+W-06	待ち	SPEC.md §2	本文の読み込み	期待外の出来事: close() による中止で読み込みが reject したとき、error を出さないか	根拠あり	SPEC.md §2「error は出さない」、§6
+W-07	待ち	SPEC.md §2	再接続の待ち	期待した出来事: 待ちが満了したら接続を始め、待ちの間も readyState は 'connecting' か	根拠あり	SPEC.md §2 状態遷移図、「まず readyState を 'connecting' にし」
+W-08	待ち	SPEC.md §6	再接続の待ち	期待外の出来事: 待ちの間に close() / signal 中止が来たら、タイマーを取り消すか	根拠あり	SPEC.md §6「予約していた再接続のタイマーを取り消す」
+W-09	待ち	SPEC.md §4	再接続の待ち	繰り返すか: 失敗が続く限り無限に繰り返し、出口は close() と中止だけか	根拠あり	SPEC.md §4「再接続の回数に上限はない」
+W-10	待ち	SPEC.md §2	再接続の待ち	待ち時間は、error を出したあとから計るか、切断の時点から計るか	根拠あり	SPEC.md §2「error を出してから、待ち時間を計り始める」
+W-11	待ち	SPEC.md §2	error を出してから待ち時間を計る	error リスナーが同期で長く処理したとき、待ち時間はリスナーが終わったあとから計るのか	根拠あり	SPEC.md §2「error を出してから、待ち時間を計り始める」
+W-12	待ち	SPEC.md §6	中止済み signal ではマイクロタスクで close を出す	期待外の出来事: マイクロタスクより前に利用者が close() を同期で呼んだら、close はその場で同期に出て、マイクロタスクではもう出ないか	黙っている	-
+W-13	待ち	SPEC.md §6	中止済み signal ではマイクロタスクで close を出す	マイクロタスクより後のターンで登録した close リスナーは、close を受け取れないままか	黙っている	-
+W-14	待ち	SPEC.md §7	リスナーの例外はマイクロタスクで投げ直す	投げ直しはストリームの続きの処理(同じチャンクの残りのイベント)の前か後か	黙っている	-
+W-15	待ち	SPEC.md §3 / §4	再接続で新しい接続を始める	順序の入れ替わり: 古い接続の中止が終わる前に新しい接続が始まり、古い接続のイベントやエラーが後から届くことはないか	黙っている	-
+W-16	待ち	SPEC.md §2	open → 切断 → connecting → open	1 回だけ起きる前提: open は再接続のたびに起きるか	根拠あり	SPEC.md §1.3 open「再接続のたびに起きる」
+P-01	相手側	SPEC.md §3 応答の扱い	fetch の例外は network で再接続	要求が届いていない(DNS 失敗、接続拒否)とき、network / willReconnect: true で再接続するか	根拠あり	SPEC.md §3 表「fetch が例外を投げた」
+P-02	相手側	SPEC.md §3 応答の扱い	fetch の例外は network で再接続	サーバーが処理の途中(応答ヘッダーを返す前)で切断したとき、network で再接続するか	根拠あり	SPEC.md §3 表「fetch が例外を投げた」
+P-03	相手側	SPEC.md §3 / §5	読み込みの例外は network で再接続	応答ヘッダーの後、本文の途中で接続がリセットされたとき、それまでに完結したイベントは配信済みで、network で再接続するか	根拠あり	SPEC.md §3 表「本文の読み込みが例外で終わった」
+P-04	相手側	SPEC.md §5	未完のブロックは捨てる	サーバーはイベントを送り終えたが最後の空行だけ失われたとき、そのイベントと id を捨て、Last-Event-ID は 1 つ前の値になるか	根拠あり	SPEC.md §5 末尾「まだ空行で区切られていないイベントが残っていたら捨てる。そのブロックの id: も反映しない」
+P-05	相手側	SPEC.md §4	Last-Event-ID で続きから購読する	id のないイベントを受け取った後に切れ、再接続でサーバーが同じイベントを再送したとき、重複して message を出すか(重複を除くか)	黙っている	-
+P-06	相手側	SPEC.md §4	Last-Event-ID で続きから購読する	サーバーが Last-Event-ID を無視して最初から送り直したとき、クライアントは何か検知するか	黙っている	-
+P-07	相手側	SPEC.md §3 / §4	本文の正常終了は disconnected で再接続	サーバーが 200 + event-stream を返してすぐ本文を閉じるとき、open と error(disconnected)を retry 間隔で繰り返すか	根拠あり	SPEC.md §3 表「本文が正常に終わった」、§4
+P-08	相手側	SPEC.md §3 応答の扱い	502 は再接続	途中のプロキシが 502 と HTML を返したとき、再接続するか	根拠あり	SPEC.md §3 表 408/429/500/502/503/504
+P-09	相手側	SPEC.md §3 応答の扱い	200 で Content-Type が違えば閉じる	キャプティブポータルなどが 200 text/html を返したとき、content_type で閉じるか	根拠あり	SPEC.md §3 表「200 だが Content-Type が違う」
+P-10	相手側	SPEC.md §9	Retry-After は解釈しない	サーバーが 429 / 503 と Retry-After を返したとき、Retry-After を無視して retry の間隔で再接続するか	根拠あり	SPEC.md §9、§3 表
+P-11	相手側	SPEC.md §4	retry: の値をそれ以降の待ち時間にする	同じ接続で retry: が何度も来たとき、最後に受け取った値を使うか	根拠あり	SPEC.md §4「正しい retry: フィールドを受け取ったら、それ以降の待ち時間はその値」
+P-12	相手側	SPEC.md §1.4 / §3	正常終了は disconnected、例外は network	サーバーが応答を送り終えたがチャンク終端なしに TCP を閉じたとき、network と disconnected のどちらか	黙っている	-
+P-13	相手側	SPEC.md §3	GET で接続する	サーバーは要求を処理した(購読の登録など)が応答だけ失われたとき、再接続で二重に処理されることを前提にしてよいか	黙っている	-
+P-14	相手側	SPEC.md §9	1 行やイベントの大きさを制限しない	サーバーが改行のない巨大な行を送り続けたとき、メモリが尽きるまで溜めるか	根拠あり	SPEC.md §9「1 行やイベント 1 つの大きさを制限すること」はやらない
+P-15	相手側	SPEC.md §5	イベントを送り出す	サーバーが同じ id のイベントを 2 回送ったとき、そのまま 2 回 message を出すか	黙っている	-
+V-01	値	SPEC.md §4 / §5	最後のイベント ID: 書く=options.headers の初期値(§4)と送り出し手順 1(§5)、読む=message.id	初期値 'abc' があり、最初のブロックに id: がないとき、手順 1 の「ID のバッファーの値で更新」で '' に上書きされるか、'abc' のままか	黙っている	-
+V-02	値	SPEC.md §4 / §5	最後のイベント ID: 書く=§4「id: があれば更新」と §5「ID のバッファーの値で更新」	ID のバッファーはブロックごとに空に戻るか、前のブロックの値を持ち越すか(2 つの書き方が食い違う)	黙っている	-
+V-03	値	SPEC.md §4 / §5	ID のバッファーと最後のイベント ID	再接続のとき、ID のバッファーを空にするか、最後のイベント ID に合わせるか	黙っている	-
+V-04	値	SPEC.md §4 / §5	最後のイベント ID: 書く=id: フィールド、読む=Last-Event-ID ヘッダー	id: に Latin-1 外の文字(日本語など)や制御文字が入っていてヘッダー値として送れないとき、fetch が失敗して network で再接続を繰り返すのか	黙っている	-
+V-05	値	SPEC.md §4 / §5	最後のイベント ID: 書く=id: フィールド、読む=Last-Event-ID ヘッダー	id: の値の末尾や先頭(1 つ除いた残り)の空白をヘッダーに載せるとき、Headers が前後の空白を落として値が変わることを許すか	黙っている	-
+V-06	値	SPEC.md §3 / §4	Last-Event-ID: 書く=利用者の headers と更新した最後のイベント ID、読む=リクエスト	再接続で、利用者が渡した Last-Event-ID と更新後の値の両方が載って結合されないか(利用者の値を置き換えるか)	黙っている	-
+V-07	値	SPEC.md §1.3 / §4	最後のイベント ID: 書く=空の id:、読む=message.id	id: が空で '' に戻ったあとのイベントには id プロパティを付けないか	根拠あり	SPEC.md §1.3 id「空のときはプロパティ自体を付けない」、§4
+V-08	値	SPEC.md §5	最後のイベント ID: 書く=NULL を含む id:	NULL を含む id: のブロックでは更新せず、message.id は前の値のままか	根拠あり	SPEC.md §5 フィールド id
+V-09	値	SPEC.md §4	最後のイベント ID: 書く=data のないブロックの id:	data のないブロックの id: で更新し、次のイベントの message.id と再接続の Last-Event-ID に使うか	根拠あり	SPEC.md §4「data がなく、イベントを送り出さないブロックでも更新する」
+V-10	値	SPEC.md §1.2 / §5	最後のイベント ID: 読む=stream.lastEventId と message.id	message リスナーの中で stream.lastEventId を読むと、そのイベントの id と同じ値か	根拠あり	SPEC.md §5 イベントの送り出し 1(送り出す前に更新)
+V-11	値	SPEC.md §4 / §5	再接続の待ち時間: 書く=options.retryMs と retry:、読む=タイマー	空行で区切られないまま終わったブロックの retry: を反映するか(id: は反映しないと明記、retry: は書いていない)	黙っている	-
+V-12	値	SPEC.md §4	再接続の待ち時間: 書く=retry:	retry: を受け取ったあとの接続でも、options.retryMs に戻らずその値を使い続けるか	根拠あり	SPEC.md §4「この値は、そのあとの接続でも使い続ける」
+V-13	値	SPEC.md §1.1 / §6	readyState: 書く=作成時('connecting')と中止済み signal の処理	中止済み signal で作った直後の readyState は 'connecting'(§1.1「呼んだ直後は connecting」)か 'closed' か	黙っている	-
+V-14	値	SPEC.md §2	readyState: 読む=error リスナー	error(willReconnect: true)のリスナーでは 'connecting'、致命的では 'closed' が見えるか	根拠あり	SPEC.md §2 再接続する場合・致命的なエラーの場合
+V-15	値	SPEC.md §1.4 / §1.2	willReconnect と readyState: 書く=error 生成と close()	error(willReconnect: true)のリスナーで close() を呼ぶと、err.willReconnect は true のまま事実と食い違うが、それでよいか	黙っている	-
+V-16	値	SPEC.md §2	readyState: 読む=open リスナー	open リスナーが呼ばれた時点で 'open' か	根拠あり	SPEC.md §2「open リスナーが呼ばれる時点で、readyState はもう 'open'」
+V-17	値	SPEC.md §5	イベント名のバッファー: 書く=event:、読む=次のイベント	data のないブロックで event: だけ来たとき、次のブロックに持ち越さないか	根拠あり	SPEC.md §5 イベントの送り出し 2
+V-18	値	SPEC.md §1.3 / §5	データのバッファー: 書く=data 行、読む=message.data	data の末尾に \n を付けないか	根拠あり	SPEC.md §1.3 data「\n でつないだもの」、§5 data
+V-19	値	SPEC.md §1.3	close を出したかの印: 書く=close() / 中止 / 致命的エラー	close()、signal 中止、致命的エラーが同じターンで重なっても close は 1 回か	根拠あり	SPEC.md §1.3 close「必ず 1 回だけ」
+V-20	値	SPEC.md §3	Accept / Cache-Control: 書く=既定値と利用者の headers	利用者が Accept を渡したとき、既定値と結合せず利用者の値だけを使うか	根拠あり	SPEC.md §3「利用者が Accept を渡したときは、そちらを使う」
+V-21	値	SPEC.md §1.1 / §3	利用者の headers: 書く=利用者、読む=毎回の接続	作成後に利用者が渡した Headers オブジェクトや配列を書き換えたら、再接続の要求に反映されるか(作成時に写し取るか)	黙っている	-
+S-01	入力の構造	SPEC.md §1.1	url は http:/https: の絶対 URL	url が空文字のとき、同期的に TypeError を投げるか	根拠あり	SPEC.md §1.1「URL として解釈できない」
+S-02	入力の構造	SPEC.md §1.1	url は絶対 URL	相対 URL('/events')のとき TypeError か	根拠あり	SPEC.md §1.1「相対 URL である」
+S-03	入力の構造	SPEC.md §1.1	url は http: か https:	ftp: / ws: / file: / data: のとき TypeError か	根拠あり	SPEC.md §1.1「http:/https: 以外である」
+S-04	入力の構造	SPEC.md §1.1	url は http:/https: の絶対 URL	資格情報を含む URL(http://user:pass@host/)のとき、作成時に弾くか、fetch が毎回失敗して network で再接続し続けるか	黙っている	-
+S-05	入力の構造	SPEC.md §1.2	url は正規化した href	フラグメント(#x)付きの URL のとき、stream.url にフラグメントが残るか	黙っている	-
+S-06	入力の構造	SPEC.md §1.1	url は string | URL	null、undefined、数値、href を持つだけのオブジェクトを渡したとき、文字列に変換して解釈するか、型で TypeError にするか	黙っている	-
+S-07	入力の構造	SPEC.md §1.1	retryMs が負なら TypeError	retryMs = -1 のとき TypeError か	根拠あり	SPEC.md §1.1「負である」
+S-08	入力の構造	SPEC.md §1.1	retryMs が有限でなければ TypeError	retryMs が NaN、Infinity のとき TypeError か	根拠あり	SPEC.md §1.1「有限でない」
+S-09	入力の構造	SPEC.md §1.1	retryMs が数値でなければ TypeError	retryMs が文字列 '3000' のとき TypeError か	根拠あり	SPEC.md §1.1「数値でない」
+S-10	入力の構造	SPEC.md §1.1	retryMs の省略時は 3000	retryMs に undefined を明示したとき、null を渡したとき、省略扱いか TypeError か	黙っている	-
+S-11	入力の構造	SPEC.md §1.1	retryMs は有限で負でない数	retryMs がタイマーの上限 2^31-1 ms を超える(2147483648 など)とき、そのまま受けて Node が 1ms に丸め即時再接続になるか、上限で丸めるか、TypeError か	黙っている	-
+S-12	入力の構造	SPEC.md §1.1	retryMs はミリ秒の数	retryMs が小数(1.5)のとき受け付けるか、丸めるか	黙っている	-
+S-13	入力の構造	SPEC.md §1.1	retryMs が負なら TypeError	retryMs が -0 のとき、負として TypeError か、0 として受け付けるか	黙っている	-
+S-14	入力の構造	SPEC.md §5	retry: は ASCII 数字だけのとき採用	retry: の値が 2^31-1 を超える、または安全な整数を超える桁数のとき、採用するか、丸めるか、無視するか	黙っている	-
+S-15	入力の構造	SPEC.md §5	retry: は ASCII 数字だけのとき採用	retry: 0 のとき、待ち時間 0 で再接続するか	根拠あり	SPEC.md §5 retry(ASCII 数字 1 文字以上)
+S-16	入力の構造	SPEC.md §5	retry: は ASCII 数字だけのとき採用	先頭ゼロ('007')のとき、10 進の 7 として扱うか	黙っている	-
+S-17	入力の構造	SPEC.md §5	retry: が数字以外なら無視	'' / '-1' / '1e3' / '100ms' / '100 '(末尾空白)/ 空白 2 つの ' 100' のとき無視するか	根拠あり	SPEC.md §5 retry「それ以外は無視する」、1 行ごとの扱い(空白は 1 つだけ除く)
+S-18	入力の構造	SPEC.md §5	retry: は ASCII 数字だけ	全角数字('１００')のとき無視するか	根拠あり	SPEC.md §5 retry「ASCII 数字だけ」
+S-19	入力の構造	SPEC.md §5	フィールド名は大文字小文字を区別	'Data:' 'EVENT:' のとき無視するか	根拠あり	SPEC.md §5 フィールド(名前は大文字小文字を区別)、「それ以外: 無視する」
+S-20	入力の構造	SPEC.md §5	: を含まない行は値が空	'data' だけの行で、値 '' を data に追加するか	根拠あり	SPEC.md §5「: を含まない行」
+S-21	入力の構造	SPEC.md §5	最初の : で分ける	'data:a:b' の値は 'a:b' か	根拠あり	SPEC.md §5「最初の : より前がフィールド名」
+S-22	入力の構造	SPEC.md §5	値の先頭の空白 1 つを除く	コロンの直後がタブ('data:\tx')のとき、タブも「空白」として除くか	黙っている	-
+S-23	入力の構造	SPEC.md §5	値の先頭の空白 1 つを除く	コロンの後に空白が 2 つのとき、1 つだけ除くか	根拠あり	SPEC.md §5「その 1 つだけを取り除く」
+S-24	入力の構造	SPEC.md §5	最初の : より前がフィールド名	行頭に空白がある(' data: x')とき、フィールド名 ' data' として無視するか	根拠あり	SPEC.md §5 1 行ごとの扱い、フィールド「それ以外: 無視する」
+S-25	入力の構造	SPEC.md §5	先頭の BOM は 1 つだけ除く	BOM が 2 つ続くとき、2 つ目は残るか	根拠あり	SPEC.md §5「先頭の BOM は 1 つだけ取り除く」
+S-26	入力の構造	SPEC.md §5	先頭の BOM を除く	BOM のバイト(EF BB BF)がチャンクの境目で分かれたとき、取り除くか	黙っている	-
+S-27	入力の構造	SPEC.md §5	先頭の BOM を除く	ストリームの途中にある U+FEFF は残すか	根拠あり	SPEC.md §5「先頭の BOM」
+S-28	入力の構造	SPEC.md §5	不正なバイトは U+FFFD	不正な UTF-8 のバイトを U+FFFD に置き換えるか	根拠あり	SPEC.md §5
+S-29	入力の構造	SPEC.md §5	行の終わりは CR / LF / CRLF	'\r\r' や '\n\r' が 2 つの改行(空行を含む)として扱われ、イベントを送り出すか	根拠あり	SPEC.md §5「CRLF、LF、CR のどれでもよく、混ざっていてもよい」
+S-30	入力の構造	SPEC.md §5	CRLF が別チャンクに分かれても改行 1 つ	CR でチャンクが終わり、次のチャンクが LF で始まるとき 1 つの改行か	根拠あり	SPEC.md §5
+S-31	入力の構造	SPEC.md §5	NULL の扱いは id だけ	data: や event: に NULL(U+0000)が入っていても、そのまま渡すか	根拠あり	SPEC.md §5 フィールド(NULL の条件は id だけに付いている)
+S-32	入力の構造	SPEC.md §4	最後のイベント ID を Last-Event-ID に載せる	非常に長い id: のとき、そのままヘッダーに載せて 431 などで閉じることを許すか、長さを制限するか	黙っている	-
+S-33	入力の構造	SPEC.md §1.1	同期 TypeError は url / retryMs / signal の 3 つ	options.headers が数値、文字列、null など想定外の型のとき、同期 TypeError か、接続時の失敗か	黙っている	-
+S-34	入力の構造	SPEC.md §1.1 / §3	headers は Headers / オブジェクト / 配列	不正なヘッダー名(空白入り)や値(改行入り)のとき、同期 TypeError か、fetch の失敗として network で再接続し続けるか	黙っている	-
+S-35	入力の構造	SPEC.md §1.1	headers に [name, value][] を渡せる	配列の要素が 2 要素でない([name] や [n, v, x])とき、どうなるか	黙っている	-
+S-36	入力の構造	SPEC.md §1.1	headers にオブジェクトを渡せる	オブジェクトの値が undefined や数値のとき、文字列化して送るか、除外するか、TypeError か	黙っている	-
+S-37	入力の構造	SPEC.md §3	利用者が Accept を渡したらそちらを使う	'accept' や 'ACCEPT' のように大文字小文字が違うときも既定の Accept を置き換えるか(大文字小文字を問わないと書いてあるのは Last-Event-ID だけ)	黙っている	-
+S-38	入力の構造	SPEC.md §4	初期値は headers の Last-Event-ID(大文字小文字は問わない)	オブジェクトのキーに 'Last-Event-ID' と 'last-event-id' の両方があるとき、初期値はどちらか、'a, b' と結合した値か	黙っている	-
+S-39	入力の構造	SPEC.md §3	利用者が渡した headers を付ける	Host、Connection、Content-Length など fetch が拒む・上書きするヘッダーを渡したとき、どうなるか	黙っている	-
+S-40	入力の構造	SPEC.md §1.1	signal が AbortSignal でなければ TypeError	signal に null を渡したとき、省略扱いか TypeError か	黙っている	-
+S-41	入力の構造	SPEC.md §1.1	signal が AbortSignal でなければ TypeError	別の実装の AbortSignal 風オブジェクト(aborted と addEventListener を持つ)のとき、受け付けるか(判定方法)	黙っている	-
+S-42	入力の構造	SPEC.md §1.1 / §9	options は headers / retryMs / signal	options に未知のキー(method、body、withCredentials)を渡したとき、無視か TypeError か	黙っている	-
+S-43	入力の構造	SPEC.md §3 応答の扱い	Content-Type の本体部分を大文字小文字を区別せず比べる	'TEXT/Event-Stream; charset=utf-8' のとき開くか	根拠あり	SPEC.md §3 表 1 行目
+S-44	入力の構造	SPEC.md §3 応答の扱い	Content-Type の本体部分が text/event-stream	前後や ; の前に空白があるとき(' text/event-stream ;x')開くか	黙っている	-
+S-45	入力の構造	SPEC.md §3 応答の扱い	Content-Type の本体部分が text/event-stream	Content-Type が重複して結合された('text/event-stream, text/html')とき、開くか閉じるか	黙っている	-
+S-46	入力の構造	SPEC.md §3 応答の扱い	本体部分が text/event-stream でなければ閉じる	'text/event-streamx' や 'text/event-stream+json' のとき閉じるか	根拠あり	SPEC.md §3 表「Content-Type が違う」
+S-47	入力の構造	SPEC.md §1.2	イベント名は 4 つ	'Message' など大文字小文字の違う名前のとき TypeError か	根拠あり	SPEC.md §1.2「これ以外の名前を渡すと TypeError」
+S-48	入力の構造	SPEC.md §1.3	名前付きイベントもすべて message に来る	サーバーが event: open / error / close を送ったとき、message として来るか(open などのイベントと混同しないか)	根拠あり	SPEC.md §1.3 message「event: で名前の付いたイベントも、すべてここに来る」
+S-49	入力の構造	SPEC.md §5	値の先頭の空白 1 つだけ除く	event: の値の末尾の空白('foo ')を名前に含めたままにするか	根拠あり	SPEC.md §5 1 行ごとの扱い(先頭の空白 1 つだけ)
+S-50	入力の構造	SPEC.md §3 応答の扱い	列挙外のステータスは閉じる	599 や 600 以上など想定外のステータスのとき閉じるか	根拠あり	SPEC.md §3 表「上記以外のステータス」
+S-51	入力の構造	SPEC.md §1.3	event: が空なら 'message'	event: の値が空のとき、ev.event は 'message' か	根拠あり	SPEC.md §1.3 event「送られてこなかったときや空のときは 'message'」
+N-01	否定形の言い切り	SPEC.md §1.3	close は 1 つのストリームで必ず 1 回だけ	致命的エラーの error リスナーで close() を呼んだとき、close は 1 回だけか	根拠あり	SPEC.md §1.3、§1.2 close()「2 回目以降は何もしない」
+N-02	否定形の言い切り	SPEC.md §1.2	close() は 2 回目以降何もしない	close リスナーの中で close() を呼んだとき、何もしないか	根拠あり	SPEC.md §1.2
+N-03	否定形の言い切り	SPEC.md §1.3	close は必ず 1 回起きる	close() も中止もせず、致命的な応答も来ないとき、close は永久に起きないか(「必ず」はどの範囲か)	根拠あり	SPEC.md §4(上限なし、止めるには close() か中止)
+N-04	否定形の言い切り	SPEC.md §6	close() 以降は open / message / error を出さない	message の 1 つ目のリスナーで close() を呼んだとき、同じイベントの 2 つ目以降のリスナーを呼ぶか	黙っている	-
+N-05	否定形の言い切り	SPEC.md §6	close() 以降は open / message / error を出さない	error(willReconnect: true)の 1 つ目のリスナーで close() を呼んだとき、残りの error リスナーに同じ error を渡すか	黙っている	-
+N-06	否定形の言い切り	SPEC.md §6	close() 以降は open を出さない	open の 1 つ目のリスナーで close() を呼んだとき、残りの open リスナーを呼ぶか	黙っている	-
+N-07	否定形の言い切り	SPEC.md §2	close() では error を出さない	通信中の fetch や本文の読み込みを中止したときの AbortError を error にしないか	根拠あり	SPEC.md §2、§6
+N-08	否定形の言い切り	SPEC.md §4 / §9	指数バックオフしない、上限はない	恒久的な失敗(S-04、S-34、V-04)でも一定間隔で永久に再接続するか	根拠あり	SPEC.md §4、§9
+N-09	否定形の言い切り	SPEC.md §9	大きさを制限しない	data 行が際限なく続く(空行が来ない)とき、メモリが尽きるまでデータのバッファーを溜めるか	根拠あり	SPEC.md §9
+N-10	否定形の言い切り	SPEC.md §7	リスナーの例外を黙って捨てない	process に uncaughtException の処理がないとき、プロセスが落ちることを許すか	黙っている	-
+N-11	否定形の言い切り	SPEC.md §7	error リスナーがなくても例外は投げない	error リスナーなしで致命的エラーになったとき、何も投げずに close だけ出すか	根拠あり	SPEC.md §7、§2 致命的なエラーの場合
+N-12	否定形の言い切り	SPEC.md §5	未完のブロックは捨て、id も反映しない	本文が例外で終わった(network)ときも、未完のブロックを同じく捨てるか(「ストリームの終わり」に異常終了を含むか)	黙っている	-
+N-13	否定形の言い切り	SPEC.md §3 / §4	Last-Event-ID は空でないときだけ送る	利用者が headers で空の Last-Event-ID を渡したとき、利用者のヘッダーとして空の値を送るか、送らないか	黙っている	-
+N-14	否定形の言い切り	SPEC.md §4	id: が空になったら Last-Event-ID を送らない	利用者が headers で Last-Event-ID を渡し、その後 id: '' が来たとき、利用者のヘッダーも送らなくなるか	根拠あり	SPEC.md §4「それ以降は Last-Event-ID を送らない」
+N-15	否定形の言い切り	SPEC.md §3	利用者が Accept を渡したらそちらを使う	利用者が Accept: application/json を渡し、サーバーがそれに従って返したとき、content_type で閉じるか	根拠あり	SPEC.md §3 表「200 だが Content-Type が違う」
+N-16	否定形の言い切り	SPEC.md §1.1	すぐ後に on で登録すれば最初のイベントから受け取れる	await の後など、後のターンで登録したとき、すでに出た open を取り逃すか、再送しないか	黙っている	-
+N-17	否定形の言い切り	SPEC.md §1.2 / §1.3	close() は何回呼んでもよい、close は 1 回	close() を呼び、さらに同じ signal を中止したとき、close は 1 回か	根拠あり	SPEC.md §1.2、§1.3
+N-18	否定形の言い切り	SPEC.md §9 / §5	ハートビートの監視はしない	サーバーがキープアライブとしてコメント行だけを送るとき、コメントを捨ててイベントを出さないか	根拠あり	SPEC.md §5「: で始まる行: コメントとして捨てる」
+N-19	否定形の言い切り	SPEC.md §1.3	id が空のときはプロパティを付けない	id が '0' のように偽と評価される値でも空でなければ付けるか	根拠あり	SPEC.md §1.3 id(条件は「空のとき」)
+N-20	否定形の言い切り	SPEC.md §8	名前付きイベントは addEventListener(name) を使わない	on('foo') のように任意の名前で登録したとき TypeError か	根拠あり	SPEC.md §1.2「これ以外の名前を渡すと TypeError」
+N-21	否定形の言い切り	SPEC.md §6	close() 以降は出さない	close() 後に、それ以前のリスナー例外の投げ直しがマイクロタスクで起きることは「出さない」に反しないか	黙っている	-
+C-01	コールバック	SPEC.md §7	リスナーの例外	例外を投げても、ほかのリスナーの呼び出しとストリームの処理を続けるか	根拠あり	SPEC.md §7
+C-02	コールバック	SPEC.md §7	open リスナーの例外	open リスナーが例外を投げても、本文の読み込みを続けるか	根拠あり	SPEC.md §7
+C-03	コールバック	SPEC.md §7 / §2	error リスナーの例外	致命的エラーの error リスナーが例外を投げても、続けて close を出すか	根拠あり	SPEC.md §7、§2
+C-04	コールバック	SPEC.md §7	error リスナーの例外	再接続する error のリスナーが例外を投げても、再接続のタイマーを予約するか	根拠あり	SPEC.md §7「ストリームの処理は続ける」
+C-05	コールバック	SPEC.md §7	close リスナーの例外	close リスナーが例外を投げても、closed のままでマイクロタスクで報告するか	根拠あり	SPEC.md §7
+C-06	コールバック	SPEC.md §6	再入: message リスナーから close()	同じチャンクに入っていた残りのイベントを送り出さないか	根拠あり	SPEC.md §6
+C-07	コールバック	SPEC.md §6	再入: open リスナーから close()	本文の読み込みを中止し、message を出さないか	根拠あり	SPEC.md §6
+C-08	コールバック	SPEC.md §1.2 / §6	再入: error(willReconnect: true)リスナーから close()	再接続のタイマーを予約せず、close を 1 回出すか	根拠あり	SPEC.md §1.2「以後は再接続しない」、§6
+C-09	コールバック	SPEC.md §1.1 / §6	再入: リスナーから利用者の AbortController を abort()	close() と同じく、同じチャンクの残りのイベントを出さないか	根拠あり	SPEC.md §1.1 signal「close() と同じ動き」、§6
+C-10	コールバック	SPEC.md §1.2	再入: リスナーから off()	配信中のイベントで、外したリスナー(自分より後のもの)を呼ぶか	黙っている	-
+C-11	コールバック	SPEC.md §1.2	再入: リスナーから on()	配信中のイベントで、新しく登録したリスナーを呼ぶか	黙っている	-
+C-12	コールバック	SPEC.md §1.2	再入: リスナーから createEventStream	リスナーの中で別のストリームを作ったとき、元のストリームに影響しないか	黙っている	-
+C-13	コールバック	SPEC.md §7	何を返すか	リスナーが Promise を返して reject したとき、捕まえて報告するか、unhandledRejection に任せるか	黙っている	-
+C-14	コールバック	SPEC.md §7	何を返すか	リスナーの戻り値(false など)を無視するか	黙っている	-
+C-15	コールバック	SPEC.md §7	終わらない	リスナーが戻らない(無限ループ、長い同期処理)とき、受信や再接続はどうなるか	黙っている	-
+C-16	コールバック	SPEC.md §1.2	2 回呼ばれる	同じリスナーを 2 回登録したとき、1 回だけ呼ぶか	根拠あり	SPEC.md §1.2「同じ関数を二重に登録しても 1 回として扱う」
+C-17	コールバック	SPEC.md §1.2	リスナーの呼び方	リスナーの this は何か(stream か undefined か)	黙っている	-
+C-18	コールバック	SPEC.md §1.3	呼ばれない	リスナーを登録したイベント名に対応する出来事が起きない(close() も中止もせず再接続し続ける)とき close リスナーは呼ばれないままか	根拠あり	SPEC.md §4(止めるには close() か中止)
+C-19	コールバック	SPEC.md §1.3	リスナーの呼び出し順	同じイベントの複数のリスナーを登録順に呼ぶか	黙っている	-
+F-42	自由	SPEC.md 冒頭	ESM のみ	CommonJS から require() したとき、どんなエラーになるか(あるいは読めるか)	黙っている	-
+F-43	自由	SPEC.md 冒頭	グローバルの fetch / Headers / TextDecoder / AbortController だけを使う	作成後に利用者が globalThis.fetch を差し替えたとき、再接続では差し替え後のものを使うか、作成時のものを使うか	黙っている	-
+F-44	自由	SPEC.md 冒頭	グローバルの fetch などだけを使う	globalThis.fetch がない、または差し替えられて例外を投げるとき、同期 TypeError か、network で再接続し続けるか	黙っている	-
+F-45	自由	SPEC.md §5	パーサーの名前は EventStreamParser	EventStreamParser は外部に公開する API か(公開するなら、その呼び方と約束は何か)	黙っている	-
+F-46	自由	SPEC.md §1.4	error の引数は EventStreamError	EventStreamError をパッケージから export し、instanceof で判定できるか	黙っている	-
+F-47	自由	SPEC.md §1.2	on / off の戻り値は this	stream.on(...).on(...).off(...) と続けて書けるか	根拠あり	SPEC.md §1.2「戻り値は this なので、続けて書ける」、off「戻り値は this」
+F-48	自由	SPEC.md §2 状態遷移図	open から closed へは close() / 中止 / 致命的な応答	open の状態から、close() と中止以外の理由で直接 closed になることはあるか(図の「致命的な応答」は開いたあとにも起きるのか)	黙っている	-
+F-49	自由	SPEC.md §6	signal の中止で閉じる	中止の理由(signal.reason)を close や error で利用者に渡すか	黙っている	-
+F-50	自由	SPEC.md §4	待ち時間は毎回同じ	408 / 429 / 5xx の応答による再接続でも、切断のときと同じ待ち時間(retry: で決まった値)を使うか	根拠あり	SPEC.md §4「待ち時間は毎回同じ」
+F-51	自由	SPEC.md §1.1 / §4	再接続までの待ち時間の初期値は retryMs	最初の接続は待たずに(マイクロタスクで)始めるか	根拠あり	SPEC.md §1.1「実際の接続はマイクロタスクで始める」
+W-17	待ち	SPEC.md §3 / §2	1 つの接続の終わりで error を出して再接続する	重複して届く: 1 つの接続で読み込みの例外と正常終了(または中止)が重なったとき、error を 2 回出したり、再接続を 2 重に予約したりしないか	黙っている	-
+W-18	待ち	SPEC.md §6	signal の中止で閉じる	順序: 利用者が同じ signal に付けたほかの abort リスナーの中で stream.readyState を読んだとき、もう 'closed' か(リスナーの呼ばれる順序)	黙っている	-
+P-16	相手側	SPEC.md §1.3 / §3	200 + event-stream で open、読み込みの例外は network	サーバーが応答ヘッダーを返したあと本文を 1 バイトも送らずに接続が切れたとき、open を出してから network の error を出すか	根拠あり	SPEC.md §1.3 open(200 応答で Content-Type が正しいとき)、§3 表「開いたあと、本文の読み込みが例外で終わった」
+P-17	相手側	SPEC.md §3	fetch で接続する	要求はサーバーに届いたが、サーバーが応答する前に close() したとき、サーバー側で処理が続いていても、クライアントは何も待たずに閉じるか	根拠あり	SPEC.md §2「close() を呼んだ場合…close をその場で(同期的に)出す」、§6
+V-22	値	SPEC.md §1.2 / §3	stream.url: 書く=作成時の正規化、読む=利用者	リダイレクトされたあと、stream.url は最終の URL に変わるか、作成時の値のままか	黙っている	-
+V-23	値	SPEC.md §4	最後のイベント ID の初期値: 書く=options.headers	Headers オブジェクトや配列で Last-Event-ID が 2 回 append されていたとき、初期値は 'a, b' と結合した値か	黙っている	-
+V-24	値	SPEC.md §4 / §1.2	最後のイベント ID の初期値: 読む=stream.lastEventId	作成した直後(まだ何も受け取っていない)の stream.lastEventId は、headers で渡した Last-Event-ID の値か	根拠あり	SPEC.md §4「初期値は、options.headers に入っている Last-Event-ID の値」、§1.2 lastEventId
+S-52	入力の構造	SPEC.md §3 応答の扱い	200 で Content-Type がなければ閉じる	200 で Content-Type ヘッダーが付いていないとき、content_type / willReconnect: false で閉じるか	根拠あり	SPEC.md §3 表「200 だが Content-Type が違う、または付いていない」
+S-53	入力の構造	SPEC.md §3 応答の扱い	204 は閉じる	204 のとき、http_status / willReconnect: false で閉じるか	根拠あり	SPEC.md §3 表「上記以外のステータス(204、…)」
+S-54	入力の構造	SPEC.md §1.1	retryMs は 0 も可	retryMs = 0 を受け付けるか	根拠あり	SPEC.md §1.1 retryMs「0 も可」
+S-55	入力の構造	SPEC.md §1.1	url は URL として解釈できること	前後に空白や改行の付いた文字列(' http://x/ ')のとき、受け付けて正規化するか、TypeError か	黙っている	-
+S-56	入力の構造	SPEC.md §3	利用者が Cache-Control を渡したらそちらを使う	'cache-control' のように大文字小文字が違うときも、既定の Cache-Control を置き換えるか	黙っている	-
+S-57	入力の構造	SPEC.md §1.2	イベント名は 4 つ	on / off の name に文字列でない値(undefined、Symbol、数値)を渡したとき TypeError か	根拠あり	SPEC.md §1.2「これ以外の名前を渡すと TypeError を投げる」
+N-22	否定形の言い切り	SPEC.md §6 / §2	作成時に signal が中止済みなら接続しない	中止済み signal で作ったとき、error を出さずに close だけを出すか	根拠あり	SPEC.md §1.1 signal「close() と同じ動き」、§2「error は出さない」、§6
+N-23	否定形の言い切り	SPEC.md §9	GET 以外のメソッドやボディは付けない	利用者が headers に Content-Type や Content-Length を渡したとき、そのまま GET に載せるか、除くか	黙っている	-
+N-24	否定形の言い切り	SPEC.md §6	close() 以降は open / message / error を出さない	close() の時点で、すでにマイクロタスクに積まれていた処理(接続開始、読み込みの続き)がイベントを出さないか	根拠あり	SPEC.md §6「これ以降は、open、message、error は出ない」
+C-20	コールバック	SPEC.md §2 / §7	close() は close を同期的に出す	close() の中で同期的に呼ぶ close リスナーが例外を投げても、close() は例外を投げずに戻るか	根拠あり	SPEC.md §7(ほかのリスナーの呼び出しや処理を続け、例外はマイクロタスクで投げ直す)
+C-21	コールバック	SPEC.md §1.3 / §1.4	error リスナーに EventStreamError を渡す	複数の error リスナーに同じエラーのオブジェクトを渡すか(1 つのリスナーが書き換えると次に見えるか)	黙っている	-
+C-22	コールバック	SPEC.md §6 / §7	リスナーの例外を投げ直す	close リスナーの中で例外を投げ、その後プロセスが uncaughtException で終わるとき、abort リスナーの取り外しやタイマーの取り消しは済んでいるか	黙っている	-
+F-52	自由	SPEC.md §10	npm run build は dist/index.js と型定義を出す	型定義で on のリスナーの引数の型をイベント名ごとに絞るか(on('error', (err) => …) の err が EventStreamError 型になるか)	黙っている	-
+F-53	自由	SPEC.md §10	client.test.ts はローカルの node:http サーバーを相手にする	テストは外部のネットワークに依存せずに動くか	根拠あり	SPEC.md §10 test/client.test.ts「ローカルの node:http サーバーを相手にした結合テスト」
+V-25	値	SPEC.md §1.2 / §6	最後のイベント ID: 読む=閉じたあとの stream.lastEventId	閉じたあとも stream.lastEventId は最後の値を持ち続けるか('' に戻るか)	黙っている	-
+S-58	入力の構造	SPEC.md §5	: を含まない行は値が空、retry は数字 1 文字以上	'retry' だけの行(値が空)のとき、無視するか	根拠あり	SPEC.md §5「: を含まない行」、retry「ASCII 数字だけ(1 文字以上)」
+S-59	入力の構造	SPEC.md §4 / §5	: を含まない行は値が空、空の id で '' に戻る	'id' だけの行のとき、最後のイベント ID を '' に戻し、以後 Last-Event-ID を送らなくなるか	根拠あり	SPEC.md §5「: を含まない行」、§4「id: の値が空なら '' に戻る」
+S-60	入力の構造	SPEC.md §1.1	url は URL として解釈できること	ポートが範囲外(65536)や 0 のとき、作成時に TypeError か、接続の失敗として再接続し続けるか	黙っている	-
+N-25	否定形の言い切り	SPEC.md §2	close() は close をその場で(同期的に)出す	message リスナーの中で close() を呼ぶと、close リスナーは message の配信の途中に入れ子で呼ばれるか(その間に読める readyState は 'closed' か)	黙っている	-
+C-23	コールバック	SPEC.md §1.2	off でリスナーを外す	message リスナーが自分自身を off したとき、同じチャンクの次のイベントからは呼ばれないか	黙っている	-

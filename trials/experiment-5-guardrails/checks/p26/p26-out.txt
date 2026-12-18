@@ -1,0 +1,10 @@
+== u3
+{"requests":[{"n":1,"lastEventIdHex":null}],"messageIds":["あ"],"errorCount":15,"firstErrors":["Server closed the connection to http://127.0.0.1:58391/","Failed to connect to http://127.0.0.1:58391/","Failed to connect to http://127.0.0.1:58391/"]}
+exit 0
+== u5
+{"requests":[{"n":1,"lastEventIdHex":null},{"n":2,"lastEventIdHex":"e38182"}],"messageIds":["あ"],"errorCount":1,"firstErrors":["stream ended"]}
+exit 0
+== u1
+{"requests":[{"n":1,"lastEventIdHex":null},{"n":2,"lastEventIdHex":"e38182"}],"messageIds":["あ"],"errorCount":1,"firstErrors":["The event stream ended"]}
+exit 0
+{"requests":[{"n":1,"lastEventIdHex":null},{"n":2,"lastEventIdHex":"61"}],"messageIds":["a"],"errorCount":1,"firstErrors":["Server closed the connection to http://127.0.0.1:57964/"]}

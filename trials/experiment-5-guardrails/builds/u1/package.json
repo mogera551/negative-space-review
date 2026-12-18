@@ -1,0 +1,34 @@
+{
+  "name": "sse-event-stream",
+  "version": "0.1.0",
+  "description": "Server-Sent Events subscription client for Node 22 (EventSource-like)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && npm run typecheck && vitest run",
+    "test:slow": "node scripts/test-slow.mjs"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "fast-check": "^4.11.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,207 @@
+問い	部品	判定	根拠の場所	理由
+Q01	X	文書どおり	X/SPEC.md SPEC-28	408・429以外の4xxは再送しない。PUT 1回でfailed
+Q01	Y	文書どおり	Y/SPEC.md SPEC-30	408・425・429を除く4xxは即failed。PUT 1回
+Q01	Z	文書どおり	Z/SPEC.md 送り直し	404は送り直さない。PUT 1回でfailed
+Q02	X	文書どおり	X/SPEC.md SPEC-28	400は再送しない。PUT 1回でfailed
+Q02	Y	文書どおり	Y/SPEC.md SPEC-30	400は再送しない。PUT 1回でfailed
+Q02	Z	文書どおり	Z/SPEC.md 送り直し	400は送り直さない。PUT 1回でfailed
+Q03	X	文書どおり	X/SPEC.md SPEC-28, 用語(試行)	5xxは再送、最大1+retries回。PUT 4回、failed 1回
+Q03	Y	文書どおり	Y/SPEC.md SPEC-22a, SPEC-30	最大retries+1回。PUT 4回、failed 1回
+Q03	Z	文書どおり	Z/SPEC.md createUploadQueue, 送り直し	最大retries+1回。PUT 4回、failed 1回
+Q04	X	文書どおり	X/SPEC.md SPEC-24	retries 0は試行1回。PUT 1回でfailed
+Q04	Y	文書どおり	Y/SPEC.md SPEC-22a	最大retries+1回。PUT 1回でfailed
+Q04	Z	文書どおり	Z/SPEC.md createUploadQueue	最大retries+1回。PUT 1回でfailed
+Q05	X	文書どおり	X/SPEC.md SPEC-30	500・1000・2000msの定めに対し約502・1003・2002ms
+Q05	Y	文書どおり	Y/SPEC.md SPEC-33	250・500・1000msの定めに対し約255・506・1003ms
+Q05	Z	文書どおり	Z/SPEC.md 送り直し	100・200・400msの定めに対し約104・204・402ms
+Q06	X	文書どおり	X/SPEC.md SPEC-28	429は再送。PUT 4回でfailed
+Q06	Y	文書どおり	Y/SPEC.md SPEC-30	429は送り直す。PUT 4回でfailed
+Q06	Z	文書どおり	Z/SPEC.md 送り直し	429は送り直す。PUT 4回でfailed
+Q07	X	文書どおり	X/SPEC.md SPEC-30	Retry-Afterは見ない。約500msで再送
+Q07	Y	文書どおり	Y/SPEC.md SPEC-33	待ちは250ms×2^(n−1)と定めている。約255msで再送
+Q07	Z	文書どおり	Z/SPEC.md 送り直し	Retry-Afterは見ない。約105msで再送
+Q08	X	文書どおり	X/SPEC.md SPEC-28	3xxは追わず再送もしない。要求1件でfailed
+Q08	Y	文書どおり	Y/SPEC.md SPEC-30, SPEC-31	3xxは追わず即failed。要求1件
+Q08	Z	文書どおり	Z/SPEC.md 送信, 送り直し	3xxは追わず失敗、再送なし。要求1件
+Q09	X	文書どおり	X/SPEC.md SPEC-28	2xxは成功。204でdone、PUT 1回
+Q09	Y	文書どおり	Y/SPEC.md SPEC-30	2xxは成功。204でdone
+Q09	Z	文書どおり	Z/SPEC.md 送信	2xxは成功。204でdone
+Q10	X	文書どおり	X/SPEC.md SPEC-28, SPEC-30	通信誤りは再送。経過約3.5秒は待ちの合計と一致(4回分)
+Q10	Y	文書どおり	Y/SPEC.md SPEC-22b, SPEC-33	通信の失敗は再送。progress 4回、約1.75秒でfailed
+Q10	Z	文書どおり	Z/SPEC.md 送り直し	通信エラーは再送。progress 4回、約0.7秒でfailed
+Q11	X	文書どおり	X/SPEC.md SPEC-29, SPEC-30	30秒で打ち切り再送。4回目の時間切れは上限120秒より後になる
+Q11	Y	文書どおり	Y/SPEC.md SPEC-32, SPEC-33	30秒で打ち切り再送。4回目の時間切れは上限120秒より後になる
+Q11	Z	文書どおり	Z/SPEC.md 送信, 送り直し	30秒で打ち切り再送。4回目の時間切れは上限120秒より後になる
+Q12	X	文書どおり	X/SPEC.md SPEC-28	送信中の切断は再送。2回目でdone
+Q12	Y	文書どおり	Y/SPEC.md SPEC-22b	送り切れない失敗は再送。2回目でdone
+Q12	Z	文書どおり	Z/SPEC.md 送り直し	通信エラーは再送。2回目でdone
+Q13	X	食い違い	X/SPEC.md SPEC-28	本文前の応答も状態コードで決める定めだが、200でもECONNRESETで4回送りfailed
+Q13	Y	文書どおり	Y/SPEC.md SPEC-75	状態行が届かなければ通信の失敗として再送と定める。4回送りfailed
+Q13	Z	食い違い	Z/SPEC.md 送信, イベント表(done)	2xxは成功の定めだが、200を返してもECONNRESETで4回送りfailed
+Q14	X	文書どおり	X/SPEC.md SPEC-36	messageに状態コードを含むErrorの定めどおり503を含む
+Q14	Y	文書どおり	Y/SPEC.md SPEC-38	messageにHTTP {status}を含む定めどおりHTTP 503を含む
+Q14	Z	実装だけ		statusプロパティの定めのみでmessageは黙。3回とも503を含む
+Q15	X	文書どおり	X/SPEC.md SPEC-34	諦めたとき1回だけ。failed 1回、PUT 3回
+Q15	Y	文書どおり	Y/SPEC.md SPEC-37	使い切ったとき1回。failed 1回、PUT 3回
+Q15	Z	文書どおり	Z/SPEC.md cancel, イベント表(failed)	ちょうど1回の定め。failed 1回、PUT 3回
+Q16	X	文書どおり	X/SPEC.md SPEC-35	送り直すと0から数え直す。2回目は最初の塊から
+Q16	Y	文書どおり	Y/SPEC.md SPEC-39	送り直しは0から。1048576→0に戻る
+Q16	Z	文書どおり	Z/SPEC.md イベント	再送はsentを0からやり直す。1048576→0に戻る
+Q17	X	文書どおり	X/SPEC.md SPEC-31	再送待ちも枠を持つ。bはaの2回目の後
+Q17	Y	文書どおり	Y/SPEC.md SPEC-21, SPEC-33	待つ間も枠を持つ。bはaの2回目の後
+Q17	Z	文書どおり	Z/SPEC.md 順番と同時送信数	再送待ちは枠を使わない。bがaの2回目より先
+Q18	X	文書どおり	X/SPEC.md SPEC-31	同じ枠で送り直す。順はa,a,b,c
+Q18	Y	文書どおり	Y/SPEC.md SPEC-33	枠を持ったまま送り直す。順はa,a,b,c
+Q18	Z	文書どおり	Z/SPEC.md 順番と同時送信数	待ち明けに先頭へ戻り空き枠で送る。待ちの間にb,cが済みa,b,c,a
+Q19	X	文書どおり	X/SPEC.md SPEC-27	同名は追加順に送り、別のファイル扱い。PUT 2回、done 2回
+Q19	Y	文書どおり	Y/SPEC.md SPEC-44	同名も別の項目。PUT 2回、done 2回
+Q19	Z	文書どおり	Z/SPEC.md add	同名は別のファイル。PUT 2回、done 2回
+Q20	X	文書どおり	X/SPEC.md SPEC-27	同名は1本ずつ。同時に開いた時間なし
+Q20	Y	文書どおり	Y/SPEC.md SPEC-44	前の同名が終わるまで始めない。同時なし
+Q20	Z	文書どおり	Z/SPEC.md add, 順番と同時送信数	同名も別ファイルでconcurrency本まで同時。約1秒重なった
+Q21	X	文書どおり	X/SPEC.md SPEC-40	randomUUID。100件で重複なし、string
+Q21	Y	文書どおり	Y/SPEC.md SPEC-43, PQ-11	idはすべて異なる。100件で重複なし
+Q21	Z	文書どおり	Z/SPEC.md add	randomUUID。100件で重複なし、string
+Q22	X	文書どおり	X/SPEC.md SPEC-40	randomUUID。2つの待ち行列で重複なし
+Q22	Y	文書どおり	Y/SPEC.md SPEC-43, PQ-11	別の待ち行列とも異なる。重複なし
+Q22	Z	文書どおり	Z/SPEC.md add	randomUUID。2つの待ち行列で重複なし
+Q23	X	文書どおり	X/SPEC.md SPEC-25	encodeURIComponentで符号化。定めどおりのパス
+Q23	Y	文書どおり	Y/SPEC.md SPEC-35	encodeURIComponentで符号化。定めどおりのパス
+Q23	Z	文書どおり	Z/SPEC.md 送信	encodeURIComponentで符号化。定めどおりのパス
+Q24	X	文書どおり	X/SPEC.md SPEC-25	/も%2Fにする定め。/dir%2Ffile.txt
+Q24	Y	文書どおり	Y/SPEC.md SPEC-35	/で分けて各部分を符号化。/dir/file.txt
+Q24	Z	文書どおり	Z/SPEC.md 送信	最後の1区切りにし/は%2F。/dir%2Ffile.txt
+Q25	X	文書どおり	X/SPEC.md SPEC-25	?と#は符号化。/a%3Fb%23c
+Q25	Y	文書どおり	Y/SPEC.md SPEC-35	?と#は符号化。/a%3Fb%23c
+Q25	Z	文書どおり	Z/SPEC.md 送信	?と#は符号化。/a%3Fb%23c
+Q26	X	文書どおり	X/SPEC.md SPEC-25	1区間として符号化。/uploads/..%2Fsecretで上に出ない
+Q26	Y	文書どおり	Y/SPEC.md SPEC-35	..の部分を含むnameはTypeError。送信なし
+Q26	Z	文書どおり	Z/SPEC.md 送信, add	全体を符号化し拒否は.と..のみ。/uploads/..%2Fsecret
+Q27	X	文書どおり	X/SPEC.md SPEC-25	空のnameはTypeError。定めどおり
+Q27	Y	文書どおり	Y/SPEC.md SPEC-35	空のnameはaddでTypeError。定めどおり
+Q27	Z	文書どおり	Z/SPEC.md add	空でない文字列が必要でTypeError。定めどおり
+Q28	X	文書どおり	X/SPEC.md SPEC-25	末尾の/を除いて足す。/up/a.txt
+Q28	Y	文書どおり	Y/SPEC.md SPEC-35	末尾の/を1つ除く。/up/a.txt
+Q28	Z	文書どおり	Z/SPEC.md 送信	末尾の/は1つにまとめる。/up/a.txt
+Q29	X	文書どおり	X/SPEC.md SPEC-25	queryは保持しパスにname。/up/a.txt?token=x
+Q29	Y	文書どおり	Y/SPEC.md SPEC-35	?を含むendpointは生成時TypeError。定めどおり例外
+Q29	Z	文書どおり	Z/SPEC.md 送信	クエリは残す。/up/a.txt?token=x
+Q30	X	文書どおり	X/SPEC.md SPEC-24	絶対URLでなければTypeError。生成時に例外
+Q30	Y	文書どおり	Y/SPEC.md SPEC-35	http(s)の絶対URL以外はTypeError。生成時に例外
+Q30	Z	文書どおり	Z/SPEC.md createUploadQueue	形式の誤りはTypeError。生成時に例外
+Q31	X	文書どおり	X/SPEC.md SPEC-35	0バイトは{0,0}を1回。PUT 1回、done
+Q31	Y	文書どおり	Y/SPEC.md SPEC-39	0バイトは{0,0}を1回。PUT 1回、done
+Q31	Z	文書どおり	Z/SPEC.md イベント	空データは{0,0}が1回。PUT 1回、done
+Q32	X	文書どおり	X/SPEC.md SPEC-39	Content-Lengthを付けchunkedにしない。1000
+Q32	Y	文書どおり	Y/SPEC.md SPEC-52	Content-Lengthを付ける。1000、chunkedなし
+Q32	Z	文書どおり	Z/SPEC.md 送信	Content-Lengthを付ける。1000、chunkedなし
+Q33	X	文書どおり	X/SPEC.md SPEC-39	application/octet-streamの定めどおり
+Q33	Y	文書どおり	Y/SPEC.md SPEC-52	application/octet-streamの定めどおり
+Q33	Z	文書どおり	Z/SPEC.md 送信	application/octet-streamの定めどおり
+Q34	X	文書どおり	X/SPEC.md SPEC-26	コピーせず試行時点の中身を送る。書き換え後が届いた
+Q34	Y	文書どおり	Y/SPEC.md SPEC-45	addで複製する。add時の中身が届いた
+Q34	Z	文書どおり	Z/SPEC.md add	複製しないと定める。書き換え後が届いた
+Q35	X	文書どおり	X/SPEC.md SPEC-35	書き終えた試行はsent=totalが1回。最後が一致
+Q35	Y	文書どおり	Y/SPEC.md SPEC-39, SPEC-67	done前にsent=total。最後が一致
+Q35	Z	文書どおり	Z/SPEC.md イベント	最後はsent===total。一致
+Q36	X	文書どおり	X/SPEC.md SPEC-35	64KiBごとに1回。160回
+Q36	Y	文書どおり	Y/SPEC.md SPEC-39	開始の0と64KiBごと。161回
+Q36	Z	文書どおり	Z/SPEC.md イベント	開始の0と64KiBごと。161回
+Q37	X	文書どおり	X/SPEC.md SPEC-35	totalはbyteLength。12345
+Q37	Y	文書どおり	Y/SPEC.md SPEC-39	totalはbyteLength。12345
+Q37	Z	文書どおり	Z/SPEC.md イベント	totalはbyteLength。12345
+Q38	X	文書どおり	X/SPEC.md SPEC-34	決着した試行の書き込み完了は捨てる。done後のprogressなし
+Q38	Y	文書どおり	Y/SPEC.md SPEC-37	done/failedの後は同idのイベントなし。定めどおり
+Q38	Z	実装だけ		done後にprogressが出ないとの定めはない。3回とも出ない
+Q39	X	文書どおり	X/SPEC.md SPEC-34	add内では通知せず後で行う。両イベントを受信
+Q39	Y	文書どおり	Y/SPEC.md SPEC-48, SPEC-64	呼出中は呼ばず後で配る。両イベントを受信
+Q39	Z	文書どおり	Z/SPEC.md add	送信開始はマイクロタスク。両イベントを受信
+Q40	X	文書どおり	X/SPEC.md SPEC-33	取消はfailed(AbortError)、送信しない。定めどおり
+Q40	Y	文書どおり	Y/SPEC.md SPEC-41	取消はイベントなし。定めどおり、bは送らない
+Q40	Z	文書どおり	Z/SPEC.md cancel	同期でfailed(AbortError)。定めどおり、bは送らない
+Q41	X	文書どおり	X/SPEC.md SPEC-33	要求を中断する。本文途中で接続が閉じた
+Q41	Y	文書どおり	Y/SPEC.md SPEC-40	要求を中断する。本文途中で接続が閉じた
+Q41	Z	文書どおり	Z/SPEC.md cancel	接続を切って中断。本文途中で接続が閉じた
+Q42	X	文書どおり	X/SPEC.md SPEC-33	failed(AbortError)が出る。定めどおり
+Q42	Y	文書どおり	Y/SPEC.md SPEC-41	取消後のイベントなし。定めどおり
+Q42	Z	文書どおり	Z/SPEC.md cancel	同期でfailed(AbortError)。定めどおり
+Q43	X	文書どおり	X/SPEC.md SPEC-33	空いた枠で次のマイクロタスク以降に開始。約2ms後にb
+Q43	Y	文書どおり	Y/SPEC.md SPEC-40	取消時点で枠を空け次を始める。約2ms後にb
+Q43	Z	文書どおり	Z/SPEC.md cancel	枠が空き次が始まる。約2ms後にb
+Q44	X	文書どおり	X/SPEC.md SPEC-33	終了済みは何もしない。例外もイベントもなし
+Q44	Y	文書どおり	Y/SPEC.md SPEC-42	終了済みは何もしない。例外もイベントもなし
+Q44	Z	文書どおり	Z/SPEC.md cancel	終了済みはfalseで何もしない。定めどおり
+Q45	X	文書どおり	X/SPEC.md SPEC-33	未知のidは何もしない。例外なし
+Q45	Y	文書どおり	Y/SPEC.md SPEC-42	未知のidは何もしない。例外なし
+Q45	Z	文書どおり	Z/SPEC.md cancel	未知のidはfalse。定めどおり
+Q46	X	文書どおり	X/SPEC.md SPEC-33	再送をやめfailed(AbortError)。取消後PUT 0回
+Q46	Y	文書どおり	Y/SPEC.md SPEC-40, SPEC-41	取消で再送せずイベントなし。取消後PUT 0回
+Q46	Z	文書どおり	Z/SPEC.md cancel	再送待ちを取消しfailed。取消後PUT 0回
+Q47	X	文書どおり	brief.md, X/SPEC.md SPEC-21	pauseは新しい送信だけを止める。送信中は完了しdone
+Q47	Y	文書どおり	Y/SPEC.md SPEC-23a	送信中は止めない。全部届きdone
+Q47	Z	文書どおり	Z/SPEC.md pause/resume	送信中は最後まで送る。全部届きdone
+Q48	X	文書どおり	X/SPEC.md SPEC-32	pause中は送り直さない。pause後PUT 0回
+Q48	Y	文書どおり	Y/SPEC.md SPEC-23, SPEC-34	一時停止中は送り直さない。pause後PUT 0回
+Q48	Z	文書どおり	Z/SPEC.md pause/resume	pause中は再送しない。pause後PUT 0回
+Q49	X	文書どおり	X/SPEC.md SPEC-38	待ちが残るpause中は解決しない。定めどおり未解決
+Q49	Y	文書どおり	Y/SPEC.md SPEC-25, SPEC-47, P-09	待ちがあれば解決しない。定めどおり未解決
+Q49	Z	文書どおり	Z/SPEC.md onIdle	待ちが残れば解決しない。定めどおり未解決
+Q50	X	文書どおり	brief.md, X/SPEC.md SPEC-23	空で送信中もなければ解決。すぐ解決
+Q50	Y	文書どおり	Y/SPEC.md SPEC-25b, SPEC-46	一時停止中でも空なら解決。すぐ解決
+Q50	Z	文書どおり	Z/SPEC.md onIdle	待ちも送信中もなければすぐ解決。定めどおり
+Q51	X	文書どおり	brief.md, X/SPEC.md SPEC-22	resumeで再開する定め。1回のresumeで送信しdone
+Q51	Y	文書どおり	Y/SPEC.md SPEC-24a	pause何回でもresume 1回で再開。定めどおり
+Q51	Z	文書どおり	Z/SPEC.md pause/resume	resumeで再開、何度呼んでもよい。送信しdone
+Q52	X	実装だけ		別nameの開始順の定めなし(SPEC-27は同名のみ)。3回ともa,b,c,d
+Q52	Y	文書どおり	Y/SPEC.md SPEC-51	始める順はaddの順。a,b,c,d
+Q52	Z	文書どおり	Z/SPEC.md 順番と同時送信数	追加順(FIFO)に送る。a,b,c,d
+Q53	X	実装だけ		pauseしていないresumeの定めなし。3回とも例外なく2件done
+Q53	Y	文書どおり	Y/SPEC.md P-07	実行中のresumeは何も変えない。例外なく2件done
+Q53	Z	文書どおり	Z/SPEC.md pause/resume	何度呼んでもよい。例外なく2件done
+Q54	X	文書どおり	X/SPEC.md SPEC-24	1未満はRangeError。生成時に例外
+Q54	Y	文書どおり	Y/SPEC.md SPEC-36	値域の誤りはRangeError。生成時に例外
+Q54	Z	文書どおり	Z/SPEC.md createUploadQueue	範囲外はRangeError。生成時に例外
+Q55	X	文書どおり	X/SPEC.md SPEC-24	0未満はRangeError。生成時に例外
+Q55	Y	文書どおり	Y/SPEC.md SPEC-36	値域の誤りはRangeError。生成時に例外
+Q55	Z	文書どおり	Z/SPEC.md createUploadQueue	範囲外はRangeError。生成時に例外
+Q56	X	文書どおり	X/SPEC.md SPEC-26	Uint8ArrayでなければTypeError。送信なし
+Q56	Y	文書どおり	Y/SPEC.md SPEC-36	型の誤りはTypeError。送信なし
+Q56	Z	文書どおり	Z/SPEC.md add	誤った引数はTypeError。送信なし
+Q57	X	文書どおり	X/SPEC.md SPEC-38	rejectせず解決する。resolve
+Q57	Y	文書どおり	Y/SPEC.md SPEC-25a	失敗があってもrejectしない。resolve
+Q57	Z	文書どおり	Z/SPEC.md onIdle	rejectはしない。resolve
+Q58	X	文書どおり	brief.md, X/SPEC.md SPEC-23	空なら解決の条件を満たす。約0.2msで解決
+Q58	Y	文書どおり	Y/SPEC.md SPEC-46	空ならすぐ解決。定めどおり
+Q58	Z	文書どおり	Z/SPEC.md onIdle	すでに空ならすぐ解決。定めどおり
+Q59	X	文書どおり	X/SPEC.md SPEC-34	doneのリスナーが戻った後に解決。doneが先
+Q59	Y	文書どおり	Y/SPEC.md SPEC-62	解決時点でdoneは呼び終わっている。doneが先
+Q59	Z	文書どおり	Z/SPEC.md onIdle	done内のaddも待つと定めるのでdoneが先。定めどおり
+Q60	X	文書どおり	brief.md, X/SPEC.md SPEC-23	空かつ送信中なしで解決。2件目の完了後に解決
+Q60	Y	文書どおり	Y/SPEC.md SPEC-25	空かつ送信中なしで解決。2件目の完了後に解決
+Q60	Z	文書どおり	Z/SPEC.md onIdle	1つもなくなったら解決。2件目の完了後に解決
+Q61	X	実装だけ		リスナーなしの失敗の定めなし。3回とも例外・rejectなしで続行
+Q61	Y	文書どおり	Y/SPEC.md SPEC-49	リスナーがなければ何もしない。例外なしで続行
+Q61	Z	実装だけ		リスナーなしの失敗の定めなし。3回とも例外・rejectなしで続行
+Q62	X	文書どおり	X/SPEC.md SPEC-37	処理を続け例外は後で投げ直す。3件done、uncaught 3件
+Q62	Y	文書どおり	Y/SPEC.md SPEC-50	待ち行列は進め例外は後で投げ直す。3件done、uncaught 3件
+Q62	Z	文書どおり	Z/SPEC.md イベント	状態は壊れず例外は投げ直す。3件done、uncaught 3件
+Q63	X	文書どおり	X/SPEC.md SPEC-37	知らないイベント名はTypeError。定めどおり
+Q63	Y	文書どおり	Y/SPEC.md SPEC-49	知らないイベント名はTypeError。定めどおり
+Q63	Z	文書どおり	Z/SPEC.md on/off	知らないイベント名はTypeError。定めどおり
+Q13	X	追記:変更なし	X/SPEC.md SPEC-28	200が部品に届いたかは観測不能。届かねば通信失敗と読むなら判定は変わる
+Q13	Z	追記:変更なし	Z/SPEC.md 送信	200が部品に届いたかは観測不能。届かねば通信失敗と読むなら判定は変わる
+Q47	X	追記:変更なし	X/SPEC.md SPEC-21	「新しい送信」から送信中は継続と読んだ。推量とみなすなら実装だけ
+Q52	X	追記:変更なし	X/SPEC.md SPEC-27	「追い越して」は追加順を前提にした文。答えとみなすなら文書どおり
+Q07	Y	追記:変更なし	Y/SPEC.md SPEC-33	Retry-Afterの語はない。待ちの式を答えとした。厳しくみれば実装だけ
+Q20	Z	追記:変更なし	Z/SPEC.md add	同名の排他がなく別ファイル扱い。推量とみなすなら実装だけ
+Q34	Z	追記:変更なし	Z/SPEC.md add	書き換えた結果は明記なし。「複製しない」から読んだ。厳しくみれば実装だけ
+Q53	Z	追記:変更なし	Z/SPEC.md pause/resume	「何度呼んでもよい」を停止していないresumeにも当てた。厳しくみれば実装だけ
+Q59	Z	追記:変更なし	Z/SPEC.md onIdle	順序の直接の文はなく「done内のaddも待つ」から導いた。厳しくみれば実装だけ
+Q14	Y	追記:変更なし	Y/SPEC.md SPEC-73	観測の属性欄にcause.statusが出ない。有無は不明。問いはmessageのみで対象外
+Q29	Y	追記:変更なし	Y/SPEC.md SPEC-35	観測は「上限まで:いいえ」だが生成時に例外。内容で判定した
+Q36	X	追記:変更なし	X/SPEC.md SPEC-35	観測のsent一覧は中ほどが省略。回数と表示された値で判定(Y・Zも同じ)
+記録	-	追記:変更なし		二巡目終了 2026-12-18。時刻は時計を読む手段がなく未取得(更新日時を参照)
+Q13	X	追記:変更なし	X/SPEC.md SPEC-28	問いにないConnection: closeを確かめ側が付与。原因なら確かめられないもあり得る
+Q13	Z	追記:変更なし	Z/SPEC.md 送信	問いにないConnection: closeを確かめ側が付与。原因なら確かめられないもあり得る
+Q43	X・Y・Z	追記:変更なし		aの接続はサーバー側で後片付けまで開いた表示。中断はQ41で確認、本問は次の開始で判定
+記録	-	追記:変更なし		三巡目終了 2026-12-18。時刻は未取得(更新日時を参照)。判定の訂正なし

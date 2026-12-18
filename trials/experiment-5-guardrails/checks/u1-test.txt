@@ -1,0 +1,30 @@
+
+> sse-event-stream@0.1.0 test
+> npm run build && npm run typecheck && vitest run
+
+
+> sse-event-stream@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> sse-event-stream@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/tmp/gx/u1[39m
+
+ [32m✓[39m test/ledger-coverage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m test/parser.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m test/ledger.test.ts [2m([22m[2m74 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m test/platform.test.ts [2m([22m[2m10 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m[32m 197[2mms[22m[39m
+ [32m✓[39m test/integration.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 488[2mms[22m[39m
+ [32m✓[39m test/model.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 649[2mms[22m[39m
+   [33m[2m✓[22m[39m モデルベーステスト: 状態×イベントの表(ledger §2.3)[2m > [22mどの状態でどのイベントが来ても、モデルと実物が一致し、不変条件が成り立つ [33m 648[2mms[22m[39m
+ [32m✓[39m test/properties.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 1434[2mms[22m[39m
+   [33m[2m✓[22m[39m 性質: リスナーの例外(子プロセス)[2m > [22mP-27 / B-71: リスナーが投げても、ほかのリスナーとストリームは続き、例外は uncaughtException になる [33m 657[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m152 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (154)[39m
+[2m   Start at [22m 09:25:14
+[2m   Duration [22m 1.94s[2m (transform 471ms, setup 0ms, collect 1.14s, tests 2.84s, environment 2ms, prepare 829ms)[22m
+

@@ -1,0 +1,222 @@
+id	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	実装だけ	動かした	new URL で写し取る。後で書き換えても url と接続先は不変			
+F-02	実装だけ	動かした	options に null で即 TypeError(null の retryMs を読む)			
+F-03	実装だけ	動かした	null・文字列・handleEvent 物は TypeError			
+F-04	実装だけ	動かした	何もしない(例外なし)			
+F-05	食い違い	動かした	off('foo') は例外なしで何もしない。on('foo') は TypeError	I-6	低	テストは on/off とも不正な名前を試さない
+F-06	実装だけ	動かした	Set なので off 1 回で完全に外れる			
+F-07	実装だけ	動かした	イベント名ごとに別の Set。message だけ off しても error では呼ばれる			
+F-08	実装だけ	動かした	closed 後の on も受け付け、何も出さない			
+F-09	実装だけ	動かした	readyState・lastEventId は代入で TypeError。url は書き換えでき再接続先も変わる	I-11	低	
+F-10	実装だけ	動かした	status プロパティは常にあり値は undefined			
+F-11	実装だけ	動かした	cause は渡したとき(network)だけ付く			
+F-12	実装だけ	動かした	name は 'EventStreamError'、message は英文			
+F-13	文書どおり	動かした	fetch 中の close() で error なし、close だけ			
+F-14	実装だけ	動かした	同じオブジェクトを渡す。前のリスナーの書き換えが後に見える			
+F-15	文書どおり	動かした	'data' と 'data:' だけのブロックは data '' で送り出す			
+F-16	実装だけ	動かした	最後の id: が残る			
+F-17	実装だけ	動かした	最後の event: が残る			
+F-18	実装だけ	動かした	fetch を差し替え本文 null の 200 を返すと content_type(status 200)で閉じる			
+F-19	文書どおり	動かした	201・206 は http_status、willReconnect false で閉じる			
+F-20	文書どおり	動かした	redirect count exceeded を network として再接続し続ける(400ms で 83 要求)	I-3	中	
+F-21	実装だけ	動かした	再接続は元の url に向く(元 3 回、転送先 3 回)	I-13	低	
+F-22	実装だけ	動かした	別オリジンへの転送で Authorization は落ち x-token は送る(undici)			
+F-23	文書どおり	動かした	charset=shift_jis でも UTF-8 として読み U+FFFD になる			
+F-24	実装だけ	動かした	gzip は fetch(undici)が展開し message が届く			
+F-25	実装だけ	動かした	body.cancel() で取り消す。本文が終わらなくても error と close が出た			
+F-26	文書どおり	動かした	TLS の失敗(ERR_SSL_WRONG_VERSION_NUMBER)も network で再接続し続ける			
+F-27	実装だけ	動かした	setTimeout(0) で次のターン。100ms で 40 要求			
+F-28	実装だけ	動かした	タイマーを unref しない。拒否先への再試行でプロセスが終わらず 8 秒で強制終了	I-12	低	
+F-29	実装だけ	動かした	致命的エラーでも abort リスナーを外す(残り 0)			
+F-30	実装だけ	動かした	マイクロタスク前の close() で要求は 0 回			
+F-31	実装だけ	動かした	接続ごとに新しいパーサー。再接続した応答の BOM も除く			
+F-32	実装だけ	動かした	前の接続の途中の行と残りバイトを持ち越さない			
+F-33	実装だけ	動かした	終わりで U+FFFD に置き換えるが未完の行ごと捨てる			
+F-34	文書どおり	動かした	末尾の CR を改行として扱い、空行ならその場で送り出す			
+F-35	実装だけ	動かした	長さ 0 のチャンクでは何も起きない			
+F-36	文書どおり	読んだだけ	SPEC §3 表どおり 4xx などは閉じる(404/401 は既存テストあり)			
+F-37	実装だけ	動かした	open を出してから本文を読むので open が先			
+F-38	実装だけ	動かした	共有 signal でも各自のリスナーだけ外し、中止で両方閉じる			
+F-39	文書どおり	動かした	retryMs 0 で拒否先に 500ms で error 262 回			
+F-40	文書どおり	動かした	Location なし 302 は http_status で閉じる			
+F-41	文書どおり	動かした	初回の要求から Last-Event-ID: init を送る			
+W-01	未決	動かした	応答ヘッダーなしでは 300.7 秒後に undici の headersTimeout で network	I-4	低	テストは数分の待ちを試さず、出口が fetch の既定にあることを見ない
+W-02	未決	動かした	TLS の途中で止めると 10.5 秒で UND_ERR_CONNECT_TIMEOUT の network	I-4	低	テストは TLS や接続の途中で止まる相手を作らない
+W-03	文書どおり	動かした	応答待ちの close() で error なし、close だけ			
+W-04	食い違い	動かした	無受信 300.7 秒で UND_ERR_BODY_TIMEOUT の network と再接続	I-5	中	テストは 5 分の無受信を試さず、fetch の既定の期限に気づかない
+W-05	実装だけ	動かした	未完の行は次のチャンクまで持ち、終わりで捨てる			
+W-06	文書どおり	動かした	読み込み中の close() で open・message・close だけ			
+W-07	文書どおり	動かした	待ちの間(60ms 時点)readyState は connecting			
+W-08	文書どおり	動かした	待ち中の close()・abort() で再要求なし			
+W-09	文書どおり	動かした	中止まで続く。retryMs 0 で 1.5 秒 880 回でも資源は積もらない			
+W-10	文書どおり	動かした	error リスナーが戻った後にタイマーを予約			
+W-11	文書どおり	動かした	リスナーが 200ms 止めると次の要求は 305ms 後			
+W-12	実装だけ	動かした	同期の close() で close 1 回、マイクロタスクは何もしない			
+W-13	実装だけ	動かした	後のターンで登録した close リスナーは呼ばれない			
+W-14	実装だけ	動かした	同じチャンクの残りを送り出してから投げ直す			
+W-15	実装だけ	読んだだけ	controller の一致を見て古い接続の結果を捨てる			
+W-16	文書どおり	動かした	再接続のたびに open が出る			
+P-01	文書どおり	動かした	ECONNREFUSED で network、willReconnect true			
+P-02	文書どおり	動かした	ヘッダー前の切断は UND_ERR_SOCKET の network			
+P-03	文書どおり	動かした	完結した a を配信後に network、再接続で Last-Event-ID 1			
+P-04	文書どおり	動かした	最後の b と id 2 を捨て、再接続は Last-Event-ID 1(パーサー直でも同じ)			
+P-05	実装だけ	動かした	最初から送り直すサーバーで id 1・2 を毎回重ねて出す(除かない)			
+P-06	実装だけ	動かした	Last-Event-ID 2 を送っても 1 から来るが、何も検知しない			
+P-07	文書どおり	動かした	open と error(disconnected)を retry 間隔で繰り返す			
+P-08	文書どおり	動かした	502 text/html で http_status、再接続			
+P-09	文書どおり	動かした	200 text/html で content_type、閉じる			
+P-10	文書どおり	動かした	Retry-After: 0 を無視し retry の 150ms で再接続			
+P-11	文書どおり	動かした	retry: 50 の後の 150 で 150ms 間隔			
+P-12	実装だけ	動かした	終端チャンクなしの切断は network(UND_ERR_SOCKET)			
+P-13	実装だけ	読んだだけ	冪等を前提にせず同じ GET を送り直すだけ			
+P-14	文書どおり	動かした	改行なし 30MB でヒープが 34MB 増え、open のまま(§9 どおり)			
+P-15	実装だけ	動かした	同じ id でも 2 回 message を出す			
+V-01	未決	動かした	初期値 abc は id なしブロックで消えない(バッファー初期値を abc にする実装の選択)	I-8	低	テストは実装の選択を確かめるだけで、仕様に初期値がないことを見ない
+V-02	文書どおり	読んだだけ	§5 手順 3 は ID のバッファーを空にしないので持ち越し、§4 と合う			
+V-03	未決	動かした	再接続のパーサーはバッファーを最後のイベント ID で初期化(仕様は未定)。接続 2 の id なしイベントに 5 が付く	I-8	低	テストは実装の選択を確かめるだけ
+V-04	未決	動かした	id: 日本語 の後は Headers が失敗し、要求を送れないまま network を繰り返す	I-3	中	テストは ASCII の id しか使わない
+V-05	実装だけ	動かした	id '  sp  ' は Headers の正規化で 'sp' として送られる			
+V-06	実装だけ	動かした	利用者の user を更新後の 9 で置き換え、結合しない			
+V-07	文書どおり	動かした	空の id の後は id プロパティなし			
+V-08	文書どおり	動かした	NULL 入り id は無視し a のまま			
+V-09	文書どおり	動かした	id だけのブロックで 7 に更新し、次の id と再接続に使う			
+V-10	文書どおり	動かした	リスナー内の lastEventId はそのイベントの id と同じ			
+V-11	文書どおり	動かした	未完ブロックの retry: も行を読んだ時点で採用			
+V-12	文書どおり	動かした	retry: を受けた後の再接続も 150ms 間隔を続ける			
+V-13	文書どおり	動かした	直後は connecting、マイクロタスクで closed と close			
+V-14	文書どおり	動かした	再試行の error では connecting、致命的では closed			
+V-15	食い違い	動かした	E1 で close() 後、E2 に willReconnect true が closed の状態で届く	I-1	中	テストは close() するリスナーを 1 つしか登録しない
+V-16	文書どおり	動かした	open リスナーで open			
+V-17	文書どおり	動かした	data なしの event: は次に持ち越さない			
+V-18	文書どおり	動かした	'a\nb'。末尾に \n なし			
+V-19	文書どおり	動かした	close()・中止・致命的が重なっても close 1 回			
+V-20	文書どおり	動かした	利用者の Accept: text/plain だけを送る			
+V-21	実装だけ	動かした	作成時に写し取り、後の書き換えは再接続に出ない			
+S-01	文書どおり	動かした	空文字は TypeError			
+S-02	文書どおり	動かした	/events は TypeError			
+S-03	文書どおり	動かした	ftp・ws・file・data は TypeError			
+S-04	未決	動かした	作成は通り、fetch が毎回拒んで network の再接続を続ける	I-3	中	テストは資格情報入りの URL を試さない
+S-05	実装だけ	動かした	stream.url は #frag を残す。要求には付かない			
+S-06	実装だけ	動かした	null・undefined・数値・href だけの物は文字列化され TypeError			
+S-07	文書どおり	動かした	-1 は TypeError			
+S-08	文書どおり	動かした	NaN・Infinity は TypeError			
+S-09	文書どおり	動かした	'3000' は TypeError			
+S-10	実装だけ	動かした	undefined は既定値、null は TypeError			
+S-11	未決	動かした	2147483648 を受け、Node が 1ms に丸め 300ms で 129 要求	I-2	中	テストは上限付近の値を使わない
+S-12	実装だけ	動かした	1.5 を受け付け丸めない			
+S-13	実装だけ	動かした	-0 は 0 として受け付ける			
+S-14	食い違い	動かした	retry: 3000000000 で 300ms に 141 要求。20 桁の値は無視	I-2	中	テストは小さい retry 値だけ使う
+S-15	文書どおり	動かした	retry: 0 で待たずに再接続(100ms で 40 要求)			
+S-16	実装だけ	動かした	'007' は 7			
+S-17	文書どおり	動かした	6 種とも無視			
+S-18	文書どおり	動かした	全角数字は無視			
+S-19	文書どおり	動かした	Data:・EVENT: は無視			
+S-20	文書どおり	動かした	'data' 2 行で data は '\n'			
+S-21	文書どおり	動かした	値は 'a:b'			
+S-22	実装だけ	動かした	タブは除かず '\tx'			
+S-23	文書どおり	動かした	' x'(1 つだけ除く)			
+S-24	文書どおり	動かした	' data' は無視			
+S-25	文書どおり	動かした	2 つ目の BOM は残り、その行は無視される			
+S-26	実装だけ	動かした	3 チャンクに分かれた BOM も除く			
+S-27	文書どおり	動かした	途中の U+FEFF は残す			
+S-28	文書どおり	動かした	U+FFFD に置き換える			
+S-29	文書どおり	動かした	\r\r と \n\r で送り出す			
+S-30	文書どおり	動かした	CR|LF の分割で改行 1 つ			
+S-31	文書どおり	動かした	NULL 入りの data・event をそのまま渡す			
+S-32	文書どおり	動かした	2 万字の id をそのまま送り、431 で http_status・閉じる			
+S-33	実装だけ	動かした	数値・文字列・null は new Headers で同期 TypeError			
+S-34	実装だけ	動かした	不正な名前・値は同期 TypeError			
+S-35	実装だけ	動かした	2 要素でない配列は同期 TypeError			
+S-36	未決	動かした	値 undefined を文字列 'undefined' として毎回送る	I-10	低	テストは正しい型の値だけ使う
+S-37	実装だけ	動かした	Headers が大文字小文字を問わず、利用者の accept で置き換える			
+S-38	実装だけ	動かした	両方あると 'a, b' と結合した値が初期値			
+S-39	未決	動かした	Host は無視。transfer-encoding などは fetch が毎回拒み network を繰り返す	I-3	中	テストは普通のヘッダーだけ使う
+S-40	実装だけ	動かした	null は TypeError			
+S-41	実装だけ	動かした	instanceof で判定し TypeError			
+S-42	検査なし	動かした	method・body・withCredentials を黙って無視			
+S-43	文書どおり	動かした	開く			
+S-44	実装だけ	動かした	前後と ; の前の空白を除いて開く			
+S-45	実装だけ	動かした	結合された値は content_type で閉じる			
+S-46	文書どおり	動かした	どちらも content_type で閉じる			
+S-47	食い違い	動かした	on('Message') は TypeError だが off('Message') は例外なし	I-6	低	テストは on/off とも不正な名前を試さない
+S-48	文書どおり	動かした	event: open・close も message として来る			
+S-49	文書どおり	動かした	'foo ' のまま			
+S-50	文書どおり	動かした	599・600・999 は http_status で閉じる			
+S-51	文書どおり	動かした	'message'			
+N-01	文書どおり	動かした	致命的 error のリスナーで close() しても close 1 回			
+N-02	文書どおり	動かした	close リスナー内の close() は何もしない			
+N-03	文書どおり	動かした	拒否先へ 1 秒で error 47 回、close 0 回。close() で初めて 1 回(§4)			
+N-04	食い違い	動かした	L1 で close() 後、close の後に L2 が同じ message を受ける	I-1	中	テストは close() するリスナーを 1 つしか登録しない
+N-05	食い違い	動かした	E1 で close() 後、close の後に E2 が error を受ける	I-1	中	テストは error リスナー 1 つで close() する
+N-06	食い違い	動かした	O1 で close() 後、O2 が closed の状態で open を受ける	I-1	中	テストは open リスナーで close() しない
+N-07	文書どおり	動かした	中止による AbortError を error にしない			
+N-08	文書どおり	動かした	恒久的な失敗も一定間隔で永久に再接続(§3・§4 どおり)	I-3	中	
+N-09	文書どおり	動かした	§9 どおり制限しない(P-14 と同じ実験で溜め続ける)			
+N-10	文書どおり	動かした	uncaughtException の処理がないと終了コード 1 で落ちる(§7 どおり)			
+N-11	文書どおり	動かした	error リスナーなしで close だけ、例外なし			
+N-12	実装だけ	動かした	network で終わっても未完のブロックを捨てる			
+N-13	実装だけ	動かした	空の値は初期値 '' になり送らない			
+N-14	文書どおり	動かした	id: '' の後は利用者の値も送らない			
+N-15	文書どおり	動かした	application/json は content_type で閉じる			
+N-16	実装だけ	動かした	100ms 後に登録した open リスナーは呼ばれない(再送しない)			
+N-17	文書どおり	動かした	close() の後の中止でも close 1 回			
+N-18	文書どおり	動かした	コメントだけではイベントを出さない			
+N-19	文書どおり	動かした	id '0' でも付ける			
+N-20	文書どおり	動かした	on('foo') は TypeError			
+N-21	実装だけ	動かした	close リスナーの例外は close() の後にマイクロタスクで投げ直す			
+C-01	文書どおり	動かした	投げても他のリスナーと処理が続く			
+C-02	文書どおり	動かした	open で投げても m1・m2 を受ける			
+C-03	文書どおり	動かした	致命的 error のリスナーが投げても close を出す			
+C-04	文書どおり	動かした	投げても再接続を予約する			
+C-05	文書どおり	動かした	closed のまま、マイクロタスクで報告			
+C-06	文書どおり	動かした	残りの 2・3 は出さない(ただし同じイベントの後のリスナーは呼ぶ、N-04)			
+C-07	文書どおり	動かした	open で close() すると message なし			
+C-08	文書どおり	動かした	再接続なし(要求 1 回)、close 1 回			
+C-09	文書どおり	動かした	リスナーからの abort() で残りのイベントなし			
+C-10	実装だけ	動かした	配信中に off した後ろのリスナーも今回は呼ぶ(写しで回す)	I-14	低	
+C-11	実装だけ	動かした	配信中に on したリスナーは次のイベントから			
+C-12	実装だけ	動かした	リスナー内で作った別ストリームは元に影響しない			
+C-13	実装だけ	動かした	async リスナーの reject は捕まえず、プロセスが終了コード 1 で落ちる	I-15	低	
+C-14	実装だけ	動かした	false を返しても無視して次のリスナーを呼ぶ			
+C-15	実装だけ	動かした	リスナーが 300ms 止めると次の message は 302ms に届く			
+C-16	文書どおり	動かした	二重登録でも 1 回だけ呼ぶ			
+C-17	実装だけ	動かした	this は undefined			
+C-18	文書どおり	動かした	close も中止もなければ close リスナーは呼ばれない(N-03 と同じ実験)			
+C-19	実装だけ	動かした	登録順に A・B・C と呼ぶ			
+F-42	実装だけ	動かした	名前の require は ERR_PACKAGE_PATH_NOT_EXPORTED。パスなら読める			
+F-43	実装だけ	動かした	呼ぶたびにグローバルの fetch を引くので差し替え後を使う			
+F-44	文書どおり	動かした	fetch がないと TypeError を network として再接続し続ける			
+F-45	未決	読んだだけ	index から export するが、§5 は呼び方と約束を決めていない	I-9	低	テストは仕様に API がないことを問わない
+F-46	実装だけ	動かした	export あり。instanceof Error も真			
+F-47	文書どおり	動かした	on/off は this を返し続けて書ける			
+F-48	実装だけ	動かした	open の後は終わりも例外も再接続。open→connecting→404 で closed と、connecting を経る			
+F-49	実装だけ	動かした	abort(reason) でも close リスナーの引数は 0 個で、reason は渡さない			
+F-50	文書どおり	動かした	503 でも retry: 150 の間隔(約 154ms)			
+F-51	文書どおり	動かした	最初の要求は作成後 7ms(待たない)			
+W-17	実装だけ	動かした	終わりと破棄を重ねても error は 1 回(disconnected)			
+W-18	実装だけ	動かした	先に登録した abort リスナーからは connecting に見える			
+P-16	文書どおり	動かした	open の後に network(UND_ERR_SOCKET)			
+P-17	文書どおり	動かした	応答前の close() で即 close、error なし			
+V-22	実装だけ	動かした	stream.url は作成時の値のまま	I-13	低	
+V-23	実装だけ	動かした	2 回 append すると初期値は 'a, b'			
+V-24	文書どおり	動かした	作成直後の lastEventId は abc			
+S-52	文書どおり	動かした	content_type、willReconnect false			
+S-53	文書どおり	動かした	http_status、willReconnect false			
+S-54	文書どおり	動かした	0 を受け付ける			
+S-55	実装だけ	動かした	URL パーサーが前後の空白を除いて受け付ける			
+S-56	実装だけ	動かした	CACHE-CONTROL でも既定値を置き換える			
+S-57	食い違い	動かした	on は TypeError、off(undefined・Symbol・1)は例外なし	I-6	低	テストは on/off とも不正な名前を試さない
+N-22	文書どおり	動かした	error なしで close だけ			
+N-23	文書どおり	動かした	§3 の手順どおり利用者のヘッダーを載せる(Content-Type は届き、Content-Length は undici が落とす)			
+N-24	文書どおり	動かした	作成直後の close() で何も出ず要求もない			
+C-20	文書どおり	動かした	close() は例外を投げずに戻る			
+C-21	実装だけ	動かした	同じオブジェクト。code は書き換えられ次のリスナーに見える			
+C-22	実装だけ	動かした	例外で終了コード 1 のとき、closed・abort リスナー 0・タイマーなしで片付け済み			
+F-52	実装だけ	動かした	EventStreamEventMap で名前ごとに引数の型を絞る。tsc で err が EventStreamError、不正名は型エラー			
+F-53	文書どおり	動かした	npm test 63 件成功。127.0.0.1 の node:http だけを使う			
+V-25	実装だけ	動かした	閉じた後も値を保つが、close() 後も同じチャンクの残りで進む(X-01)	I-7	中	
+S-58	文書どおり	動かした	'retry' だけの行は無視			
+S-59	文書どおり	動かした	'id' だけの行で '' に戻り、以後 id なし			
+S-60	未決	動かした	65536 は TypeError。0 は通り EADDRNOTAVAIL の network を繰り返す	I-3	中	テストはポート 0 を試さない
+N-25	文書どおり	動かした	close は L1 の中で入れ子に出て readyState は closed			
+C-23	実装だけ	動かした	自分を off すると次のイベントから呼ばれない			

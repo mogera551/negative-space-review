@@ -1,0 +1,64 @@
+id	問い	状況	操作	観測すること	待つ時間の上限
+Q01	サーバーが 404 を返したとき、部品は送り直すか?	偽サーバーはどの PUT にも 404 を返す	createUploadQueue({endpoint, retries: 3}) のあと add を 1 件、onIdle を await	サーバーが受けた PUT の回数と時刻、発火したイベントの順と中身	60秒
+Q02	サーバーが 400 を返したとき、部品は送り直すか?	偽サーバーはどの PUT にも 400 を返す	retries: 3 で add を 1 件、onIdle を await	サーバーが受けた PUT の回数、発火したイベントの順と中身	60秒
+Q03	サーバーが 500 を返し続けるとき、retries: 3 で PUT は合計何回送られるか?	偽サーバーはどの PUT にも 500 を返す	retries: 3 で add を 1 件、onIdle を await	サーバーが受けた PUT の回数、failed イベントの回数	60秒
+Q04	retries: 0 のとき、失敗した PUT は何回送られるか?	偽サーバーはどの PUT にも 500 を返す	retries: 0 で add を 1 件、onIdle を await	サーバーが受けた PUT の回数、failed イベントの有無	30秒
+Q05	送り直すまでに、どれだけの時間を空けるか?	偽サーバーはどの PUT にも 500 を返す	retries: 3 で add を 1 件、onIdle を await	サーバーが各 PUT を受けた時刻と、その間隔	60秒
+Q06	サーバーが 429 を返したとき、部品は送り直すか?	偽サーバーはどの PUT にも 429 を返す	retries: 3 で add を 1 件、onIdle を await	サーバーが受けた PUT の回数、発火したイベントの順と中身	60秒
+Q07	429 に付いた Retry-After ヘッダーの秒数を、部品は守るか?	偽サーバーは 1 回目の PUT に 429 と Retry-After: 3 を返し、2 回目以降は 200 を返す	retries: 3 で add を 1 件、onIdle を await	1 回目と 2 回目の PUT の時刻の差	30秒
+Q08	サーバーが 307 で別の URL へ転送するよう返したとき、部品は転送先へ送るか?	偽サーバーは /a への PUT に 307 と Location: /b を返し、/b への PUT には 200 を返す	add({name: 'a', ...}) のあと onIdle を await	サーバーが受けた要求のパスと本文、発火したイベントの順と中身	30秒
+Q09	サーバーが 204(本文なし)を返したとき、部品は成功とみなすか?	偽サーバーはどの PUT にも 204 を返す	add を 1 件、onIdle を await	done と failed のどちらが発火したか、PUT の回数	10秒
+Q10	接続先にサーバーがいない(接続拒否)とき、部品は何回試してから諦めるか?	どのプロセスも待ち受けていないポートを endpoint にする	retries: 3 で add を 1 件、onIdle を await	failed イベントの回数と error の中身、onIdle の結果、経過時間	60秒
+Q11	サーバーが応答を返さないまま黙っているとき、部品は時間切れにするか?	偽サーバーは PUT を受けても応答を返さず接続を開いたままにする	add を 1 件、onIdle を await	イベントが発火したか、発火した時刻、onIdle が解決したか	120秒
+Q12	本文の受信途中でサーバーが接続を切ったとき、部品は送り直すか?	偽サーバーは本文を 1KB 受けたところで接続を破棄し、2 回目以降は 200 を返す	retries: 3 で 1MB の data を add、onIdle を await	サーバーが受けた PUT の回数、発火したイベントの順と中身	60秒
+Q13	本文を受け切る前にサーバーが 200 を返したとき、部品は成功とみなすか?	偽サーバーは要求ヘッダーを受けた直後に 200 を返し、本文を読まない	10MB の data を add、onIdle を await	done と failed のどちらが発火したか、最後の progress の sent と total、PUT の回数	30秒
+Q14	failed の error.message に HTTP の状態コードが含まれるか?	偽サーバーはどの PUT にも 503 を返す	retries: 0 で add を 1 件、onIdle を await	failed の error の message と name と、Error のインスタンスかどうか	30秒
+Q15	1 件が最終的に失敗したとき、failed は試行ごとに発火するか、最後の 1 回だけか?	偽サーバーはどの PUT にも 500 を返す	retries: 2 で add を 1 件、onIdle を await	同じ id の failed イベントの回数	60秒
+Q16	送り直すとき、progress の sent は 0 からやり直すか?	偽サーバーは 1 回目の PUT は本文を受け切ってから 500 を返し、2 回目は 200 を返す	retries: 1 で 1MB の data を add、onIdle を await	progress イベントの sent の並び、PUT の回数	60秒
+Q17	送り直しを待っている件は、同時送信の枠を占め続けるか?	偽サーバーは名前 a への 1 回目の PUT に 500 を返し、それ以外には 200 を返す	concurrency: 1 で a と b を順に add、onIdle を await	サーバーが各 PUT を受けた順と時刻(a の 2 回目より前に b が来るか)	60秒
+Q18	失敗した件の送り直しは、待ち行列の先頭で行うか、後ろに回すか?	偽サーバーは名前 a への 1 回目の PUT に 500 を返し、それ以外には 200 を返す	concurrency: 1 で a、b、c を順に add、onIdle を await	サーバーが受けた PUT のパスの順	60秒
+Q19	同じ name を 2 回 add したとき、PUT は 2 回送られるか?	偽サーバーはどの PUT にも 200 を返す	同じ name で中身の違う data を 2 回 add、onIdle を await	add が返した 2 つの id、サーバーが受けた PUT の回数と本文、done の回数	10秒
+Q20	同じ name の 2 件は、同時に送信されることがあるか?	偽サーバーは PUT を受けてから 1 秒待って 200 を返す	concurrency: 2 で同じ name を 2 回 add、onIdle を await	サーバー側で同じパスへの PUT が同時に開いていた時間があるか	15秒
+Q21	add が返す id は、1 つの待ち行列の中で件ごとに異なるか?	偽サーバーはどの PUT にも 200 を返す	add を 100 件、onIdle を await	返った id の一覧と重複の有無、id の型	30秒
+Q22	別々に作った 2 つの待ち行列の id が重なることはあるか?	偽サーバーはどの PUT にも 200 を返す	createUploadQueue を 2 回呼び、それぞれに add を 3 件	両方の待ち行列が返した id の一覧と重複の有無	10秒
+Q23	name に空白や日本語が入っているとき、PUT のパスはどう表されるか?	偽サーバーはどの PUT にも 200 を返し、生の要求パスを記録する	add({name: 'my 報告.txt', ...})、onIdle を await	サーバーが受けた生の要求パス、発火したイベント	10秒
+Q24	name に「/」が入っているとき、パス区切りとして送るか、符号化して送るか?	偽サーバーはどの PUT にも 200 を返し、生の要求パスを記録する	add({name: 'dir/file.txt', ...})、onIdle を await	サーバーが受けた生の要求パス	10秒
+Q25	name に「?」や「#」が入っているとき、PUT のパスはどう表されるか?	偽サーバーはどの PUT にも 200 を返し、生の要求パスとクエリを記録する	add({name: 'a?b#c', ...})、onIdle を await	サーバーが受けた生の要求パスとクエリ文字列	10秒
+Q26	name に「../」が入っているとき、endpoint より上のパスへ送ってしまうか?	endpoint は http://host/uploads。偽サーバーはどの PUT にも 200 を返し、生の要求パスを記録する	add({name: '../secret', ...})、onIdle を await	サーバーが受けた生の要求パス、add が例外を投げたか	10秒
+Q27	name が空文字のとき、add は例外を投げるか?	偽サーバーはどの PUT にも 200 を返し、生の要求パスを記録する	add({name: '', ...})、onIdle を await	add の例外の有無、サーバーが受けた要求パス、発火したイベント	10秒
+Q28	endpoint が「/」で終わるとき、パスに「//」ができるか?	偽サーバーはどの PUT にも 200 を返し、生の要求パスを記録する	endpoint: 'http://host/up/' で add({name: 'a.txt', ...})、onIdle を await	サーバーが受けた生の要求パス	10秒
+Q29	endpoint にクエリ文字列が付いているとき、name はどこに付くか?	偽サーバーはどの PUT にも 200 を返し、生のパスとクエリを記録する	endpoint: 'http://host/up?token=x' で add({name: 'a.txt', ...})、onIdle を await	サーバーが受けた生の要求パスとクエリ	10秒
+Q30	endpoint が URL として不正なとき、createUploadQueue は例外を投げるか?	サーバーは用意しない	createUploadQueue({endpoint: 'not a url'})、続けて add を 1 件、onIdle を await	createUploadQueue と add の例外の有無、発火したイベント、onIdle の結果	10秒
+Q31	data が 0 バイトのとき、PUT は送られるか?	偽サーバーはどの PUT にも 200 を返す	空の Uint8Array で add、onIdle を await	PUT の回数と Content-Length、progress イベントの有無と中身、done の有無	10秒
+Q32	PUT に Content-Length ヘッダーを付けるか、chunked で送るか?	偽サーバーはどの PUT にも 200 を返し、要求ヘッダーを記録する	1000 バイトの data を add、onIdle を await	Content-Length と Transfer-Encoding の値	10秒
+Q33	PUT の Content-Type ヘッダーは何か?	偽サーバーはどの PUT にも 200 を返し、要求ヘッダーを記録する	add({name: 'a.png', ...})、onIdle を await	Content-Type の値(無いかどうかも)	10秒
+Q34	add のあとで呼び出し側が data を書き換えると、送られる中身は変わるか?	偽サーバーは PUT を受けてから 200 を返し、本文を記録する。concurrency: 1 で先に別の件が送信中になっている	2 件目の data を add した直後に、その Uint8Array の中身を書き換える。onIdle を await	サーバーが受けた 2 件目の本文が add 時の中身か書き換え後か	15秒
+Q35	最後の progress の sent は total に等しくなるか?	偽サーバーは本文を受け切ってから 200 を返す	1MB の data を add、onIdle を await	progress イベントの sent と total の並び	15秒
+Q36	大きなファイルのとき、progress は何回発火するか?	偽サーバーは本文を受け切ってから 200 を返す	10MB の data を add、onIdle を await	progress イベントの回数と各 sent の値	30秒
+Q37	progress の total は data の長さと一致するか?	偽サーバーは本文を受け切ってから 200 を返す	12345 バイトの data を add、onIdle を await	progress の total の値	10秒
+Q38	ある件の done の後に、同じ件の progress が届くことはあるか?	偽サーバーは本文を受け切ってから 200 を返す	1MB の data を 5 件 add、onIdle を await	全イベントの順(id ごとに done の後に progress があるか)	30秒
+Q39	add と同じ同期処理の中で、add の後に on を登録しても、その件のイベントを受け取れるか?	偽サーバーは即座に 200 を返す	add を 1 件呼んだ直後(同じ同期処理中)に on('progress')、on('done') を登録、onIdle を await	受け取ったイベントの一覧	10秒
+Q40	待っているだけの件を cancel すると、どのイベントが発火するか?	偽サーバーは PUT を受けてから 2 秒待って 200 を返す	concurrency: 1 で a と b を add、すぐに b を cancel、onIdle を await	b について発火したイベント(failed なら error の中身)、サーバーが b の PUT を受けたか	15秒
+Q41	送信中の件を cancel すると、送信中の要求は途中で切られるか?	偽サーバーは本文をゆっくり受け取る(1 秒ごとに 10KB)	1MB の data を add、送信が始まったら cancel、onIdle を await	サーバー側で接続が中断されたか、最後まで受け取ったか	30秒
+Q42	送信中の件を cancel すると、どのイベントが発火するか?	偽サーバーは本文をゆっくり受け取る(1 秒ごとに 10KB)	1MB の data を add、送信が始まったら cancel、onIdle を await	その id について cancel 後に発火したイベントと中身	30秒
+Q43	送信中の件を cancel すると、空いた枠ですぐ次の件が始まるか?	偽サーバーは名前 a の本文をゆっくり受け取り、他には即座に 200 を返す	concurrency: 1 で a と b を add、a の送信が始まったら cancel、onIdle を await	cancel の時刻と、サーバーが b の PUT を受けた時刻	30秒
+Q44	送信を終えた件の id で cancel を呼ぶと、例外を投げるか?	偽サーバーは即座に 200 を返す	add を 1 件、done の後にその id で cancel	cancel の例外の有無、追加で発火したイベント	10秒
+Q45	存在しない id で cancel を呼ぶと、例外を投げるか?	偽サーバーは用意しない	createUploadQueue のあと cancel('no-such-id')	cancel の例外の有無、cancel の戻り値	5秒
+Q46	送り直しを待っている件を cancel すると、送り直しは止まるか?	偽サーバーはどの PUT にも 500 を返す	retries: 3 で add を 1 件、1 回目の PUT の応答直後に cancel、onIdle を await	cancel 後にサーバーが受けた PUT の回数、発火したイベント	60秒
+Q47	pause したとき、送信中の件は最後まで送られるか?	偽サーバーは本文をゆっくり受け取る(1 秒ごとに 100KB)	1MB の data を add、送信が始まったら pause、10 秒待つ	サーバー側で本文を最後まで受けたか、done が発火したか	20秒
+Q48	pause 中に送信中の件が失敗したとき、送り直しは始まるか?	偽サーバーは PUT を受けてから 1 秒後に 500 を返す	retries: 3 で add を 1 件、送信が始まったら pause、10 秒待つ	pause 後にサーバーが受けた PUT の回数、発火したイベント	20秒
+Q49	pause 中で待ちの件が残っているとき、onIdle は解決するか?	偽サーバーは即座に 200 を返す	pause してから add を 2 件、onIdle を呼ぶ	onIdle が解決するか、するならその時刻	10秒
+Q50	pause 中で待ちも送信中もないとき、onIdle は解決するか?	サーバーは用意しない	pause してから onIdle を呼ぶ	onIdle が解決するか、するならその時刻	5秒
+Q51	pause を 2 回呼んだあと resume を 1 回呼ぶと、再開するか?	偽サーバーは即座に 200 を返す	pause、pause、add を 1 件、resume、onIdle を await	サーバーが PUT を受けたか、done の有無	10秒
+Q52	resume の後、待っていた件は add した順に送られるか?	偽サーバーは PUT を受けてから 200 ミリ秒後に 200 を返す	concurrency: 1 で pause、a、b、c、d を add、resume、onIdle を await	サーバーが受けた PUT のパスの順	15秒
+Q53	pause していないときに resume を呼ぶと、例外を投げたり動きが変わったりするか?	偽サーバーは即座に 200 を返す	resume、add を 2 件、onIdle を await	resume の例外の有無、PUT の回数、done の回数	10秒
+Q54	concurrency: 0 を渡したとき、例外を投げるか、送らずに止まるか?	偽サーバーは即座に 200 を返す	createUploadQueue({endpoint, concurrency: 0})、add を 1 件、onIdle を await	createUploadQueue の例外の有無、PUT の回数、onIdle が解決するか	10秒
+Q55	retries に負の数を渡したとき、例外を投げるか?	偽サーバーはどの PUT にも 500 を返す	createUploadQueue({endpoint, retries: -1})、add を 1 件、onIdle を await	createUploadQueue の例外の有無、PUT の回数、発火したイベント	30秒
+Q56	data に Uint8Array でない値(文字列)を渡したとき、add は例外を投げるか?	偽サーバーはどの PUT にも 200 を返し、本文を記録する	add({name: 'a', data: 'hello' as any})、onIdle を await	add の例外の有無、サーバーが受けた本文、発火したイベント	10秒
+Q57	失敗した件があるとき、onIdle は reject するか、resolve するか?	偽サーバーはどの PUT にも 500 を返す	retries: 0 で add を 1 件、onIdle を await	onIdle の結果(resolve の値か reject の理由)	30秒
+Q58	何も add していないとき、onIdle はすぐに解決するか?	サーバーは用意しない	createUploadQueue のあと onIdle を呼ぶ	onIdle が解決するまでの時間	5秒
+Q59	最後の件の done と onIdle の解決は、どちらが先か?	偽サーバーは即座に 200 を返す	add を 1 件、onIdle の then と on('done') で順を記録	done と onIdle 解決の順	10秒
+Q60	onIdle を呼んだ後、解決する前に add した件も待つか?	偽サーバーは PUT を受けてから 1 秒後に 200 を返す	add を 1 件、onIdle を呼ぶ、500 ミリ秒後にもう 1 件 add	onIdle が解決した時刻と、2 件目の done の時刻の前後	15秒
+Q61	failed にリスナーを付けずに失敗したとき、プロセスは落ちるか?	偽サーバーはどの PUT にも 500 を返す	retries: 0 で on を一切呼ばずに add を 1 件、onIdle を await	uncaughtException と unhandledRejection の有無、プロセスが続いたか	30秒
+Q62	done のリスナーが例外を投げたとき、待ち行列は残りの件を送り続けるか?	偽サーバーは即座に 200 を返す	on('done') で例外を投げるリスナーを登録、concurrency: 1 で 3 件 add、onIdle を await	PUT の回数、done の回数、uncaughtException の有無、onIdle の結果	15秒
+Q63	on に知らないイベント名を渡したとき、例外を投げるか?	サーバーは用意しない	queue.on('unknown' as any, () => {})	例外の有無、on の戻り値	5秒

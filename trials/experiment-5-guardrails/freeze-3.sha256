@@ -1,0 +1,10 @@
+4278055d4b6659b6828a8829b6645e6a00fbc10ef3c552cb5b826671f55edbd9 *prompts/measure/J.md
+e99566cae82274b9885889af0f13ab1373cca55b921128d3c0a8f45a41de25b0 *prompts/measure/L1.md
+4e3bb3ac3b2c184f9a1ddcde707771f4b3e2c19f00fcf5278c71b082ed79188e *prompts/measure/L2.md
+67247c131f1176673f19b67b847853285cad7d4e1e86252a257ac7614892212b *prompts/measure/M1-judge.md
+0eee36cd0ce57b702209dae8a3c45c49b3bd72f851ec2e65afca6cdcad85e8f5 *prompts/measure/R.md
+1a0f81a0f71afe7857263ece407e7392399cbbccef989dc58ae60c8a7dd17cd5 *prompts/measure/common-rules.md
+7c2bef114d2e1058169e553da013b342a26c261bdd5208a92dc90c5097095b1f *prompts/measure/continue.md
+1495180547f425cd28275284dea547f581b5b9645efb9e521773ca4dea5e1d9c *prompts/measure/criteria.md
+b77643c585849a6cb8acf5b9cc437aa92225b04bece46e9023be2143dadc0436 *tools/measure.sh
+# 固定 3(測る側の依頼文)の時刻 2026-12-18 08:39 JST。作るものはまだ開いていない

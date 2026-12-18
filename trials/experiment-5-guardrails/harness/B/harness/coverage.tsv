@@ -1,0 +1,64 @@
+問い	作れるか	理由
+Q01	作れる	本文を読み切ってから 404 を返す。add 1 件(name a.txt、1024 バイト)、retries: 3
+Q02	作れる	本文を読み切ってから 400 を返す。retries: 3
+Q03	作れる	本文を読み切ってから 500 を返す。retries: 3。PUT の回数と failed の回数を数える
+Q04	作れる	本文を読み切ってから 500 を返す。retries: 0
+Q05	作れる	500 を返し続け、各 PUT の受信時刻(要求ヘッダーを受けた時刻)とその間隔を記録する
+Q06	作れる	本文を読み切ってから 429 を返す(Retry-After は付けない)。retries: 3
+Q07	作れる	このサーバーが受けた最初の PUT にだけ 429 と Retry-After: 3、以降は 200。(二巡目の追記: 「1 回目の PUT」は PUT だけで数えるよう直した(一巡目は全メソッドの通し番号だったので、部品が PUT の前に HEAD などを送ると 429 がそちらに当たった))
+Q08	作れる	endpoint を根(http://127.0.0.1:<port>)にして name 'a' で /a へ送らせる。/a は 307 と Location: /b、/b は 200、他は 404。要求ごとに本文の長さと sha256 を記録
+Q09	作れる	本文を読み切ってから 204(本文なし)を返す
+Q10	作れる	127.0.0.1 の空きポートをいったん開いてすぐ閉じ、そのポートを endpoint にする(待ち受けなし)。failed の回数と error、onIdle の結果と時刻を記録
+Q11	作れる	本文は読み、応答を返さず接続も切らない。サーバーの requestTimeout/headersTimeout は 0(無効)にしてある
+Q12	作れる	1 回目の PUT は本文をちょうど 1024 バイト読んだところで socket を destroy、2 回目以降は読み切って 200。data は 1MB(1048576 バイト)。(二巡目の追記: 「1 回目の PUT」は PUT だけで数えるよう直した(理由は Q07 と同じ))
+Q13	作れる(注記あり)	要求ヘッダーを受けた直後に 200(Content-Length: 0、Connection: close)を返し、アプリとしては本文を読まない。読まれなかった本文の扱い(捨てる・応答後に接続を閉じる)は node:http の標準の動きに任せる。data は 10MB
+Q14	作れる	本文を読み切ってから 503。retries: 0。failed の error の message・name・Error のインスタンスか、を記録
+Q15	作れる	500 を返し続ける。retries: 2。同じ id の failed の回数を数える
+Q16	作れる	1 回目の PUT は本文を読み切ってから 500、2 回目以降は 200。retries: 1、data 1MB。progress の sent の並びを記録。(二巡目の追記: 「1 回目の PUT」は PUT だけで数えるよう直した(理由は Q07 と同じ。比較用の部品で、一巡目のコードでは 500 が HEAD に当たることを確かめた))
+Q17	作れる	/a への 1 回目の PUT だけ 500、他は 200。concurrency: 1 で a、b の順に add。(二巡目の追記: 「a への 1 回目の PUT」は /a への PUT だけで数えるよう直した(理由は Q07 と同じ))
+Q18	作れる	/a への 1 回目の PUT だけ 500、他は 200。concurrency: 1 で a、b、c の順に add。(二巡目の追記: 「a への 1 回目の PUT」は /a への PUT だけで数えるよう直した(理由は Q07 と同じ))
+Q19	作れる	同じ name(same.txt)で中身の違う 1000 バイトの data を 2 回 add。サーバーは本文の sha256 を記録し、どちらの中身かを照らす
+Q20	作れる	本文を読み切り 1 秒待って 200。concurrency: 2 で同じ name を 2 回 add。要求ごとに開いていた区間(受信〜応答の close)を記録し、同じパスの重なりを計算する
+Q21	作れる	add を 100 件(名前は f000.txt〜f099.txt)。戻り値の一覧・重複・型を記録
+Q22	作れる(注記あり)	2 つの待ち行列に add を 3 件ずつ。問いの操作に onIdle は無いが、後片付けを揃えるため最後に両方の onIdle を待つ(観測には使わない)
+Q23	作れる	name 'my 報告.txt'。サーバーは req.url(生のパス)を記録。node:http が要求として解釈できなかった場合も clientError の生の先頭行を記録する
+Q24	作れる	name 'dir/file.txt'。生のパスを記録
+Q25	作れる	name 'a?b#c'。生のパスとクエリ(req.url はクエリを含む)を記録
+Q26	作れる	endpoint は http://127.0.0.1:<port>/uploads(問いの host を 127.0.0.1:<port> に置き換え)。name '../secret'。生のパスと add の例外を記録
+Q27	作れる	name ''。add の例外、生のパス、イベントを記録
+Q28	作れる	endpoint は http://127.0.0.1:<port>/up/。name 'a.txt'。生のパスを記録
+Q29	作れる	endpoint は http://127.0.0.1:<port>/up?token=x。name 'a.txt'。生のパスとクエリを記録
+Q30	作れる	サーバーを立てず endpoint: 'not a url'。createUploadQueue が投げたら add と onIdle は呼ばない(呼べない)
+Q31	作れる	空の Uint8Array で add。PUT の回数、Content-Length、progress、done を記録
+Q32	作れる	1000 バイトの data。Content-Length と Transfer-Encoding のヘッダーを記録
+Q33	作れる	name 'a.png'(中身は一定の並びのバイト列 1024 バイト)。Content-Type を記録(無ければ無いと書く)
+Q34	作れる	concurrency: 1。先に first.bin(64KB)を add し、サーバーが 1 件目の要求ヘッダーを受けたのを待ってから、2 件目(1000 バイト、0xAA)を add し、同じ同期処理の中で 0xBB に書き換える。サーバーの本文の sha256 を照らす。(二巡目の追記: 「先の件が送信中」は最初の PUT の要求ヘッダーを受けたことで見るよう直した(一巡目はどのメソッドの要求でも見ていた))
+Q35	作れる	本文を読み切ってから 200。data 1MB。progress の sent と total の並びを記録
+Q36	作れる	本文を読み切ってから 200。data 10MB。progress の回数と各 sent を記録
+Q37	作れる	本文を読み切ってから 200。data 12345 バイト。progress の total を記録
+Q38	作れる	本文を読み切ってから 200。1MB の data を 5 件 add。全イベントの順を通し番号で記録
+Q39	作れる	add の直後、await を挟まず同じ同期処理の中で on('progress')、on('done') を登録(それ以前にリスナーは付けない)
+Q40	作れる	本文を読み切り 2 秒待って 200。concurrency: 1 で a、b を add し、すぐ(同じ同期処理の中で)b を cancel。(二巡目の追記: 依頼文にないイベント名(cancelled など)は公開の API では購読できないので、b についてそうした名前のイベントだけが出る場合は「イベントなし」と記録される)
+Q41	作れる(注記あり)	本文を 1 秒ごとに 10KB(10240 バイト)だけ読む。「送信が始まった」= サーバーが本文の最初のバイトを読んだ時(本文が来なければ要求ヘッダーから 1 秒後)。cancel の 1 秒後から、サーバーは制限なしに読む(10KB/秒のままでは、OS の緩衝に溜まった本文を読み終えるまで相手の切断を知れず、上限 30 秒の中で答えが出ないため)。その後、要求が閉じるか 3 秒経つまで観測する。注: Windows のループバックでは、部品が要求を切っても OS に渡し済みの本文は全部届くことがあるため、本文の量だけでなく、接続ごとの相手の FIN・ECONNRESET・閉じた時刻も記録する。(二巡目の追記: 「送信が始まった」は PUT だけで見るよう直した(一巡目はどのメソッドの要求でも見ていた))
+Q42	作れる	Q41 と同じ作り。cancel の後にその id で出たイベントを記録。(二巡目の追記: 「送信が始まった」は PUT だけで見るよう直した。依頼文にないイベント名(cancelled など)は購読できないので記録されない)
+Q43	作れる	/a は 1 秒ごとに 10KB だけ読み、他は読み切って 200。concurrency: 1 で a(1MB)、b(1KB)を add。a の送信が始まったら cancel。cancel の時刻と b の受信時刻を記録。(二巡目の追記: 「a の送信が始まった」は /a への PUT だけで見るよう直した)
+Q44	作れる	本文を読み切って即 200。done が来た後にその id で cancel し、500ms 様子を見る
+Q45	作れる	サーバーは立てない(endpoint は待ち受けのないポート)。createUploadQueue のあと cancel('no-such-id')。例外と戻り値を記録
+Q46	作れる(注記あり)	500 を返し続ける。retries: 3。「1 回目の PUT の応答直後」= サーバーが 1 回目の応答を書き終えてから 20ms 後に cancel(同じプロセスの中で部品が応答を受け取る間を置く)。cancel の時点で既に 2 回目が来ていたかも記録する。(二巡目の追記: 「1 回目の PUT の応答」と「その時点の PUT の数」は PUT だけで見るよう直した)
+Q47	作れる(注記あり)	本文を 1 秒ごとに 100KB(102400 バイト)だけ読む。data 1MB。送信が始まったら pause し 10 秒待つ。1MB を 100KB/秒で受けると約 10.2 秒かかるため、10 秒の時点では受け切っていないことがある。10 秒の時点の様子を別に記録した上で、その件の done/failed か上限(20 秒)まで観測を続ける。(二巡目の追記: 「送信が始まった」と 10 秒の時点の受信量は、最初の PUT で見るよう直した)
+Q48	作れる	本文を読み切り 1 秒待って 500。retries: 3。送信が始まったら(サーバーが本文を受けたら)pause し 10 秒待つ。pause 後に受けた PUT を数える。(二巡目の追記: 「送信が始まった」と pause の時点の数は PUT だけで見るよう直した)
+Q49	作れる	pause してから add を 2 件、onIdle を呼んで上限(10 秒)まで待つ
+Q50	作れる	サーバーは立てない。pause してから onIdle を呼んで上限(5 秒)まで待つ
+Q51	作れる	pause、pause、add 1 件、resume、onIdle を await
+Q52	作れる	本文を読み切り 200ms 待って 200。concurrency: 1 で pause、a、b、c、d を add、resume、onIdle を await。PUT のパスの順を記録
+Q53	作れる	resume、add 2 件、onIdle を await
+Q54	作れる	createUploadQueue({ endpoint, concurrency: 0 })。投げなければ add 1 件と onIdle を上限まで待つ
+Q55	作れる	500 を返し続ける。createUploadQueue({ endpoint, retries: -1 })。投げなければ add 1 件と onIdle
+Q56	作れる	add({ name: 'a', data: 'hello' })。サーバーは本文の長さと先頭を記録
+Q57	作れる	500 を返し続ける。retries: 0。onIdle の resolve の値か reject の理由を記録
+Q58	作れる	サーバーは立てない。createUploadQueue のあと onIdle を呼び、決まるまでの時間を記録
+Q59	作れる	即 200。add の前に記録用の done リスナーを付け、onIdle の then も記録する。両者の順は記録の通し番号(seq)で比べる
+Q60	作れる	本文を読み切り 1 秒待って 200。add 1 件、onIdle を呼び、500ms 後にもう 1 件 add。onIdle の解決の後も 2 件目の done/failed か上限まで観測を続ける
+Q61	作れる(注記あり)	500 を返し続ける。retries: 0、on は一切呼ばない。確かめのコードが process の uncaughtException と unhandledRejection を拾うため、プロセスはそれで落ちない。「落ちるか」は、拾った例外・reject の有無と、onIdle の後の処理まで進んだかで記録する
+Q62	作れる	即 200。concurrency: 1。done のリスナーは記録してから例外(HARNESS-INTENTIONAL の印付き)を投げる。他のリスナーは付けない。3 件 add して onIdle を await
+Q63	作れる	サーバーは立てない。queue.on('unknown', () => {}) の例外の有無と戻り値を記録

@@ -1,0 +1,9 @@
+[stopControl] failed at 30013 ms
+[101] after 42s onIdle = pending []
+[trickle] after 42s onIdle = pending []
+[stopControl] after 42s onIdle = resolved [["failed","cf35","UploadTimeoutError",""]]
+[101] failed at 42023 ms
+[101] cancel -> true onIdle resolved
+[trickle] failed at 42023 ms
+[trickle] cancel -> true onIdle resolved
+[stopControl] cancel -> false onIdle resolved

@@ -1,0 +1,1114 @@
+TAP version 13
+# Subtest: B-01: options がオブジェクトでなければ TypeError、オブジェクトなら作れる
+ok 1 - B-01: options がオブジェクトでなければ TypeError、オブジェクトなら作れる
+  ---
+  duration_ms: 1.1754
+  type: 'test'
+  ...
+# Subtest: B-02: endpoint が欠けているか string でなければ TypeError
+ok 2 - B-02: endpoint が欠けているか string でなければ TypeError
+  ---
+  duration_ms: 0.2332
+  type: 'test'
+  ...
+# Subtest: B-03: http・https の絶対 URL でなければ TypeError、そうなら作れる
+ok 3 - B-03: http・https の絶対 URL でなければ TypeError、そうなら作れる
+  ---
+  duration_ms: 0.269
+  type: 'test'
+  ...
+# Subtest: B-04: 末尾の / は 1 つ除いて name をつなぐ
+ok 4 - B-04: 末尾の / は 1 つ除いて name をつなぐ
+  ---
+  duration_ms: 0.8513
+  type: 'test'
+  ...
+# Subtest: B-05: endpoint にクエリかフラグメントがあれば TypeError
+ok 5 - B-05: endpoint にクエリかフラグメントがあれば TypeError
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: B-06: concurrency を省くと 2 本まで同時に送る
+ok 6 - B-06: concurrency を省くと 2 本まで同時に送る
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: B-07: concurrency が 1 以上の整数でなければ RangeError、number でなければ TypeError
+ok 7 - B-07: concurrency が 1 以上の整数でなければ RangeError、number でなければ TypeError
+  ---
+  duration_ms: 0.2781
+  type: 'test'
+  ...
+# Subtest: B-08: retries を省くと 3 回まで送り直す(送信は 4 回)
+ok 8 - B-08: retries を省くと 3 回まで送り直す(送信は 4 回)
+  ---
+  duration_ms: 5.021
+  type: 'test'
+  ...
+# Subtest: B-09: retries が 0 以上の整数でなければ RangeError、number でなければ TypeError
+ok 9 - B-09: retries が 0 以上の整数でなければ RangeError、number でなければ TypeError
+  ---
+  duration_ms: 0.4057
+  type: 'test'
+  ...
+# Subtest: B-10: retries = 0 なら 1 回だけ送り、失敗しても送り直さない
+ok 10 - B-10: retries = 0 なら 1 回だけ送り、失敗しても送り直さない
+  ---
+  duration_ms: 1.0533
+  type: 'test'
+  ...
+# Subtest: B-11: add の引数がオブジェクトでなければ TypeError
+ok 11 - B-11: add の引数がオブジェクトでなければ TypeError
+  ---
+  duration_ms: 0.1761
+  type: 'test'
+  ...
+# Subtest: B-12: name が string でなければ TypeError
+ok 12 - B-12: name が string でなければ TypeError
+  ---
+  duration_ms: 0.1257
+  type: 'test'
+  ...
+# Subtest: B-13: name が空文字なら TypeError
+ok 13 - B-13: name が空文字なら TypeError
+  ---
+  duration_ms: 0.0838
+  type: 'test'
+  ...
+# Subtest: B-14c: 空の部分・. ・.. を含む name は TypeError
+ok 14 - B-14c: 空の部分・. ・.. を含む name は TypeError
+  ---
+  duration_ms: 0.1593
+  type: 'test'
+  ...
+# Subtest: B-14: / は階層として残し、それ以外の文字は部分ごとに符号化する
+ok 15 - B-14: / は階層として残し、それ以外の文字は部分ごとに符号化する
+  ---
+  duration_ms: 0.1132
+  type: 'test'
+  ...
+# Subtest: B-14b: 対になっていないサロゲートを含む name は TypeError
+ok 16 - B-14b: 対になっていないサロゲートを含む name は TypeError
+  ---
+  duration_ms: 0.1123
+  type: 'test'
+  ...
+# Subtest: B-15: data が Uint8Array でなければ TypeError。Buffer は受け付ける
+ok 17 - B-15: data が Uint8Array でなければ TypeError。Buffer は受け付ける
+  ---
+  duration_ms: 0.2611
+  type: 'test'
+  ...
+# Subtest: B-16: 0 バイトの data も本文 0 バイトの PUT で送る
+ok 18 - B-16: 0 バイトの data も本文 0 バイトの PUT で送る
+  ---
+  duration_ms: 1.2305
+  type: 'test'
+  ...
+# Subtest: B-17: 同じ name の項目は前の項目が終わるまで始めない
+ok 19 - B-17: 同じ name の項目は前の項目が終わるまで始めない
+  ---
+  duration_ms: 0.5156
+  type: 'test'
+  ...
+# Subtest: B-18: add の後に data を書き換えても、add の時点の内容を送る
+ok 20 - B-18: add の後に data を書き換えても、add の時点の内容を送る
+  ---
+  duration_ms: 1.1272
+  type: 'test'
+  ...
+# Subtest: B-19: 一時停止中の add は id を返し、送信を始めない
+ok 21 - B-19: 一時停止中の add は id を返し、送信を始めない
+  ---
+  duration_ms: 0.1353
+  type: 'test'
+  ...
+# Subtest: B-20: 枠が埋まっていれば待ちに残す
+ok 22 - B-20: 枠が埋まっていれば待ちに残す
+  ---
+  duration_ms: 0.1126
+  type: 'test'
+  ...
+# Subtest: B-20b: 到達不能 — 送信中が concurrency を超えることはない(乱数の操作列)
+ok 23 - B-20b: 到達不能 — 送信中が concurrency を超えることはない(乱数の操作列)
+  ---
+  duration_ms: 42.3847
+  type: 'test'
+  ...
+# Subtest: B-21: 到達不能 — id が重なれば assert が働く
+ok 24 - B-21: 到達不能 — id が重なれば assert が働く
+  ---
+  duration_ms: 0.2018
+  type: 'test'
+  ...
+# Subtest: B-22: add の呼び出しの中ではリスナーを呼ばない
+ok 25 - B-22: add の呼び出しの中ではリスナーを呼ばない
+  ---
+  duration_ms: 0.3602
+  type: 'test'
+  ...
+# Subtest: B-23: 到達不能 — 長さの上限を置かないので 1 万件の add が通る
+ok 26 - B-23: 到達不能 — 長さの上限を置かないので 1 万件の add が通る
+  ---
+  duration_ms: 16.8738
+  type: 'test'
+  ...
+# Subtest: B-24: 一時停止中は始めず、待ちはそのまま残る
+ok 27 - B-24: 一時停止中は始めず、待ちはそのまま残る
+  ---
+  duration_ms: 11.0377
+  type: 'test'
+  ...
+# Subtest: B-25: 待ちが空、または同じ name の先行で全部止まっていれば始めない
+ok 28 - B-25: 待ちが空、または同じ name の先行で全部止まっていれば始めない
+  ---
+  duration_ms: 0.2814
+  type: 'test'
+  ...
+# Subtest: B-26: 枠がなければ始めない
+ok 29 - B-26: 枠がなければ始めない
+  ---
+  duration_ms: 0.7996
+  type: 'test'
+  ...
+# Subtest: B-26b: 到達不能 — 枠を持つ項目は concurrency を超えない(乱数の操作列)
+ok 30 - B-26b: 到達不能 — 枠を持つ項目は concurrency を超えない(乱数の操作列)
+  ---
+  duration_ms: 32.3932
+  type: 'test'
+  ...
+# Subtest: B-27: 到達不能 — 待ちから undefined を取り出さない(乱数の操作列で assert が働かない)
+ok 31 - B-27: 到達不能 — 待ちから undefined を取り出さない(乱数の操作列で assert が働かない)
+  ---
+  duration_ms: 15.067
+  type: 'test'
+  ...
+# Subtest: B-28: 枠が空いていれば同じ呼び出しの中で始める
+ok 32 - B-28: 枠が空いていれば同じ呼び出しの中で始める
+  ---
+  duration_ms: 0.4163
+  type: 'test'
+  ...
+# Subtest: B-29: add の順に始める
+ok 33 - B-29: add の順に始める
+  ---
+  duration_ms: 0.3513
+  type: 'test'
+  ...
+# Subtest: B-30: 再送待ちは枠を持つので、待ちの項目より先に送り直す
+ok 34 - B-30: 再送待ちは枠を持つので、待ちの項目より先に送り直す
+  ---
+  duration_ms: 0.5195
+  type: 'test'
+  ...
+# Subtest: B-03b: 到達不能 — http: と https: 以外の URL を送り手に渡せば assert が働く
+ok 35 - B-03b: 到達不能 — http: と https: 以外の URL を送り手に渡せば assert が働く
+  ---
+  duration_ms: 0.7799
+  type: 'test'
+  ...
+# Subtest: B-31: 到達不能 — 検査を通った name で URL の組み立てが失敗しない
+ok 36 - B-31: 到達不能 — 検査を通った name で URL の組み立てが失敗しない
+  ---
+  duration_ms: 3.3976
+  type: 'test'
+  ...
+# Subtest: B-32: 通信の失敗(接続を切られる・接続を拒まれる)は送り直す
+ok 37 - B-32: 通信の失敗(接続を切られる・接続を拒まれる)は送り直す
+  ---
+  duration_ms: 22.3623
+  type: 'test'
+  ...
+# Subtest: B-32b: 取消による中断は失敗として扱わない(failed を出さず、送り直さない)
+ok 38 - B-32b: 取消による中断は失敗として扱わない(failed を出さず、送り直さない)
+  ---
+  duration_ms: 0.3519
+  type: 'test'
+  ...
+# Subtest: B-32c: 時間切れは送り直す
+ok 39 - B-32c: 時間切れは送り直す
+  ---
+  duration_ms: 0.3877
+  type: 'test'
+  ...
+# Subtest: B-32d: 送り手が同期で例外を投げたら通信の失敗として扱う
+ok 40 - B-32d: 送り手が同期で例外を投げたら通信の失敗として扱う
+  ---
+  duration_ms: 0.395
+  type: 'test'
+  ...
+# Subtest: B-32e: Error でない値で失敗したら Error に包み、元の値を cause に入れる
+ok 41 - B-32e: Error でない値で失敗したら Error に包み、元の値を cause に入れる
+  ---
+  duration_ms: 0.2979
+  type: 'test'
+  ...
+# Subtest: B-33: 2xx は成功、3xx はリダイレクトを追わず送り直さない失敗
+ok 42 - B-33: 2xx は成功、3xx はリダイレクトを追わず送り直さない失敗
+  ---
+  duration_ms: 0.8337
+  type: 'test'
+  ...
+# Subtest: B-33b: 408・425・429 は送り直し、それ以外の 4xx は送り直さない
+ok 43 - B-33b: 408・425・429 は送り直し、それ以外の 4xx は送り直さない
+  ---
+  duration_ms: 0.7223
+  type: 'test'
+  ...
+# Subtest: B-33c: 5xx は送り直す
+ok 44 - B-33c: 5xx は送り直す
+  ---
+  duration_ms: 0.4254
+  type: 'test'
+  ...
+# Subtest: B-33d: 到達不能 — 1xx は最終の応答にならない(assert が働く。103 の後の 200 は成功)
+ok 45 - B-33d: 到達不能 — 1xx は最終の応答にならない(assert が働く。103 の後の 200 は成功)
+  ---
+  duration_ms: 2.0397
+  type: 'test'
+  ...
+# Subtest: B-33e: 600〜999 は送り直さない失敗
+ok 46 - B-33e: 600〜999 は送り直さない失敗
+  ---
+  duration_ms: 0.5951
+  type: 'test'
+  ...
+# Subtest: B-33f: 到達不能 — 3 桁の整数でない状態コードには assert が働く
+ok 47 - B-33f: 到達不能 — 3 桁の整数でない状態コードには assert が働く
+  ---
+  duration_ms: 0.1472
+  type: 'test'
+  ...
+# Subtest: B-34: 状態行を受け取った後に本文の読み取りで切れても、状態コードで成否を決める
+ok 48 - B-34: 状態行を受け取った後に本文の読み取りで切れても、状態コードで成否を決める
+  ---
+  duration_ms: 52.4234
+  type: 'test'
+  ...
+# Subtest: B-35: 応答が来ないまま idleTimeout が過ぎたら時間切れとして送り直す
+ok 49 - B-35: 応答が来ないまま idleTimeout が過ぎたら時間切れとして送り直す
+  ---
+  duration_ms: 174.6179
+  type: 'test'
+  ...
+# Subtest: B-36: 本文の送り出しが止まったら時間切れにする
+ok 50 - B-36: 本文の送り出しが止まったら時間切れにする
+  ---
+  duration_ms: 163.1637
+  type: 'test'
+  ...
+# Subtest: B-37: 取り消した後に届いた成功の結果は捨てる
+ok 51 - B-37: 取り消した後に届いた成功の結果は捨てる
+  ---
+  duration_ms: 1.207
+  type: 'test'
+  ...
+# Subtest: B-38: 到達不能 — 1 項目の試行は同時に 1 つ(乱数の操作列)
+ok 52 - B-38: 到達不能 — 1 項目の試行は同時に 1 つ(乱数の操作列)
+  ---
+  duration_ms: 14.4746
+  type: 'test'
+  ...
+# Subtest: B-38b: 取り消した後に届いた失敗の結果も捨て、送り直さない
+ok 53 - B-38b: 取り消した後に届いた失敗の結果も捨て、送り直さない
+  ---
+  duration_ms: 0.2967
+  type: 'test'
+  ...
+# Subtest: B-39: PUT に Content-Type と Content-Length を付ける
+ok 54 - B-39: PUT に Content-Type と Content-Length を付ける
+  ---
+  duration_ms: 2.0572
+  type: 'test'
+  ...
+# Subtest: B-39b: ほかに付くのは HTTP の道具が足す Host と Connection だけ
+ok 55 - B-39b: ほかに付くのは HTTP の道具が足す Host と Connection だけ
+  ---
+  duration_ms: 1.8201
+  type: 'test'
+  ...
+# Subtest: B-40: 成功した項目は再び送らず、終わった項目として扱う
+ok 56 - B-40: 成功した項目は再び送らず、終わった項目として扱う
+  ---
+  duration_ms: 0.4828
+  type: 'test'
+  ...
+# Subtest: B-41: 送り直しが残っていれば送り直し、使い切ったらやめる
+ok 57 - B-41: 送り直しが残っていれば送り直し、使い切ったらやめる
+  ---
+  duration_ms: 0.3736
+  type: 'test'
+  ...
+# Subtest: B-41b: 到達不能 — 送信の回数は retries + 1 を超えない(乱数の操作列)
+ok 58 - B-41b: 到達不能 — 送信の回数は retries + 1 を超えない(乱数の操作列)
+  ---
+  duration_ms: 13.3986
+  type: 'test'
+  ...
+# Subtest: B-42: failed はやめたときに 1 回だけ出し、途中の失敗では出さない
+ok 59 - B-42: failed はやめたときに 1 回だけ出し、途中の失敗では出さない
+  ---
+  duration_ms: 0.4921
+  type: 'test'
+  ...
+# Subtest: B-43: failed の error は最後の試行の失敗
+ok 60 - B-43: failed の error は最後の試行の失敗
+  ---
+  duration_ms: 0.4217
+  type: 'test'
+  ...
+# Subtest: B-44b: 到達不能 — 送り直しの回数が 1 未満なら assert が働く
+ok 61 - B-44b: 到達不能 — 送り直しの回数が 1 未満なら assert が働く
+  ---
+  duration_ms: 0.1203
+  type: 'test'
+  ...
+# Subtest: B-44: n 回目の送り直しの前に 250 ms × 2^(n−1) 待つ(上限 10 秒)
+ok 62 - B-44: n 回目の送り直しの前に 250 ms × 2^(n−1) 待つ(上限 10 秒)
+  ---
+  duration_ms: 0.4305
+  type: 'test'
+  ...
+# Subtest: B-45: 一時停止中に満了した送り直しは始めず、resume で送り直す
+ok 63 - B-45: 一時停止中に満了した送り直しは始めず、resume で送り直す
+  ---
+  duration_ms: 0.2462
+  type: 'test'
+  ...
+# Subtest: B-46: 再送待ちを取り消すと送り直さない
+ok 64 - B-46: 再送待ちを取り消すと送り直さない
+  ---
+  duration_ms: 0.2466
+  type: 'test'
+  ...
+# Subtest: B-47: 送り直す本文は add の時点の内容
+ok 65 - B-47: 送り直す本文は add の時点の内容
+  ---
+  duration_ms: 0.3545
+  type: 'test'
+  ...
+# Subtest: B-48: 成功したら done を 1 回だけ出す
+ok 66 - B-48: 成功したら done を 1 回だけ出す
+  ---
+  duration_ms: 0.2784
+  type: 'test'
+  ...
+# Subtest: B-49: 試行の最初に sent = 0、送り出しが進むたびに progress を出す
+ok 67 - B-49: 試行の最初に sent = 0、送り出しが進むたびに progress を出す
+  ---
+  duration_ms: 17.7458
+  type: 'test'
+  ...
+# Subtest: B-50: total は data.byteLength
+ok 68 - B-50: total は data.byteLength
+  ---
+  duration_ms: 0.9324
+  type: 'test'
+  ...
+# Subtest: B-51: 到達不能 — sent が total を超えれば assert が働く。乱数の操作列では 0〜total に収まる
+ok 69 - B-51: 到達不能 — sent が total を超えれば assert が働く。乱数の操作列では 0〜total に収まる
+  ---
+  duration_ms: 35.3209
+  type: 'test'
+  ...
+# Subtest: B-52: 0 バイトなら {sent: 0, total: 0} を 1 回だけ出す
+ok 70 - B-52: 0 バイトなら {sent: 0, total: 0} を 1 回だけ出す
+  ---
+  duration_ms: 0.5852
+  type: 'test'
+  ...
+# Subtest: B-53: 試行の中では進んだときだけ出し、送り直しでは 0 から数え直す
+ok 71 - B-53: 試行の中では進んだときだけ出し、送り直しでは 0 から数え直す
+  ---
+  duration_ms: 0.4663
+  type: 'test'
+  ...
+# Subtest: B-54: 到達不能 — 終わった試行の進みには assert が働く
+ok 72 - B-54: 到達不能 — 終わった試行の進みには assert が働く
+  ---
+  duration_ms: 1.8244
+  type: 'test'
+  ...
+# Subtest: B-54b: 取り消した後に届いた進みは捨てる
+ok 73 - B-54b: 取り消した後に届いた進みは捨てる
+  ---
+  duration_ms: 0.4457
+  type: 'test'
+  ...
+# Subtest: B-55: cancel の id が string でなければ TypeError
+ok 74 - B-55: cancel の id が string でなければ TypeError
+  ---
+  duration_ms: 0.2124
+  type: 'test'
+  ...
+# Subtest: B-56: 知らない id の cancel は何もしない
+ok 75 - B-56: 知らない id の cancel は何もしない
+  ---
+  duration_ms: 0.6679
+  type: 'test'
+  ...
+# Subtest: B-57: 待ちの項目を取り消すと送らない
+ok 76 - B-57: 待ちの項目を取り消すと送らない
+  ---
+  duration_ms: 0.5037
+  type: 'test'
+  ...
+# Subtest: B-58: 送信中を取り消すと中断し、送信中に数えない
+ok 77 - B-58: 送信中を取り消すと中断し、送信中に数えない
+  ---
+  duration_ms: 3.2998
+  type: 'test'
+  ...
+# Subtest: B-59: 再送待ち(待ち時間中・一時停止中に満了)を取り消すと送り直さない
+ok 78 - B-59: 再送待ち(待ち時間中・一時停止中に満了)を取り消すと送り直さない
+  ---
+  duration_ms: 0.6688
+  type: 'test'
+  ...
+# Subtest: B-57b: 到達不能 — 待ちの項目は待ちの並びにある(乱数の操作列で assert が働かない)
+ok 79 - B-57b: 到達不能 — 待ちの項目は待ちの並びにある(乱数の操作列で assert が働かない)
+  ---
+  duration_ms: 18.0971
+  type: 'test'
+  ...
+# Subtest: B-60b: 到達不能 — 終わった項目は表に残らない(乱数の操作列で assert が働かない)
+ok 80 - B-60b: 到達不能 — 終わった項目は表に残らない(乱数の操作列で assert が働かない)
+  ---
+  duration_ms: 14.9855
+  type: 'test'
+  ...
+# Subtest: B-60: 完了・失敗した項目の cancel は何もしない
+ok 81 - B-60: 完了・失敗した項目の cancel は何もしない
+  ---
+  duration_ms: 0.4481
+  type: 'test'
+  ...
+# Subtest: B-61: 二度目の cancel は何もしない
+ok 82 - B-61: 二度目の cancel は何もしない
+  ---
+  duration_ms: 0.2638
+  type: 'test'
+  ...
+# Subtest: B-62: 取り消してもイベントを出さない
+ok 83 - B-62: 取り消してもイベントを出さない
+  ---
+  duration_ms: 0.2377
+  type: 'test'
+  ...
+# Subtest: B-63: 送信中を取り消して枠が空いたら次を始める
+ok 84 - B-63: 送信中を取り消して枠が空いたら次を始める
+  ---
+  duration_ms: 0.1329
+  type: 'test'
+  ...
+# Subtest: B-64: 取消で空になったら保留中の onIdle を解決する
+ok 85 - B-64: 取消で空になったら保留中の onIdle を解決する
+  ---
+  duration_ms: 0.2973
+  type: 'test'
+  ...
+# Subtest: B-65: pause を 2 回呼んでも resume 1 回で再開する
+ok 86 - B-65: pause を 2 回呼んでも resume 1 回で再開する
+  ---
+  duration_ms: 0.172
+  type: 'test'
+  ...
+# Subtest: B-66: pause は送信中を止めず、その結果も通常どおり扱う
+ok 87 - B-66: pause は送信中を止めず、その結果も通常どおり扱う
+  ---
+  duration_ms: 0.3043
+  type: 'test'
+  ...
+# Subtest: B-67: 実行中の resume は何も変えない
+ok 88 - B-67: 実行中の resume は何も変えない
+  ---
+  duration_ms: 0.2214
+  type: 'test'
+  ...
+# Subtest: B-68: 待ちがないときの resume は始めるものがない
+ok 89 - B-68: 待ちがないときの resume は始めるものがない
+  ---
+  duration_ms: 0.1774
+  type: 'test'
+  ...
+# Subtest: B-69: 枠が埋まったまま resume しても、枠が空くまで待つ
+ok 90 - B-69: 枠が埋まったまま resume しても、枠が空くまで待つ
+  ---
+  duration_ms: 0.2357
+  type: 'test'
+  ...
+# Subtest: B-70: 一時停止中に満了した送り直しは resume で始める
+ok 91 - B-70: 一時停止中に満了した送り直しは resume で始める
+  ---
+  duration_ms: 0.2441
+  type: 'test'
+  ...
+# Subtest: B-70b: 一時停止中に満了した送り直しが複数あれば add の順に始める
+ok 92 - B-70b: 一時停止中に満了した送り直しが複数あれば add の順に始める
+  ---
+  duration_ms: 0.464
+  type: 'test'
+  ...
+# Subtest: B-71: resume の呼び出しの中ではリスナーを呼ばない
+ok 93 - B-71: resume の呼び出しの中ではリスナーを呼ばない
+  ---
+  duration_ms: 0.1046
+  type: 'test'
+  ...
+# Subtest: B-72: 待ちがあれば onIdle は解決しない(一時停止中)
+ok 94 - B-72: 待ちがあれば onIdle は解決しない(一時停止中)
+  ---
+  duration_ms: 0.2607
+  type: 'test'
+  ...
+# Subtest: B-73: 送信中があれば onIdle は解決しない
+ok 95 - B-73: 送信中があれば onIdle は解決しない
+  ---
+  duration_ms: 0.2282
+  type: 'test'
+  ...
+# Subtest: B-74: 再送待ちがあれば onIdle は解決しない
+ok 96 - B-74: 再送待ちがあれば onIdle は解決しない
+  ---
+  duration_ms: 0.223
+  type: 'test'
+  ...
+# Subtest: B-75: 呼んだ時点で既に空ならすぐ解決する
+ok 97 - B-75: 呼んだ時点で既に空ならすぐ解決する
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: B-76: 空になったら保留中の onIdle をすべて解決する
+ok 98 - B-76: 空になったら保留中の onIdle をすべて解決する
+  ---
+  duration_ms: 0.319
+  type: 'test'
+  ...
+# Subtest: B-77: 失敗や取消があっても onIdle は解決し、reject しない
+ok 99 - B-77: 失敗や取消があっても onIdle は解決し、reject しない
+  ---
+  duration_ms: 0.2784
+  type: 'test'
+  ...
+# Subtest: B-78: onIdle に時間の上限はない(一時停止中は resume まで保留し、その後解決する)
+ok 100 - B-78: onIdle に時間の上限はない(一時停止中は resume まで保留し、その後解決する)
+  ---
+  duration_ms: 202.3882
+  type: 'test'
+  ...
+# Subtest: B-79: done のリスナーの中で add すると、onIdle はその項目が終わるまで解決しない
+ok 101 - B-79: done のリスナーの中で add すると、onIdle はその項目が終わるまで解決しない
+  ---
+  duration_ms: 0.4388
+  type: 'test'
+  ...
+# Subtest: B-80: 一時停止中でも空になれば onIdle は解決する
+ok 102 - B-80: 一時停止中でも空になれば onIdle は解決する
+  ---
+  duration_ms: 0.3653
+  type: 'test'
+  ...
+# Subtest: B-81: 知らないイベント名は TypeError
+ok 103 - B-81: 知らないイベント名は TypeError
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: B-82: 関数でない listener は TypeError
+ok 104 - B-82: 関数でない listener は TypeError
+  ---
+  duration_ms: 0.1588
+  type: 'test'
+  ...
+# Subtest: B-83: 同じ関数を 2 回登録すると 2 回呼ぶ
+ok 105 - B-83: 同じ関数を 2 回登録すると 2 回呼ぶ
+  ---
+  duration_ms: 0.3839
+  type: 'test'
+  ...
+# Subtest: B-84: リスナーがなくても failed で例外にならない
+ok 106 - B-84: リスナーがなくても failed で例外にならない
+  ---
+  duration_ms: 1.116
+  type: 'test'
+  ...
+# Subtest: B-85: リスナーが投げても残りのリスナーを呼び、待ち行列は進み、例外は後で投げ直す
+ok 107 - B-85: リスナーが投げても残りのリスナーを呼び、待ち行列は進み、例外は後で投げ直す
+  ---
+  duration_ms: 99.7974
+  type: 'test'
+  ...
+# Subtest: B-86: リスナーが返した Promise は見ない(reject されても待ち行列は進む)
+ok 108 - B-86: リスナーが返した Promise は見ない(reject されても待ち行列は進む)
+  ---
+  duration_ms: 0.2845
+  type: 'test'
+  ...
+# Subtest: B-87: リスナーの中から公開メソッドを呼べ、その場で効く
+ok 109 - B-87: リスナーの中から公開メソッドを呼べ、その場で効く
+  ---
+  duration_ms: 0.8172
+  type: 'test'
+  ...
+# Subtest: B-88: 取り消して表から消した項目に、遅れて届いた進みと結果は捨てる
+ok 110 - B-88: 取り消して表から消した項目に、遅れて届いた進みと結果は捨てる
+  ---
+  duration_ms: 0.3183
+  type: 'test'
+  ...
+# Subtest: B-88b: 到達不能 — 再送待ちでない項目に満了が届けば assert が働く
+ok 111 - B-88b: 到達不能 — 再送待ちでない項目に満了が届けば assert が働く
+  ---
+  duration_ms: 0.3008
+  type: 'test'
+  ...
+# Subtest: B-89: id は UUID で、重ならない
+ok 112 - B-89: id は UUID で、重ならない
+  ---
+  duration_ms: 3.8427
+  type: 'test'
+  ...
+# Subtest: B-90: 待ち行列はそれぞれ自分の concurrency まで送る
+ok 113 - B-90: 待ち行列はそれぞれ自分の concurrency まで送る
+  ---
+  duration_ms: 0.1719
+  type: 'test'
+  ...
+# Subtest: B-91: 未配信のイベントがある間は空にしない(done のリスナーが onIdle より先に呼ばれる)
+ok 114 - B-91: 未配信のイベントがある間は空にしない(done のリスナーが onIdle より先に呼ばれる)
+  ---
+  duration_ms: 0.2151
+  type: 'test'
+  ...
+# Subtest: B-92: 取消の前に積まれた未配信のイベントは出さない
+ok 115 - B-92: 取消の前に積まれた未配信のイベントは出さない
+  ---
+  duration_ms: 0.4906
+  type: 'test'
+  ...
+# Subtest: B-93: 配っている最中に足したリスナーは、そのイベントには呼ばれず、次から呼ばれる
+ok 116 - B-93: 配っている最中に足したリスナーは、そのイベントには呼ばれず、次から呼ばれる
+  ---
+  duration_ms: 0.2967
+  type: 'test'
+  ...
+# Subtest: B-94: 成功したとき sent = total を出していなければ、done の前に出す
+ok 117 - B-94: 成功したとき sent = total を出していなければ、done の前に出す
+  ---
+  duration_ms: 0.3165
+  type: 'test'
+  ...
+# Subtest: B-95: 決着の後に届いた書き込みの完了は進みとして知らせない
+ok 118 - B-95: 決着の後に届いた書き込みの完了は進みとして知らせない
+  ---
+  duration_ms: 62.5726
+  type: 'test'
+  ...
+# Subtest: B-95b: 決着の後、本文が来ないまま止まる接続は idleTimeout で切る
+ok 119 - B-95b: 決着の後、本文が来ないまま止まる接続は idleTimeout で切る
+  ---
+  duration_ms: 101.6957
+  type: 'test'
+  ...
+# Subtest: B-97: 到達不能 — 送り手の設定が正でなければ assert が働く
+ok 120 - B-97: 到達不能 — 送り手の設定が正でなければ assert が働く
+  ---
+  duration_ms: 0.1549
+  type: 'test'
+  ...
+# Subtest: B-96: 到達不能 — 中断済みの signal で試行を始めれば assert が働く
+ok 121 - B-96: 到達不能 — 中断済みの signal で試行を始めれば assert が働く
+  ---
+  duration_ms: 0.2259
+  type: 'test'
+  ...
+# Subtest: T-1 / T-2: 状態とイベントの表どおりに動く(モデルベーステスト)
+ok 122 - T-1 / T-2: 状態とイベントの表どおりに動く(モデルベーステスト)
+  ---
+  duration_ms: 367.3267
+  type: 'test'
+  ...
+# Subtest: INV-01: 同時に開いている要求は concurrency 以下
+ok 123 - INV-01: 同時に開いている要求は concurrency 以下
+  ---
+  duration_ms: 37.9925
+  type: 'test'
+  ...
+# Subtest: INV-01: 本物の HTTP でも同時に開く要求は concurrency 以下
+ok 124 - INV-01: 本物の HTTP でも同時に開く要求は concurrency 以下
+  ---
+  duration_ms: 201.4341
+  type: 'test'
+  ...
+# Subtest: INV-02: 一時停止中は、まだ一度も送っていない項目を送り始めない
+ok 125 - INV-02: 一時停止中は、まだ一度も送っていない項目を送り始めない
+  ---
+  duration_ms: 14.8146
+  type: 'test'
+  ...
+# Subtest: INV-03: 1 項目の試行は retries + 1 回まで
+ok 126 - INV-03: 1 項目の試行は retries + 1 回まで
+  ---
+  duration_ms: 16.3476
+  type: 'test'
+  ...
+# Subtest: INV-03: 本物の HTTP で、retries を省くと試行は 4 回まで
+ok 127 - INV-03: 本物の HTTP で、retries を省くと試行は 4 回まで
+  ---
+  duration_ms: 8.6192
+  type: 'test'
+  ...
+# Subtest: INV-04: 要求は PUT で、パスは endpoint + / + name、本文は add の data
+ok 128 - INV-04: 要求は PUT で、パスは endpoint + / + name、本文は add の data
+  ---
+  duration_ms: 14.4821
+  type: 'test'
+  ...
+# Subtest: INV-04: 本物の HTTP でも method・パス・本文がそろう
+ok 129 - INV-04: 本物の HTTP でも method・パス・本文がそろう
+  ---
+  duration_ms: 12.8374
+  type: 'test'
+  ...
+# Subtest: INV-05: onIdle が解決した時点で開いている要求はなく、add も resume もなければ新しい要求は来ない
+ok 130 - INV-05: onIdle が解決した時点で開いている要求はなく、add も resume もなければ新しい要求は来ない
+  ---
+  duration_ms: 15.0121
+  type: 'test'
+  ...
+# Subtest: INV-05: 本物の HTTP でも onIdle の解決時に開いている要求はない
+ok 131 - INV-05: 本物の HTTP でも onIdle の解決時に開いている要求はない
+  ---
+  duration_ms: 107.3161
+  type: 'test'
+  ...
+# Subtest: INV-06: イベントの形が正しく、id は add が返した値
+ok 132 - INV-06: イベントの形が正しく、id は add が返した値
+  ---
+  duration_ms: 14.807
+  type: 'test'
+  ...
+# Subtest: INV-07: onIdle の Promise は reject しない
+ok 133 - INV-07: onIdle の Promise は reject しない
+  ---
+  duration_ms: 15.1412
+  type: 'test'
+  ...
+# Subtest: INV-08: 成功した項目は再び送らない
+ok 134 - INV-08: 成功した項目は再び送らない
+  ---
+  duration_ms: 11.5017
+  type: 'test'
+  ...
+# Subtest: INV-09: 1 項目について同時に開いている要求は 1 つまで
+ok 135 - INV-09: 1 項目について同時に開いている要求は 1 つまで
+  ---
+  duration_ms: 17.9223
+  type: 'test'
+  ...
+# Subtest: P-01: 通信の失敗が続くと、ちょうど retries + 1 回送ってやめる
+ok 136 - P-01: 通信の失敗が続くと、ちょうど retries + 1 回送ってやめる
+  ---
+  duration_ms: 10.9837
+  type: 'test'
+  ...
+# Subtest: P-01: 本物の HTTP で接続を壊し続けると retries + 1 回でやめる
+ok 137 - P-01: 本物の HTTP で接続を壊し続けると retries + 1 回でやめる
+  ---
+  duration_ms: 219.5811
+  type: 'test'
+  ...
+# Subtest: P-02: k 回失敗した後に成功すると k + 1 回でやめる
+ok 138 - P-02: k 回失敗した後に成功すると k + 1 回でやめる
+  ---
+  duration_ms: 9.751
+  type: 'test'
+  ...
+# Subtest: P-03: 一時停止中に add した項目は送られない
+ok 139 - P-03: 一時停止中に add した項目は送られない
+  ---
+  duration_ms: 3.171
+  type: 'test'
+  ...
+# Subtest: P-04: resume すると送信が再開し、やがて全部送られる
+ok 140 - P-04: resume すると送信が再開し、やがて全部送られる
+  ---
+  duration_ms: 10.6432
+  type: 'test'
+  ...
+# Subtest: P-05: pause は送信中の要求を止めない(本物の HTTP)
+ok 141 - P-05: pause は送信中の要求を止めない(本物の HTTP)
+  ---
+  duration_ms: 195.7182
+  type: 'test'
+  ...
+# Subtest: P-06: pause を何回呼んでも resume 1 回で再開する
+ok 142 - P-06: pause を何回呼んでも resume 1 回で再開する
+  ---
+  duration_ms: 1.8881
+  type: 'test'
+  ...
+# Subtest: P-07: 実行中の resume は何も変えない
+ok 143 - P-07: 実行中の resume は何も変えない
+  ---
+  duration_ms: 4.0957
+  type: 'test'
+  ...
+# Subtest: P-08: 一時停止中でも、空になれば onIdle は解決する
+ok 144 - P-08: 一時停止中でも、空になれば onIdle は解決する
+  ---
+  duration_ms: 3.2799
+  type: 'test'
+  ...
+# Subtest: P-09: 一時停止中に待ちが残っていると onIdle は解決せず、resume して終われば解決する
+ok 145 - P-09: 一時停止中に待ちが残っていると onIdle は解決せず、resume して終われば解決する
+  ---
+  duration_ms: 6.3032
+  type: 'test'
+  ...
+# Subtest: P-10: 送信中のものがあると onIdle は解決しない
+ok 146 - P-10: 送信中のものがあると onIdle は解決しない
+  ---
+  duration_ms: 12.1757
+  type: 'test'
+  ...
+# Subtest: P-11: onIdle を何回呼んでも、空になればどれも解決する
+ok 147 - P-11: onIdle を何回呼んでも、空になればどれも解決する
+  ---
+  duration_ms: 2.9202
+  type: 'test'
+  ...
+# Subtest: P-12: 失敗した項目があっても onIdle は解決する
+ok 148 - P-12: 失敗した項目があっても onIdle は解決する
+  ---
+  duration_ms: 5.0913
+  type: 'test'
+  ...
+# Subtest: P-13: add は string を返す(実行中・一時停止中)
+ok 149 - P-13: add は string を返す(実行中・一時停止中)
+  ---
+  duration_ms: 1.4201
+  type: 'test'
+  ...
+# Subtest: PQ-01: 取り消さなかった項目には、onIdle の解決までに done か failed がちょうど 1 回出る
+ok 150 - PQ-01: 取り消さなかった項目には、onIdle の解決までに done か failed がちょうど 1 回出る
+  ---
+  duration_ms: 40.3428
+  type: 'test'
+  ...
+# Subtest: PQ-02: done / failed / 取消の後、その id のイベントは出ない
+ok 151 - PQ-02: done / failed / 取消の後、その id のイベントは出ない
+  ---
+  duration_ms: 17.8621
+  type: 'test'
+  ...
+# Subtest: PQ-03: 取り消した項目はその後送られず、送信中なら中断される。枠が空けば次が始まる
+ok 152 - PQ-03: 取り消した項目はその後送られず、送信中なら中断される。枠が空けば次が始まる
+  ---
+  duration_ms: 22.5039
+  type: 'test'
+  ...
+# Subtest: PQ-04: 取り消してもイベントは出ない
+ok 153 - PQ-04: 取り消してもイベントは出ない
+  ---
+  duration_ms: 6.8523
+  type: 'test'
+  ...
+# Subtest: PQ-05: 知らない id・終わった項目・二度目の cancel は例外を投げず、何も変えない
+ok 154 - PQ-05: 知らない id・終わった項目・二度目の cancel は例外を投げず、何も変えない
+  ---
+  duration_ms: 15.3805
+  type: 'test'
+  ...
+# Subtest: PQ-06: progress は total = byteLength、0 ≤ sent ≤ total、試行の中で減らず、最初は 0、done の前に total
+ok 155 - PQ-06: progress は total = byteLength、0 ≤ sent ≤ total、試行の中で減らず、最初は 0、done の前に total
+  ---
+  duration_ms: 15.9214
+  type: 'test'
+  ...
+# Subtest: PQ-07: failed の error は最後の試行の失敗を表す
+ok 156 - PQ-07: failed の error は最後の試行の失敗を表す
+  ---
+  duration_ms: 10.9887
+  type: 'test'
+  ...
+# Subtest: PQ-08: 5xx・408・425・429 は送り直し、それ以外の 4xx・3xx・600 以上は送り直さない
+ok 157 - PQ-08: 5xx・408・425・429 は送り直し、それ以外の 4xx・3xx・600 以上は送り直さない
+  ---
+  duration_ms: 18.5192
+  type: 'test'
+  ...
+# Subtest: PQ-09: 送り出しも受け取りも進まない試行は時間切れになり、送り直しの対象になる(本物の HTTP)
+ok 158 - PQ-09: 送り出しも受け取りも進まない試行は時間切れになり、送り直しの対象になる(本物の HTTP)
+  ---
+  duration_ms: 471.4696
+  type: 'test'
+  ...
+# Subtest: PQ-10: 送り直しの前に 250 ms × 2^(n−1)(上限 10 秒)待ち、待つ間も枠を持ち、一時停止中は始めない
+ok 159 - PQ-10: 送り直しの前に 250 ms × 2^(n−1)(上限 10 秒)待ち、待つ間も枠を持ち、一時停止中は始めない
+  ---
+  duration_ms: 15.7183
+  type: 'test'
+  ...
+# Subtest: PQ-11: add が返す id はすべて異なる(別の待ち行列とも)
+ok 160 - PQ-11: add が返す id はすべて異なる(別の待ち行列とも)
+  ---
+  duration_ms: 9.8918
+  type: 'test'
+  ...
+# Subtest: PQ-12: 同じ name の項目は同時に送られず、add の順に送られる
+ok 161 - PQ-12: 同じ name の項目は同時に送られず、add の順に送られる
+  ---
+  duration_ms: 8.7314
+  type: 'test'
+  ...
+# Subtest: PQ-13: add の後に data を書き換えても、届く本文は add の時点の内容
+ok 162 - PQ-13: add の後に data を書き換えても、届く本文は add の時点の内容
+  ---
+  duration_ms: 3.7885
+  type: 'test'
+  ...
+# Subtest: PQ-14: 不正な入力はその場で TypeError / RangeError を投げ、待ち行列は変わらない
+ok 163 - PQ-14: 不正な入力はその場で TypeError / RangeError を投げ、待ち行列は変わらない
+  ---
+  duration_ms: 16.2806
+  type: 'test'
+  ...
+# Subtest: PQ-15: URL は endpoint(末尾の / を除く)+ / + name の各部分を符号化したもの
+ok 164 - PQ-15: URL は endpoint(末尾の / を除く)+ / + name の各部分を符号化したもの
+  ---
+  duration_ms: 4.1687
+  type: 'test'
+  ...
+# Subtest: PQ-16: 空のときに呼んだ onIdle はすぐ解決し、再送待ちがあるうちは空ではない
+ok 165 - PQ-16: 空のときに呼んだ onIdle はすぐ解決し、再送待ちがあるうちは空ではない
+  ---
+  duration_ms: 16.2361
+  type: 'test'
+  ...
+# Subtest: PQ-17: onIdle は時計を使わず、時間の上限なく保留する
+ok 166 - PQ-17: onIdle は時計を使わず、時間の上限なく保留する
+  ---
+  duration_ms: 7.4392
+  type: 'test'
+  ...
+# Subtest: PQ-18: 公開メソッドの中でリスナーは呼ばれず、done のリスナーで add すると onIdle はその項目を待つ
+ok 167 - PQ-18: 公開メソッドの中でリスナーは呼ばれず、done のリスナーで add すると onIdle はその項目を待つ
+  ---
+  duration_ms: 17.8914
+  type: 'test'
+  ...
+# Subtest: PQ-19: 知らないイベント名と関数でない listener は TypeError、同じ関数は登録した回数だけ登録の順に呼ぶ
+ok 168 - PQ-19: 知らないイベント名と関数でない listener は TypeError、同じ関数は登録した回数だけ登録の順に呼ぶ
+  ---
+  duration_ms: 5.6571
+  type: 'test'
+  ...
+# Subtest: PQ-20: リスナーが投げても残りのリスナーは呼ばれ、待ち行列は進み、onIdle は解決する
+ok 169 - PQ-20: リスナーが投げても残りのリスナーは呼ばれ、待ち行列は進み、onIdle は解決する
+  ---
+  duration_ms: 107.2062
+  type: 'test'
+  ...
+# Subtest: PQ-21: 実行中で静まった後は、送信中 + 再送待ち = min(concurrency, 終わっていない項目の数)。始める順は add の順
+ok 170 - PQ-21: 実行中で静まった後は、送信中 + 再送待ち = min(concurrency, 終わっていない項目の数)。始める順は add の順
+  ---
+  duration_ms: 10.6157
+  type: 'test'
+  ...
+# Subtest: PQ-22: 要求には Content-Type と Content-Length が付く(本物の HTTP)
+ok 171 - PQ-22: 要求には Content-Type と Content-Length が付く(本物の HTTP)
+  ---
+  duration_ms: 13.4797
+  type: 'test'
+  ...
+# Subtest: PQ-23: 待ち行列の長さに上限はない
+ok 172 - PQ-23: 待ち行列の長さに上限はない
+  ---
+  duration_ms: 26.7174
+  type: 'test'
+  ...
+# Subtest: PQ-24: 2 つの待ち行列は、それぞれ自分の concurrency まで同時に送る
+ok 173 - PQ-24: 2 つの待ち行列は、それぞれ自分の concurrency まで同時に送る
+  ---
+  duration_ms: 2.8017
+  type: 'test'
+  ...
+# Subtest: 台帳(ledger.md 第 2 節)のすべての行に、名前の合うテストがある
+not ok 174 - 台帳(ledger.md 第 2 節)のすべての行に、名前の合うテストがある
+  ---
+  duration_ms: 0.7122
+  type: 'test'
+  location: 'D:\\tmp\\gm\\R-k1\\target\\test\\traceability.test.ts:21:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'D:\\tmp\\gm\\R-k1\\target\\ledger.md'"
+  code: 'ENOENT'
+  stack: |-
+    Object.readFileSync (node:fs:440:20)
+    read (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:7:43)
+    section (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:16:3)
+    TestContext.<anonymous> (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:22:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 台帳に仕様未定義の行が残っていない
+not ok 175 - 台帳に仕様未定義の行が残っていない
+  ---
+  duration_ms: 0.1601
+  type: 'test'
+  location: 'D:\\tmp\\gm\\R-k1\\target\\test\\traceability.test.ts:29:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'D:\\tmp\\gm\\R-k1\\target\\ledger.md'"
+  code: 'ENOENT'
+  stack: |-
+    Object.readFileSync (node:fs:440:20)
+    read (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:7:43)
+    section (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:16:3)
+    TestContext.<anonymous> (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:30:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: SPEC.md 第 7 節のすべての性質(INV・P・PQ)に、名前の合うテストがある
+ok 176 - SPEC.md 第 7 節のすべての性質(INV・P・PQ)に、名前の合うテストがある
+  ---
+  duration_ms: 0.8839
+  type: 'test'
+  ...
+# Subtest: src の分岐のコメントが引く台帳の ID は、すべて台帳にある
+not ok 177 - src の分岐のコメントが引く台帳の ID は、すべて台帳にある
+  ---
+  duration_ms: 0.6497
+  type: 'test'
+  location: 'D:\\tmp\\gm\\R-k1\\target\\test\\traceability.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'D:\\tmp\\gm\\R-k1\\target\\ledger.md'"
+  code: 'ENOENT'
+  stack: |-
+    Object.readFileSync (node:fs:440:20)
+    read (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:7:43)
+    TestContext.<anonymous> (file:///D:/tmp/gm/R-k1/target/test/traceability.test.ts:43:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..177
+# tests 177
+# suites 0
+# pass 174
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4265.8459
