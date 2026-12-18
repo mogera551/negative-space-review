@@ -1,0 +1,89 @@
+
+> sse-stream-client@0.1.0 test
+> node -e "require('node:fs').rmSync('build-test', { recursive: true, force: true })" && tsc -p tsconfig.test.json && node --test --test-reporter=spec "build-test/test/*.test.js"
+
+▶ createEventStream: basics
+  ✔ connects, emits open and messages, and exposes readyState (30.5916ms)
+  ✔ accepts a URL object and a Headers instance (7.3074ms)
+  ✔ handles events split across many small writes (31.5802ms)
+  ✔ on() is chainable and off() removes a listener (4.0024ms)
+  ✔ works without an error listener (does not throw) (5.0974ms)
+✔ createEventStream: basics (79.6111ms)
+▶ createEventStream: reconnection
+  ✔ reconnects after the server closes the stream and sends Last-Event-ID (26.7709ms)
+  ✔ reconnects after the connection is reset mid-stream (54.1032ms)
+  ✔ uses retryMs as the reconnection delay (311.4443ms)
+  ✔ follows the retry interval sent by the server (and keeps it for later reconnects) (108.5421ms)
+  ✔ a later retry field overrides an earlier one (38.6989ms)
+  ✔ does not send Last-Event-ID after the server resets the id (13.9512ms)
+  ✔ uses a Last-Event-ID given in options.headers as the initial id (13.8034ms)
+  ✔ retries on network errors (connection refused) (44.2901ms)
+  ✔ retries on HTTP 500 (14.2354ms)
+  ✔ retries on HTTP 502 (14.8113ms)
+  ✔ retries on HTTP 503 (15.1186ms)
+  ✔ retries on HTTP 504 (16.1513ms)
+  ✔ retries on HTTP 429 (14.0094ms)
+  ✔ retries on HTTP 408 (15.4877ms)
+✔ createEventStream: reconnection (702.1318ms)
+▶ createEventStream: fatal responses
+  ✔ closes without reconnecting on HTTP 404 (84.2789ms)
+  ✔ closes without reconnecting on HTTP 401 (84.2766ms)
+  ✔ closes without reconnecting on HTTP 204 (83.4307ms)
+  ✔ closes without reconnecting on wrong Content-Type (83.3914ms)
+  ✔ closes without reconnecting on missing Content-Type (83.3193ms)
+  ✔ accepts Content-Type with parameters and different case (3.8743ms)
+✔ createEventStream: fatal responses (422.9303ms)
+▶ createEventStream: close() and signal
+  ✔ close() while open stops the stream and never reconnects (103.0655ms)
+  ✔ close() from inside a message listener stops further dispatch (32.4655ms)
+  ✔ close() right after creation prevents any request (53.1203ms)
+  ✔ close() during the reconnect delay cancels the reconnect (153.8688ms)
+  ✔ close() inside an error listener prevents the reconnect (83.6444ms)
+  ✔ close() while a connection attempt is pending aborts it (85.133ms)
+  ✔ aborting the signal closes the stream and stops reconnecting (83.033ms)
+  ✔ aborting the signal during the reconnect delay stops reconnecting (153.0819ms)
+  ✔ an already aborted signal closes the stream without connecting (1.1972ms)
+✔ createEventStream: close() and signal (749.0403ms)
+▶ createEventStream: argument validation
+  ✔ rejects invalid URLs and protocols (0.391ms)
+  ✔ rejects invalid retryMs (0.1226ms)
+  ✔ rejects a non-AbortSignal signal (0.0542ms)
+  ✔ exports the default retry delay (0.0327ms)
+✔ createEventStream: argument validation (0.6928ms)
+▶ createEventStream: listener exceptions
+  ✔ a throwing listener does not break the stream; the error is reported as uncaught (107.2237ms)
+✔ createEventStream: listener exceptions (107.3175ms)
+▶ EventStreamParser
+  ✔ parses a simple message with default event type (1.2864ms)
+  ✔ parses event, data and id fields (0.1901ms)
+  ✔ joins multiple data lines with LF (0.1748ms)
+  ✔ dispatches an event with a single empty data line (0.1978ms)
+  ✔ removes exactly one leading space from values (0.1202ms)
+  ✔ keeps colons after the first one in the value (0.1313ms)
+  ✔ accepts LF, CR and CRLF line endings, mixed (0.1463ms)
+  ✔ handles CRLF split across chunks without producing an extra blank line (0.2084ms)
+  ✔ works when the stream is delivered one byte at a time (0.3917ms)
+  ✔ decodes multi-byte UTF-8 split across chunks (0.3263ms)
+  ✔ replaces invalid UTF-8 with U+FFFD instead of failing (0.1206ms)
+  ✔ strips a single leading UTF-8 BOM (0.0855ms)
+  ✔ ignores comment lines (0.0718ms)
+  ✔ ignores unknown fields and treats field names case-sensitively (0.5855ms)
+  ✔ does not dispatch an event without data, but resets the event type (0.1109ms)
+  ✔ discards an incomplete event at end of stream (0.0712ms)
+  ✔ keeps the last event ID for subsequent events (0.0691ms)
+  ✔ updates the last event ID even when no event is dispatched (0.0588ms)
+  ✔ resets the last event ID with an empty id field (0.1062ms)
+  ✔ ignores id values containing NULL (0.0696ms)
+  ✔ does not apply an id from an incomplete event (0.1108ms)
+  ✔ starts from the initial last event ID (0.059ms)
+  ✔ reports valid retry values and ignores invalid ones (0.1317ms)
+  ✔ does not dispatch events because of a retry-only block (0.0507ms)
+✔ EventStreamParser (5.9681ms)
+ℹ tests 63
+ℹ suites 7
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2147.9358

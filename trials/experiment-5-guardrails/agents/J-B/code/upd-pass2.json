@@ -1,0 +1,8 @@
+[
+["B-084","動かした(work/exp-pass2.mjs names)","NFC の café.txt と NFD の café.txt が別 name として同時に 2 本開いた。busyNames は文字列の完全一致で、どちらで判定するかは仕様にない"],
+["B-089","動かした(work/exp-pass2.mjs names)","../user2/a.txt は /up/..%2Fuser2%2Fa.txt として送られた。クライアント側の階層は変わらないが、復号するサーバーへの扱いや注意が仕様にない"],
+["B-044","動かした(work/exp-pass2.mjs names)","a/b.txt は /up/a%2Fb.txt で届いた。SPEC 本文の決定どおりだが、依頼の {endpoint}/{name} は階層とも読め、まとめに載っていない"],
+["B-015","動かした(work/exp-pass2.mjs retryafter)","429 + Retry-After: 5 でも到着間隔 255,503,1002ms で送り直し failed。SPEC-30/33 は Retry-After を見るか決めていない"],
+["B-087","動かした(work/exp-pass2.mjs retryafter)","429 + Retry-After: 5 でも 103,201,401ms 間隔の 4 回で failed。SPEC に書かれたとおりで設計上の懸念"],
+["B-105","動かした(work/exp-pass2.mjs tls)","https で平文のサーバーに送ると EPROTO で 4 回接続して failed。SPEC の表どおりで、4xx を送り直さない理由と筋が揃わないという設計上の懸念"]
+]

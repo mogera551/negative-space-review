@@ -1,0 +1,6 @@
+=== X  exit=1 signal=null
+open / file:///D:/tmp/gm/J-A/X/dist/parser.js:115 /                 this.#dataBuffer += `${value}\n`; /                                        ^ / RangeError: Invalid string length / Node.js v22.23.4
+=== Y  exit=1 signal=null
+open / file:///D:/tmp/gm/J-A/Y/dist/parser.js:145 /                 this.#data += value + '\n'; /                                     ^ / RangeError: Invalid string length / Node.js v22.23.4
+=== Z  exit=0 signal=null
+48s sent=514MB rs=connecting msgs=0 / 51s sent=514MB rs=connecting msgs=0 / 54s sent=514MB rs=connecting msgs=0 / 57s sent=514MB rs=connecting msgs=0 / 60s sent=514MB rs=connecting msgs=0 / final rs=connecting

@@ -1,0 +1,274 @@
+id	判定	確かめ方	観測	項目	重さ	見逃した理由
+F-01	実装だけ	動かした	123 は SyntaxError、toString を持つ物は文字列化して受理			
+F-02	実装だけ	動かした	基準 URL なしで解析し SyntaxError			
+F-03	未決	動かした	生成は通り、fetch が毎回 reject→network で 600ms に 12 回再接続	I-2	高	偽の fetch は URL を検査せず、結合テストに資格情報入り URL がない
+F-04	文書どおり	動かした	SPEC-25 の定義どおり network として再接続(F-03 で観測)			
+F-05	実装だけ	読んだだけ	fetch がフラグメントを除いて送る(Fetch の規則)			
+F-06	未決	動かした	transfer-encoding 等 5 種は undici が毎回拒否、無限再接続。host は送信	I-2	高	偽の fetch はヘッダーを検査せず、実 fetch の拒否を通らない
+F-07	実装だけ	動かした	利用者の Cache-Control: max-age=60 と Pragma がそのまま送られ no-cache を上書き			
+F-08	検査なし	動かした	method:POST、retryms は黙って無視され GET・3000ms で動く			
+F-09	実装だけ	動かした	省略と同じに受理			
+F-10	実装だけ	動かした	省略と同じに受理			
+F-11	実装だけ	動かした	省略と同じ(3000ms)に受理			
+F-12	実装だけ	動かした	TypeError を同期に投げる			
+F-13	実装だけ	動かした	似たオブジェクトは TypeError(instanceof)。別 realm は未確認			
+F-14	実装だけ	動かした	stream-end の err は status プロパティ自体を持たない			
+F-15	実装だけ	読んだだけ	"Unexpected HTTP status 404" 等。URL は含まない			
+F-16	文書どおり	動かした	stream-end の err は cause を持たない			
+F-17	文書どおり	動かした	201 で error(http-status:201)→close、要求 1 回			
+F-18	文書どおり	読んだだけ	204 で失敗。結合テスト B-15a が確認			
+F-19	文書どおり	動かした	Location なし 302 は http-status:302 で CLOSED			
+F-20	実装だけ	動かした	別オリジン転送で Authorization は消え Last-Event-ID と独自ヘッダーは届く			
+F-21	実装だけ	動かした	undici の上限 20 回で reject(要求 231/再接続 11)			
+F-22	文書どおり	動かした	redirect count exceeded を network として再接続し続ける			
+F-23	文書どおり	動かした	data: への転送は network として再接続し続ける			
+F-24	文書どおり	動かした	301 を受けても再接続は毎回元の /301 へ(4 回) [四巡目]			
+F-25	実装だけ	読んだだけ	カンマ付きは 1 値として扱い失敗(コメント QQ-08 とテスト)			
+F-26	実装だけ	動かした	gzip を undici が展開し data=zipped			
+F-27	実装だけ	動かした	呼び出し時の globalThis.fetch を使う(差し替えに従う)			
+F-28	実装だけ	読んだだけ	応答を受けた続きで同期に配信			
+F-29	実装だけ	読んだだけ	#reestablish の中で同期に配信			
+F-30	実装だけ	読んだだけ	#fail の中で同期に配信、close はマイクロタスク			
+F-31	実装だけ	読んだだけ	fetch は createEventStream の中で同期に呼ぶ			
+F-32	文書どおり	動かした	open→error を間隔ごとに繰り返す(t4 対照で観測)			
+F-33	文書どおり	読んだだけ	空行のないブロックの id は使わない(SPEC-52)			
+F-34	文書どおり	読んだだけ	型ごとの登録はない			
+F-35	実装だけ	読んだだけ	off/removeListener はない			
+F-36	実装だけ	読んだだけ	once はない			
+F-37	文書どおり	動かした	on の連鎖は TypeError(戻り値 undefined) [三巡目]			
+F-38	実装だけ	読んだだけ	CLOSED 後も黙って登録する			
+F-39	実装だけ	動かした	close() 後・マイクロタスク前に登録した close リスナーも呼ばれた			
+F-40	実装だけ	動かした	パッケージ名の require は ERR_PACKAGE_PATH_NOT_EXPORTED、dist のファイルを直接 require すると Node 22.23.4 では使えた [三巡目で訂正: 前回は「require は不可」とだけ書いた]			
+F-41	実装だけ	読んだだけ	engines >=22 のみ。実行時の検出なし			
+F-42	実装だけ	読んだだけ	dist に .d.ts を出す			
+F-43	実装だけ	読んだだけ	signal.reason はどこにも渡さない			
+F-44	実装だけ	読んだだけ	close() で解析をすぐやめる(残りの retry/id も反映しない)			
+F-45	文書どおり	読んだだけ	SPEC-74 どおり uncaughtException(P-27 の子プロセステスト)			
+F-46	実装だけ	見ていない				
+F-47	実装だけ	読んだだけ	method/headers/cache/redirect/signal 以外は既定			
+F-48	未決	動かした	参照先 4 文書が target にない。npm test は ledger.md 等の欠落で 3 件失敗	I-8	中	ledger-coverage テストは文書がある作業場所でだけ動かしていた
+F-49	未決	読んだだけ	E1〜E14 は SPEC.md に定義がない(ledger.md §2 は未提供)	I-8	中	文書の参照切れはテストの対象外
+F-50	未決	読んだだけ	「規約 7」は SPEC.md に定義がない	I-8	中	文書の参照切れはテストの対象外
+F-51	実装だけ	読んだだけ	test:slow は platform.test.ts 全体(通常 8 件+遅い 2 件)を走らせる			
+F-52	文書どおり	読んだだけ	GET 固定			
+F-53	文書どおり	動かした	200+text/html で content-type の失敗、要求 1 回 [四巡目]			
+F-54	実装だけ	動かした	ESM(strict)では代入で TypeError			
+F-55	実装だけ	読んだだけ	EventEmitter/EventTarget を継承しない			
+F-56	実装だけ	読んだだけ	読む手段なし			
+F-57	実装だけ	読んだだけ	読む手段なし			
+F-58	文書どおり	動かした	不正 url+中止済み signal で SyntaxError [三巡目]			
+F-59	文書どおり	動かした	不正 headers+不正 signal で headers の TypeError [三巡目]			
+F-60	文書どおり	動かした	中止済み signal+retryMs -1 で RangeError [三巡目]			
+F-61	文書どおり	動かした	「data」だけで data:"" の message(解析器を直接)			
+F-62	文書どおり	読んだだけ	retryMs 省略時 3000ms(DEFAULT_RETRY_MS、テスト B-05)			
+F-63	文書どおり	動かした	open の後に message(t1 対照の順序)			
+F-64	文書どおり	動かした	503 の err は http-status:503 で readyState は connecting [四巡目]			
+F-65	文書どおり	動かした	12 本で共有した signal の中止で 12 本とも closed、close 各 1 回、警告なし [三巡目]			
+F-66	文書どおり	読んだだけ	オンライン検知なし。間隔固定			
+W-01	文書どおり	動かした	200+text/event-stream で open			
+W-02	文書どおり	動かした	404 で error→close、要求は 1 回だけ			
+W-03	文書どおり	動かした	503 で再接続を繰り返す、上限なし(SPEC-34)			
+W-04	文書どおり	動かした	接続拒否で network、再接続			
+W-05	文書どおり	動かした	応答待ちの close() で中止、error なし(N-03 で観測)			
+W-06	文書どおり	動かした	300.7 秒で network(UND_ERR_HEADERS_TIMEOUT)			
+W-07	未決	動かした	解決しない fetch では 450ms 後も connecting、出口は close()/signal だけ	I-10	中	偽の fetch のテストは必ずテストから応答させ、無応答の出口を問わない
+W-08	文書どおり	動かした	チャンクを解析して配信			
+W-09	文書どおり	動かした	EOF で stream-end、再接続			
+W-10	文書どおり	動かした	途中で切断すると stream-error(cause あり)で再接続			
+W-11	文書どおり	動かした	300.7 秒で stream-error(UND_ERR_BODY_TIMEOUT)			
+W-12	未決	動かした	改行なし 300MB で heap 6→309MB、message 0、open のまま	I-3	高	テストの入力はどれも短く、無通信タイムアウトだけを出口として見ていた
+W-13	未決	動かした	空行なしの data 300MB で heap 6→308MB、出口なし	I-3	高	同上(データバッファの大きさを見るテストがない)
+W-14	文書どおり	読んだだけ	コメントは無視、独自タイムアウトなし(SPEC-29)。出口は close/signal			
+W-15	文書どおり	動かした	タイマー発火で新しい要求			
+W-16	文書どおり	動かした	C-WAIT で close()、以後要求なし(要求 2 回で止まる)			
+W-17	文書どおり	動かした	2147483647ms の待ちで connecting のまま、警告なし。close() で抜けた [四巡目]			
+W-18	文書どおり	動かした	error リスナー内 close() でタイマーを置かない(C-07 で観測)			
+W-19	文書どおり	動かした	どの経路でも close 1 回(t1、t5)			
+W-20	実装だけ	読んだだけ	cancel を待たない(discardBody は投げっぱなし)			
+W-21	実装だけ	動かした	signal を渡さないラッパーでも、応答前の close() 後に届いた応答の接続は閉じた(対照と同じ) [四巡目]			
+W-22	文書どおり	読んだだけ	#stillOpen で捨てる(B-21)			
+W-23	実装だけ	読んだだけ	前の接続は決着後に戻るので届かない。届けば assert			
+W-24	文書どおり	読んだだけ	EOF と読み取りエラーは排他で error 1 回			
+W-25	文書どおり	読んだだけ	clearTimeout で解除(SPEC-96)			
+W-26	文書どおり	動かした	open を毎回配信(t4 対照)			
+W-27	実装だけ	読んだだけ	イベントループで先に来たほう			
+W-28	実装だけ	読んだだけ	CR で即座に行を終える			
+W-29	文書どおり	読んだだけ	ReadableStream.cancel は同期に投げない。reject は無視			
+W-30	文書どおり	読んだだけ	Promise を待たずにタイマーを置く			
+W-31	実装だけ	動かした	signal を渡さない fetch では close() は戻り close も届くが、本文の接続は残った(X-07) [四巡目]			
+P-01	文書どおり	動かした	ECONNREFUSED で network、再接続を続ける			
+P-02	文書どおり	動かした	到達しない間は無限に再接続(F-03 等で観測)			
+P-03	文書どおり	動かした	応答前に止まるサーバーで 300.7 秒後 network(W-06 と同じ確かめ)			
+P-04	文書どおり	読んだだけ	接続断は network			
+P-05	文書どおり	動かした	途中までのブロック b は捨て、a だけ配信			
+P-06	実装だけ	読んだだけ	検出しない			
+P-07	実装だけ	読んだだけ	重複を取り除かない			
+P-08	実装だけ	読んだだけ	何もしない			
+P-09	文書どおり	読んだだけ	無通信は 300.7 秒で stream-error(W-11)。半開き TCP そのものは作っていない			
+P-10	文書どおり	読んだだけ	結合テスト P-03 で観測			
+P-11	文書どおり	動かした	間隔 0 の 503 で 300ms に 226 要求(retry: 0 も同じ #reconnectMs。SPEC-34 どおり)			
+P-12	文書どおり	読んだだけ	固定間隔で無限に送る			
+P-13	文書どおり	動かした	401 で error(http-status:401)→close、要求 1 回 [四巡目]			
+P-14	文書どおり	動かした	長い id の後の要求に 431 が返り error(http-status:431)→close			
+P-15	文書どおり	読んだだけ	読み取りエラーとして再接続			
+P-16	未決	動かした	TLS 握手で止まると約 10 秒(UND_ERR_CONNECT_TIMEOUT)で network。文書に記載なし	I-10	中	SPEC-95 の 2 つのタイムアウトだけを前提にし、接続段階を見ていない
+P-17	文書どおり	動かした	close 後の 404 で何も配信しない			
+P-18	文書どおり	動かした	503+Retry-After:3600 でも 20ms 間隔で再接続(110ms に 5 回) [四巡目]			
+P-19	文書どおり	読んだだけ	U+FFFD に置換(テスト B-23)			
+V-01	文書どおり	動かした	retry: 40 を受けた後は 40ms ごとに再接続し続けた			
+V-02	文書どおり	動かした	retry: 30 を受けた後の 503 の再接続も約 30ms 間隔 [四巡目]			
+V-03	文書どおり	読んだだけ	SPEC-02 と SPEC-32 に別々に明記			
+V-04	文書どおり	動かした	初期値 init で始まり、id なしブロック後も init を送った			
+V-05	文書どおり	動かした	id なし message の id は初期値 init			
+V-06	文書どおり	動かした	é→UTF-8→latin1 に変えて送る(SPEC-22 どおり)。再開の問題は X-02			
+V-07	文書どおり	読んだだけ	空白は Headers が取り除く(SPEC-22 で受け入れ)			
+V-08	文書どおり	動かした	配信後も ID バッファは 1 のまま [三巡目]			
+V-09	文書どおり	動かした	data なしのブロックも lastEventId を持つ dispatch [三巡目]			
+V-10	文書どおり	動かした	data なしブロックの event x は次に持ち越さない [三巡目]			
+V-11	文書どおり	動かした	前の接続の未配信の event/data は持ち越さない(data=two だけ) [四巡目]			
+V-12	文書どおり	読んだだけ	不完全なバイト列は必ず終わっていない行の中なので SPEC-52 で捨てる			
+V-13	実装だけ	動かした	新しい解析器では先頭の LF が空行になり message なしの配信(観測できる差なし)			
+V-14	食い違い	動かした	L1 が close() しても L2 が open を受け readyState=closed	I-1	中	P-06 等はリスナー 1 つで記録し、同じ配信の 2 つ目を見ていない
+V-15	実装だけ	読んだだけ	new URL で写すので書き換えは反映しない			
+V-16	実装だけ	読んだだけ	生成時に new Headers で写す			
+V-17	実装だけ	読んだだけ	生成時に 1 回だけ読む			
+V-18	実装だけ	読んだだけ	各項目を 1 回だけ読む			
+V-19	実装だけ	動かした	同じオブジェクト。L1 が data を変えると L2 に見えた			
+V-20	実装だけ	動かした	同じ err を渡し、1 つ目の書き換えが 2 つ目に見えた [三巡目]			
+V-21	文書どおり	動かした	どちらの C-WAIT でも CLOSED(C-07、W-16)			
+V-22	文書どおり	動かした	2 本目の接続でも先頭の BOM を取り除いた [四巡目]			
+V-23	文書どおり	読んだだけ	一覧を写して配信			
+V-24	文書どおり	読んだだけ	#enterClosed で removeEventListener			
+V-25	文書どおり	動かした	空行なしのブロックの retry: 300 が効き、250ms に要求 1 回(対照 12 回)			
+V-26	文書どおり	動かした	retry なしは retryMs(20ms)で再接続			
+V-27	文書どおり	動かした	U+0000 を data に残す			
+S-01	文書どおり	動かした	SyntaxError(解析できない)			
+S-02	文書どおり	動かした	URL 解析器が空白を除き受理			
+S-03	文書どおり	動かした	URL 解析器が小文字化し受理			
+S-04	文書どおり	動かした	ws:/file:/data: は SyntaxError [三巡目]			
+S-05	文書どおり	動かした	URL オブジェクトの ftp: も SyntaxError [三巡目]			
+S-06	文書どおり	動かした	:99999 は SyntaxError			
+S-07	実装だけ	見ていない				
+S-08	文書どおり	動かした	空白入りの名前は TypeError [三巡目]			
+S-09	文書どおり	動かした	日本語の値は TypeError(X-02 で観測)			
+S-10	実装だけ	動かした	LF 入りの値は生成時に TypeError			
+S-11	実装だけ	動かした	x-a は「1, 2」に結合して送る			
+S-12	実装だけ	動かした	Last-Event-ID を 2 回渡すと「p, q」を初期値として送る			
+S-13	文書どおり	動かした	ACCEPT: text/html は text/event-stream に上書き			
+S-14	文書どおり	読んだだけ	空なら付けない			
+S-15	文書どおり	読んだだけ	正規化で空になり付けない			
+S-16	実装だけ	動かした	Map は受理 [三巡目]			
+S-17	実装だけ	動かした	Symbol キーは TypeError、継承したプロパティは受理(送らない) [三巡目]			
+S-18	実装だけ	動かした	-0 を受理			
+S-19	文書どおり	動かした	2147483647 受理、2147483648 RangeError			
+S-20	文書どおり	動かした	NaN は RangeError [三巡目]			
+S-21	文書どおり	動かした	-1 は RangeError [三巡目]			
+S-22	文書どおり	動かした	1.5 は RangeError [三巡目]			
+S-23	文書どおり	動かした	Infinity は RangeError [三巡目]			
+S-24	文書どおり	動かした	'3000' は TypeError [三巡目]			
+S-25	文書どおり	動かした	3000n は TypeError [三巡目]			
+S-26	文書どおり	動かした	new Number(3000) は TypeError [三巡目]			
+S-27	文書どおり	動かした	0 を受理し待ちなしで再接続(N-08)			
+S-28	実装だけ	動かした	配列は受理(項目なし扱い)、関数は TypeError			
+S-29	文書どおり	動かした	null は TypeError [三巡目]			
+S-30	文書どおり	動かした	retry: -1 は無視 [三巡目]			
+S-31	文書どおり	動かした	1e3 は無視(解析器を直接)			
+S-32	文書どおり	動かした	retry: 「5 」は無視 [三巡目]			
+S-33	文書どおり	動かした	retry:  1 は無視 [三巡目]			
+S-34	文書どおり	動かした	空の retry は無視 [三巡目]			
+S-35	文書どおり	動かした	全角数字は無視 [三巡目]			
+S-36	文書どおり	動かした	2147483648 は 2147483647 に切り詰め			
+S-37	文書どおり	動かした	数百桁も 2147483647			
+S-38	文書どおり	動かした	007 は 7			
+S-39	未決	動かした	32KB の id の次の要求にサーバーが 431、以後 CLOSED	I-11	低	長い id を送るテストがない
+S-40	文書どおり	動かした	日本→UTF-8 バイト列を latin1 で送った(X-02 対照)			
+S-41	文書どおり	動かした	U+0000 入りの id は無視(1 のまま) [三巡目]			
+S-42	文書どおり	動かした	「id」だけで Last-Event-ID なし、message に id なし [三巡目]			
+S-43	文書どおり	動かした	message.id は "  "、次の要求に空の Last-Event-ID を付けた(QQ-07 の注記どおり)			
+S-44	文書どおり	動かした	event 空で message			
+S-45	文書どおり	動かした	後の値 b			
+S-46	文書どおり	動かした	「data 」は無視 [三巡目]			
+S-47	文書どおり	動かした	「Data」は無視 [三巡目]			
+S-48	文書どおり	読んだだけ	受理(B-17)			
+S-49	文書どおり	動かした	charset=latin1 でも UTF-8 で é [三巡目]			
+S-50	文書どおり	動かした	NBSP 付きは content-type の失敗で CLOSED [三巡目]			
+S-51	文書どおり	動かした	600 で http-status:600 の失敗、CLOSED			
+S-52	文書どおり	動かした	'Message' は TypeError [三巡目]			
+S-53	文書どおり	動かした	handleEvent オブジェクトは TypeError [三巡目]			
+S-54	未決	動かした	文字列チャンクで assert が uncaughtException、open のまま止まる	I-5	高	偽の fetch は常に Uint8Array を返し、前提違反の経路を通らない
+S-55	実装だけ	動かした	長さ 0 のチャンクは結果を変えない			
+S-56	実装だけ	動かした	両方の綴りで「A, B」を初期値として送る			
+S-57	実装だけ	動かした	「text/event-stream;」は受理			
+S-58	文書どおり	動かした	2 つ目の BOM 付き行は無視され、そのブロックは message なし			
+S-59	文書どおり	動かした	値は a:b			
+N-01	文書どおり	動かした	404 の後、要求は 1 回だけ			
+N-02	文書どおり	読んだだけ	SPEC-62 に例外を明記			
+N-03	文書どおり	動かした	close 後に届いた 404 で配信は close だけ			
+N-04	未決	読んだだけ	300 秒は Node 22.23.4 で 1 回確認しただけ。engines は >=22	I-10	中	遅いテストは 1 つの版でしか動かしていない
+N-05	未決	動かした	行・データバッファの上限なし(W-12/W-13 で 300MB 超)	I-3	高	同上
+N-06	文書どおり	読んだだけ	一斉に再接続			
+N-07	文書どおり	読んだだけ	終わらない			
+N-08	食い違い	動かした	503+終わらない本文、retryMs 0 でサーバー側の同時応答が最大 2(対照 50ms は 1)	I-4	高	偽の fetch は cancel を同期に終え、実通信で間隔 0 を試していない
+N-09	文書どおり	動かした	中止済み signal: 戻った時点で close 未配信、後で 1 回、要求なし [三巡目]			
+N-10	文書どおり	動かした	同じ関数を message と close に登録すると両方で呼ばれた [四巡目]			
+N-11	文書どおり	動かした	close リスナー内の close() で何も起きず close 1 回			
+N-12	文書どおり	動かした	close() と abort を同じ周回で close 1 回 [三巡目]			
+N-13	文書どおり	動かした	error リスナーなしでも例外なく再接続(open 5 回) [三巡目]			
+N-14	文書どおり	動かした	「id」で空にした後は利用者の値も送らない(user→なし→なし) [三巡目]			
+N-15	食い違い	動かした	L1 で signal を中止しても L2 に error が届き readyState=closed	I-1	中	同上(リスナー 1 つで記録)
+N-16	文書どおり	動かした	close() 後に投げた例外も、close イベントの後で uncaughtException になった [四巡目]			
+N-17	文書どおり	動かした	型 close/open/error は message で届き readyState は open のまま [三巡目]			
+N-18	未決	動かした	200+null body で assert が uncaughtException(処理なしで exit 1)、connecting のまま	I-5	高	偽の fetch は 200 に必ず本文を付け、前提違反を作らない
+N-19	実装だけ	読んだだけ	done で読み取りをやめるので影響しない			
+N-20	文書どおり	動かした	巨大な retry は切り詰められ、150ms で再要求なし、TimeoutOverflowWarning なし [四巡目]			
+N-21	実装だけ	読んだだけ	状態を確かめず assert で例外(到達しない前提)			
+N-22	文書どおり	動かした	CR で行を終え、EOF を待たずに配信			
+N-23	文書どおり	動かした	CLOSED 後の中止で何も起きず close 1 回 [三巡目]			
+N-24	文書どおり	読んだだけ	回答 Q-06 として明記			
+N-25	文書どおり	読んだだけ	型だけ(実装は name を EventStreamError にする)			
+N-26	文書どおり	読んだだけ	SPEC-74 が uncaughtException を明記			
+N-27	食い違い	動かした	open は L1 の前だけ状態を確かめ、L2 には CLOSED 後に届く	I-1	中	同上
+N-28	文書どおり	読んだだけ	載せない			
+C-01	文書どおり	動かした	open リスナーが投げても読み取りを続け message が届いた [四巡目]			
+C-02	文書どおり	動かした	close リスナーの例外を uncaughtException に投げ直した(t10 の C-28 で観測) [四巡目]			
+C-03	文書どおり	動かした	error リスナーが毎回投げても再接続を続けた(open 4 回) [四巡目]			
+C-04	文書どおり	動かした	message リスナーが投げても同じチャンクの 2 件目を配信 [四巡目]			
+C-05	文書どおり	読んだだけ	配信しない(B-44)			
+C-06	食い違い	動かした	L1 が close() しても同じ message が L2 に届き readyState=closed	I-1	中	同上
+C-07	食い違い	動かした	L1 が close() しても L2 に error が届き readyState=closed	I-1	中	同上
+C-08	文書どおり	動かした	タイマーを置かない(要求 2 回で止まる)			
+C-09	文書どおり	読んだだけ	P-18 のテスト			
+C-10	文書どおり	読んだだけ	呼ばない			
+C-11	文書どおり	動かした	'close' 中に登録した g は呼ばれない [三巡目]			
+C-12	未決	動かした	reject で unhandledRejection、子プロセスは exit 1(対照は生存)	I-6	高	P-27 は同期の throw だけを子プロセスで確かめた
+C-13	文書どおり	動かした	async リスナーの完了を待たずに次の message を配信(start1 start2 end1 end2) [四巡目]			
+C-14	実装だけ	読んだだけ	戻り値は無視			
+C-15	実装だけ	動かした	this は undefined			
+C-16	実装だけ	読んだだけ	何もしない			
+C-17	文書どおり	動かした	同じ関数の二重登録は 1 回だけ呼ばれた [四巡目]			
+C-18	文書どおり	動かした	失敗の error 内 close() は何もせず close 1 回			
+C-19	文書どおり	動かした	リスナー内の abort で close() と同じく closed(t1 の N-15 で観測) [四巡目]			
+C-20	文書どおり	動かした	文字列の throw をそのまま uncaughtException に投げ直した [三巡目]			
+C-21	実装だけ	読んだだけ	包まない			
+C-22	文書どおり	動かした	open(t1 対照)			
+C-23	文書どおり	動かした	再接続は connecting、失敗は closed			
+C-24	実装だけ	動かした	利用者の abort リスナーが先なら readyState は open のまま [三巡目]			
+C-25	文書どおり	動かした	message ごとに uncaughtException(msg-throw-1、-2) [四巡目]			
+C-26	文書どおり	動かした	1 つの message で同じリスナーは 1 回 [四巡目]			
+C-27	文書どおり	動かした	error 中に作り直して古い方を close() すると古い方の close は届き、新しい方は open [四巡目]			
+C-28	文書どおり	動かした	L1 の例外は uncaughtException、L2 も呼ばれた			
+C-29	文書どおり	動かした	配信中に自分を再登録しても二重にならない [三巡目]			
+F-67	文書どおり	動かした	再接続のたびに accept は text/event-stream、cache-control: no-cache [四巡目]			
+F-68	文書どおり	動かした	open→EOF のあと再接続で 404 なら closed、要求 2 回 [四巡目]			
+F-69	文書どおり	読んだだけ	§11.3 が npm test から外すと明記			
+F-70	文書どおり	読んだだけ	URL 解析器が受理			
+F-71	文書どおり	読んだだけ	closed			
+W-32	実装だけ	読んだだけ	cancel が先、error が後			
+W-33	実装だけ	動かした	OPEN/C-REQ/C-WAIT で close() 後 17〜60ms でプロセス終了			
+S-60	文書どおり	動かした	retryMs 5000 でも retry: 40 で 40ms ごと			
+S-61	文書どおり	動かした	タブは値に残る			
+S-62	文書どおり	動かした	「:」だけの行はコメント、data は x(LF)y			
+S-63	実装だけ	動かした	空の値のヘッダーもそのまま送る			
+N-29	実装だけ	動かした	閉じた後 17〜60ms でプロセスが終わる(明記はない)			
+C-30	文書どおり	動かした	open 中に登録した message リスナーは最初の message から呼ばれた [三巡目]			
+C-31	文書どおり	動かした	404 で error と close の両方で呼ばれた			

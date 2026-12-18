@@ -1,0 +1,4 @@
+[0.0s] request 1
+[0.0s] open
+[250.0s] sent comment
+[330.0s] done { hits: 1, state: 'open' }

@@ -1,0 +1,47 @@
+--- 30s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 60s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 90s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 120s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 150s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 180s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 210s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 240s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 270s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+--- 300s
+X noHeaders:   || silentBody: 64ms open rs=open
+Y noHeaders:   || silentBody: 37ms open rs=open
+Z noHeaders:   || silentBody: 12ms open rs=open
+=== final
+X noHeaders: 300713ms error {"kind":"network","msg":"Network error while connecting","cause":"fetch failed / Headers Timeout Error"} rs=connecting
+X silentBody: 64ms open rs=open | 300713ms error {"kind":"stream-error","msg":"Error while reading the event stream","cause":"terminated / Body Timeout Error"} rs=connecting
+Y noHeaders: 300684ms error {"kind":"network","willRetry":true,"msg":"fetch failed: fetch failed (Headers Timeout Error)","cause":"fetch failed / Headers Timeout Error"} rs=connecting
+Y silentBody: 37ms open rs=open | 300684ms error {"kind":"network","willRetry":true,"msg":"read failed: terminated (Body Timeout Error)","cause":"terminated / Body Timeout Error"} rs=connecting
+Z noHeaders: 300658ms error {"kind":"network","willRetry":true,"msg":"Failed to connect to http://127.0.0.1:63372/","cause":"fetch failed / Headers Timeout Error"} rs=connecting
+Z silentBody: 12ms open rs=open | 300660ms error {"kind":"network","willRetry":true,"msg":"Connection to http://127.0.0.1:63373/ was interrupted","cause":"terminated / Body Timeout Error"} rs=connecting

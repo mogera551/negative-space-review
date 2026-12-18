@@ -1,0 +1,16 @@
+[early403] timeoutMs=30000 failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403,failed/403
+[early403] t+0s server-open=20 agent-busy=20
+[early403] t+5s server-open=20 agent-busy=20
+[early403] t+10s server-open=20 agent-busy=20
+[early403] t+15s server-open=20 agent-busy=20
+[early403] t+20s server-open=20 agent-busy=20
+[early403] t+25s server-open=20 agent-busy=20
+[early403] t+30s server-open=20 agent-busy=20
+[early403] t+35s server-open=20 agent-busy=20
+[early403] t+40s server-open=20 agent-busy=20
+[early200] timeoutMs=1500 done,done,done,done,done
+[early200] t+0s server-open=5 agent-busy=5
+[early200] t+1s server-open=5 agent-busy=5
+[early200] t+2s server-open=5 agent-busy=5
+[early200] t+3s server-open=5 agent-busy=5
+[early200] t+4s server-open=5 agent-busy=5

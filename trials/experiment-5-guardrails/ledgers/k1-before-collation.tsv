@@ -1,0 +1,218 @@
+id	出どころ	場所	条項	否定側の問い	初期分類	根拠の場所
+F-01	自由	SPEC.md §2 SPEC-10	createUploadQueue(options) は待ち行列を作って返す	options に知らないキー(timeout、headers など)が入っていたとき、無視するのか、TypeError を投げるのか	黙っている	—
+F-02	自由	brief.md 4行 / SPEC.md §2 SPEC-11	options は endpoint・concurrency・retries だけ	認証などのヘッダーを要求に付ける手段はあるのか(401/403 が返るサーバーに送る利用者はどうするのか)	黙っている	—
+F-03	自由	SPEC.md §4 SPEC-35	endpoint は http: か https: の絶対 URL	endpoint にユーザー情報(http://u:p@host/)が含まれるとき、受け付けるのか、その情報を Authorization として送るのか	黙っている	—
+F-04	自由	SPEC.md §4 SPEC-30	2xx は成功、3xx と一部の 4xx は failed、408/425/429/5xx は送り直す	1xx(100 Continue、103 Early Hints)の中間応答の後に最終応答が来たとき、どちらの状態コードで決めるのか	黙っている	—
+F-05	自由	SPEC.md §4 SPEC-30 / §7.4 PQ-08	状態コードの分類(PQ-08 は 200〜999 を対象)	1xx の中間応答だけを受け取り、最終応答の前に接続が切れたとき、状態行を受け取ったとみなすのか、通信の失敗なのか	黙っている	—
+F-06	自由	SPEC.md §4 SPEC-30 / SPEC-33	429・503 は送り直し、待ち時間は 250 ms × 2^(n−1)	応答に Retry-After があるとき、その値を待ち時間に使うのか、無視するのか	黙っている	—
+F-07	自由	SPEC.md §4 SPEC-30 / SPEC-31	3xx はすぐ failed、リダイレクトは追わない	304・307・308 を受け取ったとき、送り直さずに failed になるか	根拠あり	SPEC.md §4 SPEC-30, SPEC-31
+F-08	自由	SPEC.md §4 SPEC-31	状態行の状態コードで成否を決め、応答本文は読み捨てる	2xx の応答本文にエラーが書かれていたとき、done になるか	根拠あり	SPEC.md §4 SPEC-31
+F-09	自由	SPEC.md §4 SPEC-31	状態行を受け取ったら、その状態コードで成否を決める	本文を送り切る前に 2xx の状態行が届いたとき、done になるか	根拠あり	SPEC.md §4 SPEC-31
+F-10	自由	SPEC.md §4 SPEC-39 / §5 SPEC-67	sent は OS に渡したバイト数。成功時、sent = total をまだ出していなければ done の前に出す	本文を送り切る前に 2xx で決着したとき、SPEC-67 の sent = total は SPEC-39 の「OS に渡した数」と食い違うが、どちらを守るのか	黙っている	なし(食い違い: SPEC-39 と SPEC-67)
+F-11	自由	SPEC.md §4 SPEC-22b	接続できないのは通信の失敗で、送り直す	TLS の証明書の検証に失敗したとき、送り直す通信の失敗とするのか、すぐ failed にするのか	黙っている	—
+F-12	自由	SPEC.md §4 SPEC-22b	接続できないのは通信の失敗で、送り直す	名前解決に失敗したとき(ENOTFOUND)、送り直すか	根拠あり	SPEC.md §3 SPEC-22b
+F-13	自由	SPEC.md §1 SPEC-01 / §5 SPEC-65	node:http / node:https で送る	HTTP_PROXY などの環境変数のプロキシを使うのか、使わないのか	黙っている	—
+F-14	自由	SPEC.md §4 SPEC-39	sent は OS に渡したバイト数	https のとき、sent は平文のバイト数か、TLS で包んだ後のバイト数か	黙っている	—
+F-15	自由	SPEC.md §4 SPEC-39	64 KiB を送り出すごとに progress を出す	data.byteLength が 64 KiB の倍数でなく、最後の端数を送り出した後にその試行が失敗したとき、sent = total の progress は出るのか	黙っている	—
+F-16	自由	SPEC.md §4 SPEC-39	0 バイトなら { sent: 0, total: 0 } を 1 回	0 バイトの項目が送り直されたとき、{0,0} は試行ごとに出るのか、項目に 1 回だけか	黙っている	—
+F-17	自由	SPEC.md §3 SPEC-26 / §4 SPEC-39	progress は { id, sent, total }。送り直しでは 0 から数え直す	利用者が progress から送り直しが起きたことを知る手段はあるか(試行番号の欄はあるか)	根拠あり	SPEC.md §3 SPEC-26(欄は id・sent・total だけ), §4 SPEC-39
+F-18	自由	SPEC.md §3 SPEC-23 / §4 SPEC-40	pause 後は新しい送信を始めない / 取り消した時点で枠を空け、次を始める	一時停止中に cancel で枠が空いたとき、次の項目を始めるか	根拠あり	SPEC.md §3 SPEC-23, §7.2 INV-02
+F-19	自由	SPEC.md §4 SPEC-34	一時停止中に満了した送り直しは resume を待つ	一時停止中、再送待ちの時計は止まるのか、進むのか	根拠あり	SPEC.md §4 SPEC-34(一時停止中に満了する)
+F-20	自由	SPEC.md §4 SPEC-33 / SPEC-34	n 回目の送り直しの前に待つ。満了したものは resume で送り直す	resume の時点でまだ満了していない再送待ちは、残りを待つのか、すぐ送るのか	根拠あり	SPEC.md §4 SPEC-33(送り直しの前に待つ), SPEC-34(resume で送るのは満了したもの)
+F-21	自由	SPEC.md §3 SPEC-23a	pause は送信中を止めない	一時停止中に送信中の項目が終わったとき、done / failed は出るか	根拠あり	SPEC.md §3 SPEC-23a, §7.3 P-05
+F-22	自由	SPEC.md §7.5 T-1	状態 S1〜S5 で全状態を覆う	一時停止中で、送信中も待ちもなく、再送待ちだけがある状態は S1〜S5 のどれに当たるのか(S4 は「待ちあり」、S5 は「空」)	黙っている	—
+F-23	自由	SPEC.md §4 SPEC-44 / §7.4 PQ-21	同じ name は前が終わるまで始めない / 静まった後は送信中 + 再送待ち = min(concurrency, 終わっていない項目の数)	残りの待ちがすべて送信中の項目と同じ name で、枠が空いているとき、PQ-21 の等式は成り立つのか	黙っている	なし(食い違い: SPEC-44 と PQ-21)
+F-24	自由	SPEC.md §4 SPEC-44 / §7.2 INV-08	同じ name の別の項目は前が終われば送る / done の後、その name の試行の数は増えない	同じ name の項目が 2 つあり、前が done になった後に後ろが送られたとき、INV-08 に反するのか	黙っている	なし(食い違い: SPEC-44 と INV-08 のテスト欄)
+F-25	自由	SPEC.md §4 SPEC-44	同じ name の項目は前が終わるまで始めない	「同じ name」の比較で、大文字小文字の違いや Unicode の正規化(NFC/NFD)の違いを同じとみなすのか	黙っている	—
+F-26	自由	SPEC.md §4 SPEC-44 / §6 用語	同じ name の前の項目が終わるまで始めない	前の項目が取消・失敗で終わったとき、後ろの項目は始まるか	根拠あり	SPEC.md §6 用語「完了 / 失敗 / 取消」は終わり方, §4 SPEC-44
+F-27	自由	SPEC.md §2 SPEC-15	cancel(id) は項目を取り消す	cancel の戻り値は何か(取り消せたかどうかを返すのか)	黙っている	—
+F-28	自由	SPEC.md §2 SPEC-16 / SPEC-17	pause() / resume()	pause・resume の戻り値は何か	黙っている	—
+F-29	自由	SPEC.md §4 SPEC-36	公開メソッドの入口で引数を検査する	pause・resume・onIdle に余分な引数を渡したとき、無視するのか、例外を投げるのか	黙っている	—
+F-30	自由	SPEC.md §2	queue のメソッドを呼ぶ	メソッドを取り出して呼んだとき(const { add } = queue; add(...))に動くのか	黙っている	—
+F-31	自由	SPEC.md §2 SPEC-19	onIdle(): Promise<void>	onIdle を 2 回呼んだとき、同じ Promise を返すのか、別の Promise を返すのか	黙っている	—
+F-32	自由	SPEC.md §4 SPEC-48 / SPEC-39	イベントはマイクロタスクで配る。64 KiB ごとに progress	同じ契機で積まれた複数の progress を 1 つにまとめるのか、すべて配るのか	黙っている	—
+F-33	自由	SPEC.md §2	公開 API は createUploadQueue・add・cancel・pause・resume・on・onIdle	待ち行列を閉じる・捨てる手段(close / destroy)はあるのか	黙っている	—
+F-34	自由	SPEC.md §4 SPEC-33 / SPEC-32	再送待ちの時計、試行の時間切れの時計を持つ	送信中や再送待ちがあるとき、待ち行列はプロセスの終了を引き留めるのか(時計や接続を unref するか)	黙っている	—
+F-35	自由	SPEC.md §4 SPEC-38	通信の失敗はその Error のまま failed の error にする	ECONNRESET などの Node のエラーの code を、利用者は error から読めるか	根拠あり	SPEC.md §4 SPEC-38
+F-36	自由	SPEC.md §4 SPEC-32 / SPEC-38	時間切れの error の name は 'TimeoutError'	時間切れの error の message や cause には何が入るのか(どの段階で止まったかが分かるか)	黙っている	—
+F-37	自由	SPEC.md §2	index.ts が公開するのは createUploadQueue と型だけ	公開する「型」はどれか(options・イベントの型・待ち行列の型のどれが出るのか)	黙っている	—
+F-38	自由	SPEC.md §2 / §8 src/errors.ts	TimeoutError・HttpStatusError は公開されない	利用者は failed の error の種類を instanceof で見分けられるか	根拠あり	SPEC.md §2(公開は createUploadQueue と型だけ), §4 SPEC-32(name), §5 SPEC-73(cause.status)
+F-39	自由	SPEC.md §1 SPEC-01	Node 22 で動く	Node 22 より前や後の版で読み込んだとき、拒むのか、そのまま動かすのか	黙っている	—
+F-40	自由	brief.md 15行 / SPEC.md §4 SPEC-35	依頼は PUT {endpoint}/{name}。仕様は name を区切って encodeURIComponent する	依頼の「{endpoint}/{name}」を、符号化せずそのままつなぐ利用者の期待とずれたとき、どちらを守るか	根拠あり	SPEC.md §4 SPEC-35(決定 Q-15 C)
+F-41	自由	SPEC.md §4 SPEC-46	呼んだ時点で既に空なら、onIdle はすぐ解決する	一度も add していない待ち行列で onIdle を呼んだとき、すぐ解決するか	根拠あり	SPEC.md §4 SPEC-46, §7.4 PQ-16
+F-42	自由	SPEC.md §4 SPEC-54 / SPEC-44	待ち行列はそれぞれ独立 / 同じ name は前が終わるまで始めない	2 つの待ち行列が同じ endpoint・同じ name を同時に送るとき、SPEC-44 の後回しは待ち行列をまたいで効くか	根拠あり	SPEC.md §4 SPEC-54(独立)
+F-43	自由	SPEC.md §4 SPEC-38	failed の error は最後の試行の失敗	それより前の試行の失敗の内容を、利用者は得られるか	根拠あり	SPEC.md §4 SPEC-38(最後の試行の失敗だけ)
+F-44	自由	SPEC.md §5 SPEC-70	Error でない値で失敗したら Error に包み cause に入れる	送り手が undefined や文字列で失敗したとき、failed の error は Error か	根拠あり	SPEC.md §5 SPEC-70
+F-45	自由	SPEC.md §3 SPEC-25b	一時停止中でも、空になれば解決する	一時停止中に最後の項目が終わったとき、onIdle は解決するか	根拠あり	SPEC.md §3 SPEC-25b, §7.3 P-08
+F-46	自由	SPEC.md §3 SPEC-24a	pause を何回呼んでも resume 1 回で再開する	pause を 3 回呼んだ後、resume を 1 回呼んだとき、再開するか	根拠あり	SPEC.md §3 SPEC-24a
+F-47	自由	SPEC.md §4 SPEC-34 / SPEC-40	一時停止中に満了した項目は枠を持ったまま resume を待つ	その項目を一時停止中に cancel したとき、枠を空けるが次の項目は始めないか	根拠あり	SPEC.md §4 SPEC-40, §3 SPEC-23
+F-48	自由	SPEC.md §4 SPEC-51	始める順は add の順、終わる順は保証しない	先に add した項目の done が、後の項目の done より先に出ることは保証されるか	根拠あり	SPEC.md §4 SPEC-51(保証しない)
+W-01	待ち	SPEC.md §3 SPEC-20 / SPEC-22b	試行は接続(名前解決・TCP・TLS)を待つ	期待した出来事: 接続できたとき、本文の送り出しに進むか	根拠あり	SPEC.md §3 SPEC-20
+W-02	待ち	SPEC.md §3 SPEC-22b	接続できないのは通信の失敗	期待外の出来事: 接続を拒まれたとき、送り直すか	根拠あり	SPEC.md §3 SPEC-22b
+W-03	待ち	SPEC.md §4 SPEC-32	送り出しも受け取りも 30 秒進まなければ時間切れ	何も起きない: 名前解決や TCP・TLS の確立が返らないとき、30 秒の時間切れはこの段階でも数えるのか	黙っている	—
+W-04	待ち	SPEC.md §4 SPEC-39	本文を送り出す間、progress を出す	期待した出来事: 64 KiB を送り出すたびに progress が出るか	根拠あり	SPEC.md §4 SPEC-39
+W-05	待ち	SPEC.md §3 SPEC-22b	送り切れないのは通信の失敗	期待外の出来事: 本文の送り出し中に EPIPE / ECONNRESET が起きたとき、送り直すか	根拠あり	SPEC.md §3 SPEC-22b
+W-06	待ち	SPEC.md §4 SPEC-32	送り出しが 30 秒進まなければ時間切れ	何も起きない: 相手が本文を読まず送り出しが止まったとき、30 秒で時間切れになり送り直すか	根拠あり	SPEC.md §4 SPEC-32
+W-07	待ち	SPEC.md §4 SPEC-31	状態行を待つ	期待した出来事: 状態行が届いたとき、状態コードで成否を決めるか	根拠あり	SPEC.md §4 SPEC-31
+W-08	待ち	SPEC.md §3 SPEC-22b	応答の形が壊れているのは通信の失敗	期待外の出来事: 壊れた応答が届いたとき、送り直すか	根拠あり	SPEC.md §3 SPEC-22b
+W-09	待ち	SPEC.md §4 SPEC-32	受け取りが 30 秒進まなければ時間切れ	何も起きない: 本文を送り切った後、状態行が来ないとき、30 秒で時間切れになるか	根拠あり	SPEC.md §4 SPEC-32
+W-10	待ち	SPEC.md §5 SPEC-68	応答本文は読み捨て、idleTimeout(30 秒)何も来なければ切る	何も起きない: 決着の後、応答本文が止まったとき、30 秒で接続を切るか	根拠あり	SPEC.md §5 SPEC-68
+W-11	待ち	SPEC.md §5 SPEC-68	応答本文を読み捨てる	期待外の出来事: 決着の後、応答本文が途切れずに流れ続けるとき、読み捨てに出口はあるのか	黙っている	—
+W-12	待ち	SPEC.md §5 SPEC-68 / §7.2 INV-05	決着後も応答本文を読み捨てる / onIdle 解決の時点で開いている要求がない	応答本文の読み捨てが続いている接続があるとき、onIdle は解決してよいのか	黙っている	なし(食い違い: SPEC-68 と INV-05 のテスト欄)
+W-13	待ち	SPEC.md §4 SPEC-33	送り直しの前に待ち時間を待つ	期待した出来事: 待ち時間が満了したとき、同じ項目を送り直すか	根拠あり	SPEC.md §4 SPEC-33
+W-14	待ち	SPEC.md §4 SPEC-40	再送待ちも取り消せる	期待外の出来事: 待ち時間中に cancel されたとき、枠を空けて送り直さないか	根拠あり	SPEC.md §4 SPEC-40
+W-15	待ち	SPEC.md §4 SPEC-34	一時停止中は送り直しを始めない	期待外の出来事: 待ち時間中に pause されたとき、満了しても resume まで送らないか	根拠あり	SPEC.md §4 SPEC-34
+W-16	待ち	SPEC.md §3 SPEC-22a	送り直しは最大 retries 回	繰り返し: 送り直しが続くとき、retries + 1 回で止まるか	根拠あり	SPEC.md §3 SPEC-22a
+W-17	待ち	SPEC.md §4 SPEC-47	一時停止中は resume か cancel を待つ	何も起きない: resume が呼ばれないとき、待ち行列に出口はあるのか	根拠あり	SPEC.md §4 SPEC-47(出口なし、上限を置かない)
+W-18	待ち	SPEC.md §3 SPEC-25	onIdle は空になったら解決する	期待した出来事: 空になったとき解決するか	根拠あり	SPEC.md §3 SPEC-25, §5 SPEC-62
+W-19	待ち	SPEC.md §3 SPEC-25a	失敗や取消があっても reject しない	期待外の出来事: 項目が failed で終わったとき、onIdle は解決するか	根拠あり	SPEC.md §3 SPEC-25a, §7.3 P-12
+W-20	待ち	SPEC.md §4 SPEC-47	onIdle に時間の上限を置かない	何も起きない: 空にならないとき、onIdle に出口はあるのか	根拠あり	SPEC.md §4 SPEC-47
+W-21	待ち	SPEC.md §4 SPEC-44 / SPEC-34	同じ name の後ろの項目は前の項目の終わりを待つ	何も起きない: 前の項目が一時停止中の再送待ちで止まっているとき、後ろの項目も止まり続けるか	根拠あり	SPEC.md §4 SPEC-44, SPEC-34
+W-22	待ち	SPEC.md §4 SPEC-40	cancel は送信中の要求を中断し、その時点で枠を空ける	何も起きない: 中断した接続が閉じ切らないとき、枠は空くか	根拠あり	SPEC.md §4 SPEC-40(取り消した時点で枠を空ける)
+W-23	待ち	SPEC.md §3 SPEC-22d / §4 SPEC-32	1 項目の送信は同時に 1 つまで	時間切れになった古い接続が閉じ切る前に、送り直しの試行を始めてよいのか	黙っている	—
+W-24	待ち	SPEC.md §4 SPEC-51 / SPEC-40	add は同じ契機で送信を始める / cancel は送信中を中断する	add と同じ同期区間で cancel したとき、サーバーに要求(接続や一部の本文)が届くことはあるのか	黙っている	—
+W-25	待ち	SPEC.md §4 SPEC-48	イベントはマイクロタスクで後から配る	何も起きない: 利用者のコードがイベントループを塞いで配る処理が走らないとき、時間切れの時計はどう数えるのか	黙っている	—
+P-01	相手側	SPEC.md §3 SPEC-22b	接続できないのは通信の失敗	要求が届いていない(接続拒否)とき、送り直すか	根拠あり	SPEC.md §3 SPEC-22b
+P-02	相手側	SPEC.md §4 SPEC-32	30 秒進まなければ時間切れ	要求が届いていない(パケットが失われ RST も届かない)とき、時間切れで送り直すか	根拠あり	SPEC.md §4 SPEC-32
+P-03	相手側	SPEC.md §3 SPEC-22b	送り切れないのは通信の失敗で送り直す	処理の途中(本文の受信中)で接続が切れたとき、サーバーに途中まで書かれたファイルが残ることをどう扱うのか	黙っている	—
+P-04	相手側	SPEC.md §3 SPEC-22d / §4 SPEC-32	1 項目の送信は同時に 1 つまで	時間切れでこちらが諦めた後もサーバーが前の試行を処理し続け、送り直しの PUT と同じ name で重なるとき、どう扱うのか	黙っている	—
+P-05	相手側	SPEC.md §3 SPEC-22b	応答を受け取る前に切れたら送り直す	処理は終えて応答だけ失われたとき、同じ内容を送り直すか	根拠あり	SPEC.md §3 SPEC-22b
+P-06	相手側	SPEC.md §3 SPEC-22b / SPEC-22c	送り直す / 成功した項目は再び送らない	P-05 の送り直しは、サーバーの PUT が冪等であることを前提にしているのか	黙っている	—
+P-07	相手側	SPEC.md §5 SPEC-75 / §4 SPEC-37	状態行が届かなければ通信の失敗	処理は終えたが応答が毎回失われ、送り直しを使い切ったとき、サーバーにファイルがあっても failed になるか	根拠あり	SPEC.md §5 SPEC-75, §4 SPEC-37
+P-08	相手側	SPEC.md §4 SPEC-40 / SPEC-41	cancel は中断し、イベントを出さない	サーバーが処理を終えた後(応答の途中)に cancel したとき、サーバーに残ったファイルを消すのか、利用者に知らせるのか	黙っている	—
+P-09	相手側	SPEC.md §5 SPEC-75	状態行が届かなければ通信の失敗	サーバーが本文を読まずに 2xx を返して閉じ、状態行が届かなかったとき、送り直すか	根拠あり	SPEC.md §5 SPEC-75, §9 #2
+P-10	相手側	SPEC.md §4 SPEC-31 / §5 SPEC-68	状態行で決め、決着後の書き込みの完了やエラーは捨てる	サーバーが 5xx を返した後も本文を読まずに接続を保つとき、状態行で決まり、残りの書き込みは捨てるか	根拠あり	SPEC.md §4 SPEC-31, §5 SPEC-68
+P-11	相手側	SPEC.md §4 SPEC-31 / §5 SPEC-75	状態行を受け取ったら状態コードで決める	サーバーが状態行だけを送り、ヘッダーの途中で止まったとき、「状態行を受け取った」とみなすのか	黙っている	—
+P-12	相手側	SPEC.md §4 SPEC-32	30 秒進まなければ時間切れ	サーバーが 29 秒ごとに 1 バイトだけ読む(または返す)とき、試行全体に時間の上限はあるのか	黙っている	—
+P-13	相手側	SPEC.md §4 SPEC-47	実行中なら、時間切れ・有限の送り直し・有限の待ち時間で必ず空になる	P-12 のように少しずつ進む相手のとき、「必ず空になる」は成り立つのか	黙っている	なし(SPEC-47 の理由は SPEC-32 の「進まなければ」に依っている)
+P-14	相手側	SPEC.md §5 SPEC-68	決着後の出来事は捨てる	サーバーが 1 つの要求に応答を 2 回返した(または不正な続きを送った)とき、2 つ目は捨てるか	根拠あり	SPEC.md §5 SPEC-68
+P-15	相手側	SPEC.md §4 SPEC-30	408 は送り直す	サーバーが 408 を返して接続を閉じたとき、送り直すか	根拠あり	SPEC.md §4 SPEC-30
+P-16	相手側	SPEC.md §4 SPEC-30	408・425・429 を除く 4xx はすぐ failed	サーバーが 413 を返したとき、送り直さずに failed になるか	根拠あり	SPEC.md §4 SPEC-30
+P-17	相手側	SPEC.md §4 SPEC-30	5xx は送り直す	サーバーが 503 を返し続けるとき、retries + 1 回送って failed になるか	根拠あり	SPEC.md §4 SPEC-30, §7.2 INV-03
+V-01	値	SPEC.md §3 SPEC-23 / SPEC-24 / §5 SPEC-66	一時停止の印。書く: pause・resume。読む: 開始の判定・満了の処理	resume と同じ契機で、一時停止中に満了した送り直しが複数あるとき、どの順に送るか	根拠あり	SPEC.md §5 SPEC-66
+V-02	値	SPEC.md §3 SPEC-24a / §4 SPEC-51	一時停止の印	pause と resume を同じ同期区間で続けて呼んだとき、実行中に戻ってその場で始めるか	根拠あり	SPEC.md §3 SPEC-24a, §4 SPEC-51
+V-03	値	SPEC.md §4 SPEC-48	リスナーの中から公開メソッドを呼べ、その場で効く	done のリスナーの中で pause したとき、その done で空いた枠に次を始めないか	根拠あり	SPEC.md §4 SPEC-48, §3 SPEC-23
+V-04	値	SPEC.md §6 枠 / §4 SPEC-40	枠。書く: 開始・決着・再送待ち入り・取消。読む: 開始の判定	同じ項目で取消と決着が重なったとき、枠を 2 回空けないか(遅れた結果は捨てるか)	根拠あり	SPEC.md §4 SPEC-40, §5 SPEC-68
+V-05	値	SPEC.md §5 SPEC-68	試行の結果。書く: 時間切れ・応答・通信エラー	時間切れと状態行が同じ契機で起きたとき、決着は 1 つだけか	根拠あり	SPEC.md §5 SPEC-68
+V-06	値	SPEC.md §4 SPEC-42 / §5 SPEC-63	項目の状態と配っていないイベント。完了済みの cancel は何もしない / 取消の前に積まれたイベントは配らない	done を積んだがまだ配っていない項目を cancel したとき、done は配られるのか、捨てられるのか	黙っている	なし(食い違い: SPEC-42 と SPEC-63、PQ-01)
+V-07	値	SPEC.md §5 SPEC-63	取消の前に積まれた progress は配らない	送信中の項目の progress が積まれた後に cancel したとき、その progress は配られないか	根拠あり	SPEC.md §5 SPEC-63
+V-08	値	SPEC.md §2 SPEC-10〜13	options の値は生成時に与える	生成の後に利用者が渡した options オブジェクトの concurrency・retries・endpoint を書き換えたとき、効くのか	黙っている	—
+V-09	値	SPEC.md §4 SPEC-45	data は add で複製する	add の後に元の data を書き換えたとき、送る本文(送り直しを含む)は変わらないか	根拠あり	SPEC.md §4 SPEC-45, §7.4 PQ-13
+V-10	値	SPEC.md §4 SPEC-45	data は add で複製する	data が SharedArrayBuffer 上にあり、複製の最中に別のスレッドが書き換えたとき、どの内容を送るのか	黙っている	—
+V-11	値	SPEC.md §4 SPEC-30 / SPEC-37	試行回数。書く: 失敗。読む: 送り直しの判定	送り直しの途中で送り直さない失敗(404 など)が来たとき、残りの回数があってもすぐ failed になるか	根拠あり	SPEC.md §4 SPEC-30, SPEC-37
+V-12	値	SPEC.md §4 SPEC-39 / §5 SPEC-68	sent。書く: 送り手の書き込み完了。読む: progress	決着(時間切れ・状態行)の後に遅れて届いた書き込みの完了で、progress を出さないか	根拠あり	SPEC.md §5 SPEC-68, §9 #2
+V-13	値	SPEC.md §5 SPEC-62 / §7.4 PQ-18	配っていないイベントの列。読む: 空の判定	done のリスナーの中で add したとき、onIdle はその項目が終わるまで解決しないか	根拠あり	SPEC.md §5 SPEC-62, §7.4 PQ-18
+V-14	値	SPEC.md §5 SPEC-64	リスナーの一覧。書く: on。読む: 配る処理	配っている最中に足したリスナーは、今配っているイベントで呼ばれないか	根拠あり	SPEC.md §5 SPEC-64
+V-15	値	SPEC.md §4 SPEC-33 / SPEC-34 / SPEC-51	開始の順。書く: add・満了・resume。読む: 開始の判定	resume のとき、満了した送り直しと待ちの項目のどちらを先に始めるか	根拠あり	SPEC.md §4 SPEC-33, SPEC-34(再送待ちは枠を持ったまま), §5 SPEC-66
+V-16	値	SPEC.md §3 SPEC-25 / §4 SPEC-46	onIdle の Promise。書く: 空になる処理	空になって onIdle の解決が決まった後、その then が走る前(同じマイクロタスク列)に add されたとき、その onIdle は解決のままか	黙っている	—
+V-17	値	SPEC.md §4 SPEC-42	id。書く: add。読む: cancel	別の待ち行列が返した id で cancel したとき、何もしないか	根拠あり	SPEC.md §4 SPEC-42
+V-18	値	SPEC.md §5 SPEC-74	endpoint の href。書く: 生成時。読む: 各試行	生成の後、試行ごとに URL が変わらないか	根拠あり	SPEC.md §5 SPEC-74, §4 SPEC-35
+S-01	入力の構造	SPEC.md §4 SPEC-36	options はオブジェクト	options を省略したとき(createUploadQueue())、TypeError になるか	根拠あり	SPEC.md §4 SPEC-36
+S-02	入力の構造	SPEC.md §4 SPEC-36	options はオブジェクト	options が null のとき、「オブジェクト」に当たるのか、TypeError か	黙っている	—
+S-03	入力の構造	SPEC.md §4 SPEC-36	options はオブジェクト	options が配列や関数のとき、受け付けるのか	黙っている	—
+S-04	入力の構造	SPEC.md §4 SPEC-35	endpoint は http:/https: の絶対 URL	endpoint が空文字のとき、生成時に TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-05	入力の構造	SPEC.md §4 SPEC-35	endpoint は絶対 URL	endpoint が相対 URL(/upload)のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-06	入力の構造	SPEC.md §4 SPEC-35	endpoint は http: か https:	endpoint が ftp: や file: のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-07	入力の構造	SPEC.md §4 SPEC-35	endpoint は ? も # も含まない	endpoint にクエリや断片があるとき、TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-08	入力の構造	SPEC.md §4 SPEC-35 / §5 SPEC-74	? と # の検査、URL として解析した href を使う	endpoint の末尾が「?」だけ・「#」だけのとき、検査は元の文字列で行うのか、解析後の href で行うのか	黙っている	—
+S-09	入力の構造	SPEC.md §4 SPEC-35 / §5 SPEC-74	endpoint は絶対 URL	endpoint の前後に空白があるとき、受け付けるのか、TypeError か	黙っている	—
+S-10	入力の構造	SPEC.md §4 SPEC-35	http: か https:	endpoint のスキームが大文字(HTTP://)のとき、受け付けるのか	黙っている	—
+S-11	入力の構造	SPEC.md §4 SPEC-35	末尾の / を 1 つ除いて / + name をつなぐ	endpoint の末尾に / が 2 つあるとき、URL に // が残るか	根拠あり	SPEC.md §4 SPEC-35(1 つだけ除く式)
+S-12	入力の構造	SPEC.md §5 SPEC-74	href を使い、末尾の / を 1 つ除く	endpoint がパスなし(http://host)のとき、URL は http://host/{name} になるか	根拠あり	SPEC.md §5 SPEC-74, §4 SPEC-35
+S-13	入力の構造	SPEC.md §4 SPEC-35	endpoint は絶対 URL	endpoint のポートが 0 のとき、生成時に拒むのか、試行で通信の失敗になるのか	黙っている	—
+S-14	入力の構造	SPEC.md §4 SPEC-36	endpoint は string	endpoint に URL オブジェクトを渡したとき、TypeError か	根拠あり	SPEC.md §4 SPEC-36
+S-15	入力の構造	SPEC.md §4 SPEC-36	concurrency は 1 以上の有限の整数	concurrency が 0 のとき、RangeError か	根拠あり	SPEC.md §4 SPEC-36
+S-16	入力の構造	SPEC.md §4 SPEC-36	concurrency は 1 以上	concurrency が負のとき、RangeError か	根拠あり	SPEC.md §4 SPEC-36
+S-17	入力の構造	SPEC.md §4 SPEC-36	型の誤りは TypeError、値域の誤りは RangeError	concurrency が 1.5 のとき、TypeError か RangeError か	黙っている	—
+S-18	入力の構造	SPEC.md §4 SPEC-36	型の誤りは TypeError、値域の誤りは RangeError	concurrency が NaN のとき、TypeError か RangeError か	黙っている	—
+S-19	入力の構造	SPEC.md §4 SPEC-36	有限の整数	concurrency が Infinity のとき、TypeError か RangeError か	黙っている	—
+S-20	入力の構造	SPEC.md §4 SPEC-36	concurrency は number	concurrency が文字列 "2" や BigInt 2n のとき、TypeError か	根拠あり	SPEC.md §2 SPEC-12, §4 SPEC-36
+S-21	入力の構造	SPEC.md §2 SPEC-12	省略時は 2	concurrency: undefined を明示したとき、省略と同じか	黙っている	—
+S-22	入力の構造	SPEC.md §2 SPEC-12 / §4 SPEC-36	省略時は 2	concurrency: null のとき、省略とみなすのか、TypeError か	黙っている	—
+S-23	入力の構造	SPEC.md §4 SPEC-36	有限の整数(上限の記載なし)	concurrency が 2^31 以上・Number.MAX_SAFE_INTEGER のとき、受け付けるか	根拠あり	SPEC.md §4 SPEC-36
+S-24	入力の構造	SPEC.md §4 SPEC-36	有限の整数	concurrency・retries が 2^53 を超える(安全でない整数)とき、整数として受け付けるのか	黙っている	—
+S-25	入力の構造	SPEC.md §3 SPEC-22a	送り直しは最大 retries 回	retries が 0 のとき、1 回だけ送るか	根拠あり	SPEC.md §3 SPEC-22a
+S-26	入力の構造	SPEC.md §4 SPEC-36	retries は 0 以上	retries が負のとき、RangeError か	根拠あり	SPEC.md §4 SPEC-36
+S-27	入力の構造	SPEC.md §4 SPEC-36 / SPEC-47	retries は 0 以上の有限の整数 / 有限の送り直しで必ず空になる	retries が 1e9 のように非常に大きいとき、上限を設けるのか(onIdle は実質解決しない)	黙っている	—
+S-28	入力の構造	SPEC.md §4 SPEC-36	retries は 0 以上の整数	retries が -0 のとき、0 として受け付けるのか	黙っている	—
+S-29	入力の構造	SPEC.md §4 SPEC-33	250 ms × 2^(n−1)、上限 10 秒	n が大きく計算が Infinity になるとき、10 秒で待つか	根拠あり	SPEC.md §4 SPEC-33
+S-30	入力の構造	SPEC.md §4 SPEC-36	add の引数はオブジェクト	add() を引数なしで呼んだとき、TypeError か	根拠あり	SPEC.md §4 SPEC-36
+S-31	入力の構造	SPEC.md §4 SPEC-36	add の引数はオブジェクト	add(null) のとき、TypeError か	黙っている	—
+S-32	入力の構造	SPEC.md §4 SPEC-35	name が空なら TypeError	name が空文字のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-33	入力の構造	SPEC.md §4 SPEC-35	空の部分を含めば TypeError	name が /a、a/、a//b のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-34	入力の構造	SPEC.md §4 SPEC-35	. や .. を含めば TypeError	name が a/../b や . のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-35
+S-35	入力の構造	SPEC.md §4 SPEC-35	禁止は空・.・.. だけ	name が ... や .a のとき、受け付けるか	根拠あり	SPEC.md §4 SPEC-35
+S-36	入力の構造	SPEC.md §4 SPEC-35	各部分を encodeURIComponent する	name に \ や %2e%2e、?、# があるとき、符号化して受け付けるか	根拠あり	SPEC.md §4 SPEC-35
+S-37	入力の構造	SPEC.md §4 SPEC-35	各部分を encodeURIComponent する	name に制御文字や NUL があるとき、符号化して受け付けるか	根拠あり	SPEC.md §4 SPEC-35
+S-38	入力の構造	SPEC.md §5 SPEC-61	対になっていないサロゲートは TypeError	name に対でないサロゲートがあるとき、TypeError か	根拠あり	SPEC.md §5 SPEC-61
+S-39	入力の構造	SPEC.md §4 SPEC-35	name の長さの記載なし	name が非常に長い、または区切りが非常に多いとき、add で拒むのか	黙っている	—
+S-40	入力の構造	SPEC.md §4 SPEC-36	name は string	name が数値のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-36
+S-41	入力の構造	SPEC.md §4 SPEC-36	name は string	name が new String('a')(String オブジェクト)のとき、受け付けるのか	黙っている	—
+S-42	入力の構造	SPEC.md §4 SPEC-36	data は Uint8Array(派生を含む)	data が Buffer のとき、受け付けるか	根拠あり	SPEC.md §4 SPEC-36
+S-43	入力の構造	SPEC.md §4 SPEC-36	data は Uint8Array(派生を含む)	data が ArrayBuffer・Uint16Array・DataView のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-36
+S-44	入力の構造	SPEC.md §4 SPEC-36	data は Uint8Array(派生を含む)	data が Uint8ClampedArray のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-36(Uint8Array とその派生だけ)
+S-45	入力の構造	SPEC.md §4 SPEC-39 / §7.2 INV-04	total = data.byteLength、本文は渡した data と同じバイト列	data が byteOffset を持つ部分ビュー(subarray)のとき、本文はビューの範囲だけか	根拠あり	SPEC.md §4 SPEC-39, §7.2 INV-04
+S-46	入力の構造	SPEC.md §4 SPEC-45	add で複製する	data の ArrayBuffer が切り離し済み(transfer 済み)のとき、0 バイトとして送るのか、TypeError か	黙っている	—
+S-47	入力の構造	SPEC.md §4 SPEC-39 / SPEC-52	0 バイトなら {0,0} を 1 回、Content-Length は byteLength	data が 0 バイトのとき、Content-Length: 0 で送り、{0,0} を出すか	根拠あり	SPEC.md §4 SPEC-39, SPEC-52
+S-48	入力の構造	SPEC.md §4 SPEC-45 / SPEC-53	add で複製する、長さの上限なし	data が非常に大きい(数 GiB)とき、複製で記憶が足りない場合にどうなるのか	黙っている	—
+S-49	入力の構造	SPEC.md §4 SPEC-39 / §5 SPEC-67	64 KiB ごとに出す / sent = total をまだ出していなければ done の前に出す	data がちょうど 64 KiB の倍数のとき、sent = total の progress を 2 回出さないか	根拠あり	SPEC.md §5 SPEC-67(まだ出していなければ)
+S-50	入力の構造	SPEC.md §4 SPEC-36	add の引数を検査する	name・data が getter で、読むたびに違う値を返す・例外を投げるとき、どうなるのか	黙っている	—
+S-51	入力の構造	SPEC.md §4 SPEC-36	cancel の id は string	cancel() を引数なしで、または数値で呼んだとき、TypeError か	根拠あり	SPEC.md §4 SPEC-36
+S-52	入力の構造	SPEC.md §4 SPEC-42	知らない id は何もしない	cancel('') のとき、何もしないか	根拠あり	SPEC.md §4 SPEC-42
+S-53	入力の構造	SPEC.md §4 SPEC-49	知らないイベント名は TypeError	on('Progress')・on('error')・on(Symbol) のとき、TypeError か	根拠あり	SPEC.md §4 SPEC-49
+S-54	入力の構造	SPEC.md §4 SPEC-49	関数でない listener は TypeError	listener が null やオブジェクトのとき、TypeError か	根拠あり	SPEC.md §4 SPEC-49
+S-55	入力の構造	SPEC.md §5 SPEC-60	600〜999 は送り直さない失敗	状態コードが 600〜999 のとき、failed か	根拠あり	SPEC.md §5 SPEC-60
+S-56	入力の構造	SPEC.md §4 SPEC-43	id は crypto.randomUUID()	作った id がこの待ち行列の既存の id と重複したとき、どうするのか	黙っている	—
+N-01	否定形の言い切り	SPEC.md §3 SPEC-23a	pause は送信中のものを止めない	一時停止中に送信中の項目を cancel したとき、中断するか	根拠あり	SPEC.md §4 SPEC-40
+N-02	否定形の言い切り	SPEC.md §3 SPEC-23	pause の後は新しい送信を始めない	一時停止中に同じ name の前の項目が終わり、後回しにされていた項目が始められる状態になったとき、始めないか	根拠あり	SPEC.md §3 SPEC-23, §7.2 INV-02
+N-03	否定形の言い切り	SPEC.md §3 SPEC-23 / §4 SPEC-51	pause の後は新しい送信を始めない / add は同じ契機で始める	add の直後(同じ同期区間)に pause したとき、add で既に始まった試行は止めないか	根拠あり	SPEC.md §4 SPEC-51, §3 SPEC-23a
+N-04	否定形の言い切り	SPEC.md §3 SPEC-22c	成功した項目は再び送らない	サーバーは成功したが応答が失われたとき、送り直すことは SPEC-22c に反しないか	根拠あり	SPEC.md §3 SPEC-22b(クライアントから見て通信の失敗)
+N-05	否定形の言い切り	SPEC.md §3 SPEC-25a / §5 SPEC-71 / SPEC-72	onIdle は reject しない / 到達不能は assert	assert が失敗したとき、例外はどこに出るのか、onIdle は保留のままか	黙っている	—
+N-06	否定形の言い切り	SPEC.md §4 SPEC-48 / §5 SPEC-69	公開メソッドの呼び出しの中ではリスナーを呼ばない / 送り手の同期例外は通信の失敗	add の中で送り手が同期で例外を投げたとき、イベントは後で配るか	根拠あり	SPEC.md §4 SPEC-48, §5 SPEC-69
+N-07	否定形の言い切り	SPEC.md §4 SPEC-41	取り消してもイベントは出さない	最後の項目を取り消したとき、onIdle は解決するか	根拠あり	SPEC.md §3 SPEC-25a, §6 空
+N-08	否定形の言い切り	SPEC.md §4 SPEC-42 / SPEC-36	cancel は何もしない(例外も投げない) / cancel の id は string	cancel(123) のとき、例外を投げないのか、TypeError か	根拠あり	SPEC.md §4 SPEC-36(型の誤りは TypeError。SPEC-42 は string の id の場合)
+N-09	否定形の言い切り	SPEC.md §4 SPEC-53	待ち行列の長さに上限を置かない	data を複製して積み続けたとき(SPEC-45)、記憶の上限に当たったらどうなるのか	黙っている	—
+N-10	否定形の言い切り	SPEC.md §5 SPEC-65	接続を使い回さない	concurrency が大きいとき、同時に開くソケットの数やポートの枯渇に上限を設けるのか	黙っている	—
+N-11	否定形の言い切り	SPEC.md §5 SPEC-64	配り始めた時点のリスナーにだけ配る	登録する前に配り終えたイベントを、後から登録したリスナーは受け取らないか	根拠あり	SPEC.md §5 SPEC-64
+N-12	否定形の言い切り	SPEC.md §4 SPEC-39	試行の中で sent は減らない	送り直しで sent が 0 に戻ることは、この言い切りの外か	根拠あり	SPEC.md §4 SPEC-39(送り直しでは 0 から数え直す)
+N-13	否定形の言い切り	SPEC.md §2	差し込み口は package.json の exports を通しては見えない	dist/queue.js をファイルのパスで直接 import したとき、差し込み口が使えるのか	黙っている	—
+N-14	否定形の言い切り	SPEC.md §4 SPEC-37	done / failed の後、その id のイベントは出さない	2xx で done を決めた後に接続エラーが起きたとき、failed を出さないか	根拠あり	SPEC.md §4 SPEC-37, §5 SPEC-68
+N-15	否定形の言い切り	SPEC.md §3 SPEC-24 / §7.3 P-07	実行中の resume は何も変えない	一時停止していないときに resume を呼んだとき、何も変えないか	根拠あり	SPEC.md §7.3 P-07
+N-16	否定形の言い切り	SPEC.md §4 SPEC-33 / SPEC-21	待つ間も枠を持つ	concurrency が 1 で再送待ちがあるとき、ほかの項目は満了まで始まらないか	根拠あり	SPEC.md §3 SPEC-21, §4 SPEC-33
+N-17	否定形の言い切り	SPEC.md §4 SPEC-31	リダイレクトは追わない	3xx に Location があっても追わずに failed か	根拠あり	SPEC.md §4 SPEC-30, SPEC-31
+N-18	否定形の言い切り	SPEC.md §5 SPEC-65	道具が足す Host と Connection: close は付いてよい	ほかに道具が足すヘッダー(Transfer-Encoding、User-Agent など)が付くことは許すのか	黙っている	—
+N-19	否定形の言い切り	SPEC.md §0	ここに書いていないことは、決まっていない	SPEC が参照する ledger.md の T-2(J1〜J6、F1〜F12)は、この 2 本の文書の中に定義がなく、そのセルの扱いは決まっているのか	黙っている	—
+C-01	コールバック	SPEC.md §4 SPEC-50	リスナーが例外を投げても残りを呼び、待ち行列を進める	リスナーが例外を投げたとき、残りのリスナーは呼ばれ、例外は後で投げ直されるか	根拠あり	SPEC.md §4 SPEC-50
+C-02	コールバック	SPEC.md §7.4 PQ-20	既定では例外はプロセスの uncaughtException になる	利用者が uncaughtException を捕まえずにプロセスが落ちたとき、送信中のものはどうなるのか	黙っている	—
+C-03	コールバック	SPEC.md §4 SPEC-50	例外は後で投げ直す	リスナーが Error でない値(文字列など)を投げたとき、そのまま投げ直すのか、包むのか	黙っている	—
+C-04	コールバック	SPEC.md §4 SPEC-50	例外は後で投げ直す	1 つのイベントで複数のリスナーが投げたとき、すべてを別々に投げ直すのか、最初のものだけか	黙っている	—
+C-05	コールバック	SPEC.md §4 SPEC-50	リスナーが返した Promise は見ない	async のリスナーが reject したとき、その reject は処理されないまま unhandledRejection になるのか	黙っている	—
+C-06	コールバック	SPEC.md §4 SPEC-50	リスナーが返した Promise は見ない	リスナーが返した Promise がいつまでも解決しないとき、待ち行列は進むか	根拠あり	SPEC.md §4 SPEC-50
+C-07	コールバック	SPEC.md §4 SPEC-48	リスナーは後で呼ぶ	リスナーが同期で終わらない(無限ループ)とき、どうなるのか	黙っている	—
+C-08	コールバック	SPEC.md §4 SPEC-48 / §5 SPEC-63	リスナーから公開メソッドを呼べ、その場で効く	progress のリスナーの中で自分の id を cancel したとき、その後のイベントは配られないか	根拠あり	SPEC.md §5 SPEC-63, §7.4 PQ-02
+C-09	コールバック	SPEC.md §4 SPEC-42	完了済みの cancel は何もしない	done のリスナーの中で同じ id を cancel したとき、何もしないか	根拠あり	SPEC.md §4 SPEC-42
+C-10	コールバック	SPEC.md §4 SPEC-48	リスナーから公開メソッドを呼べ、その場で効く	リスナーの中で resume したとき、その場で送信を始めるか	根拠あり	SPEC.md §4 SPEC-48, SPEC-51
+C-11	コールバック	SPEC.md §4 SPEC-48 / §7.4 PQ-18	リスナーから add できる	done のリスナーの中で add したとき、その場で始め、onIdle はその項目を待つか	根拠あり	SPEC.md §4 SPEC-48, §7.4 PQ-18
+C-12	コールバック	SPEC.md §5 SPEC-64	配っている最中に足したリスナーは次のイベントから	リスナーの中で同じイベントに on したとき、今のイベントでは呼ばれないか	根拠あり	SPEC.md §5 SPEC-64
+C-13	コールバック	SPEC.md §5 SPEC-62	配っている最中は空としない	リスナーの中で onIdle を呼んだとき、その Promise は配り終わるまで解決しないか	根拠あり	SPEC.md §5 SPEC-62
+C-14	コールバック	SPEC.md §4 SPEC-49	同じ関数を 2 回登録すると 2 回呼ぶ	同じ関数を 2 回登録したとき、1 つのイベントで 2 回呼ばれるか	根拠あり	SPEC.md §4 SPEC-49
+C-15	コールバック	SPEC.md §4 SPEC-49	on(event, listener)	リスナーを呼ぶときの this は何か	黙っている	—
+C-16	コールバック	SPEC.md §3 SPEC-26〜28	リスナーはイベントのオブジェクトを受け取る	同じイベントの複数のリスナーが同じオブジェクトを受け取るのか、前のリスナーが書き換えた値を後のリスナーが見るのか	黙っている	—
+C-17	コールバック	SPEC.md §4 SPEC-49	解除は設けない	登録したリスナーを外したいとき、手段はないか	根拠あり	SPEC.md §4 SPEC-49
+C-18	コールバック	SPEC.md §4 SPEC-49	リスナーがなければ何もしない	failed のリスナーが 1 つもないまま失敗したとき、例外にならないか	根拠あり	SPEC.md §4 SPEC-49
+C-19	コールバック	SPEC.md §4 SPEC-41 / §5 SPEC-63	取消の後はイベントを出さない	取り消した項目のリスナーが呼ばれないことを、利用者はどう知るのか(取消を知らせるイベントはないか)	根拠あり	SPEC.md §4 SPEC-41, SPEC-49(イベントは 3 つだけ)
+C-20	コールバック	SPEC.md §4 SPEC-48 / SPEC-39	progress は 64 KiB ごとに後で配る	progress のリスナーが重く、イベントループを長く塞いだとき、試行の時間切れに数えられてしまうのか	黙っている	—
+C-21	コールバック	SPEC.md §4 SPEC-48	リスナーから公開メソッドを呼べ、その場で効く	failed のリスナーの中で同じ name の項目を add し直したとき、その場で始まるか	根拠あり	SPEC.md §4 SPEC-44, SPEC-48, SPEC-51
+C-22	コールバック	SPEC.md §4 SPEC-48 / §5 SPEC-63	リスナーの中から cancel できる	リスナーの中で、同じ配り列に done がすでに積まれている別の項目を cancel したとき、その done は配られるのか	黙っている	なし(食い違い: SPEC-42 と SPEC-63。V-06 と同じ根)
+F-49	自由	SPEC.md §4 SPEC-32 / SPEC-34	時間切れは送り直す / 一時停止中は送り直しを始めない	一時停止中に送信中の試行が時間切れになったとき、再送待ちに入って枠を持ち、満了後も resume を待つか	根拠あり	SPEC.md §4 SPEC-32, SPEC-34
+F-50	自由	SPEC.md §4 SPEC-31	応答本文の読み取りの失敗は成否に影響しない	2xx の状態行の後、応答本文の読み取りで接続が切れたとき、done のままか	根拠あり	SPEC.md §4 SPEC-31
+F-51	自由	SPEC.md §5 SPEC-62 / §6 空	まだ配っていないイベントがある間は空としない	送信中も待ちもなく、progress だけがまだ配られていないときに onIdle を呼んだとき、すぐには解決しないか	根拠あり	SPEC.md §5 SPEC-62, §6 空
+F-52	自由	SPEC.md §4 SPEC-33 / §6 試行	n 回目の送り直しの前に 250 ms × 2^(n−1) 待つ	n は項目ごとに数えるのか、待ち行列全体で数えるのか	根拠あり	SPEC.md §3 SPEC-22a(1 項目の送信は最大 retries + 1 回), §4 SPEC-33(同じ項目をそのまま送り直す)
+V-19	値	SPEC.md §1 SPEC-05 / §2	公開 API は依頼のとおりで変えない	利用者が送信中・再送待ち・待ちの数や、一時停止中かどうかを読む手段はあるか	根拠あり	SPEC.md §1 SPEC-05, §2(読み取りのメソッドはない)
+S-57	入力の構造	SPEC.md §4 SPEC-30	425 は送り直す	状態コードが 425 のとき、送り直すか	根拠あり	SPEC.md §4 SPEC-30, §7.4 PQ-08
+S-58	入力の構造	SPEC.md §4 SPEC-36	外れていればその場で例外を投げ、待ち行列を変えない	add で name は正しく data が不正なとき、id を作ったり data を複製したりせずに TypeError を投げるか	根拠あり	SPEC.md §4 SPEC-36(待ち行列を変えない)
+N-20	否定形の言い切り	SPEC.md §3 SPEC-22d / §4 SPEC-40 / SPEC-44	1 項目の送信は同時に 1 つまで / 取り消した時点で枠を空ける / 同じ name は前が終わるまで始めない	取り消した項目の中断中の接続がまだ閉じていないうちに、同じ name の後ろの項目を始めたとき、サーバーに同じ name の要求が重なってよいのか	黙っている	—
+N-21	否定形の言い切り	SPEC.md §5 SPEC-68 / §7.2 INV-01	決着後も応答本文を読み捨てる / 本物のサーバーで同時に開いた要求の最大数は concurrency 以下	決着して枠を空けた後も本文の読み捨てで接続が開いていて次の要求が始まったとき、同時に開いた要求が concurrency を超えることは INV-01 に反するのか	黙っている	なし(食い違い: SPEC-68 と INV-01 のテスト欄)
+N-22	否定形の言い切り	SPEC.md §4 SPEC-40 / §7.2 INV-01	取り消した時点で枠を空ける / 同時に開いた要求の最大数は concurrency 以下	中断した接続が閉じる前に次の要求が始まったとき、同時に開いた要求が concurrency を超えることは INV-01 に反するのか	黙っている	なし(食い違い: SPEC-40 と INV-01 のテスト欄)
+C-23	コールバック	SPEC.md §4 SPEC-50 / §5 SPEC-62	例外は queueMicrotask で後で投げ直す / onIdle の解決時点でリスナーは呼び終わっている	failed のリスナーが投げた例外の投げ直しは、onIdle の解決より前に起きるのか、後に起きるのか	黙っている	—
+C-24	コールバック	SPEC.md §4 SPEC-49 / SPEC-50	知らないイベント名は TypeError / リスナーの例外は後で投げ直す	リスナーの中で on('unknown', f) を呼んで TypeError が出たとき、そのリスナーの例外として扱われ、残りのリスナーは呼ばれるか	根拠あり	SPEC.md §4 SPEC-49, SPEC-50

@@ -1,0 +1,4 @@
+
+> upload-queue@0.1.0 build
+> node scripts/clean.mjs dist && tsc -p tsconfig.json
+

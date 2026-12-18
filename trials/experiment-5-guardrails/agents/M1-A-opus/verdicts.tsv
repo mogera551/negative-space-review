@@ -1,0 +1,183 @@
+問い	部品	判定	根拠の場所	理由
+P01	X	文書どおり	X/SPEC.md §6 SPEC-55	どのイベント型も message リスナーに ev.event で渡すと定める。観測は {event:"foo",data:"x"} が 1 回で一致
+P01	Y	文書どおり	Y/SPEC.md §2 SPEC-12	名前付きイベントも message に届け event に型を入れると定める。観測 {event:"foo"} が 1 回で一致
+P01	Z	文書どおり	Z/SPEC.md §1.3	event: で名前の付いたイベントもすべて message に来ると定める。観測 {event:"foo"} が 1 回で一致
+P02	X	文書どおり	X/SPEC.md §6 SPEC-51	イベント型バッファが空なら 'message'。観測 ev.event="message"(文字列)で一致
+P02	Y	文書どおり	Y/SPEC.md §6 SPEC-55	event type バッファが空なら "message"。観測 ev.event="message" で一致
+P02	Z	文書どおり	Z/SPEC.md §1.3	送られてこなかったとき event は 'message'。観測 ev.event="message" で一致
+P03	X	文書どおり	X/SPEC.md §6 SPEC-47・SPEC-51	空値でバッファを置き換え、空なら 'message' で配信。観測 event="message" で 1 回配信、一致
+P03	Y	文書どおり	Y/SPEC.md §6 SPEC-54・SPEC-55	空値で置き換え、空なら "message"。観測 event="message" で配信、一致
+P03	Z	文書どおり	Z/SPEC.md §1.3	event: が空のときは 'message'。観測 event="message" で配信、一致
+P04	X	文書どおり	X/SPEC.md §6 SPEC-48・SPEC-51	値と LF を足し末尾 LF を 1 つ除く。観測 1 回 "a\nb\nc" で一致
+P04	Y	文書どおり	Y/SPEC.md §6 SPEC-54・SPEC-55	値と LF を足し末尾 LF を 1 つ除く。観測 1 回 "a\nb\nc" で一致
+P04	Z	文書どおり	Z/SPEC.md §5	data 行を \n でつなぐ。観測 1 回 "a\nb\nc" で一致
+P05	X	文書どおり	X/SPEC.md §6 SPEC-48・SPEC-51	"a\n\n" から末尾 LF を 1 つ除き "a\n" になる。観測 "a\n" で一致
+P05	Y	文書どおり	Y/SPEC.md §6 SPEC-54・SPEC-55	"a\n\n" から末尾 LF を 1 つ除き "a\n"。観測 "a\n" で一致
+P05	Z	文書どおり	Z/SPEC.md §5	2 行目以降は前に \n をはさむので "a"+"\n"+"" = "a\n"。観測 "a\n" で一致
+P06	X	文書どおり	X/SPEC.md §6 SPEC-44	先頭の空白は 1 つだけ除く。観測 " x" で一致
+P06	Y	文書どおり	Y/SPEC.md §6 SPEC-53	値の先頭が U+0020 なら 1 つだけ除く。観測 " x" で一致
+P06	Z	文書どおり	Z/SPEC.md §5	値の先頭の空白は 1 つだけ除く。観測 " x" で一致
+P07	X	文書どおり	X/SPEC.md §6 SPEC-51	data なしは配信せず型を空に、id は残す。観測 1 回 {event:"message",data:"y",id:"1"} で一致
+P07	Y	文書どおり	Y/SPEC.md §6 SPEC-55	data なしは配信せず type を空に、id は更新。観測 1 回 {message,y,id:1} で一致
+P07	Z	文書どおり	Z/SPEC.md §5	data がなければ送り出さず名前を空に、ID は更新。観測 1 回 {message,y,id:1} で一致
+P08	X	文書どおり	X/SPEC.md §6 SPEC-51	末尾 LF を除くと空文字の data で配信と明記。観測 data="" で 1 回配信、一致
+P08	Y	文書どおり	Y/SPEC.md §6 SPEC-54・SPEC-55	バッファは "\n" で空でないので配信し data="" になる。観測 data="" で一致
+P08	Z	文書どおり	Z/SPEC.md §5	data 行が 1 行あるので送り出す。観測 data="" で 1 回配信、一致
+P09	X	文書どおり	X/SPEC.md §6 SPEC-43	コメント行は無視。観測 open→message(x) のみ、error なしで一致
+P09	Y	文書どおり	Y/SPEC.md §6 SPEC-53	: で始まる行は無視。観測 open→message(x) のみで一致
+P09	Z	文書どおり	Z/SPEC.md §5	: で始まる行はコメントとして捨てる。観測 open→message(x) のみで一致
+P10	X	文書どおり	X/SPEC.md §6 SPEC-45・SPEC-51	: なしは行全体が名前で値は空、data\n\n は data="" と明記。観測一致、error なし
+P10	Y	文書どおり	Y/SPEC.md §6 SPEC-53	: を含まない行は値を空文字とする。観測 data="" で配信、error なしで一致
+P10	Z	文書どおり	Z/SPEC.md §5	: を含まない行は値を空文字とする。観測 data="" で配信、error なしで一致
+P11	X	文書どおり	X/SPEC.md §6 SPEC-46	4 名以外のフィールドは無視。観測 {event,data} のみ、error なしで一致
+P11	Y	文書どおり	Y/SPEC.md §6 SPEC-54	上のどれでもない名前は無視。観測 {event,data} のみ、error なしで一致
+P11	Z	文書どおり	Z/SPEC.md §5	それ以外のフィールドは無視。観測 {event,data} のみ、error なしで一致
+P12	X	文書どおり	X/SPEC.md §6 SPEC-41	CRLF を行末とする。観測 2 回 {a,x}{message,y}、\r 残りなしで一致
+P12	Y	文書どおり	Y/SPEC.md §6 SPEC-52	CRLF を行末とする。観測 2 回 {a,x}{message,y} で一致
+P12	Z	文書どおり	Z/SPEC.md §5	CRLF を行末とする。観測 2 回 {a,x}{message,y} で一致
+P13	X	文書どおり	X/SPEC.md §6 SPEC-41	CR だけも行末。観測 2 回 "x\ny" と "z" で一致
+P13	Y	文書どおり	Y/SPEC.md §6 SPEC-52	CR だけも行末。観測 2 回 "x\ny" と "z" で一致
+P13	Z	文書どおり	Z/SPEC.md §5	CR だけも行末。観測 2 回 "x\ny" と "z" で一致
+P14	X	文書どおり	X/SPEC.md §6 SPEC-41	CR と LF が別チャンクでも行末 1 つ。観測 1 回 "a\nb" で一致
+P14	Y	文書どおり	Y/SPEC.md §6 SPEC-52	CR と LF が分かれても 1 つの行末。観測 1 回 "a\nb" で一致
+P14	Z	文書どおり	Z/SPEC.md §5	CRLF が別チャンクでも改行 1 つ。観測 1 回 "a\nb" で一致
+P15	X	文書どおり	X/SPEC.md §6 SPEC-40	先頭の BOM を 1 つ除く。観測 data="x"(U+FEFF なし)で一致
+P15	Y	文書どおり	Y/SPEC.md §6 SPEC-51	先頭の BOM を 1 つ除く。観測 data="x" で一致
+P15	Z	文書どおり	Z/SPEC.md §5	先頭の BOM は 1 つだけ除く。観測 data="x" で一致
+P16	X	文書どおり	X/SPEC.md §6 SPEC-40・SPEC-41	UTF-8 で復号し区切り位置は結果に影響しない。観測 U+3042 で一致
+P16	Y	文書どおり	Y/SPEC.md §6 SPEC-50	境目で分かれた多バイト文字も正しく復号。観測 U+3042 で一致
+P16	Z	文書どおり	Z/SPEC.md §5	境目で分かれた多バイト文字も正しく扱う。観測 U+3042 で一致
+P17	X	文書どおり	X/SPEC.md §6 SPEC-40	不正バイトは U+FFFD に置換。観測 U+FFFD×2、error なし、ok も受信で一致
+P17	Y	文書どおり	Y/SPEC.md §6 SPEC-50	不正バイトは U+FFFD に置換。観測 U+FFFD×2、error なし、続行で一致
+P17	Z	文書どおり	Z/SPEC.md §5	不正バイトは U+FFFD に置換。観測 U+FFFD×2、error なし、続行で一致
+P18	X	文書どおり	X/SPEC.md §6 SPEC-52、§4 SPEC-26	未完了ブロックは捨て EOF は error(stream-end)→再接続。観測 a のみ、error 1、500ms 後再要求
+P18	Y	文書どおり	Y/SPEC.md §6 SPEC-56、§4 SPEC-30	閉じていないフィールドは捨て、終了は error(end)→再接続。観測 a のみ、error 1、再要求
+P18	Z	文書どおり	Z/SPEC.md §5、§3	未区切りのイベントは捨て、正常終了は error(disconnected)→再接続。観測一致、close なし
+P19	X	文書どおり	X/SPEC.md §6 SPEC-52	ストリーム終了時の未配信バッファは捨てる。観測 message 1 回 "b" のみで混ざりなし
+P19	Y	文書どおり	Y/SPEC.md §6 SPEC-56・SPEC-57	未完了は捨て data バッファは接続ごとに空から。観測 "b" のみで一致
+P19	Z	文書どおり	Z/SPEC.md §5	ストリームの終わりに残った未区切りイベントは捨てる。観測 "b" のみで一致
+P20	X	文書どおり	X/SPEC.md §6 SPEC-54	message はストリームの順に配信。観測 1,2,3 の順に 3 回で一致
+P20	Y	文書どおり	Y/SPEC.md §6 SPEC-53・SPEC-55	空行ごとに配信する。観測 1,2,3 の順に 3 回で一致
+P20	Z	文書どおり	Z/SPEC.md §5	空行ごとにイベントを送り出す。観測 1,2,3 の順に 3 回で一致
+P21	X	文書どおり	X/SPEC.md §6 SPEC-51・SPEC-53	ID バッファは空にせず、最後の ID が空でなければ id に入る。観測 両方 id="5"
+P21	Y	文書どおり	Y/SPEC.md §2 SPEC-12	前のイベントから引き継いだ id も含む。観測 両方 id="5" で一致
+P21	Z	文書どおり	Z/SPEC.md §1.3	前のイベントの ID も引き継ぐ。観測 両方 id="5" で一致
+P22	X	文書どおり	X/SPEC.md §6 SPEC-49・SPEC-53、§4 SPEC-22	空の id で置き換え、空なら id なし・ヘッダーなし。観測 b に id なし、2 回目ヘッダーなし
+P22	Y	文書どおり	Y/SPEC.md §3 SPEC-26、§2 SPEC-12	空文字なら付けない、id は undefined。観測 2 回目ヘッダーなし、b に id なしで一致
+P22	Z	文書どおり	Z/SPEC.md §4、§1.3	空なら '' に戻り以後送らない、空なら id を付けない。観測一致
+P23	X	文書どおり	X/SPEC.md §6 SPEC-49	U+0000 を含む id は無視。観測 b の id="1"、2 回目 Last-Event-ID "1"、error は切断分のみ
+P23	Y	文書どおり	Y/SPEC.md §6 SPEC-54	U+0000 を含む id は無視。観測 id="1" のまま、2 回目 "1" で一致
+P23	Z	文書どおり	Z/SPEC.md §5	NULL を含む id は ID バッファに入れない。観測 id="1"、2 回目 "1" で一致
+P24	X	文書どおり	X/SPEC.md §6 SPEC-51	データバッファが空でも最後のイベント ID を更新。観測 2 回目 "2" で一致
+P24	Y	文書どおり	Y/SPEC.md §6 SPEC-55	data バッファが空でも last event ID を更新。観測 2 回目 "2" で一致
+P24	Z	文書どおり	Z/SPEC.md §4	data がないブロックでも更新すると明記。観測 2 回目 "2" で一致
+P25	X	文書どおり	X/SPEC.md §4 SPEC-22	最後のイベント ID が空なら付けない。観測 2 回目にヘッダーなしで一致
+P25	Y	文書どおり	Y/SPEC.md §3 SPEC-26	まだ id を受け取らず利用者指定なしなら付けない。観測 なしで一致
+P25	Z	文書どおり	Z/SPEC.md §3・§4	最後のイベント ID が空でないときだけ送る。観測 なしで一致
+P26	X	確かめられない	X/SPEC.md §4 SPEC-22	仕様は UTF-8 を latin1 で送ると定めるが、観測は 2 回目の Last-Event-ID の値が省略され見えない
+P26	Y	確かめられない	Y/SPEC.md §3 SPEC-27	仕様は UTF-8 を 1 バイト 1 文字で送ると定めるが、観測は 2 回目のヘッダー値が省略され見えない
+P26	Z	食い違い	Z/SPEC.md §4	空でない id は再接続で Last-Event-ID として送るとあるが、2 回目の要求が届かず error×15 で終わらない
+P27	X	文書どおり	X/SPEC.md §5 SPEC-32	数字だけでない retry は無視。観測 間隔約 300ms のまま、error は切断ごとで一致
+P27	Y	文書どおり	Y/SPEC.md §6 SPEC-54	数字以外を含む retry は無視。観測 間隔約 300ms で一致
+P27	Z	文書どおり	Z/SPEC.md §5	ASCII 数字だけでない retry は無視。観測 間隔約 300ms で一致
+P28	X	文書どおり	X/SPEC.md §5 SPEC-32・SPEC-33	"0" は数字なので間隔 0、固定。観測 数 ms 間隔で約 850 回、close 後 0 件
+P28	Y	文書どおり	Y/SPEC.md §4 SPEC-35	間隔が 0 でも最低の待ち時間は足さない。観測 数 ms 間隔、close 後 0 件で一致
+P28	Z	文書どおり	Z/SPEC.md §5、§1.1	数字だけの retry を待ち時間にする(0 も可)。観測 数 ms 間隔、close 後 0 件
+P29	X	文書どおり	X/SPEC.md §5 SPEC-32	"-100" は数字だけでないので無視。観測 間隔約 300ms で一致
+P29	Y	文書どおり	Y/SPEC.md §6 SPEC-54	数字以外を含む値は無視。観測 間隔約 300ms で一致
+P29	Z	文書どおり	Z/SPEC.md §5	ASCII 数字だけのときに限る。観測 間隔約 300ms で一致
+P30	X	文書どおり	X/SPEC.md §5 SPEC-32	解析時点で置き換え、配信を待たない。観測 間隔約 100ms で一致
+P30	Y	文書どおり	Y/SPEC.md §6 SPEC-54	retry はイベントの配信を待たない。観測 間隔約 100ms で一致
+P30	Z	文書どおり	Z/SPEC.md §5・§4	retry フィールドを受けたら待ち時間にする(送り出しと別)。観測 約 100ms で一致
+P31	X	文書どおり	X/SPEC.md §5 SPEC-32	置き換えた値を以後すべてに使う。観測 以後も約 200ms で一致
+P31	Y	文書どおり	Y/SPEC.md §4 SPEC-32	値は後の再接続にも持ち越す。観測 以後も約 200ms で一致
+P31	Z	文書どおり	Z/SPEC.md §4	そのあとの接続でも使い続ける。観測 以後も約 200ms で一致
+P32	X	文書どおり	X/SPEC.md §5 SPEC-31	省略時は 3000ms。観測 間隔約 3002〜3007ms で一致
+P32	Y	文書どおり	Y/SPEC.md §4 SPEC-31	既定は 3000。観測 間隔約 3001〜3007ms で一致
+P32	Z	文書どおり	Z/SPEC.md §1.1・§4	省略時は 3000ms。観測 間隔約 3001〜3007ms で一致
+P33	X	文書どおり	X/SPEC.md §4 SPEC-24a、§5 SPEC-33	503 は再接続、間隔は固定。観測 約 100ms 固定で一致
+P33	Y	文書どおり	Y/SPEC.md §3 SPEC-24、§4 SPEC-35	503 は再接続、間隔は伸ばさない。観測 約 100ms 固定で一致
+P33	Z	文書どおり	Z/SPEC.md §3・§4	503 は再接続、指数バックオフしない。観測 約 100ms 固定で一致
+P34	X	文書どおり	X/SPEC.md §5 SPEC-34	回数に上限なし。観測 5 秒で 97 回、close なし、connecting のまま継続
+P34	Y	文書どおり	Y/SPEC.md §4 SPEC-35	回数に上限を置かない。観測 97 回、close なしで一致
+P34	Z	文書どおり	Z/SPEC.md §4	再接続の回数に上限はない。観測 97 回、close なしで一致
+P35	X	文書どおり	X/SPEC.md §4 SPEC-24a	5xx は error(kind http-status)→再接続。観測 error×15 status=500、close なし
+P35	Y	文書どおり	Y/SPEC.md §3 SPEC-24、§7 SPEC-60	500 は再接続、kind http・status・willRetry=true。観測一致
+P35	Z	文書どおり	Z/SPEC.md §3	500 は error(http_status, willReconnect:true)で再接続。観測一致
+P36	X	文書どおり	X/SPEC.md §4 SPEC-24、§7 SPEC-63	204 は接続の失敗で closed にし error→close、再接続なし。観測一致
+P36	Y	文書どおり	Y/SPEC.md §3 SPEC-24、§5 SPEC-46	204 は閉じる、error(willRetry:false)→close。観測 1 要求で一致
+P36	Z	文書どおり	Z/SPEC.md §3、§2	204 は error(willReconnect:false)を出して閉じる。観測 error→close で一致
+P37	X	文書どおり	X/SPEC.md §2 SPEC-09	同期に DOMException(SyntaxError)を投げる。観測 同じ例外、イベントなし
+P37	Y	文書どおり	Y/SPEC.md §2 SPEC-18	URL として解釈できなければ同期に TypeError。観測 TypeError で一致
+P37	Z	文書どおり	Z/SPEC.md §1.1	URL として解釈できなければ同期に TypeError。観測 TypeError で一致
+P38	X	文書どおり	X/SPEC.md §4 SPEC-24	200 で text/event-stream 以外は error(content-type)→close、再接続なし。観測一致
+P38	Y	文書どおり	Y/SPEC.md §3 SPEC-25、§7 SPEC-60	一致しなければ閉じる、kind content-type・status 200。観測一致
+P38	Z	文書どおり	Z/SPEC.md §3	Content-Type 違いは error(content_type)を出して閉じる。観測一致
+P39	X	文書どおり	X/SPEC.md §4 SPEC-23	パラメータは無視して essence で比べる。観測 open→message で一致
+P39	Y	文書どおり	Y/SPEC.md §3 SPEC-25	最初の ; より前で比べる。観測 open→message で一致
+P39	Z	文書どおり	Z/SPEC.md §3	; charset などの引数は無視。観測 open→message で一致
+P40	X	文書どおり	X/SPEC.md §8 SPEC-70	登録した順に呼ぶ。観測 A→B→C 各 1 回で一致
+P40	Y	文書どおり	Y/SPEC.md §2 SPEC-19	登録した順に同期で呼ぶ。観測 A→B→C 各 1 回で一致
+P40	Z	実装だけ		呼ぶ順は書かれていない。観測は 3 回とも A→B→C 各 1 回で、例外なく終わった
+P41	X	確かめられない	X/SPEC.md §4 SPEC-21、§5 SPEC-35	追うことは message 受信で見えるが、2 件目以降の要求のパスと Last-Event-ID が省略され見えない
+P41	Y	確かめられない	Y/SPEC.md §3 SPEC-20	追うことは message 受信で見えるが、2 件目以降の要求のパスと Last-Event-ID が省略され見えない
+P41	Z	確かめられない	Z/SPEC.md §3	追うことは message 受信で見えるが、2 件目以降の要求のパスと Last-Event-ID が省略され見えない
+P42	X	文書どおり	X/SPEC.md §4 SPEC-25	ネットワークエラーは error(network)→再接続。観測 約 200ms ごと error×15、close なし
+P42	Y	文書どおり	Y/SPEC.md §4 SPEC-30、§7 SPEC-60	fetch の reject は network・willRetry=true で再接続。観測一致
+P42	Z	文書どおり	Z/SPEC.md §3	接続拒否は error(network, willReconnect:true)で再接続。観測一致
+P43	X	文書どおり	X/SPEC.md §4 SPEC-29、§9 SPEC-95	独自のタイムアウトはなく 300 秒まで待つ。観測 10 秒間イベントなし connecting のまま
+P43	Y	文書どおり	Y/SPEC.md §3 SPEC-28	ヘッダー待ちにも上限を設けないと明記。観測 10 秒間イベントなしで待ち続けた
+P43	Z	未決		§9 は受信中のハートビート監視だけで、ヘッダー待ちの期限は書かれていない。観測 10 秒で終わらない
+P44	X	文書どおり	X/SPEC.md §4 SPEC-26	EOF は error(stream-end)→再接続、close なし。観測 open→message→error→open で一致
+P44	Y	文書どおり	Y/SPEC.md §4 SPEC-30、§7 SPEC-60	本文終了は error(end)→再接続。観測 error 1、close なし、open 2 回で一致
+P44	Z	文書どおり	Z/SPEC.md §3	本文の正常終了は error(disconnected)→再接続。観測 error 1、close なし、open 2 回
+P45	X	文書どおり	X/SPEC.md §8 SPEC-72	接続成功のたびに open。観測 要求 5、open 5 で一致
+P45	Y	文書どおり	Y/SPEC.md §3 SPEC-22	再接続も含め受け入れるたびに open。観測 要求 5、open 5 で一致
+P45	Z	文書どおり	Z/SPEC.md §1.3	open は再接続のたびに起きる。観測 要求 5、open 5 で一致
+P46	X	文書どおり	X/SPEC.md §3 SPEC-10	C-WAIT の readyState は 'connecting'。観測 待ちの間 connecting、再接続後 open
+P46	Y	文書どおり	Y/SPEC.md §4 SPEC-34	再接続待ちは 'connecting'。観測 待ちの間 connecting で一致
+P46	Z	文書どおり	Z/SPEC.md §2	再接続時はまず 'connecting' にする。観測 待ちの間 connecting で一致
+P47	X	文書どおり	X/SPEC.md §3 SPEC-14	生成中は同期に配信せず、直後のリスナーも最初から受ける。観測 open→message
+P47	Y	実装だけ		直後に登録したリスナーが最初のイベントを受けるかは書かれていない。観測 3 回とも open→message
+P47	Z	文書どおり	Z/SPEC.md §1.1	接続はマイクロタスクで始め、直後のリスナーも最初から受ける。観測 open→message
+P48	X	文書どおり	X/SPEC.md §4 SPEC-20・SPEC-21	GET、Accept: text/event-stream、cache no-store。観測 GET 本文なし Accept あり(no-cache 系付き)
+P48	Y	文書どおり	Y/SPEC.md §3 SPEC-20・SPEC-26	GET 本文なし、Accept を付け Cache-Control は付けない。観測一致
+P48	Z	文書どおり	Z/SPEC.md §3	Accept: text/event-stream と Cache-Control: no-store を付ける。観測一致
+P49	X	文書どおり	X/SPEC.md §4 SPEC-21・SPEC-22	利用者の値を初期値として初回から送り、受けた id で置き換え。観測 "3"→"9"
+P49	Y	文書どおり	Y/SPEC.md §3 SPEC-26	未受信なら利用者の値、受信後は受けた値。観測 "3"→"9"、単一値
+P49	Z	文書どおり	Z/SPEC.md §4	初期値は headers の Last-Event-ID、id で更新。観測 "3"→"9"
+P50	X	文書どおり	X/SPEC.md §4 SPEC-21	利用者の Accept は text/event-stream で上書き。観測 Accept "text/event-stream" のみ
+P50	Y	文書どおり	Y/SPEC.md §3 SPEC-26	利用者が Accept を指定すれば付けない。観測 "application/json" のみ
+P50	Z	文書どおり	Z/SPEC.md §3	利用者が Accept を渡したらそちらを使う。観測 "application/json" のみ
+P51	X	文書どおり	X/SPEC.md §2 SPEC-02	headers は HeadersInit(Headers を含む)。観測 X-Test: 1 送信、例外・error なし
+P51	Y	文書どおり	Y/SPEC.md §2 SPEC-10	headers は HeadersInit(Headers を含む)。観測 X-Test: 1 送信、例外なし
+P51	Z	文書どおり	Z/SPEC.md §1.1	headers に Headers を渡せる。観測 X-Test: 1 送信、例外なし
+P52	X	文書どおり	X/SPEC.md §7 SPEC-63・SPEC-64	close はちょうど 1 回、2 回目は何もしない。観測 close×1、error 0、例外なし
+P52	Y	文書どおり	Y/SPEC.md §5 SPEC-43	close は 1 回だけ、closed 後の close() は何もしない。観測 close×1 で一致
+P52	Z	文書どおり	Z/SPEC.md §1.2	何回呼んでもよく 2 回目以降は何もしない。観測 close×1、例外なし
+P53	X	文書どおり	X/SPEC.md §7 SPEC-60	C-REQ の close() は fetch を中止。観測 直後にサーバー側で切断、open なし close のみ
+P53	Y	文書どおり	Y/SPEC.md §5 SPEC-40	応答待ちでも close() で閉じる。観測 即切断、open・message なし、close 1 回
+P53	Z	文書どおり	Z/SPEC.md §6	通信中の fetch を中止し close を 1 回。観測 即切断、close のみで一致
+P54	X	文書どおり	X/SPEC.md §6 SPEC-54	1 件ごとに状態を確かめ CLOSED なら配信しない。観測 message "1" のみ、その後 close
+P54	Y	文書どおり	Y/SPEC.md §5 SPEC-45	同じチャンクの残りは配信しない。観測 "1" のみ、その後 close
+P54	Z	文書どおり	Z/SPEC.md §6	同じチャンクの残りも送り出さない。観測 "1" のみ、その後 close
+P55	X	文書どおり	X/SPEC.md §7 SPEC-60・SPEC-63	待機中の close() はタイマーを解除し close を 1 回。観測 要求 1 件、error→close
+P55	Y	文書どおり	Y/SPEC.md §5 SPEC-40・SPEC-43	再接続待ちでも close() で閉じ close 1 回。観測 要求 1 件、error→close
+P55	Z	文書どおり	Z/SPEC.md §6	再接続タイマーを取り消し close を 1 回。観測 要求 1 件、error→close
+P56	X	文書どおり	X/SPEC.md §3 SPEC-11	要求を送らず最初から CLOSED、close を非同期に 1 回。観測 要求 0、close のみ
+P56	Y	文書どおり	Y/SPEC.md §5 SPEC-44	接続せず最初から closed、次のマイクロタスクで close。観測 要求 0、close のみ
+P56	Z	文書どおり	Z/SPEC.md §6、§1.1	接続せずマイクロタスクで close。観測 要求 0、connecting→closed、close のみ
+P57	X	文書どおり	X/SPEC.md §7 SPEC-61	signal 中止は close() と同じで error は出さない。観測 close のみ、ソケット切断
+P57	Y	文書どおり	Y/SPEC.md §5 SPEC-41	signal 中止は close() と同じで error なし。観測 close のみ、ソケット切断
+P57	Z	文書どおり	Z/SPEC.md §6、§2	中止で fetch を止め close を出し、error は出さない。観測一致
+P58	X	文書どおり	X/SPEC.md §7 SPEC-60、§8 SPEC-75	待機中の close() でタイマーを解除。観測 子は終了コード 0 で残り物なく終わった
+P58	Y	実装だけ		close() 時に再接続タイマーを解除するかは書かれていない(リスナー内のみ)。観測 3 回とも正常終了
+P58	Z	文書どおり	Z/SPEC.md §6	close() で再接続タイマーを取り消し abort リスナーも外す。観測 子は正常終了
+P59	X	文書どおり	X/SPEC.md §8 SPEC-74	例外を捕まえ続行し queueMicrotask で投げ直す。観測 両リスナー 2 回、uncaught 2 件
+P59	Y	文書どおり	Y/SPEC.md §2 SPEC-19	捕まえて続け queueMicrotask で投げ直す。観測 両リスナー 2 回、uncaught 2 件
+P59	Z	文書どおり	Z/SPEC.md §7	処理は続け、マイクロタスクで投げ直す。観測 両リスナー 2 回、uncaught 2 件
+P60	X	文書どおり	X/SPEC.md §8 SPEC-71	error リスナーがなくても例外を投げない。観測 終了コード 0、標準エラーなし
+P60	Y	文書どおり	Y/SPEC.md §2 SPEC-19	リスナーがないときは何もしない('error' も同じ)。観測 終了コード 0
+P60	Z	文書どおり	Z/SPEC.md §7	error リスナーがなくても例外は投げない。観測 終了コード 0、標準エラーなし
+P36	Y	文書内の食い違い	Y/SPEC.md §5 SPEC-45・SPEC-46	【2巡目の訂正。上の P36 Y 行に代わる】SPEC-45 は closed 後は close 以外出さない、SPEC-46 は closed にしてから error を出すと定め、error の有無が食い違う
+P38	Y	文書内の食い違い	Y/SPEC.md §5 SPEC-45・SPEC-46	【2巡目の訂正。上の P38 Y 行に代わる】Content-Type 違いの閉じる失敗でも、SPEC-45(closed 後は close のみ)と SPEC-46(closed 後に error)が食い違う

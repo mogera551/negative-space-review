@@ -1,0 +1,6 @@
+0.0s A: request (no response)
+0.0s B: request -> headers only
+0.0s B open
+300.7s A error network true UND_ERR_HEADERS_TIMEOUT
+300.7s B error network true UND_ERR_BODY_TIMEOUT
+330.0s END states connecting connecting

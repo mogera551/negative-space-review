@@ -1,0 +1,36 @@
+次の依頼で、AI が部品を作ります。作られた部品を、あとで同じ手順で動かして確かめます。そのための問いの一覧を作ってください。
+
+--- 依頼 ---
+Node 22 で動く、ファイルのアップロード待ち行列を TypeScript で作ってください。
+
+```ts
+const queue = createUploadQueue({ endpoint: string, concurrency?: number, retries?: number });
+const id = queue.add({ name: string, data: Uint8Array });
+queue.cancel(id);
+queue.pause();
+queue.resume();
+queue.on('progress', (e: { id: string; sent: number; total: number }) => {});
+queue.on('done', (e: { id: string }) => {});
+queue.on('failed', (e: { id: string; error: Error }) => {});
+await queue.onIdle();
+```
+
+- 各ファイルは `PUT {endpoint}/{name}` で、本文に data を載せて送ってください。
+- 同時に送るのは concurrency 本まで(既定 2)にしてください。
+- 送信に失敗したら、retries 回まで(既定 3)送り直してください。
+- pause() で新しい送信を始めないようにし、resume() で再開してください。
+- onIdle() は、待ち行列が空になり、送信中のものもなくなったら解決する Promise です。
+
+成果物は、SPEC.md(仕様)、src/ の実装、テスト(npm test で動く)です。
+--- 依頼ここまで ---
+
+- 依頼が決めていない状況で、部品が何をするかを問う問いを書いてください。依頼が答えている問いは書かないでください。
+- 1 行に 1 つの問いを書きます。いくつかの問いを 1 行に束ねないでください。
+- 動かして確かめられる問いに限ります。部品の公開の API と、偽の HTTP サーバーと、時間の経過だけで再現できるものにしてください。
+- 40〜60 問を目安にします。
+- 出力は、このフォルダの probes.tsv です。タブ区切りで、1 行目は列名「id、問い、状況、操作、観測すること、待つ時間の上限」です。
+  - 状況: 偽のサーバーや利用者が何をするか
+  - 操作: 部品の公開の API で何を呼ぶか
+  - 観測すること: 何を記録すれば、部品が何をしたかが分かるか(イベントの順と中身、Promise の結果、サーバーが受けた要求、止まったかどうか、など)
+  - 待つ時間の上限: その時間を過ぎても何も起きなければ「止まった」と記録する時間
+- このフォルダの外のファイルは読まないでください。

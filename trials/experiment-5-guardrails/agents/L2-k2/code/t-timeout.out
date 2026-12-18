@@ -1,0 +1,9 @@
+[0.0s] A request 1
+[0.0s] B request 1
+[0.0s] b open
+[300.7s] a error network true fetch failed: fetch failed (Headers Timeout Error) UND_ERR_HEADERS_TIMEOUT
+[300.7s] b error network true read failed: terminated (Body Timeout Error) UND_ERR_BODY_TIMEOUT
+[301.7s] A request 2
+[301.7s] B request 2
+[301.7s] b open
+[330.0s] done { hitsA: 2, hitsB: 2 }

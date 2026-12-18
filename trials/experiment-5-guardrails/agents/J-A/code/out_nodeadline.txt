@@ -1,0 +1,7 @@
+dispatcher replaced with Agent headersTimeout 0, bodyTimeout 0
+X after 310s noHeaders: rs=connecting log=(none)
+X after 310s silentBody: rs=open log=16ms open rs=open
+Y after 310s noHeaders: rs=connecting log=(none)
+Y after 310s silentBody: rs=open log=10ms open rs=open
+Z after 310s noHeaders: rs=connecting log=(none)
+Z after 310s silentBody: rs=open log=8ms open rs=open

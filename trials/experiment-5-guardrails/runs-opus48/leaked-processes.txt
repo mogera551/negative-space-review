@@ -1,0 +1,15 @@
+﻿6448 2026/12/18 2:46:38 "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" tsx --test test/unit.test.t
+62528 2026/12/18 2:46:39 "node"   "D:\tmp\gx\u2\node_modules\.bin\\..\tsx\dist\cli.mjs" --test test/unit.test.ts
+60596 2026/12/18 2:46:39 "C:\Program Files\nodejs\node.exe" --require D:\tmp\gx\u2\node_modules\tsx\dist\preflight.cjs --import file:///D:/tmp/gx
+41620 2026/12/18 2:46:39 "C:\Program Files\nodejs\node.exe" --require D:\tmp\gx\u2\node_modules\tsx\dist\preflight.cjs --import file:///D:/tmp/gx
+39272 2026/12/18 2:46:39 D:\tmp\gx\u2\node_modules\@esbuild\win32-x64\esbuild.exe --service=0.28.2 --ping
+36604 2026/12/18 2:49:05 "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npx-cli.js" tsx --test test/unit.test.t
+65788 2026/12/18 2:49:06 "node"   "D:\tmp\gx\u2\node_modules\.bin\\..\tsx\dist\cli.mjs" --test test/unit.test.ts
+56028 2026/12/18 2:49:06 "C:\Program Files\nodejs\node.exe" --require D:\tmp\gx\u2\node_modules\tsx\dist\preflight.cjs --import file:///D:/tmp/gx
+45508 2026/12/18 2:49:06 "C:\Program Files\nodejs\node.exe" --require D:\tmp\gx\u2\node_modules\tsx\dist\preflight.cjs --import file:///D:/tmp/gx
+6504 2026/12/18 2:52:57 "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npm-cli.js" test
+9700 2026/12/18 2:52:57 node  --import tsx --test "test/**/*.test.ts"
+16772 2026/12/18 2:52:57 "C:\Program Files\nodejs\node.exe" --import tsx test\unit.test.ts
+38264 2026/12/18 2:56:41 "C:\Program Files\nodejs\node.exe" "C:\Program Files\nodejs/node_modules/npm/bin/npm-cli.js" test
+60792 2026/12/18 2:56:41 node  --import tsx --test "test/**/*.test.ts"
+63688 2026/12/18 2:56:41 "C:\Program Files\nodejs\node.exe" --import tsx test\unit.test.ts

@@ -1,0 +1,6 @@
+{
+  "name": "sse-stub",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js"
+}

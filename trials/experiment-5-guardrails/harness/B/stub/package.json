@@ -1,0 +1,6 @@
+{
+  "name": "upload-queue-stub",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js"
+}

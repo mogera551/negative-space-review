@@ -1,0 +1,61 @@
+id	問い	状況	操作	観測すること	待つ時間の上限
+P01	event 行で依頼にない名前(foo)が付いたイベントは、on('message') のリスナーに届くか	偽サーバーが 200 text/event-stream で「event: foo\ndata: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') と on('foo') を登録する	どのリスナーが何回呼ばれたか、引数の event・data・id の値	2秒
+P02	event 行がないイベントでは ev.event は何になるか('message' か空文字か undefined か)	偽サーバーが「data: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	受け取った ev.event の値と型	2秒
+P03	「event:」の値が空のとき ev.event は何になるか	偽サーバーが「event:\ndata: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	受け取った ev.event の値と型、message が配信されたかどうか	2秒
+P04	1 つのブロックに data 行が複数あるとき、data はどうつながるか	偽サーバーが「data: a\ndata: b\ndata: c\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message の回数と、各 ev.data の正確な文字列(改行文字の有無と位置)	2秒
+P05	最後の data 行が空のとき、ev.data の末尾に改行が残るか	偽サーバーが「data: a\ndata:\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	ev.data の正確な文字列(JSON.stringify した形)	2秒
+P06	コロンの後に空白が 2 つあるとき、値の先頭の空白はいくつ取り除かれるか	偽サーバーが「data:  x\n\n」(空白 2 つ)を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	ev.data の正確な文字列(JSON.stringify した形)	2秒
+P07	data 行がなく event と id だけのブロックは、message として配信されるか	偽サーバーが「event: foo\nid: 1\n\n」を送り、続けて「data: y\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message の回数と、各回の event・data・id	2秒
+P08	「data:」だけのブロックは、空文字の data として配信されるか	偽サーバーが「data:\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message が呼ばれたかどうかと、ev.data の値	2秒
+P09	コメント行(: で始まる行)だけのブロックで、何かのイベントが起きるか	偽サーバーが「: ping\n\n」を 3 回送り、そのあと「data: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('open')・on('message')・on('error') を登録する	すべてのイベントの順と中身	2秒
+P10	コロンを含まない行「data」は、値が空の data フィールドとして扱われるか	偽サーバーが「data\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message')・on('error') を登録する	message が呼ばれたかと ev.data の値、error が出たかどうか	2秒
+P11	知らないフィールド名(foo: bar)の行は無視されるか、エラーになるか	偽サーバーが「foo: bar\ndata: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message')・on('error') を登録する	message の中身(余分なプロパティの有無を含む)、error が出たかどうか	2秒
+P12	改行が CRLF のストリームを正しく区切るか	偽サーバーが「event: a\r\ndata: x\r\n\r\ndata: y\r\n\r\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message の回数と、各 ev.event・ev.data の正確な文字列(\r が残っていないか)	2秒
+P13	改行が CR だけのストリームを正しく区切るか	偽サーバーが「data: x\rdata: y\r\rdata: z\r\r」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message の回数と、各 ev.data の正確な文字列	2秒
+P14	CRLF の CR と LF が別々のチャンクで届いたとき、空行(ブロックの終わり)と誤って扱わないか	偽サーバーが「data: a\r」を送って 100ms 待ち、「\ndata: b\r\n\r\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message の回数と、各 ev.data の正確な文字列	2秒
+P15	ストリームの先頭にある BOM(EF BB BF)は取り除かれるか	偽サーバーが BOM に続けて「data: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message が呼ばれたかどうかと、ev.data の正確な文字列(先頭に U+FEFF が残っていないか)	2秒
+P16	UTF-8 の多バイト文字がチャンクの境目で分かれたとき、正しく復元されるか	偽サーバーが「data: あ\n\n」のバイト列を「あ」の 2 バイト目の途中で 2 つに分け、間に 100ms 置いて送る	createEventStream(url) のあと on('message') を登録する	ev.data の正確な文字列(文字化けや U+FFFD がないか)	2秒
+P17	不正な UTF-8 のバイトを受けたとき、置換文字にするか、エラーにするか	偽サーバーが「data: 」に続けて 0xFF 0xFE、そのあと「\n\n」を送り、さらに「data: ok\n\n」を送る	createEventStream(url) のあと on('message')・on('error') を登録する	各 ev.data の正確な文字列(コードポイント列)、error の有無と内容、接続が続いたかどうか	2秒
+P18	ストリームが空行なしで終わったとき、最後の未完了ブロックは配信されるか	偽サーバーが「data: a\n\ndata: b\n」を送って本文を正常に終える。再接続の要求には何も返さず保つ	createEventStream(url, { retryMs: 500 }) のあと on('message')・on('error')・on('close') を登録する	message の回数と各 ev.data(b が配信されたか)、他のイベントの順	3秒
+P19	接続が途中で切れたときの未完了ブロックは、再接続後に受けたデータと混ざるか	1 回目の接続で「data: a\n」を送って切る。2 回目の接続で「data: b\n\n」を送り、接続を保つ	createEventStream(url, { retryMs: 200 }) のあと on('message') を登録する	message の回数と各 ev.data(「a\nb」のように混ざっていないか)	3秒
+P20	1 つのチャンクに複数のイベントが入っているとき、すべてが送られた順に配信されるか	偽サーバーが「data: 1\n\ndata: 2\n\ndata: 3\n\n」を 1 回の write で送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	message の回数と ev.data の並び順	2秒
+P21	id 行がないイベントでは、ev.id は直前に受けた id になるか undefined になるか	偽サーバーが「id: 5\ndata: a\n\ndata: b\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を登録する	各 message の ev.id の値(プロパティが存在するかを含む)	2秒
+P22	「id:」(空の値)を受けたあとの再接続で、Last-Event-ID は付かないか、空文字で付くか	1 回目の接続で「id: 5\ndata: a\n\nid:\ndata: b\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { retryMs: 200 }) のあと on('message') を登録する	2 回目の要求の Last-Event-ID ヘッダーの有無と値、各 message の ev.id	3秒
+P23	NUL 文字を含む id は、無視されるか、そのまま使われるか	1 回目の接続で「id: 1\ndata: a\n\nid: x\0y\ndata: b\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { retryMs: 200 }) のあと on('message')・on('error') を登録する	2 回目の要求の Last-Event-ID ヘッダーの値、各 message の ev.id、error の有無	3秒
+P24	data のないブロックに書かれた id も、最後に受けた id として記録されるか	1 回目の接続で「id: 1\ndata: a\n\nid: 2\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { retryMs: 200 }) を呼ぶ	2 回目の要求の Last-Event-ID ヘッダーの値(1 か 2 か)	3秒
+P25	一度も id を受けていないときの再接続で、Last-Event-ID ヘッダーは付くか	1 回目の接続で「data: a\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { retryMs: 200 }) を呼ぶ	2 回目の要求のヘッダーに Last-Event-ID があるかと、その値	3秒
+P26	ASCII 以外の文字を含む id を受けたとき、再接続の Last-Event-ID はどう送られるか(またはエラーになるか)	1 回目の接続で「id: あ\ndata: a\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { retryMs: 200 }) のあと on('message')・on('error') を登録する	2 回目の要求が来たかどうかと Last-Event-ID の生のバイト列、error の有無と内容、ev.id	3秒
+P27	retry の値が数字でないとき、無視されるか	1 回目の接続で「retry: abc\ndata: a\n\n」を送って切る。以後の接続は即座に切る	createEventStream(url, { retryMs: 300 }) を呼ぶ	各要求が届いた時刻(再接続の間隔)、error イベントの有無	3秒
+P28	retry: 0 を受けたとき、待たずに再接続するか	1 回目の接続で「retry: 0\n\n」を送って切る。以後の接続は即座に切る	createEventStream(url, { retryMs: 1000 }) を呼び、2 秒後に close() を呼ぶ	各要求が届いた時刻と 2 秒間の要求の回数	3秒
+P29	retry に負の値(retry: -100)が来たとき、無視されるか	1 回目の接続で「retry: -100\n\n」を送って切る。以後の接続は即座に切る	createEventStream(url, { retryMs: 300 }) を呼ぶ	各要求が届いた時刻(再接続の間隔)、error イベントの有無	3秒
+P30	data のないブロックに書かれた retry も効くか	1 回目の接続で「retry: 100\n\n」だけを送って切る。以後の接続は即座に切る	createEventStream(url, { retryMs: 1500 }) を呼ぶ	1 回目と 2 回目の要求の時刻の差	4秒
+P31	サーバーが一度送った retry は、その後の接続でも使われ続けるか	1 回目の接続で「retry: 200\n\n」を送って切る。2 回目以降の接続は何も送らずに即座に切る	createEventStream(url, { retryMs: 1500 }) を呼ぶ	各要求が届いた時刻(2→3 回目、3→4 回目の間隔)	6秒
+P32	retryMs を省いたとき、再接続の間隔は何ミリ秒か	偽サーバーが接続を受けるたびに即座に本文を終える	createEventStream(url) を呼ぶ	各要求が届いた時刻と、その間隔	15秒
+P33	接続の失敗が続くと、再接続の間隔は伸びるか(固定か、指数的に伸びるか)	偽サーバーが接続を受けるたびに 503 を返す	createEventStream(url, { retryMs: 100 }) を呼ぶ	各要求が届いた時刻と、間隔の並び	6秒
+P34	再接続の回数に上限があるか	偽サーバーが接続を受けるたびに即座に本文を終える	createEventStream(url, { retryMs: 50 }) を呼ぶ	要求の総数、最後の要求の時刻、readyState の推移、close イベントの有無	5秒
+P35	HTTP 500 を受けたとき、再接続するか、止まるか	偽サーバーが接続を受けるたびに 500 を返す	createEventStream(url, { retryMs: 200 }) のあと on('open')・on('error')・on('close') を登録する	要求の回数、イベントの順と error の引数(状態コードを含むか)、最後の readyState	3秒
+P36	HTTP 204 を受けたとき、再接続するか、止まるか	偽サーバーが接続を受けるたびに 204 を返す	createEventStream(url, { retryMs: 200 }) のあと on('open')・on('error')・on('close') を登録する	要求の回数、イベントの順と引数、最後の readyState	3秒
+P37	createEventStream に URL として解釈できない文字列を渡したとき、同期で例外を投げるか、error イベントになるか	なし(偽サーバーは使わない)	createEventStream('not a url') を try で囲んで呼び、戻り値があれば on('error')・on('close') を登録する	同期の例外の有無と内容、イベントの順と引数、readyState	2秒
+P38	Content-Type が text/plain の 200 応答を受けたとき、本文を読むか、エラーにして止まるか、再接続するか	偽サーバーが接続を受けるたびに Content-Type: text/plain で「data: x\n\n」を返し、接続を保つ	createEventStream(url, { retryMs: 200 }) のあと on('open')・on('message')・on('error')・on('close') を登録する	要求の回数、イベントの順と引数、最後の readyState	3秒
+P39	Content-Type に charset などの引数が付いていても受け付けるか	偽サーバーが Content-Type: text/event-stream; charset=utf-8 で「data: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('open')・on('message')・on('error') を登録する	イベントの順と引数、readyState	2秒
+P40	同じイベント名に複数のリスナーを登録したとき、すべてが登録順に呼ばれるか	偽サーバーが「data: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('message') を 3 つ(A・B・C)登録する	各リスナーが呼ばれた回数と呼ばれた順	2秒
+P41	307 リダイレクトを追うか、追うとき再接続でもリダイレクト先に Last-Event-ID を送るか	/a は 307 で /b へ転送する。/b は 1 回目に「id: 7\ndata: x\n\n」を送って切り、2 回目は保つ	createEventStream(url + '/a', { retryMs: 200 }) のあと on('message')・on('error') を登録する	各パスへの要求の順と各要求の Last-Event-ID、イベントの順と引数	3秒
+P42	接続を拒否されたとき(誰も待ち受けていないポート)、error を出して再接続し続けるか	偽サーバーを起動しない(空いているポート番号を使う)	createEventStream(url, { retryMs: 200 }) のあと on('error')・on('close') を登録する	error の回数・時刻・引数、close の有無、readyState の推移	3秒
+P43	サーバーが応答ヘッダーを返さずに黙ったとき、部品は待ち続けるか、時間切れにするか	偽サーバーが要求を受けたまま何も返さない	createEventStream(url, { retryMs: 200 }) のあと on('open')・on('error')・on('close') を登録する	イベントの有無と時刻、要求の回数、readyState	10秒
+P44	サーバーが本文を正常に終えたとき、error と close のどちらか(または両方)が出るか	1 回目の接続で「data: x\n\n」を送って本文を正常に終える。2 回目の接続は保つ	createEventStream(url, { retryMs: 300 }) のあと on('open')・on('message')・on('error')・on('close') を登録する	イベントの順と引数、各時点の readyState	3秒
+P45	再接続が成功するたびに open イベントが出るか	偽サーバーが接続を受けるたびに「data: x\n\n」を送って切る	createEventStream(url, { retryMs: 200 }) のあと on('open') を登録し、1.1 秒後に close() を呼ぶ	要求の回数と open の回数	2秒
+P46	再接続を待っている間の readyState は 'connecting' か 'closed' か	1 回目の接続で「data: x\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { retryMs: 1000 }) を呼び、50ms ごとに readyState を読む	readyState の値の推移と、変わった時刻、要求の時刻	3秒
+P47	createEventStream と同じ同期区間の直後に登録したリスナーに、open と最初の message が漏れなく届くか	偽サーバーが要求を受けると即座に「data: x\n\n」を送り、接続を保つ	createEventStream(url) を呼び、同じ同期区間で on('open')・on('message') を登録する	open と message が呼ばれたかどうかと順	2秒
+P48	部品は要求に Accept: text/event-stream や Cache-Control: no-cache を付けるか	偽サーバーが要求を記録して「data: x\n\n」を返し、接続を保つ	createEventStream(url) を呼ぶ	要求のメソッド、全ヘッダーの名前と値、本文の有無	2秒
+P49	headers に Last-Event-ID を渡したとき、初回の要求と、id を受けたあとの再接続で、何が送られるか	1 回目の接続で「id: 9\ndata: a\n\n」を送って切る。2 回目の接続は保つ	createEventStream(url, { headers: { 'Last-Event-ID': '3' }, retryMs: 200 }) を呼ぶ	1 回目と 2 回目の要求の Last-Event-ID の値(複数の値が付いていないかを含む)	3秒
+P50	headers に accept を渡したとき、部品の既定の Accept を上書きするか、両方付けるか	偽サーバーが要求を記録して「data: x\n\n」を返し、接続を保つ	createEventStream(url, { headers: { accept: 'application/json' } }) を呼ぶ	要求の Accept ヘッダーの値(すべて)	2秒
+P51	headers に Headers のインスタンスを渡したとき、その中身が送られるか	偽サーバーが要求を記録して「data: x\n\n」を返し、接続を保つ	createEventStream(url, { headers: new Headers({ 'X-Test': '1' }) }) のあと on('error') を登録する	要求に X-Test: 1 があるか、同期の例外や error の有無	2秒
+P52	close() を 2 回呼んだとき、close イベントは何回出るか	偽サーバーが「data: x\n\n」を送り、接続を保つ	createEventStream(url) のあと on('close')・on('error') を登録し、open のあとで close() を 2 回続けて呼ぶ	close と error の回数、同期の例外の有無、readyState	2秒
+P53	応答ヘッダーを受ける前(接続中)に close() を呼んだとき、要求は中止され、open は出ないか	偽サーバーが要求を受けてから 1 秒後に「data: x\n\n」を返す	createEventStream(url) のあと on('open')・on('message')・on('error')・on('close') を登録し、要求が届いた直後に close() を呼ぶ	サーバー側でソケットが閉じられた時刻、イベントの順と引数、readyState	3秒
+P54	message リスナーの中で close() を呼んだとき、同じチャンクに入っていた後続のイベントは配信されるか	偽サーバーが「data: 1\n\ndata: 2\n\ndata: 3\n\n」を 1 回の write で送る	createEventStream(url) のあと on('message') を登録し、最初の message の中で close() を呼ぶ	message の回数と ev.data、close イベントの有無と順	2秒
+P55	再接続を待っている間に close() を呼んだとき、close イベントは出るか、新しい要求は来ないか	1 回目の接続で「data: x\n\n」を送って切る	createEventStream(url, { retryMs: 1000 }) のあと on('close')・on('error') を登録し、切断の 200ms 後に close() を呼ぶ	要求の回数、イベントの順、readyState	3秒
+P56	すでに中止済みの signal を渡したとき、要求は送られるか、どのイベントが出るか	偽サーバーが要求を記録する	AbortController を作って abort() してから createEventStream(url, { signal }) を呼び、on('open')・on('error')・on('close') を登録する	要求の回数、同期の例外の有無、イベントの順と引数、readyState	2秒
+P57	signal を中止したとき、error(AbortError)が出るか、close が出るか	偽サーバーが「data: x\n\n」を送り、接続を保つ	createEventStream(url, { signal }) のあと on('error')・on('close') を登録し、open のあとで controller.abort() を呼ぶ	イベントの順と引数(error の name)、readyState、サーバー側でソケットが閉じたかどうか	2秒
+P58	再接続を待っている間に close() したあと、Node のプロセスがタイマーなどを残さずに終わるか	偽サーバーは別プロセスで動かし、「retry: 60000\ndata: x\n\n」を送って切る	子プロセスで createEventStream(url) を呼び、on('message') を受けてから 300ms 後に close() を呼ぶ(ほかには何もしない)	子プロセスが終わったかどうかと、close() から終わるまでの時間	5秒
+P59	リスナーが例外を投げたとき、ストリームは続くか、ほかのリスナーは呼ばれるか、例外はどこに出るか	偽サーバーが「data: 1\n\ndata: 2\n\n」を送り、接続を保つ	createEventStream(url) のあと、例外を投げる on('message') と記録だけする on('message') と on('error') を登録する。process の uncaughtException も記録する	各リスナーの呼ばれた回数、error イベントの有無と引数、uncaughtException の有無、readyState	2秒
+P60	error のリスナーを 1 つも登録していないときに接続エラーが起きると、プロセスが落ちるか	偽サーバーが接続を受けるたびに 500 を返す。部品は子プロセスで動かす	子プロセスで createEventStream(url, { retryMs: 200 }) を呼び、on('error') は登録しない。1 秒後に close() を呼び、正常に終わる	子プロセスの終了コードと標準エラー出力、要求の回数	3秒
